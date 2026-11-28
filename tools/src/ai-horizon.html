@@ -4171,7 +4171,69 @@ function skCross(body,t0,t1,lat,lon,h0,dir){
   return null;
 }
 
-const SK_CITIES=[["الرياض",24.7136,46.6753],["جدة",21.4858,39.1925],["مكة المكرمة",21.3891,39.8579],["المدينة المنورة",24.5247,39.5692],["الدمام",26.4207,50.0888],["الطائف",21.2703,40.4158],["أبها",18.2164,42.5053],["تبوك",28.3835,36.5662],["حائل",27.5114,41.7208],["بريدة",26.326,43.975],["جازان",16.8892,42.5511],["نجران",17.5656,44.2289],["العلا",26.6085,37.9232],["سكاكا",29.9697,40.2064]];
+/* مدن «سماء الليلة»: [المدينة، خط العرض، خط الطول، المنطقة الزمنية، الدولة]. مدن السعودية أولًا وبترتيبها القديم لأن المدينة المحفوظة رقمها في القائمة؛ وتُضاف المدن الجديدة في آخرها */
+const SK_CITIES=[
+ ["الرياض", 24.7136, 46.6753, "Asia/Riyadh", "السعودية"],
+ ["جدة", 21.4858, 39.1925, "Asia/Riyadh", "السعودية"],
+ ["مكة المكرمة", 21.3891, 39.8579, "Asia/Riyadh", "السعودية"],
+ ["المدينة المنورة", 24.5247, 39.5692, "Asia/Riyadh", "السعودية"],
+ ["الدمام", 26.4207, 50.0888, "Asia/Riyadh", "السعودية"],
+ ["الطائف", 21.2703, 40.4158, "Asia/Riyadh", "السعودية"],
+ ["أبها", 18.2164, 42.5053, "Asia/Riyadh", "السعودية"],
+ ["تبوك", 28.3835, 36.5662, "Asia/Riyadh", "السعودية"],
+ ["حائل", 27.5114, 41.7208, "Asia/Riyadh", "السعودية"],
+ ["بريدة", 26.326, 43.975, "Asia/Riyadh", "السعودية"],
+ ["جازان", 16.8892, 42.5511, "Asia/Riyadh", "السعودية"],
+ ["نجران", 17.5656, 44.2289, "Asia/Riyadh", "السعودية"],
+ ["العلا", 26.6085, 37.9232, "Asia/Riyadh", "السعودية"],
+ ["سكاكا", 29.9697, 40.2064, "Asia/Riyadh", "السعودية"],
+ ["أبوظبي", 24.4539, 54.3773, "Asia/Dubai", "الإمارات"],
+ ["دبي", 25.2048, 55.2708, "Asia/Dubai", "الإمارات"],
+ ["الشارقة", 25.3463, 55.4209, "Asia/Dubai", "الإمارات"],
+ ["مدينة الكويت", 29.3759, 47.9774, "Asia/Kuwait", "الكويت"],
+ ["الدوحة", 25.2854, 51.531, "Asia/Qatar", "قطر"],
+ ["المنامة", 26.2285, 50.586, "Asia/Bahrain", "البحرين"],
+ ["مسقط", 23.588, 58.3829, "Asia/Muscat", "عُمان"],
+ ["صلالة", 17.0151, 54.0924, "Asia/Muscat", "عُمان"],
+ ["عمّان", 31.9539, 35.9106, "Asia/Amman", "الأردن"],
+ ["إربد", 32.5556, 35.85, "Asia/Amman", "الأردن"],
+ ["العقبة", 29.5321, 35.0063, "Asia/Amman", "الأردن"],
+ ["القدس", 31.7683, 35.2137, "Asia/Hebron", "فلسطين"],
+ ["غزة", 31.5017, 34.4668, "Asia/Gaza", "فلسطين"],
+ ["نابلس", 32.2211, 35.2544, "Asia/Hebron", "فلسطين"],
+ ["الخليل", 31.5326, 35.0998, "Asia/Hebron", "فلسطين"],
+ ["بيروت", 33.8938, 35.5018, "Asia/Beirut", "لبنان"],
+ ["طرابلس", 34.4367, 35.8497, "Asia/Beirut", "لبنان"],
+ ["دمشق", 33.5138, 36.2765, "Asia/Damascus", "سوريا"],
+ ["حلب", 36.2021, 37.1343, "Asia/Damascus", "سوريا"],
+ ["حمص", 34.7324, 36.7137, "Asia/Damascus", "سوريا"],
+ ["القاهرة", 30.0444, 31.2357, "Africa/Cairo", "مصر"],
+ ["الإسكندرية", 31.2001, 29.9187, "Africa/Cairo", "مصر"],
+ ["الأقصر", 25.6872, 32.6396, "Africa/Cairo", "مصر"],
+ ["أسوان", 24.0889, 32.8998, "Africa/Cairo", "مصر"],
+ ["طرابلس", 32.8872, 13.1913, "Africa/Tripoli", "ليبيا"],
+ ["بنغازي", 32.1167, 20.0667, "Africa/Tripoli", "ليبيا"],
+ ["تونس العاصمة", 36.8065, 10.1815, "Africa/Tunis", "تونس"],
+ ["صفاقس", 34.7406, 10.7603, "Africa/Tunis", "تونس"],
+ ["الجزائر العاصمة", 36.7538, 3.0588, "Africa/Algiers", "الجزائر"],
+ ["وهران", 35.6971, -0.6308, "Africa/Algiers", "الجزائر"],
+ ["قسنطينة", 36.365, 6.6147, "Africa/Algiers", "الجزائر"],
+ ["الرباط", 34.0209, -6.8416, "Africa/Casablanca", "المغرب"],
+ ["الدار البيضاء", 33.5731, -7.5898, "Africa/Casablanca", "المغرب"],
+ ["مراكش", 31.6295, -7.9811, "Africa/Casablanca", "المغرب"],
+ ["فاس", 34.0181, -5.0078, "Africa/Casablanca", "المغرب"],
+ ["نواكشوط", 18.0735, -15.9582, "Africa/Nouakchott", "موريتانيا"],
+ ["بغداد", 33.3152, 44.3661, "Asia/Baghdad", "العراق"],
+ ["البصرة", 30.5085, 47.7804, "Asia/Baghdad", "العراق"],
+ ["الموصل", 36.335, 43.1189, "Asia/Baghdad", "العراق"],
+ ["أربيل", 36.1911, 44.0092, "Asia/Baghdad", "العراق"],
+ ["صنعاء", 15.3694, 44.191, "Asia/Aden", "اليمن"],
+ ["عدن", 12.7855, 45.0187, "Asia/Aden", "اليمن"],
+ ["الخرطوم", 15.5007, 32.5599, "Africa/Khartoum", "السودان"],
+ ["بورتسودان", 19.6158, 37.2164, "Africa/Khartoum", "السودان"],
+ ["مقديشو", 2.0469, 45.3182, "Africa/Mogadishu", "الصومال"],
+ ["مدينة جيبوتي", 11.5721, 43.1456, "Africa/Djibouti", "جيبوتي"],
+ ["موروني", -11.7172, 43.2473, "Indian/Comoro", "جزر القمر"]];
 const SK_P={
   mercury:{n:"عطارد",c:"#d8c8b4",tip:"صغير وخافت نسبيًا، ولا يُرى إلا منخفضًا قرب الأفق في الشفق. ابحث عنه في مكان مفتوح بلا مبانٍ."},
   venus:{n:"الزهرة",c:"#fff6dc",tip:"ألمع جرم في السماء بعد الشمس والقمر، يلمع كمصباح أبيض ولا يتلألأ."},
@@ -4181,11 +4243,17 @@ const SK_P={
 };
 const SK_STARS=[["الشعرى اليمانية",6.752,-16.72,3],["سهيل",6.399,-52.70,3],["السماك الرامح",14.261,19.18,2.6],["النسر الواقع",18.616,38.78,2.6],["العيوق",5.278,46.00,2.6],["رجل الجبار",5.242,-8.20,2.4],["الشعرى الشامية",7.655,5.22,2.4],["منكب الجوزاء",5.919,7.41,2.4],["النسر الطائر",19.846,8.87,2.2],["الدبران",4.599,16.51,2.2],["قلب العقرب",16.490,-26.43,2.2],["السماك الأعزل",13.420,-11.16,2],["رأس التوأم المؤخر",7.755,28.03,2],["فم الحوت",22.961,-29.62,2],["ذنب الدجاجة",20.690,45.28,2],["قلب الأسد",10.140,11.97,2],["النجم القطبي",2.530,89.26,1.8],["آخر النهر",1.629,-57.24,2]];
 const SK_OFF=3*36e5;
-const skTime=t=>{const d=new Date(t+SK_OFF);let h=d.getUTCHours(),m=d.getUTCMinutes();const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${pm?"م":"ص"}`;};
+/* فرق توقيت منطقة زمنية عن التوقيت العالمي عند لحظة t (بالملّي ثانية)، من قاعدة المناطق الزمنية في المتصفح */
+function skTzOff(tz,t){try{const p={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);
+  const o=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(t/1e3)*1e3;return isFinite(o)?o:SK_OFF;}catch(_){return SK_OFF;}}
+/* توقيت المدينة المختارة في «سماء الليلة» (يتغير مع المدينة والتاريخ) */
+let skOff=SK_OFF;
+function skCityOpts(sel){let g=null;SK_CITIES.forEach(([n,,,,c],i)=>{if(!g||g.label!==c){g=el("optgroup");g.label=c;sel.append(g);}const o=el("option",null,n);o.value=i;g.append(o);});}
+const skTime=t=>{const d=new Date(t+skOff);let h=d.getUTCHours(),m=d.getUTCMinutes();const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${pm?"م":"ص"}`;};
 const skDir=az=>["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"][Math.round(az/45)%8];
 function skFists(alt){const f=Math.round(alt/10);return alt>=75?"فوق رأسك تقريبًا":f<=1?"منخفضًا قرب الأفق، بارتفاع قبضة يد تقريبًا":f===2?"بارتفاع قبضتين تقريبًا":`بارتفاع ${f} قبضات تقريبًا`;}
 function skNight(dateStr,lat,lon){
-  const noon=Date.parse(dateStr+"T12:00:00Z")-SK_OFF;
+  const noon=Date.parse(dateStr+"T12:00:00Z")-skOff;
   const set=skCross("sun",noon,noon+864e5,lat,lon,-0.833,-1),rise=set&&skCross("sun",set,set+864e5,lat,lon,-0.833,1);
   return {set,rise};
 }
@@ -4256,9 +4324,11 @@ function renderSky(){
     </div>
   </section>`;
   const sel=$("#sk-city"),dt=$("#sk-date"),rng=$("#sk-t");
-  SK_CITIES.forEach(([n],i)=>{const o=el("option",null,n);o.value=i;sel.append(o);});
+  skCityOpts(sel);
   const ci=+store.get("ufuq-sky-city",0);sel.value=SK_CITIES[ci]?ci:0;
-  const today=new Date(Date.now()+SK_OFF).toISOString().slice(0,10);dt.value=today;
+  /* «اليوم» بتوقيت المدينة المختارة، ويتبعها التاريخ ما دام الزائر لم يغيّره بنفسه */
+  const todayOf=()=>new Date(Date.now()+skTzOff(SK_CITIES[+sel.value][3],Date.now())).toISOString().slice(0,10);
+  let today=todayOf(),autoDate=true;dt.value=today;
   let A=null,lat=0,lon=0,timer=0;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function stop(){clearInterval(timer);timer=0;$("#sk-play").textContent="▶";}
@@ -4269,7 +4339,9 @@ function renderSky(){
     $("#sk-tl").textContent=skTime(t)+(sun>-6?" · شفق":sun>-12?" · غسق":"");
   }
   function compute(){
-    stop();const [cn,la,lo]=SK_CITIES[+sel.value];lat=la;lon=lo;store.set("ufuq-sky-city",sel.value);
+    stop();const [cn,la,lo,tz]=SK_CITIES[+sel.value];lat=la;lon=lo;store.set("ufuq-sky-city",sel.value);
+    today=todayOf();if(autoDate)dt.value=today;
+    skOff=skTzOff(tz,Date.parse((dt.value||today)+"T12:00:00Z"));
     A=skAnalyse(dt.value||today,lat,lon);const N=A.night;
     if(!N.set||!N.rise){$("#sk-sum").textContent="تعذّر حساب هذه الليلة.";return;}
     const steps=Math.floor((N.rise-N.set)/6e5);rng.max=steps;
@@ -4281,7 +4353,7 @@ function renderSky(){
     const cnt=vis.length===0?"لا يُرى أي كوكب بالعين المجردة":`${vis.length===1?"يُرى كوكب واحد":vis.length===2?"يُرى كوكبان":`تُرى ${vis.length} كواكب`}: ${where.join("، و")}`;
     const isToday=(dt.value||today)===today;
     $("#sk-sum").innerHTML="";const sm=$("#sk-sum");
-    sm.append(`${isToday?"الليلة":"في ليلة "+dt.value} في ${cn} ${cnt}. تغرب الشمس ${skTime(N.set)} وتشرق ${skTime(N.rise)}.`);
+    sm.append(`${isToday?"الليلة":"في ليلة "+dt.value} في ${cn} ${cnt}. تغرب الشمس ${skTime(N.set)} وتشرق ${skTime(N.rise)}${tz==="Asia/Riyadh"?"":` بتوقيت ${cn}`}.`);
     const L=$("#sk-list");L.replaceChildren();
     for(const x of A.planets){
       const P=SK_P[x.p],c=el("div","sk-card"+(x.best?"":" off"));c.style.setProperty("--c",P.c);
@@ -4305,7 +4377,7 @@ function renderSky(){
     L.append(mc);
     draw();
   }
-  sel.onchange=compute;dt.onchange=compute;rng.oninput=()=>{stop();draw();};
+  sel.onchange=compute;dt.onchange=()=>{autoDate=!dt.value||dt.value===today;compute();};rng.oninput=()=>{stop();draw();};
   $("#sk-play").onclick=()=>{if(timer){stop();return;}if(+rng.value>=+rng.max)rng.value=0;$("#sk-play").textContent="❚❚";
     timer=setInterval(()=>{if(+rng.value>=+rng.max){stop();return;}rng.value=+rng.value+1;draw();},still?400:120);};
   labOff=()=>{clearInterval(timer);};
@@ -6073,7 +6145,7 @@ setLv.querySelectorAll("button").forEach(b=>b.onclick=()=>{
   if(tb)tb.click();else{topicLevel=v;store.set("ufuq-level",v);}
   setSync();});
 setRed.onclick=()=>setPut({red:!setGet().red});
-SK_CITIES.forEach(([n],i)=>{const o=el("option",null,n);o.value=i;setCity.append(o);});
+skCityOpts(setCity);
 setCity.onchange=()=>{store.set("ufuq-sky-city",setCity.value);const sk=$("#sk-city");if(sk&&sk.value!==setCity.value){sk.value=setCity.value;sk.dispatchEvent(new Event("change"));}};
 function setDisarm(){clearTimeout(setClear._t);delete setClear.dataset.armed;setClear.textContent="امسح";}
 setClear.onclick=()=>{
