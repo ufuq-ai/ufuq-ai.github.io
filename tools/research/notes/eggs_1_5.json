@@ -1,6 +1,6 @@
 {
  "checked": "2026-11-29",
- "about": "معلومات البيض الخمس في الإصدار 1.5 (طلب خالد: بيض من اهتماماته في صفحات مختلفة). كل بيضة غمزة بلا صور ولا شعارات ولا موسيقى، وتكشف معلومة حقيقية: هولو نايت/سلكسونغ ← عناكب سكايلاب (K315)، آليات القتل ← درونات حقيقية: إنجينيويتي (K146) ودراغونفلاي (K316)، السرك الرقمي ← هل للكون حافة (K317)، جيومتري داش ← إراتوستينس (K306)، قليتش ← عطل فوييجر 1 في 2023 وإصلاحه (K318). ملاحظة: توقف فوييجر 1 عن إرسال بياناته مرة أخرى في 14 نوفمبر 2026 (مدونة ناسا 18 نوفمبر 2026)، ولم تُحسم النتيجة، فلا نذكره في البيضة.",
+ "about": "معلومات البيض الخمس في الإصدار 1.5 (طلب خالد: بيض من اهتماماته في صفحات مختلفة). كل بيضة غمزة بلا صور ولا شعارات ولا موسيقى، وتكشف معلومة حقيقية: هولو نايت/سلكسونغ ← عناكب سكايلاب (K315)، آليات القتل ← درونات حقيقية: إنجينيويتي (K146) ودراغونفلاي (K316)، السرك الرقمي ← هل للكون حافة (K317)، جيومتري داش ← إراتوستينس (K306)، قليتش ← عطل فوييجر 1 في 2023 وإصلاحه (K318). ملاحظة: توقف فوييجر 1 عن إرسال بياناته مرة أخرى في 14 نوفمبر 2026 (مدونة ناسا 18 نوفمبر 2026)، ولم تُحسم النتيجة، فلا نذكره في البيضة. وبيضة سادسة لهولو نايت (طلب خالد أن تكون منفصلة عن سلكسونغ): في «تشريح الصاروخ» اضغط الحمولة 5 مرات ← K319 ذباب الفاكهة أول الحيوانات في الفضاء.",
  "entries": [
   {
    "id": "K315",
@@ -52,6 +52,19 @@
    "source_name": "ناسا",
    "url": "https://science.nasa.gov/blogs/voyager/2024/04/22/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/",
    "evidence": "'Voyager 1 stopped sending readable science and engineering data back to Earth on Nov. 14, 2023, even though mission controllers could tell the spacecraft was still receiving their commands' 'the issue was tied to one of the spacecraft's three onboard computers, called the flight data subsystem (FDS)' 'a single chip responsible for storing a portion of the FDS memory ... isn't working' 'Unable to repair the chip, the team decided to place the affected code elsewhere in the FDS memory.' 'A radio signal takes about 22 ½ hours to reach Voyager 1, which is over 15 billion miles (24 billion kilometers) from Earth, and another 22 ½ hours for a signal to come back' 'When the mission flight team heard back from the spacecraft on April 20, they saw that the modification worked: For the first time in five months'. وسبب العطل المحتمل (جسيم عالي الطاقة أو البلى بعد 46 عامًا) من https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/ ، وهو في نص البيضة برابطه لا في المعلومة.",
+   "confidence": "🟢"
+  },
+  {
+   "id": "K319",
+   "section": "exploration",
+   "q": "ما أول الحيوانات التي أُرسلت إلى الفضاء؟",
+   "keywords": "اول حيوان في الفضاء أول حيوانات الفضاء أول كائن حي في الفضاء ذباب الفاكهة في الفضاء ذبابة الفاكهة حشرات في الفضاء دروسوفيلا first animals in space fruit flies Drosophila V-2",
+   "a": "تقول ناسا إن ذباب الفاكهة كان أول الحيوانات التي أُرسلت إلى الفضاء: فبين 1946 و1948 أُطلقت تسعة صواريخ «في-2» على الأقل، حملت بذورًا وأبواغ فطريات وذباب فاكهة. وما زال ذباب الفاكهة يُدرس في الفضاء، لأنه صغير وأعداده كبيرة، وينضج بسرعة وعمره قصير، فيرى العلماء أثر الفضاء في أجيال متتالية منه في وقت قصير.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/wp-content/uploads/2016/06/fruit_fly-iss-mini-book-tagged.pdf",
+   "evidence": "'Drosophila were the first animals sent into space, and have been used extensively in both Earth and space research in microgravity' 'advantages of small individual size coupled with large population number' 'This allows for rapid multigenerational studies' 'The rapid maturation and short lifespan of Drosophila make them ideal models'. والصواريخ من كتاب ناسا Life into Space (https://www.nasa.gov/wp-content/uploads/2015/03/life_into_space_vol1.pdf): 'At least nine V-2 rockets were flown between 1946 and 1948, with payloads containing seeds, fungal spores, and fruit flies.' ملاحظة: وصف «أول الحيوانات» منسوب إلى ناسا لأن مصادر أخرى تعدّ القرد ألبرت (1949) أول حيوان، بحسب معنى «الأول».",
    "confidence": "🟢"
   }
  ]

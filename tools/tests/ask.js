@@ -17,6 +17,7 @@
    - CHECK3: عشرة أسئلة لمعلومتي 1.3 (K312، K313)، كُتبت بعد إضافتهما ولم يُعدَّل البحث بعدها.
    - CHECK4: أربعة أسئلة لمعلومة جونو (K314)، كُتبت قبل قياسها.
    - CHECK5: عشرة أسئلة لمعلومات بيض 1.5 (K315–K318)، كُتبت قبل إضافتها.
+   - CHECK6: أربعة أسئلة لمعلومة ذباب الفاكهة (K319، بيضة هولو نايت)، كُتبت قبل إضافتها.
 
    كل سؤال: [النوع، السؤال، الجواب المتوقع]
    الجواب المتوقع: رقم معلومة (K…) أو مصطلح (G…)، أو قائمة أرقام كلها مقبولة، أو "none" يعني «ما فيه جواب في الموسوعة».
@@ -282,7 +283,13 @@ const CHECK5=[
  ["خارج","متى نزلت لعبة سلكسونغ","none"],
  ["خارج","وش افضل حلقة في آليات القتل","none"],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5]];
+const CHECK6=[
+ ["عامية","وش اول حيوان راح للفضاء","K319"],
+ ["صيغة","ما أول كائن حي أُرسل إلى الفضاء؟","K319"],
+ ["عامية","هل ذباب الفاكهة راح الفضاء","K319"],
+ ["خارج","كيف اتخلص من الذباب في البيت","none"],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');

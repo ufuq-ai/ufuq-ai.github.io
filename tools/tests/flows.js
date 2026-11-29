@@ -107,8 +107,9 @@ await t('page eggs open from their pages',async()=>{await p.emulateMedia({reduce
   await p.goto(base+'#about');await p.waitForTimeout(200);await p.click('.egg-door');await p.waitForTimeout(100);await take();
   await p.goto(base+'#home');await p.waitForTimeout(200);for(let i=0;i<3;i++){await p.click('a.brand');await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
+  await p.goto(base+'#rocket');await p.waitForTimeout(300);for(let i=0;i<5;i++){await p.locator('.rp[data-p="dragon"],.rp[data-p="fairing"]').first().click({force:true});await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
   const ev=await p.evaluate(()=>window.__gc.map(e=>e.path).join(','));await p.emulateMedia({reducedMotion:'no-preference'});
-  return got.join(',')==='silk,drone,exit,dash,glitch'&&ev==='egg-silk,egg-drone,egg-exit,egg-dash,egg-glitch'||[got.join(','),ev]});
+  return got.join(',')==='silk,drone,exit,dash,glitch,hk'&&ev==='egg-silk,egg-drone,egg-exit,egg-dash,egg-glitch,egg-hk'||[got.join(','),ev]});
 // «نجم يوم ميلادك»
 await t('birthstar ruler lists all stars',async()=>{await p.goto(base+'#birthstar');await p.waitForTimeout(200);const n=await p.locator('.bs-rl li').count();return n===await p.evaluate(()=>BS_STARS.length)&&await p.locator('.bs-me').count()===0||n});
 await t('birthstar picks the nearest star',async()=>{const d=await p.evaluate(()=>new Date(Date.now()-16.7*BS_YR).toISOString().slice(0,10));await p.fill('#bs-date',d);await p.dispatchEvent('#bs-date','change');await p.waitForTimeout(200);
