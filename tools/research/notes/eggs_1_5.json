@@ -1,0 +1,58 @@
+{
+ "checked": "2026-11-29",
+ "about": "معلومات البيض الخمس في الإصدار 1.5 (طلب خالد: بيض من اهتماماته في صفحات مختلفة). كل بيضة غمزة بلا صور ولا شعارات ولا موسيقى، وتكشف معلومة حقيقية: هولو نايت/سلكسونغ ← عناكب سكايلاب (K315)، آليات القتل ← درونات حقيقية: إنجينيويتي (K146) ودراغونفلاي (K316)، السرك الرقمي ← هل للكون حافة (K317)، جيومتري داش ← إراتوستينس (K306)، قليتش ← عطل فوييجر 1 في 2023 وإصلاحه (K318). ملاحظة: توقف فوييجر 1 عن إرسال بياناته مرة أخرى في 14 نوفمبر 2026 (مدونة ناسا 18 نوفمبر 2026)، ولم تُحسم النتيجة، فلا نذكره في البيضة.",
+ "entries": [
+  {
+   "id": "K315",
+   "section": "exploration",
+   "q": "هل تستطيع العناكب نسج شباكها في الفضاء؟",
+   "keywords": "عناكب الفضاء عنكبوت في الفضاء العنكبوت في الفضاء شبكة العنكبوت بدون جاذبية تجربة العناكب سكايلاب أرابيلا spiders in space Skylab spider web Arabella",
+   "a": "نعم. في 1973 حملت رحلة «سكايلاب 3» إلى أول محطة فضاء أمريكية عناكب في تجربة اقترحتها طالبة ثانوية أمريكية اسمها جوديث مايلز. أرادت أن تعرف هل تنسج العنكبوت شبكتها بلا جاذبية، لأن العنكبوت تحس بوزنها لتحدد سُمك خيوطها، وتستعين بالريح والجاذبية لتبدأ البناء. وأُطلقت العناكب في صندوق وصُوّرت، ومنها عنكبوت اسمها «أرابيلا»، فأثبتت التجربة أن العناكب تستطيع نسج شباكها في انعدام الوزن.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/image-article/judiths-web-student-experiment-aboard-skylab-3/",
+   "evidence": "'Lexington, Massachusetts, high school student Judith Miles' 'In her experiment, called “Web Formation in Zero Gravity,” spiders were released into a box and their actions recorded to determine how well they adapted to the absence of gravity.' 'The experiment flew aboard the Skylab 3 mission and proved that spiders could still spin webs in microgravity.' 'Since the spider senses its own weight to determine the required thickness of web material and uses both the wind and gravity to initiate construction of its web' — والسنة واسم أرابيلا من https://www.nasa.gov/history/50-years-ago-second-skylab-crew-begins-record-breaking-mission/ : 'On July 28, 1973, the second crew to occupy Skylab, American's first space station, lifted off' 'Right: The spider Arabella and her web.'",
+   "confidence": "🟢"
+  },
+  {
+   "id": "K316",
+   "section": "exploration",
+   "q": "ما مهمة دراغونفلاي إلى تيتان؟",
+   "keywords": "دراغونفلاي دراجونفلاي دراقون فلاي مروحية تيتان طائرة تيتان درون تيتان Dragonfly Titan rotorcraft",
+   "a": "دراغونفلاي مروحية آلية من ناسا ستطير إلى مواقع مختلفة على تيتان، قمر زحل، لتدرس هل يصلح للحياة، وهي أول مركبة من نوعها تستكشف عالمًا آخر بالطيران. وموعد إطلاقها لا يسبق يوليو 2028، ووصولها أواخر 2034، وخلال مهمتها المخطط لها (3.3 سنوات) تقطع أميالًا بين الكثبان وفوهة «سيلك». وتقول ناسا إنها ليست مهمة للبحث عن حياة، بل لدراسة الكيمياء التي سبقت الحياة على الأرض.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/mission/dragonfly/",
+   "evidence": "'Dragonfly, the first-of-its-kind rotorcraft to explore another world, will fly to various locations on Saturn's moon Titan and investigate the moon's habitability.' 'Launch NET July 2028' 'Arrival Late 2034' 'Dragonfly's rotors will carry it for miles across Titan during its planned 3.3-year mission, stopping to explore a variety of geologically interesting areas along the way, including dunes and Selk Crater.' 'Dragonfly isn't a mission to detect life — it's a mission to investigate the chemistry that came before biology here on Earth.'",
+   "confidence": "🟢"
+  },
+  {
+   "id": "K317",
+   "section": "astrophysics",
+   "q": "هل للكون حافة؟",
+   "keywords": "حافة الكون نهاية الكون هل للكون نهاية اطراف الكون حدود الكون ماذا يوجد خارج الكون خارج الكون edge of the universe",
+   "a": "لا يرى العلماء للكون حافة، كحافة ساحة المدرسة التي يقع خلفها مكان آخر. وأفضل تشبيه له سطح بالون يُنفخ: تتباعد النقاط على سطحه كلما تمدد، ومع ذلك لا حافة لسطحه. وإذا كان الكون يضم كل شيء، من مكان وزمان ومادة وطاقة، فلا شيء خارجه يتمدد فيه، وما «خارجه» أمر غير معرّف.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://imagine.gsfc.nasa.gov/ask_astro/cosmology.html",
+   "evidence": "'The short answer is that there isn't any \"edge\" to the universe, as in the edge of your school grounds where there is more property beyond. ... the best way of looking at the Universe is to think of the surface of a balloon. Right now the \"balloon\" is expanding (being blown up) so the distance between any two points on the balloon is increasing. However, there is no edge to the surface of the balloon.' '-- all of space, time, matter, energy -- than there can be nothing outside of it (and hence no edge), nothing for it to expand into.' 'What lies \"outside\" it is undefined.'",
+   "confidence": "🟢"
+  },
+  {
+   "id": "K318",
+   "section": "exploration",
+   "q": "كيف أصلح المهندسون عطل فوييجر 1 من بعيد؟",
+   "keywords": "عطل فوييجر 1 خلل فوييجر اصلاح فوييجر صلحوا فوييجر حاسوب فوييجر رقاقة فوييجر بيانات فوييجر Voyager 1 glitch fix flight data subsystem chip",
+   "a": "في 14 نوفمبر 2023 توقف فوييجر 1 عن إرسال بيانات مفهومة إلى الأرض، مع أنه ظل يستقبل الأوامر. ووجد مهندسو ناسا أن رقاقة تخزن جزءًا من ذاكرة أحد حواسيبه الثلاثة لا تعمل. ولأنهم لا يستطيعون إصلاحها، نقلوا البرنامج المتضرر إلى أماكن أخرى في الذاكرة. وكانت الإشارة تحتاج نحو 22 ساعة ونصف لتصله على بعد 24 مليار كيلومتر، ومثلها لتعود. وفي 20 أبريل 2024 عادت بياناته الهندسية مفهومة لأول مرة منذ خمسة أشهر.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/blogs/voyager/2024/04/22/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/",
+   "evidence": "'Voyager 1 stopped sending readable science and engineering data back to Earth on Nov. 14, 2023, even though mission controllers could tell the spacecraft was still receiving their commands' 'the issue was tied to one of the spacecraft's three onboard computers, called the flight data subsystem (FDS)' 'a single chip responsible for storing a portion of the FDS memory ... isn't working' 'Unable to repair the chip, the team decided to place the affected code elsewhere in the FDS memory.' 'A radio signal takes about 22 ½ hours to reach Voyager 1, which is over 15 billion miles (24 billion kilometers) from Earth, and another 22 ½ hours for a signal to come back' 'When the mission flight team heard back from the spacecraft on April 20, they saw that the modification worked: For the first time in five months'. وسبب العطل المحتمل (جسيم عالي الطاقة أو البلى بعد 46 عامًا) من https://science.nasa.gov/blogs/voyager/2024/04/04/engineers-pinpoint-cause-of-voyager-1-issue-are-working-on-solution/ ، وهو في نص البيضة برابطه لا في المعلومة.",
+   "confidence": "🟢"
+  }
+ ]
+}
