@@ -110,6 +110,13 @@ await t('page eggs open from their pages',async()=>{await p.emulateMedia({reduce
   await p.goto(base+'#rocket');await p.waitForTimeout(300);for(let i=0;i<5;i++){await p.locator('.rp[data-p="dragon"],.rp[data-p="fairing"]').first().click({force:true});await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
   const ev=await p.evaluate(()=>window.__gc.map(e=>e.path).join(','));await p.emulateMedia({reducedMotion:'no-preference'});
   return got.join(',')==='silk,drone,exit,dash,glitch,hk'&&ev==='egg-silk,egg-drone,egg-exit,egg-dash,egg-glitch,egg-hk'||[got.join(','),ev]});
+// «قبو أفق الذكاء»: مقفل حتى تُجمع المفاجآت السبع، ثم يُفتح
+await t('vault locked, then opens with all eggs',async()=>{await p.evaluate(()=>localStorage.removeItem('ufuq-eggs'));await p.goto(base+'#vault');await p.waitForTimeout(200);
+  const locked=await p.locator('.v-list li').count()===7&&await p.locator('.v-cmp').count()===0;
+  await p.evaluate(()=>localStorage.setItem('ufuq-eggs',JSON.stringify(['jupiter','hk','silk','drone','exit','dash','glitch'])));
+  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'#home');await p.waitForTimeout(100);await p.goto(base+'#vault');await p.waitForTimeout(300);
+  const open=await p.locator('.v-cmp img').count()===2&&await p.locator('.v-tl li').count()===await p.evaluate(()=>CHANGELOG.length+2)&&await p.locator('.v-flip').count()===7&&await p.locator('.v-first h3').count()===10;
+  await p.evaluate(()=>localStorage.removeItem('ufuq-eggs'));await p.emulateMedia({reducedMotion:'no-preference'});return locked&&open||[locked,open]});
 // «نجم يوم ميلادك»
 await t('birthstar ruler lists all stars',async()=>{await p.goto(base+'#birthstar');await p.waitForTimeout(200);const n=await p.locator('.bs-rl li').count();return n===await p.evaluate(()=>BS_STARS.length)&&await p.locator('.bs-me').count()===0||n});
 await t('birthstar picks the nearest star',async()=>{const d=await p.evaluate(()=>new Date(Date.now()-16.7*BS_YR).toISOString().slice(0,10));await p.fill('#bs-date',d);await p.dispatchEvent('#bs-date','change');await p.waitForTimeout(200);
