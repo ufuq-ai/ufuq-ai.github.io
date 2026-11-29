@@ -88,6 +88,15 @@ await t('sky lists Arab cities by country',async()=>{await p.goto(base+'#sky');a
 await t('sky uses the city time zone',async()=>{const v=await p.evaluate(()=>SK_CITIES.findIndex(c=>c[0]==='القاهرة'));await p.selectOption('#sk-city',String(v));await p.waitForTimeout(200);
   const r=await p.evaluate(()=>[skOff,skTzOff('Africa/Cairo',Date.parse(document.getElementById('sk-date').value+'T12:00:00Z')),document.getElementById('sk-sum').textContent]);
   const ok=r[0]===r[1]&&(r[0]===2*36e5||r[0]===3*36e5)&&/بتوقيت القاهرة/.test(r[2]);await p.selectOption('#sk-city','0');await p.waitForTimeout(200);return ok&&await p.evaluate(()=>skOff)===3*36e5&&!/بتوقيت/.test(await p.locator('#sk-sum').textContent())||r});
+// بيضة «November 2011» في «اسأل أفق»
+await t('jupiter egg shows the truth, counts without text',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
+  await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});
+  await p.click('#fab');await p.fill('#ask-input','November 2011');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
+  await p.fill('#ask-input','ما حجم المشتري؟');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
+  await p.locator('.egg-snd').click();await p.waitForTimeout(100);const snd=await p.locator('.egg-snd').isDisabled();
+  const n=await p.locator('.msg.egg').count(),txt=await p.locator('.msg.egg').textContent(),ev=await p.evaluate(()=>window.__gc);
+  await p.evaluate(()=>closeDrawer());
+  return snd&&n===1&&/جونو/.test(txt)&&/أرتميس 2/.test(txt)&&ev.map(e=>e.path).join(',')==='ask-open,ask-egg,ask-answer'&&!/2011|المشتري/.test(JSON.stringify(ev.map(e=>e.path)))||[n,JSON.stringify(ev)]});
 // «نجم يوم ميلادك»
 await t('birthstar ruler lists all stars',async()=>{await p.goto(base+'#birthstar');await p.waitForTimeout(200);const n=await p.locator('.bs-rl li').count();return n===await p.evaluate(()=>BS_STARS.length)&&await p.locator('.bs-me').count()===0||n});
 await t('birthstar picks the nearest star',async()=>{const d=await p.evaluate(()=>new Date(Date.now()-16.7*BS_YR).toISOString().slice(0,10));await p.fill('#bs-date',d);await p.dispatchEvent('#bs-date','change');await p.waitForTimeout(200);

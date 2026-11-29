@@ -1,0 +1,19 @@
+{
+ "checked": "2026-11-29",
+ "about": "معلومة «جونو» (K314) للبيضة المخفية «November 2011» في «اسأل أفق». الترند قصة خيالية عن طاقم اختفى عند المشتري في نوفمبر 2011؛ والبيضة تكشف الحقيقة من K314 (ناسا) وK264 (أبعد ما بلغه البشر: أرتميس 2 حول القمر). لم نجد الترند نفسه في أي مصدر منشور (بحثان)، فلا نذكر عنه في الموسوعة إلا أنه قصة خيالية منتشرة.",
+ "entries": [
+  {
+   "id": "K314",
+   "section": "exploration",
+   "q": "ما مهمة جونو إلى المشتري؟",
+   "keywords": "جونو مركبة جونو مسبار جونو مهمة جونو مركبة المشتري مسبار المشتري مركبة 2011 خزنة التيتانيوم Juno NASA Juno mission Jupiter orbiter",
+   "a": "جونو مركبة آلية أطلقتها ناسا إلى المشتري في 5 أغسطس 2011، فقطعت نحو 2.8 مليار كيلومتر في خمس سنوات، ودخلت مداره في 4 يوليو 2016. وهي أول مركبة تعمل بالطاقة الشمسية عند المشتري، وأول مهمة تدور حول كوكب خارجي من قطبه إلى قطبه. ولأن المشتري يحيط به أقسى إشعاع في المجموعة الشمسية بعد الشمس، تحمل جونو خزنة من التيتانيوم وزنها 180 كيلوغرامًا تحمي أجهزتها الإلكترونية. ومن اكتشافاتها شبكات من العواصف الضخمة حول قطبي المشتري، وبراكين نشطة وبحيرات حمم على قمره آيو.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/mission/juno/",
+   "evidence": "'Juno began its circuitous five-year journey to Jupiter on Aug. 5, 2011' 'Five years after leaving Earth to make the 1.7 billion-mile journey (2.8 billion kilometers), the Juno spacecraft entered orbit around Jupiter on July 4, 2016.' 'First solar-powered spacecraft operating at Jupiter.' 'First mission to orbit an outer planet from pole to pole.' 'evading showers of the most punishing radiation outside the Sun' 'Juno carries a first-of-its-kind electronics vault. The titanium enclosure ... weighing 400 pounds (180 kilograms), protects Juno's sensitive electronics' 'The spacecraft found previously unseen networks of vast storms swirling around Jupiter's poles, active volcanoes and lakes of lava on the tempestuous moon, Io'",
+   "confidence": "🟢"
+  }
+ ]
+}
