@@ -1,6 +1,6 @@
 {
  "checked": "2026-11-29",
- "about": "معلومة «جونو» (K314) للبيضة المخفية «November 2011» في «اسأل أفق». الترند قصة خيالية عن طاقم اختفى عند المشتري في نوفمبر 2011؛ والبيضة تكشف الحقيقة من K314 (ناسا) وK264 (أبعد ما بلغه البشر: أرتميس 2 حول القمر). لم نجد الترند نفسه في أي مصدر منشور (بحثان)، فلا نذكر عنه في الموسوعة إلا أنه قصة خيالية منتشرة.",
+ "about": "معلومة «جونو» (K314) للبيضة المخفية «November 2011» في «اسأل أفق». الترند قصة خيالية عن طاقم اختفى عند المشتري في نوفمبر 2011؛ والبيضة تكشف الحقيقة من K314 (ناسا) وK264 (أبعد ما بلغه البشر: أرتميس 2 حول القمر). لم نجد الترند نفسه في أي مصدر منشور (بحثان)، فلا نذكر عنه في الموسوعة إلا أنه قصة خيالية منتشرة. وفي البيضة «لوحة حالة الطاقم» (patch67): الطاقم الحقيقي الذي زار المشتري، خمس مركبات آلية من ناسا، بحالات ثابتة مؤرخة لا تحتاج تحديثًا أسبوعيًا (crew). لا أسماء ستريمرز ولا أشخاص حقيقيين.",
  "entries": [
   {
    "id": "K314",
@@ -13,6 +13,43 @@
    "source_name": "ناسا",
    "url": "https://science.nasa.gov/mission/juno/",
    "evidence": "'Juno began its circuitous five-year journey to Jupiter on Aug. 5, 2011' 'Five years after leaving Earth to make the 1.7 billion-mile journey (2.8 billion kilometers), the Juno spacecraft entered orbit around Jupiter on July 4, 2016.' 'First solar-powered spacecraft operating at Jupiter.' 'First mission to orbit an outer planet from pole to pole.' 'evading showers of the most punishing radiation outside the Sun' 'Juno carries a first-of-its-kind electronics vault. The titanium enclosure ... weighing 400 pounds (180 kilograms), protects Juno's sensitive electronics' 'The spacecraft found previously unseen networks of vast storms swirling around Jupiter's poles, active volcanoes and lakes of lava on the tempestuous moon, Io'",
+   "confidence": "🟢"
+  }
+ ],
+ "crew": [
+  {
+   "name": "بايونير 10",
+   "year": "1973",
+   "url": "https://science.nasa.gov/mission/pioneer-10/",
+   "evidence": "'First spacecraft to fly past Jupiter' 'Pioneer 10's closest approach to Jupiter was at 02:26 UT Dec. 4, 1973' 'on Jan. 23, 2003, it sent its last signal'",
+   "confidence": "🟢"
+  },
+  {
+   "name": "فوييجر 1",
+   "year": "1979",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/",
+   "evidence": "'March 5, 1979: Jupiter flyby - closest approach' 'Voyager 1 crossed into interstellar space in August 2012 and continues to collect data. Now, more than 49 years into its mission, Voyager 1 has reached another unprecedented milestone — a distance one light-day away from Earth.' (الصفحة في نوفمبر 2026، ومعها دعوة للاحتفال في 17 نوفمبر)",
+   "confidence": "🟢"
+  },
+  {
+   "name": "غاليليو",
+   "year": "1995",
+   "url": "https://science.nasa.gov/mission/galileo/",
+   "evidence": "'Arrival day on December 7, 1995' 'Galileo was the first to enter orbit around the planet.' 'When the spacecraft plunged into Jupiter's crushing atmosphere on Sept. 21, 2003, it was being deliberately destroyed to protect one of its own discoveries—a possible ocean beneath the icy crust of the moon Europa.'",
+   "confidence": "🟢"
+  },
+  {
+   "name": "نيو هورايزنز",
+   "year": "2007",
+   "url": "https://science.nasa.gov/mission/new-horizons/",
+   "evidence": "'The spacecraft flew by the solar system's largest planet, Jupiter, for a gravity assist maneuver on Feb. 28, 2007' 'shortening its trip to Pluto by three years.' 'The first spacecraft to explore Pluto up close, flying by the dwarf planet and its moons in 2015.'",
+   "confidence": "🟢"
+  },
+  {
+   "name": "جونو",
+   "year": "2016",
+   "url": "https://science.nasa.gov/mission/juno/",
+   "evidence": "انظر K314: 'Juno began its circuitous five-year journey to Jupiter on Aug. 5, 2011' 'entered orbit around Jupiter on July 4, 2016' 'First solar-powered spacecraft operating at Jupiter.'",
    "confidence": "🟢"
   }
  ]

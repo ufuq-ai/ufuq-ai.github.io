@@ -33,6 +33,8 @@ const r=await p.evaluate(()=>{
  out.birthBad=typeof BS_STARS==='undefined'?[]:[...BS_STARS.filter((r,i)=>!r[0]||!r[1]||!r[2]||!(r[3]>0)||!(r[4]>=0)||typeof r[5]!=='number'||!BS_COL[r[6]]||!r[7]||(i&&r[3]<BS_STARS[i-1][3])).map(r=>r[0]||'?'),...['K312','K313'].filter(id=>!KB_BY_ID[id])];
  // «سماء الليلة»: every city has coordinates, a time zone the browser knows, and a country; the 14 Saudi cities stay first (saved choice is an index)
  out.citiesBad=typeof SK_CITIES==='undefined'?[]:[...SK_CITIES.filter(c=>{let tz=true;try{new Intl.DateTimeFormat('en',{timeZone:c[3]});}catch(_){tz=false;}return !c[0]||!(Math.abs(c[1])<=90)||!(Math.abs(c[2])<=180)||!tz||!c[4];}).map(c=>c[0]||'?'),...(SK_CITIES.slice(0,14).every(c=>c[4]==='السعودية')&&SK_CITIES[0][0]==='الرياض'&&SK_CITIES[13][0]==='سكاكا'?[]:['saudi order changed'])];
+ // بيضة «November 2011»: every crew row has a year, name, status, line and an https NASA source
+ out.eggBad=typeof EGG_CREW==='undefined'?[]:EGG_CREW.filter(r=>!/^\d{4}$/.test(r[0])||!r[1]||!r[2]||!r[4]||!/^https:\/\/[a-z.]*nasa\.gov\//.test(r[5])).map(r=>r[1]||'?');
  // «سجل التحديثات»: the newest entry must match the footer version, entries newest first, fixes under their own release
  out.changelog=[];
  if(typeof CHANGELOG==='undefined')out.changelog.push('no CHANGELOG');else{
