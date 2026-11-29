@@ -17,8 +17,9 @@ await t('level toggle deep',async()=>{await p.click('.seg button:nth-child(2)');
 await t('level persists',async()=>{await p.goto(base+'#topic-galaxies');await p.waitForTimeout(200);return await p.getAttribute('.seg button:nth-child(2)','aria-pressed')==='true'});
 await t('easy -> link to deep',async()=>{await p.click('.seg button:nth-child(1)');await p.click('.art-body .link-btn');return await p.getAttribute('.seg button:nth-child(2)','aria-pressed')==='true'});
 await t('listen hidden w/o runtime',async()=>await p.locator('.tts-only').isHidden());
-await t('report error fallback',async()=>{await p.click('details.q summary');await p.click('details.q[open] .quiet');await p.waitForTimeout(150);return await p.locator('.report textarea').count()===1});
-await t('report toggles off',async()=>{await p.click('details.q[open] .quiet');await p.waitForTimeout(150);return await p.locator('.report').count()===0});
+// زر «بلّغ عن خطأ» مخفي بقرار منذ 19 نوفمبر 2026 (6983abc)، والخانة لا تظهر
+await t('report button hidden by design',async()=>{await p.click('details.q summary');await p.waitForTimeout(100);return await p.locator('details.q[open] .quiet').count()===0});
+await t('no report box',async()=>await p.locator('.report').count()===0);
 await t('ai-only hidden offline',async()=>await p.evaluate(()=>[...document.querySelectorAll('.ai-only')].every(e=>e.hidden)));
 await t('pager next',async()=>{await p.click('.pager a.next');await p.waitForTimeout(250);return (await p.evaluate(()=>location.hash))==='#topic-planets'});
 await t('scroll top on nav',async()=>(await p.evaluate(()=>scrollY))<5);
@@ -31,18 +32,21 @@ await p.goto(base+'#tools');await p.waitForTimeout(250);
 await t('moon card',async()=>/مضاء منه نحو/.test(await p.textContent('#t-moon')));
 await t('eclipse countdown',async()=>/يومًا/.test(await p.textContent('#t-eclipse')));
 await t('events list',async()=>await p.locator('.ev').count()>=4);
-for(const v of ['','0','-5','abc','99999','70.5']){await t('weight input "'+v+'"',async()=>{await p.fill('#w-in',v);await p.waitForTimeout(30);const s=await p.textContent('#w-out');return !/NaN|Infinity|-/.test(s)||s.slice(0,60)});}
-for(const v of ['','0','-3','abc','1000','15']){await t('age input "'+v+'"',async()=>{await p.fill('#a-in',v);await p.waitForTimeout(30);const s=await p.textContent('#a-out');return !/NaN|Infinity/.test(s)||s.slice(0,60)});}
-await t('age 0 text',async()=>{await p.fill('#a-in','0');await p.waitForTimeout(30);return await p.textContent('#a-out')});
+/* خانات الأرقام: «abc» لا تُكتب فيها أصلًا، فنضع القيمة بالكود كما يفعل لصق نص */
+const setNum=async(sel,v)=>p.evaluate(([s,v])=>{const i=document.querySelector(s);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));},[sel,v]);
+for(const v of ['','0','-5','abc','99999','70.5']){await t('weight input "'+v+'"',async()=>{await setNum('#w-in',v);await p.waitForTimeout(30);const s=await p.textContent('#w-out');return !/NaN|Infinity|-/.test(s)||s.slice(0,60)});}
+for(const v of ['','0','-3','abc','1000','15']){await t('age input "'+v+'"',async()=>{await setNum('#a-in',v);await p.waitForTimeout(30);const s=await p.textContent('#a-out');return !/NaN|Infinity/.test(s)||s.slice(0,60)});}
+await t('age 0 asks for an age',async()=>{await setNum('#a-in','0');await p.waitForTimeout(30);const s=await p.textContent('#a-out');return s==='اكتب عمرك لترى النتيجة.'||s});
 // quiz full runs
 for(const lv of [1,2,3,4]){await t('quiz level '+lv+' full run',async()=>{await p.goto(base+'#home');await p.goto(base+'#quiz');await p.waitForTimeout(150);await p.click('.lv:nth-child('+lv+')');for(let i=0;i<5;i++){await p.click('.opt >> nth=0');await p.click('.qrow .btn-accent');}return /\d \/ 5/.test(await p.textContent('.score'))});}
 await t('quiz again/level buttons',async()=>{await p.click('text=غيّر الموضوع أو المستوى');return await p.locator('.lv').count()===4});
 await t('quiz best saved',async()=>/أفضل نتيجة/.test(await p.textContent('.lv-grid')));
 await t('quiz options shuffled keep answer',async()=>{await p.click('.lv:nth-child(1)');const q=await p.textContent('.qbox h2');const ok=await p.evaluate(q=>{const it=QUIZ.find(x=>x[0]===q);return it&&it[1][it[2]]},q);const right=await p.locator('.opt[data-ok]').textContent();return right===ok||{q,ok,right}});
-await t('quiz read-more link',async()=>{await p.click('.opt >> nth=0');const n=await p.locator('.qrow .link-btn').count();if(!n)return 'no link';await p.click('.qrow .link-btn');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')&&await p.locator('details.q[open]').count()===1});
+await t('quiz read-more link',async()=>{const q=await p.textContent('.qbox h2');await p.click('.opt >> nth=0');const n=await p.locator('.qrow .link-btn').count();if(!n)return await p.evaluate(q=>{const it=QUIZ.find(x=>x[0]===q),e=it&&KB_BY_ID[it[4]];return !!e&&e.c==='glossary'||'no link';},q);  // سؤالا المعجم (G2 وG25) بلا رابط عن قصد
+await p.click('.qrow .link-btn');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')&&await p.locator('details.q[open]').count()===1});
 // glossary
 await p.goto(base+'#glossary');await p.waitForTimeout(200);
-await t('glossary count',async()=>await p.locator('.term').count()===16);
+await t('glossary count',async()=>{const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});  // كل المصطلحات + مصطلح اليوم
 await t('glossary filter arabic',async()=>{await p.fill('#gloss-q','سديم');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary filter english',async()=>{await p.fill('#gloss-q','redshift');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary none',async()=>{await p.fill('#gloss-q','qqq');await p.waitForTimeout(50);return await p.locator('.terms p.muted').count()===1});
@@ -68,8 +72,8 @@ await p.goto(base+'#observatory');await p.waitForTimeout(150);
 await t('observatory -> home',async()=>await p.locator('.hero').count()===1);
 await t('home fact another',async()=>{const a=await p.textContent('#fact h3');await p.click('#fact .btn-soft');return (await p.textContent('#fact h3'))!==a});
 await t('home sky card links tools',async()=>{await p.click('#sky');await p.waitForTimeout(200);return (await p.evaluate(()=>location.hash))==='#tools'});
-await t('home progress text',async()=>{await p.goto(base);await p.waitForTimeout(200);return await p.textContent('#prog-txt')});
-await t('topic card counts',async()=>(await p.locator('.topic').allTextContents()).map(x=>x.replace(/\s+/g,' ').slice(-22)).join(' | '));
+await t('home progress text',async()=>{await p.goto(base);await p.waitForTimeout(200);const s=await p.textContent('#prog-txt'),N=await p.evaluate(()=>KQ.length);return new RegExp('^(استكشفت \\d+ من '+N+' سؤالًا|'+N+' سؤالًا تنتظرك)$').test(s)||s});
+await t('topic card counts',async()=>{const tx=await p.locator('.topic').allTextContents(),N=await p.evaluate(()=>KQ.length);const sum=tx.map(x=>{const m=x.match(/من (\d+)/)||x.match(/(\d+) سؤالًا/);return m?+m[1]:0;}).reduce((a,b)=>a+b,0);return tx.length===8&&sum===N||[tx.length,sum,N]});
 await t('nav current',async()=>{await p.goto(base+'#tools');await p.waitForTimeout(150);return await p.getAttribute('.links a[data-r=tools]','aria-current')==='page'});
 await t('topic page nav current cleared',async()=>{await p.goto(base+'#topic-planets');await p.waitForTimeout(150);return await p.locator('.links a[aria-current]').count()===0});
 // «حقيقة أم خرافة؟»
