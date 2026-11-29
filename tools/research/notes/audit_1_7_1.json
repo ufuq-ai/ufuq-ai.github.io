@@ -1,0 +1,19 @@
+{
+ "checked": "2026-11-29",
+ "about": "الجولة الكاملة على الكود (طلب خالد). معلومة K320 تسد سؤالًا كان أفق يجيبه خطأً («مين اول واحد طلع للفضاء» ← أول رائد إماراتي).",
+ "entries": [
+  {
+   "id": "K320",
+   "section": "exploration",
+   "q": "من أول إنسان صعد إلى الفضاء؟",
+   "keywords": "أول إنسان في الفضاء اول انسان طلع للفضاء أول من صعد إلى الفضاء أول رائد فضاء في العالم يوري غاغارين جاجارين قاقارين غاجارين فوستوك Yuri Gagarin Vostok first human in space",
+   "a": "رائد الفضاء يوري غاغارين. ففي 12 أبريل 1961 صار أول إنسان يدور حول الأرض، في مركبته «فوستوك 1»، فبدأ بذلك عصر رحلات البشر إلى الفضاء. واستغرقت رحلته 108 دقائق.",
+   "tag": "",
+   "inference": false,
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/",
+   "evidence": "'On April 12, 1961, the era of human spaceflight began when the Cosmonaut Yuri Gagarin became the first human to orbit the Earth in his Vostock I spacecraft. The flight lasted 108 minutes.'",
+   "confidence": "🟢"
+  }
+ ]
+}

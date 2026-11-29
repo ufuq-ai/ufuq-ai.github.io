@@ -21,7 +21,7 @@
 2. ابنِ: `python3 tools/build_public.py index.html`
 3. اختبر: انسخ `index.html` إلى `tools/tests/site.html` و`tools/tests/test.html`، ثم من داخل `tools/tests`:
    `node data.js` (يجب أن يظهر `"changelog": []`) ثم `node flows.js` ثم `node ask.js` (اختبار «اسأل أفق»: قارن نسبته قبل التعديل وبعده، ولا يجوز أن تنقص).
-   فشل هذه الاختبارات طبيعي وليس خطأ: `age 0 text`، `glossary count`، `home progress text`، `topic card counts`، وأحيانًا `quiz read-more link` (المعلومة K187 بلا رابط عن قصد). وفي جلسات السحابة تفشل أيضًا: `report error fallback`، `report toggles off`، `weight input "abc"`، `age input "abc"`.
+   منذ 1.7.1 تنجح كل اختبارات `flows.js`، فأي فشل فيها خلل يُفحص. وفي جلسات السحابة يطبع `data.js` في آخره `Failed to load resource` (خطوط Google محجوبة هناك)، وهذا ليس خطأ.
 4. ارفع على فرع مع مجلد `cal/` (`git add -A`)، وافتح طلب دمج (Pull Request) إلى main يضغط فيه خالد «Merge»؛ الرفع المباشر على main غير متاح لجلسات Claude. ثم تأكد أن آخر تشغيل لـ«pages build and deployment» نجح على آخر commit في main، وإن نُشرت نسخة أقدم فأعد النشر بطلب دمج فيه commit فارغ.
 
 التفاصيل الكاملة (الإصدارات، سجل التحديثات، حدث الأسبوع، فحص الروابط، الإعدادات، العمل دون إنترنت، البصمة) في `tools/README.md`. اقرأه قبل أي تعديل.
