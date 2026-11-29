@@ -1072,15 +1072,16 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 /* بيضة «November 2011» في «اسأل أفق» */
 .egg-tx{background:#05040c;border:1px solid rgba(255,215,150,.35);border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.9;color:#cfe8c8;display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
 .egg-tx p{margin:0;animation:egg-in .5s both}
-.egg-tx p:nth-child(2){animation-delay:.6s}.egg-tx p:nth-child(3){animation-delay:1.3s}.egg-tx p:nth-child(4){animation-delay:2s}.egg-tx p:nth-child(5){animation-delay:2.7s}
+.egg-tx p:nth-child(2){animation-delay:.6s}.egg-tx p:nth-child(3){animation-delay:1.2s}.egg-tx p:nth-child(4){animation-delay:1.8s}.egg-tx p:nth-child(5){animation-delay:2.4s}.egg-tx p:nth-child(6){animation-delay:3s}
+.egg-tx .egg-yell{color:#b9b2d8;font-size:.84rem}
 .egg-tx .egg-h{color:#ffd796}
-.egg-tx .egg-cut{color:#ff9d94;animation:egg-in .5s both 2.7s,egg-flick 1.2s steps(2) 3.2s 2}
+.egg-tx .egg-cut{color:#ff9d94;animation:egg-in .5s both 3s,egg-flick 1.2s steps(2) 3.5s 2}
 .egg-key{display:inline-block;vertical-align:-3px;margin-inline-start:6px}
-.egg-real{animation:egg-in .6s both 3.4s}
+.egg-real{animation:egg-in .6s both 3.7s}
 @keyframes egg-in{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
 @keyframes egg-flick{50%{opacity:.25}}
 .egg-tx{position:relative;overflow:hidden;padding-bottom:26px}
-.egg-crawl{position:absolute;bottom:5px;left:calc(100% + 4px);opacity:0;animation:egg-crawl 2.6s linear .4s both}
+.egg-crawl{position:absolute;bottom:5px;left:calc(100% + 4px);opacity:0;animation:egg-crawl 2.9s linear .4s both}
 .egg-crawl svg{display:block;animation:egg-wig .35s ease-in-out infinite alternate}
 @keyframes egg-crawl{0%{left:calc(100% + 4px);opacity:1}90%{opacity:1}100%{left:-30px;opacity:0}}
 @keyframes egg-wig{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-1px)}}
@@ -6125,8 +6126,8 @@ function isJupiterEgg(q){const n=knorm(q).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦�
 function jupiterEgg(bubble){
   askCount("egg");
   const tx=el("div","egg-tx"),key='<svg class="egg-key" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><circle cx="5" cy="6" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><path d="M9 6h12M17 6v4M20 6v3" stroke="#ffd25a" stroke-width="2" fill="none"/></svg>';
-  [["egg-h","▮ تسجيل مُسرَّب · نوفمبر 2011 · مدار المشتري"],[null,"…الإشارة ضعيفة جدًا…"],[null,"…نسمع غناءً في فتحات التهوية…"],[null,"…المفاتيح تقترب"],["egg-cut","[انقطع البث]"]]
-    .forEach(([c,t],i)=>{const p=el("p",c,t);if(i===3)p.insertAdjacentHTML("beforeend",key);tx.append(p);});
+  [["egg-h","▮ تسجيل مُسرَّب · نوفمبر 2011 · مدار المشتري"],[null,"…الإشارة ضعيفة جدًا…"],[null,"…نسمع غناءً في فتحات التهوية…"],["egg-yell","[صراخ غير مفهوم… يبدو أن أحد الطاقم يصرخ على لعبة؟]"],[null,"…المفاتيح تقترب"],["egg-cut","[انقطع البث]"]]
+    .forEach(([c,t],i)=>{const p=el("p",c,t);if(i===4)p.insertAdjacentHTML("beforeend",key);tx.append(p);});
   const real=el("div","egg-real"),e=KB_BY_ID.K314,r=KB_BY_ID.K264;
   real.append(el("p",null,"لحظة! هذه قصة خيالية من ترند على الإنترنت."),
     el("p",null,"والحقيقة أنه لم يصل أي إنسان إلى المشتري قط: أبعد ما بلغه البشر رحلة «أرتميس 2» حول القمر في أبريل 2026. والتي انطلقت إلى المشتري في 2011 مركبة آلية بلا رواد هي «جونو» من ناسا، ووصلت إليه في يوليو 2016."));
