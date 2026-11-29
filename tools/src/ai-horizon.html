@@ -869,7 +869,7 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 .sa-meta small{font-size:inherit}
 .g-spot .kick{color:var(--accent)}
 footer .ver{display:block;margin-top:6px;opacity:.85}
-.ver-link{display:block;width:fit-content;margin:6px auto 0;color:inherit;text-decoration:none;border-radius:8px}
+.ver-link{display:flex;align-items:center;min-height:44px;padding-inline:12px;width:fit-content;margin:2px auto 0;color:inherit;text-decoration:none;border-radius:8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ver-link .ver{margin-top:0;text-decoration:underline dotted;text-underline-offset:4px}
 .ver-link:hover .ver{opacity:1;color:var(--sky-accent)}
 /* ===== changelog ===== */
@@ -1298,7 +1298,7 @@ body.egg-glitching #view,body.egg-glitching header.top,body.egg-glitching footer
     <p class="copy">© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. <a href="#about" id="rights-link">شروط الاستخدام</a></p>
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.5 · آخر تحديث 29 نوفمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.5.1 · آخر تحديث 29 نوفمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3257,7 +3257,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"1.5",date:"2026-11-29",title:"مفاجآت مخفية",items:[
+ {v:"1.5",date:"2026-11-29",title:"مفاجآت مخفية",fixes:[{v:"1.5.1",date:"2026-11-29",text:"تصليح: إحدى المفاجآت المخفية كانت تختفي من تحت إصبعك قبل أن تصل إليها على الجوال."}],items:[
   "في الموقع ست مفاجآت مخفية جديدة، في صفحات مختلفة، لمحبي بعض الألعاب والمسلسلات… ابحث عنها. وكل مفاجأة تكشف لك معلومة فضاء حقيقية.",
   "خمس معلومات جديدة: العناكب في محطة الفضاء، وأول الحيوانات في الفضاء، ومهمة دراغونفلاي إلى تيتان، وهل للكون حافة، وكيف أُصلح عطل فوييجر 1 من بعيد."]},
  {v:"1.4",date:"2026-11-29",title:"إشارة من المشتري",fixes:[{v:"1.4.1",date:"2026-11-29",text:"الشيء المخفي في «اسأل أفق» صار فيه لوحة لطاقم المشتري الحقيقي: المركبات التي زارته فعلًا، مع حالة كل منها ومصدرها."}],items:[
@@ -3489,7 +3489,9 @@ function eggGlitch(){const go=()=>{const ex=el("p"),a=el("a",null,"سبب الع
     extra:ex,ids:[["K318","اقرأ المعلومة ←"]]});};
   if(eggStill()){go();return;}document.body.classList.add("egg-glitching");setTimeout(()=>{document.body.classList.remove("egg-glitching");go();},1250);}
 {const br=document.querySelector(".brand");if(br)br.addEventListener("click",()=>{if(eggTap("dash",3,1500))eggDash();});
- const vl=document.querySelector(".ver-link");if(vl)vl.addEventListener("click",()=>{if(eggTap("glitch",5,3000))eggGlitch();});}
+ const vl=document.querySelector(".ver-link");let vlT=0;
+ if(vl)vl.addEventListener("click",e=>{e.preventDefault();clearTimeout(vlT);if(eggTap("glitch",5,3000)){eggGlitch();return;}
+   vlT=setTimeout(()=>{eggTaps.glitch=[];if(location.hash!=="#changelog")location.hash="changelog";},600);});}
 
 /* ---------- sky tools ---------- */
 let toolTimer=0;
