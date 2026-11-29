@@ -1077,7 +1077,22 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 .egg-tx .egg-h{color:#ffd796}
 .egg-tx .egg-cut{color:#ff9d94;animation:egg-in .5s both 3s,egg-flick 1.2s steps(2) 3.5s 2}
 .egg-key{display:inline-block;vertical-align:-3px;margin-inline-start:6px}
-.egg-real{animation:egg-in .6s both 3.7s}
+.egg-real{animation:egg-in .6s both 5s}
+.egg-crew{background:#05040c;border:1px solid rgba(255,215,150,.35);border-radius:12px;overflow:hidden;margin-bottom:10px;animation:egg-in .5s both 3.4s}
+.egg-crew h4{margin:0;padding:8px 12px;font-size:.84rem;color:#ffd796;border-bottom:1px solid rgba(255,215,150,.25);font-family:var(--f-display)}
+.egg-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.egg-row:first-of-type{border-top:0}
+.egg-yr{font-variant-numeric:tabular-nums;color:#ffd796;font-size:.8rem;text-align:center;border:1px solid rgba(255,215,150,.35);border-radius:8px;padding:2px 0}
+.egg-cell{display:grid;min-width:0}
+.egg-cell>div{grid-area:1/1;min-width:0;line-height:1.7}
+.egg-m{align-self:center;color:#7d7699;font-size:.85rem;animation:egg-out .3s both var(--d)}
+.egg-v{animation:egg-in .5s both calc(var(--d) + .3s)}
+.egg-v b{display:block;font-family:var(--f-display);font-size:.95rem;color:#efebfa}
+.egg-st{display:inline-block;font-size:.8rem;border-radius:999px;padding:0 8px;margin-block:2px;background:rgba(116,216,166,.14);color:#9fe8c2}
+.egg-st.x{background:rgba(255,157,148,.14);color:#ffb4a8}
+.egg-v small{display:block;color:#c9c3e6;font-size:.82rem;line-height:1.7}
+.egg-v a{color:#ffd796;font-size:.78rem}
+@keyframes egg-out{to{opacity:0;visibility:hidden}}
 @keyframes egg-in{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
 @keyframes egg-flick{50%{opacity:.25}}
 .egg-tx{position:relative;overflow:hidden;padding-bottom:26px}
@@ -1087,7 +1102,7 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 @keyframes egg-wig{from{transform:rotate(-8deg) translateY(1px)}to{transform:rotate(8deg) translateY(-1px)}}
 .egg-snd{align-self:flex-start;margin-top:6px;min-height:44px;border-radius:999px;border:1px solid rgba(255,215,150,.45);background:rgba(255,215,150,.08);color:#ffd796;padding:6px 16px;font:inherit;font-size:.88rem}
 .egg-snd[disabled]{opacity:.55}
-@media (prefers-reduced-motion:reduce){.egg-tx p,.egg-tx .egg-cut,.egg-real{animation:none}.egg-crawl{display:none}}
+@media (prefers-reduced-motion:reduce){.egg-tx p,.egg-tx .egg-cut,.egg-real,.egg-crew,.egg-v{animation:none}.egg-crawl,.egg-m{display:none}}
 /* glossary: matching game */
 .g-match{display:flex;flex-direction:column;gap:14px;margin:22px 0 70px}
 .g-mhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
@@ -1254,7 +1269,7 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
     <p class="copy">© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. <a href="#about" id="rights-link">شروط الاستخدام</a></p>
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.4 · آخر تحديث 29 نوفمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.4.1 · آخر تحديث 29 نوفمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3206,7 +3221,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"1.4",date:"2026-11-29",title:"إشارة من المشتري",items:[
+ {v:"1.4",date:"2026-11-29",title:"إشارة من المشتري",fixes:[{v:"1.4.1",date:"2026-11-29",text:"الشيء المخفي في «اسأل أفق» صار فيه لوحة لطاقم المشتري الحقيقي: المركبات التي زارته فعلًا، مع حالة كل منها ومصدرها."}],items:[
   "في «اسأل أفق» شيء مخفي لمن سمع بترند «November 2011»… جرّب أن تكتبه.",
   "معلومة جديدة: ما مهمة «جونو» إلى المشتري؟"]},
  {v:"1.3",date:"2026-11-29",title:"نجم يوم ميلادك",items:[
@@ -6126,6 +6141,22 @@ function answerLocal(bubble,hits,q){
 /* بيضة «November 2011»: ترند قصة خيالية عن طاقم اختفى عند المشتري. نعرض «تسجيلًا» قصيرًا ثم الحقيقة من K314 وK264 */
 function isJupiterEgg(q){const n=knorm(q).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
   return /november\s*2011|نوفمبر\s*2011|تشرين\s*الثاني\s*2011|حادث[ةه]?\s*(ال)?مشتري|jupiter\s*incident|2011\s*jupiter/.test(n);}
+/* «لوحة حالة الطاقم»: الطاقم الحقيقي الذي زار المشتري (مركبات ناسا الآلية). [سنة الوصول، الاسم، الحالة، انتهى؟، سطر، المصدر] */
+const EGG_CREW=[
+ ["1973","بايونير 10","انقطعت إشارته (2003)",1,"أول مركبة مرّت بالمشتري، في ديسمبر 1973. وأرسلت آخر إشارة إلى الأرض في يناير 2003.","https://science.nasa.gov/mission/pioneer-10/"],
+ ["1979","فوييجر 1","خرج إلى ما بين النجوم (2012)",0,"مرّ بالمشتري في مارس 1979، وبلغ في 2026 مسافة يوم ضوئي كامل من الأرض.","https://science.nasa.gov/mission/voyager/voyager-1/"],
+ ["1995","غاليليو","غاص في المشتري عمدًا (2003)",1,"أول مركبة دارت حول المشتري. أسقطته ناسا فيه لتحمي محيطًا محتملًا تحت جليد قمره يوروبا.","https://science.nasa.gov/mission/galileo/"],
+ ["2007","نيو هورايزنز","أكمل طريقه إلى بلوتو (2015)",0,"مرّ بالمشتري في فبراير 2007 ليزيد سرعته، فاختصر رحلته إلى بلوتو ثلاث سنوات.","https://science.nasa.gov/mission/new-horizons/"],
+ ["2016","جونو","دخل مدار المشتري (2016)",0,"انطلق في أغسطس 2011، ودخل مدار المشتري في يوليو 2016، وهو أول مركبة تعمل بالطاقة الشمسية هناك.","https://science.nasa.gov/mission/juno/"]];
+function eggCrew(){
+  const box=el("div","egg-crew");box.append(el("h4",null,"لوحة حالة الطاقم · بعثة المشتري"));
+  EGG_CREW.forEach(([y,n,st,x,t,u],i)=>{const row=el("div","egg-row"),cell=el("div","egg-cell"),m=el("div","egg-m","█████ · الحالة: مجهولة…"),v=el("div","egg-v");
+    cell.style.setProperty("--d",(3.9+i*.25)+"s");
+    const a=el("a",null,"المصدر: ناسا");a.href=u;a.target="_blank";a.rel="noopener";
+    v.append(el("b",null,n),el("span","egg-st"+(x?" x":""),st),el("small",null,t),a);
+    cell.append(m,v);row.append(el("span","egg-yr",y),cell);box.append(row);});
+  return box;
+}
 function jupiterEgg(bubble){
   askCount("egg");
   const tx=el("div","egg-tx"),key='<svg class="egg-key" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><circle cx="5" cy="6" r="4" fill="none" stroke="#ffd25a" stroke-width="2"/><path d="M9 6h12M17 6v4M20 6v3" stroke="#ffd25a" stroke-width="2" fill="none"/></svg>';
@@ -6133,7 +6164,7 @@ function jupiterEgg(bubble){
     .forEach(([c,t],i)=>{const p=el("p",c,t);if(i===4)p.insertAdjacentHTML("beforeend",key);tx.append(p);});
   const real=el("div","egg-real"),e=KB_BY_ID.K314,r=KB_BY_ID.K264;
   real.append(el("p",null,"لحظة! هذه قصة خيالية من ترند على الإنترنت."),
-    el("p",null,"والحقيقة أنه لم يصل أي إنسان إلى المشتري قط: أبعد ما بلغه البشر رحلة «أرتميس 2» حول القمر في أبريل 2026. والتي انطلقت إلى المشتري في 2011 مركبة آلية بلا رواد هي «جونو» من ناسا، ووصلت إليه في يوليو 2016."));
+    el("p",null,"والحقيقة أن طاقم المشتري الحقيقي هو هذه المركبات الآلية، ولم يصل إليه أي إنسان قط: أبعد ما بلغه البشر رحلة «أرتميس 2» حول القمر في أبريل 2026. والتي انطلقت إلى المشتري في 2011 هي «جونو»."));
   const more=el("div","schips");more.style.marginTop="8px";
   [e,r].forEach(x=>{if(!x)return;const c=el("button","schip",x.t);c.type="button";c.onclick=()=>ask(x.t);more.append(c);});
   real.append(more,el("span","note","وجدت البيضة المخفية في أفق! شاركها: اكتب November 2011 في «اسأل أفق»."));
@@ -6143,7 +6174,7 @@ function jupiterEgg(bubble){
   const sb=el("button","egg-snd","▶ شغّل التسجيل");sb.type="button";
   sb.onclick=()=>{if(eggSound()){sb.disabled=true;sb.textContent="… يُشغَّل";setTimeout(()=>{sb.disabled=false;sb.textContent="▶ أعد التسجيل";},6200);}else sb.textContent="المتصفح لا يدعم الصوت";};
   tx.append(sb);
-  bubble.append(tx,real);
+  bubble.append(tx,eggCrew(),real);
 }
 /* صوت «التسجيل»: مصنوع بالكود، منخفض، نحو 6 ثوانٍ */
 let eggAC=null;

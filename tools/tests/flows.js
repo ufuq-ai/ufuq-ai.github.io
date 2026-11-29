@@ -96,7 +96,8 @@ await t('jupiter egg shows the truth, counts without text',async()=>{await p.got
   await p.locator('.egg-snd').click();await p.waitForTimeout(100);const snd=await p.locator('.egg-snd').isDisabled();
   const n=await p.locator('.msg.egg').count(),txt=await p.locator('.msg.egg').textContent(),ev=await p.evaluate(()=>window.__gc);
   await p.evaluate(()=>closeDrawer());
-  return snd&&n===1&&/جونو/.test(txt)&&/أرتميس 2/.test(txt)&&ev.map(e=>e.path).join(',')==='ask-open,ask-egg,ask-answer'&&!/2011|المشتري/.test(JSON.stringify(ev.map(e=>e.path)))||[n,JSON.stringify(ev)]});
+  const crew=await p.locator('.msg.egg .egg-row').count();
+  return crew===5&&/غاليليو/.test(txt)&&snd&&n===1&&/جونو/.test(txt)&&/أرتميس 2/.test(txt)&&ev.map(e=>e.path).join(',')==='ask-open,ask-egg,ask-answer'&&!/2011|المشتري/.test(JSON.stringify(ev.map(e=>e.path)))||[n,JSON.stringify(ev)]});
 // «نجم يوم ميلادك»
 await t('birthstar ruler lists all stars',async()=>{await p.goto(base+'#birthstar');await p.waitForTimeout(200);const n=await p.locator('.bs-rl li').count();return n===await p.evaluate(()=>BS_STARS.length)&&await p.locator('.bs-me').count()===0||n});
 await t('birthstar picks the nearest star',async()=>{const d=await p.evaluate(()=>new Date(Date.now()-16.7*BS_YR).toISOString().slice(0,10));await p.fill('#bs-date',d);await p.dispatchEvent('#bs-date','change');await p.waitForTimeout(200);
