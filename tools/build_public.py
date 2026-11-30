@@ -21,6 +21,17 @@ GUARD=('<script>/* أفق الذكاء · '+bid+' */(function(){try{'
  'b.innerHTML="هذه نسخة منقولة من «أفق الذكاء». الموقع الأصلي: <a href=\\"https://ufuq-ai.github.io/\\" dir=\\"ltr\\" style=\\"color:#5a2d00;text-decoration:underline;white-space:nowrap;unicode-bidi:isolate\\">ufuq-ai.github.io</a> · من إعداد خالد يزيد العنزي وتركي عبدالكريم الدغيمان";'
  'document.body.insertBefore(b,document.body.firstChild);'
  '}catch(e){}})();</script>')
+# ختم المصدر عند النسخ (1.8): نسخ فقرة من الموقع (40 حرفًا فأكثر بلا مسافات) يضيف تحتها المصدر ورابط الصفحة الأصلية.
+# لا يعمل داخل خانات الكتابة، ويبقي البصمة المخفية في النص، ويضع الرابط على ufuq-ai.github.io حتى في نسخة منقولة.
+COPYSRC=('<script>document.addEventListener("copy",function(e){try{'
+ 'var t=e.target,el=t&&(t.nodeType===1?t:t.parentElement);if(el&&el.closest&&el.closest("input,textarea,[contenteditable]"))return;'
+ 'var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount||!e.clipboardData)return;'
+ 'var x=s.toString();if(x.replace(/[\\s\\u200b\\u2060-\\u2064]/g,"").length<40)return;'
+ 'var h=location.hash,u="https://ufuq-ai.github.io/"+(/^#[\\w-]+$/.test(h)?h:""),l="المصدر: «أفق الذكاء» "+u,d=document.createElement("div");'
+ 'for(var i=0;i<s.rangeCount;i++)d.appendChild(s.getRangeAt(i).cloneContents());'
+ 'e.clipboardData.setData("text/plain",x+"\\n\\n"+l);'
+ 'e.clipboardData.setData("text/html",d.innerHTML+"<p>المصدر: «أفق الذكاء» <a href=\\""+u+"\\">"+u+"</a></p>");'
+ 'e.preventDefault();}catch(_){}});</script>')
 # works offline (sw.js in the repo root): only on the real site and local tests, never inside the Claude copy
 SW=('<script>if("serviceWorker"in navigator&&/^(ufuq-ai\\.github\\.io|localhost|127\\.0\\.0\\.1)$/.test(location.hostname))'
  'addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>')
@@ -35,9 +46,9 @@ GC=('<script>if(location.hostname==="ufuq-ai.github.io"){'
 out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
  '<meta name="author" content="خالد يزيد العنزي، تركي عبدالكريم الدغيمان"><meta name="copyright" content="© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.">'
  '<meta name="description" content="أفق الذكاء: موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، ببحث فوري ومواضيع وأدوات ومختبر واختبارات.">'
- '<meta name="theme-color" content="#0b0822"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أفق"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="أفق الذكاء"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://ufuq-ai.github.io/"><meta property="og:title" content="أفق الذكاء · موسوعة عربية للفلك والفضاء"><meta property="og:description" content="320 معلومة موثقة بمصادرها، ومساعد «أفق» يجيبك منها، ومختبر للذكاء الاصطناعي، وورشة تبني فيها صاروخك وتطلقه. مشروع طلابي."><meta property="og:image" content="https://ufuq-ai.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="أفق الذكاء: موسوعة عربية للفلك والفضاء والذكاء الاصطناعي"><meta name="twitter:card" content="summary_large_image">'
+ '<meta name="theme-color" content="#0b0822"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أفق"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="أفق الذكاء"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://ufuq-ai.github.io/"><meta property="og:title" content="أفق الذكاء · موسوعة عربية للفلك والفضاء"><meta property="og:description" content="320 معلومة موثقة بمصادرها، ومساعد «أفق» يجيبك منها، ومختبر للذكاء الاصطناعي، وورشة تبني فيها صاروخك وتطلقه. مشروع طلابي."><meta property="og:image" content="https://ufuq-ai.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="أفق الذكاء: موسوعة عربية للفلك والفضاء والذكاء الاصطناعي"><meta name="twitter:card" content="summary_large_image">'
  '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
- +head+'</head><body>'+body+GUARD+SW+GC+'</body></html>')
+ +head+'</head><body>'+body+GUARD+COPYSRC+SW+GC+'</body></html>')
 ncal=0
 for p in sys.argv[1:]:
     open(p,'w',encoding='utf-8').write(out)

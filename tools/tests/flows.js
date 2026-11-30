@@ -140,4 +140,16 @@ await t('ask counter events without question text',async()=>{await p.goto(base+'
   await p.fill('#ask-input','من فاز بكأس العالم 2022');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
   const ev=await p.evaluate(()=>window.__gc);const paths=ev.map(e=>e.path).join(','),txt=JSON.stringify(ev);
   return paths==='ask-open,ask-answer,ask-decline'&&ev.every(e=>e.event===true)&&!/المريخ|كأس/.test(txt)||txt});
+// ختم المصدر عند النسخ (1.8): فقرة طويلة يُضاف لها المصدر، والقصيرة وخانات الكتابة لا
+const copyAs=async(mode)=>p.evaluate(mode=>{const sel=window.getSelection();sel.removeAllRanges();let el;
+  if(mode==='input'){el=document.querySelector('.filter');el.value='هذا نص طويل جدًا عن الكواكب والنجوم والمجرات البعيدة في الكون الواسع';el.focus();el.select();}
+  else{el=mode==='para'?[...document.querySelectorAll('#view p')].find(x=>x.offsetParent&&x.textContent.length>80):document.querySelector('#view h1');const rg=document.createRange();rg.selectNodeContents(el);sel.addRange(rg);}
+  const dt=new DataTransfer(),ev=new ClipboardEvent('copy',{clipboardData:dt,bubbles:true,cancelable:true});el.dispatchEvent(ev);
+  return {txt:dt.getData('text/plain'),html:dt.getData('text/html'),blocked:ev.defaultPrevented};},mode);
+await t('copy long text adds source',async()=>{await p.evaluate(()=>closeDrawer());await p.goto(base+'#about');await p.waitForTimeout(200);  // اختبار العدّاد قبله يترك «اسأل أفق» مفتوحًا
+const r=await copyAs('para');
+  return r.blocked&&/\n\nالمصدر: «أفق الذكاء» https:\/\/ufuq-ai\.github\.io\/#about$/.test(r.txt)&&/href="https:\/\/ufuq-ai\.github\.io\/#about"/.test(r.html)||r});
+await t('copy short text unchanged',async()=>{const r=await copyAs('h1');return !r.blocked&&r.txt===''||r});
+await t('copy inside a text box unchanged',async()=>{await p.goto(base+'#glossary');await p.waitForTimeout(200);const r=await copyAs('input');return !r.blocked||r});
+await t('canonical link to the original site',async()=>await p.evaluate(()=>{const l=document.querySelector('link[rel=canonical]');return !!l&&l.href==='https://ufuq-ai.github.io/'}));
 console.log(log.join('\n'));await b.close();})();
