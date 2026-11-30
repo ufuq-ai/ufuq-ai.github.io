@@ -152,4 +152,15 @@ const r=await copyAs('para');
 await t('copy short text unchanged',async()=>{const r=await copyAs('h1');return !r.blocked&&r.txt===''||r});
 await t('copy inside a text box unchanged',async()=>{await p.goto(base+'#glossary');await p.waitForTimeout(200);const r=await copyAs('input');return !r.blocked||r});
 await t('canonical link to the original site',async()=>await p.evaluate(()=>{const l=document.querySelector('link[rel=canonical]');return !!l&&l.href==='https://ufuq-ai.github.io/'}));
+// الحارسان (1.8.1): على نطاق غريب يظهر الشريط مرة واحدة وسطر «النسخة الأصلية»، ويعود الشريط إن حُذف، ويعمل الحارس الثاني لو حُذف سكربت الأول
+{const fs=require('fs'),html=fs.readFileSync(process.cwd()+'/site.html','utf8');
+ const noFirst=html.replace(/<script>\/\* أفق الذكاء · [\s\S]*?<\/script>/,'');
+ const foreign=async(body)=>{const q=await b.newPage({viewport:{width:400,height:860}});
+   await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://copy.example/'))return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body});return r.abort();});
+   await q.goto('http://copy.example/');await q.waitForTimeout(1800);return q;};
+ await t('copied site shows one strip and an original-site line',async()=>{const q=await foreign(html);const r=[await q.locator('.ufq-copy').count(),await q.locator('footer .ufq-orig').count()];
+   await q.evaluate(()=>document.querySelector('.ufq-copy').remove());await q.evaluate(()=>{location.hash='glossary'});await q.waitForTimeout(300);r.push(await q.locator('.ufq-copy').count());await q.close();
+   return r.join()==='1,1,1'||r});
+ await t('second guard works without the first script',async()=>{if(noFirst===html)return 'first guard not found';const q=await foreign(noFirst);const n=await q.locator('.ufq-copy').count();await q.close();return n===1||n});
+ await t('no strip on the real site files',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);return await p.locator('.ufq-copy, .ufq-orig').count()===0});}
 console.log(log.join('\n'));await b.close();})();
