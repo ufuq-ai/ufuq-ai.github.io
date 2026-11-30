@@ -11,6 +11,7 @@ head=head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n',''
 body=body.replace('أفق يجيب الآن من معلومات الموسوعة المحفوظة. للحوار الكامل افتح الموقع داخل Claude.','أفق يجيب هنا من معلومات الموسوعة المحفوظة.')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
+body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
 SIG='<!-- أفق الذكاء (AI Horizon) · https://ufuq-ai.github.io/ · © 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. نسخ الكود أو المحتوى أو إعادة نشره دون إذن مكتوب مخالف للترخيص. بصمة الإصدار: '+bid+' --><meta name="ufuq-build" content="'+bid+'">'
 GUARD=('<script>/* أفق الذكاء · '+bid+' */(function(){try{'
  'var o=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")}),h=(location.hostname||"").toLowerCase(),p=location.protocol;'
@@ -21,6 +22,19 @@ GUARD=('<script>/* أفق الذكاء · '+bid+' */(function(){try{'
  'b.innerHTML="هذه نسخة منقولة من «أفق الذكاء». الموقع الأصلي: <a href=\\"https://ufuq-ai.github.io/\\" dir=\\"ltr\\" style=\\"color:#5a2d00;text-decoration:underline;white-space:nowrap;unicode-bidi:isolate\\">ufuq-ai.github.io</a> · من إعداد خالد يزيد العنزي وتركي عبدالكريم الدغيمان";'
  'document.body.insertBefore(b,document.body.firstChild);'
  '}catch(e){}})();</script>')
+# حارس ثانٍ (1.8.1) داخل كود الموقع نفسه، لا في سكربت مستقل: إن حُذف الشريط الأصفر أو سكربته في نسخة منقولة،
+# يعيده هذا عند كل تنقّل وكل 20 ثانية، ويضيف في أسفل الصفحة سطر «النسخة الأصلية». الشروط نفسها: لا يعمل على الموقع ولا في file: ولا localhost.
+GUARD2=(';(function(){var k=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")})[0];'
+ 'function g(){try{var h=(location.hostname||"").toLowerCase(),p=location.protocol;'
+ 'if(p==="file:"||!h||h==="localhost"||h==="127.0.0.1"||h===k||/\\.translate\\.goog$/.test(h)||h==="web.archive.org")return;'
+ 'var a="<a href=\\"https://"+k+"/\\" dir=\\"ltr\\" style=\\"color:#5a2d00;text-decoration:underline;white-space:nowrap;unicode-bidi:isolate\\">"+k+"</a>";'
+ 'if(!document.querySelector(".ufq-copy")){var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";'
+ 'b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 Tahoma,sans-serif;padding:8px 14px;direction:rtl";'
+ 'b.innerHTML="هذه نسخة منقولة من «أفق الذكاء». الموقع الأصلي: "+a+" · من إعداد خالد يزيد العنزي وتركي عبدالكريم الدغيمان";document.body.insertBefore(b,document.body.firstChild);}'
+ 'var f=document.querySelector("footer.foot");if(f&&!f.querySelector(".ufq-orig")){var n=document.createElement("p");n.className="ufq-orig";'
+ 'n.style.cssText="margin:18px auto 0;display:inline-block;background:#ffd796;color:#2a1a00;border-radius:999px;padding:4px 14px;font-weight:700";'
+ 'n.innerHTML="النسخة الأصلية: "+a;f.appendChild(n);}}catch(e){}}'
+ 'addEventListener("hashchange",g);setTimeout(g,1500);setInterval(g,20000);})();')
 # ختم المصدر عند النسخ (1.8): نسخ فقرة من الموقع (40 حرفًا فأكثر بلا مسافات) يضيف تحتها المصدر ورابط الصفحة الأصلية.
 # لا يعمل داخل خانات الكتابة، ويبقي البصمة المخفية في النص، ويضع الرابط على ufuq-ai.github.io حتى في نسخة منقولة.
 COPYSRC=('<script>document.addEventListener("copy",function(e){try{'
@@ -43,6 +57,9 @@ GC=('<script>if(location.hostname==="ufuq-ai.github.io"){'
  'addEventListener("hashchange",function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.hash})});'
  'var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";'
  'gc.setAttribute("data-goatcounter","https://ufuq-ai.goatcounter.com/count");document.head.appendChild(gc)}</script>')
+HC='addEventListener("hashchange",route);'  # الحارس الثاني يُزرع داخل كود الموقع نفسه
+assert body.count(HC)==1
+body=body.replace(HC,HC+GUARD2)
 out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
  '<meta name="author" content="خالد يزيد العنزي، تركي عبدالكريم الدغيمان"><meta name="copyright" content="© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.">'
  '<meta name="description" content="أفق الذكاء: موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، ببحث فوري ومواضيع وأدوات ومختبر واختبارات.">'
@@ -61,4 +78,4 @@ SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.site
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n</urlset>\n')
 for p in sys.argv[1:]:
     open(os.path.join(os.path.dirname(os.path.abspath(p)),'sitemap.xml'),'w',encoding='utf-8').write(SITEMAP)
-print('built',len(out),'marked',marked,'build',bid,'calendar files',ncal,'sitemap',last)
+print('built',len(out),'marked',marked,'+',marked_more,'build',bid,'calendar files',ncal,'sitemap',last)
