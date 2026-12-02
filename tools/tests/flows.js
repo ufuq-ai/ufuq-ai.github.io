@@ -122,11 +122,14 @@ await t('vault locked, then opens with all eggs',async()=>{await p.evaluate(()=>
   const open=await p.locator('.v-cmp img').count()===2&&await p.locator('.v-tl li').count()===await p.evaluate(()=>CHANGELOG.length+2)&&await p.locator('.v-flip').count()===7&&await p.locator('.v-first h3').count()===10;
   await p.evaluate(()=>localStorage.removeItem('ufuq-eggs'));await p.emulateMedia({reducedMotion:'no-preference'});return locked&&open||[locked,open]});
 // الوضع الفاتح والداكن (1.7): الزر يبدّل ويُحفظ، و«تلقائي» يرجع لإعداد الجهاز
-await t('theme toggle switches and persists',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);
-  const first=await p.evaluate(()=>themeEff());await p.click('#theme-tog');await p.waitForTimeout(100);
+// 1.10.1: زر المظهر أُزيل من رأس الصفحة بطلب خالد، والمظهر يُغيَّر من الإعدادات فقط
+await t('theme set from settings and persists',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);
+  const gone=await p.locator('#theme-tog').count()===0;await p.click('#set-open');await p.waitForTimeout(100);
+  const first=await p.evaluate(()=>themeEff()),want=first==='dark'?'light':'dark';
+  await p.click('#set-theme button[data-v="'+want+'"]');await p.click('#set-x');await p.waitForTimeout(100);
   const after=await p.evaluate(()=>[document.documentElement.getAttribute('data-theme'),JSON.parse(localStorage.getItem('ufuq-set')||'{}').theme]);
   await p.evaluate(()=>setPut({theme:'auto'}));const back=await p.evaluate(()=>document.documentElement.getAttribute('data-theme'));
-  const want=first==='dark'?'light':'dark';return after[0]===want&&after[1]===want&&back===null||[first,after,back]});
+  return gone&&after[0]===want&&after[1]===want&&back===null||[gone,first,after,back]});
 // «نجم يوم ميلادك»
 await t('birthstar ruler lists all stars',async()=>{await p.goto(base+'#birthstar');await p.waitForTimeout(200);const n=await p.locator('.bs-rl li').count();return n===await p.evaluate(()=>BS_STARS.length)&&await p.locator('.bs-me').count()===0||n});
 await t('birthstar picks the nearest star',async()=>{const d=await p.evaluate(()=>new Date(Date.now()-16.7*BS_YR).toISOString().slice(0,10));await p.fill('#bs-date',d);await p.dispatchEvent('#bs-date','change');await p.waitForTimeout(200);
