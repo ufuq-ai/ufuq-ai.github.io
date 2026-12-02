@@ -290,9 +290,15 @@
   {
    "id": "K200",
    "type": "glitch",
-   "text": "⚠️ خلل في الإضاءة: رأس الغول يخفت ثم يعود لمعانه بانتظام كل نحو 68.8 ساعة… لأنه نجمان يحجب أحدهما الآخر، لا عطل في السماء 💡",
+   "text": "رأس الغول يخفت ثم يعود لمعانه كل نحو 68.8 ساعة، لأنه نجمان يحجب أحدهما الآخر… «حلقة جديدة» في موعدها دائمًا، بلا انتظار طويل 📺",
    "check": "🟢",
-   "basis": "نص K200."
+   "basis": "نص K200.",
+   "revised": "1.9.4: خالد قصد بـ«قليتش» استوديو «قليتش» (Glitch Productions) لا الخلل. كان النص: ⚠️ خلل في الإضاءة: رأس الغول يخفت ثم يعود لمعانه بانتظام كل نحو 68.8 ساعة… لأنه نجمان يحجب أحدهما الآخر، لا عطل في السماء 💡",
+   "fandom_source": {
+    "name": "ويكيبيديا (Glitch Productions)",
+    "url": "https://en.wikipedia.org/wiki/Glitch_Productions",
+    "evidence": "(ملخص بحث، لا نص حرفي) an Australian independent animation studio based in Sydney … founded by brothers Luke and Kevin Lerdwichagul … Meta Runner, Murder Drones, The Amazing Digital Circus."
+   }
   },
   {
    "id": "K212",

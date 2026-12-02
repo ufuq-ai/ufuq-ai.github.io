@@ -229,10 +229,16 @@
   },
   {
    "id": "K94",
-   "type": "glitch",
-   "text": "⚠️ تحذير طقس: قد تهبط الحرارة على المريخ إلى نحو 153 تحت الصفر، وهواؤه معظمه ثاني أكسيد الكربون… لا تفتح النافذة 🥶",
+   "type": "wink",
+   "text": "درونات العمال في «آليات القتل» تختبئ خلف أبواب كثيرة على «كوبر 9»… وعلى المريخ ستحتاج إلى أبواب أدفأ: الحرارة قد تهبط إلى نحو 153 تحت الصفر 🚪",
    "basis": "نص K94.",
-   "check": "🟢"
+   "check": "🟢",
+   "revised": "1.9.4: خالد قصد بـ«قليتش» استوديو «قليتش» (Glitch Productions) لا الخلل. كان النص: ⚠️ تحذير طقس: قد تهبط الحرارة على المريخ إلى نحو 153 تحت الصفر، وهواؤه معظمه ثاني أكسيد الكربون… لا تفتح النافذة 🥶",
+   "fandom_source": {
+    "name": "ويكيبيديا (Murder Drones)",
+    "url": "https://en.wikipedia.org/wiki/Murder_Drones",
+    "evidence": "(ملخص بحث، لا نص حرفي) The series takes place in 3071 on Copper-9, an exoplanet owned by the megacorporation JCJenson. The human population of the planet Copper-9 is wiped out by a planetary core collapse, leaving behind their robotic workforce, the Worker Drones. Uzi Doorman … a teenage Worker Drone who dreams of escaping Copper-9. The Worker Drones hide behind a series of doors … Absolute Solver."
+   }
   },
   {
    "id": "K95",
@@ -243,10 +249,16 @@
   },
   {
    "id": "K98",
-   "type": "glitch",
-   "text": "⚠️ لا يوجد مكان للهبوط: المشتري ليس له سطح صلب نقف عليه… كوكب بلا أرض 🌫️",
+   "type": "wink",
+   "text": "«أوزي» في «آليات القتل» تحلم بالهرب من «كوبر 9»… لكن لا تهربي إلى المشتري، فليس له سطح صلب تقفين عليه 😅",
    "basis": "نص K98: وليس له سطح صلب نقف عليه.",
-   "check": "🟢"
+   "check": "🟢",
+   "revised": "1.9.4: خالد قصد بـ«قليتش» استوديو «قليتش» (Glitch Productions) لا الخلل. كان النص: ⚠️ لا يوجد مكان للهبوط: المشتري ليس له سطح صلب نقف عليه… كوكب بلا أرض 🌫️",
+   "fandom_source": {
+    "name": "ويكيبيديا (Murder Drones)",
+    "url": "https://en.wikipedia.org/wiki/Murder_Drones",
+    "evidence": "(ملخص بحث، لا نص حرفي) The series takes place in 3071 on Copper-9, an exoplanet owned by the megacorporation JCJenson. The human population of the planet Copper-9 is wiped out by a planetary core collapse, leaving behind their robotic workforce, the Worker Drones. Uzi Doorman … a teenage Worker Drone who dreams of escaping Copper-9. The Worker Drones hide behind a series of doors … Absolute Solver."
+   }
   },
   {
    "id": "K100",

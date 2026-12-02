@@ -222,10 +222,16 @@
   },
   {
    "id": "K173",
-   "type": "glitch",
-   "text": "⚠️ تحذير حرارة: متوسط حرارة سطح الكوكب Kepler-90i يتجاوز 420 درجة مئوية… لا يصلح حتى لقضاء الصيف 🌡️",
+   "type": "wink",
+   "text": "«كوبر 9» في «آليات القتل» كوكب خارجي خيالي، أما Kepler-90i فحقيقي، ومتوسط حرارة سطحه يتجاوز 420 درجة مئوية… لا يصلح لأي «درون» 🌡️",
    "basis": "نص K173.",
-   "check": "🟢"
+   "check": "🟢",
+   "revised": "1.9.4: خالد قصد بـ«قليتش» استوديو «قليتش» (Glitch Productions) لا الخلل. كان النص: ⚠️ تحذير حرارة: متوسط حرارة سطح الكوكب Kepler-90i يتجاوز 420 درجة مئوية… لا يصلح حتى لقضاء الصيف 🌡️",
+   "fandom_source": {
+    "name": "ويكيبيديا (Murder Drones)",
+    "url": "https://en.wikipedia.org/wiki/Murder_Drones",
+    "evidence": "(ملخص بحث، لا نص حرفي) The series takes place in 3071 on Copper-9, an exoplanet owned by the megacorporation JCJenson. The human population of the planet Copper-9 is wiped out by a planetary core collapse, leaving behind their robotic workforce, the Worker Drones. Uzi Doorman … a teenage Worker Drone who dreams of escaping Copper-9. The Worker Drones hide behind a series of doors … Absolute Solver."
+   }
   },
   {
    "id": "K174",
