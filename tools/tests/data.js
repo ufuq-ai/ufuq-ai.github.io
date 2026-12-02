@@ -40,7 +40,8 @@ const r=await p.evaluate(()=>{
    if(!e||e.c==='glossary')q.push('no fact');if(!FUN_T[f.t])q.push('type '+f.t);if(n<20||n>260)q.push('length '+n);
    if(f.t==='hist'&&!f.s)q.push('history needs its own source');if(f.s&&!(/^https:\/\//.test(f.s[0])&&f.s[1]))q.push('bad source');
    if(/[\u200B\u2060-\u2064]/.test(f.x))q.push('fingerprint chars');return q.length?id+'#'+i+': '+q.join(', '):null;})).filter(Boolean);
- if(typeof FUN_ALL!=='undefined'&&FUN_ALL.filter(x=>x.f.t==='wink').length>3)out.funBad.push('too many winks');
+ // الغمزات (آليات القتل واستوديو قليتش) خلف ضغطة، ولا تطغى على الوضع: 40 على الأكثر
+ if(typeof FUN_ALL!=='undefined'&&FUN_ALL.filter(x=>x.f.t==='wink'||x.f.t==='glitch').length>40)out.funBad.push('too many winks');
  // «سجل التحديثات»: the newest entry must match the footer version, entries newest first, fixes under their own release
  out.changelog=[];
  if(typeof CHANGELOG==='undefined')out.changelog.push('no CHANGELOG');else{
