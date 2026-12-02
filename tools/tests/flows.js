@@ -192,4 +192,21 @@ await t('wink hidden behind a tap',async()=>{await p.goto(base+'#k-K144');await 
 await t('fun mode does not change search',async()=>await p.evaluate(()=>kbPick(searchKB('ليش المريخ احمر')).e.id)==='K20');
 await t('fun switch turns it off again',async()=>{await p.click('#set-open');await p.click('#set-fun');await p.click('#set-x');await p.waitForTimeout(100);
   return !(await p.evaluate(()=>document.documentElement.classList.contains('fun-on')))&&!(await p.locator('details.q[data-id=K144] .fun').first().isVisible())});
+// للطلاب وللمعلمين (1.10): صفحتان جديدتان في القائمة
+await t('students and teachers in the menu',async()=>await p.locator('.links a[href="#students"]').count()===1&&await p.locator('.links a[href="#teachers"]').count()===1);
+await t('students search finds facts with sources',async()=>{await p.goto(base+'#students');await p.waitForTimeout(300);await p.fill('#st-q','المريخ');await p.waitForTimeout(400);
+  const n=await p.locator('.st-card').count(),src=await p.locator('.st-card .pt-src').count();return n>=3&&src===n||[n,src]});
+await t('students copy includes the source and link',async()=>{await p.evaluate(()=>{window.__c=null;navigator.clipboard.writeText=t=>{window.__c=t;return Promise.resolve();};});
+  await p.locator('.st-card .btn-soft').first().click();await p.waitForTimeout(150);const c=await p.evaluate(()=>window.__c)||'';
+  return /المصدر الأصلي: .+https:\/\//.test(c)&&/https:\/\/ufuq-ai\.github\.io\/#k-K\d+/.test(c)&&/اطّلعت عليه في/.test(c)||c.slice(-200)});
+await t('students research ideas',async()=>{const n=await p.locator('.st-idea').count(),l=await p.locator('.st-idea li').count();return n===8&&l===32||[n,l]});
+await t('students empty search hint',async()=>{await p.fill('#st-q','');await p.waitForTimeout(300);return await p.locator('.st-empty').count()===1});
+await t('teachers quiz with answer key',async()=>{await p.goto(base+'#teachers');await p.waitForTimeout(300);await p.selectOption('#tc-topic','planets');await p.click('#tc-make');await p.waitForTimeout(150);
+  const q=await p.locator('#tc-quiz .pr-q').count(),k=await p.locator('#tc-quiz .pr-key li').count(),o=await p.locator('#tc-quiz .pr-opts li').count();return q===5&&k===5&&o===20||[q,k,o]});
+await t('teachers quiz topic filter',async()=>{const ok=await p.evaluate(()=>[...document.querySelectorAll('#tc-quiz .pr-q>b')].every(b=>{const q=QUIZ.find(x=>x[0]===b.textContent);return q&&KB_BY_ID[q[4]].c==='planets';}));return ok});
+await t('teachers print only the sheet',async()=>{await p.evaluate(()=>{window.__pr=0;window.print=()=>{window.__pr++;};});await p.click('#tc-print');
+  const r=await p.evaluate(()=>[window.__pr,document.documentElement.classList.contains('print-on'),document.querySelectorAll('#print-root .pr-q').length]);
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')));const off=!(await p.evaluate(()=>document.documentElement.classList.contains('print-on')));return r.join()==='1,true,5'&&off||[r,off]});
+await t('teachers 15 questions',async()=>{await p.selectOption('#tc-topic','all');await p.locator('#tc-make').locator('xpath=ancestor::section').locator('.seg').first().locator('button',{hasText:'15'}).click();await p.click('#tc-make');await p.waitForTimeout(150);return await p.locator('#tc-quiz .pr-q').count()===15});
+await t('teachers cards',async()=>{await p.click('#tc-cmake');await p.waitForTimeout(150);const n=await p.locator('#tc-cards .pr-card').count(),s=await p.locator('#tc-cards .pr-src').count();return n===6&&s===6||[n,s]});
 console.log(log.join('\n'));await b.close();})();
