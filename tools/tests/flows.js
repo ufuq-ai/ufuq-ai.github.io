@@ -163,4 +163,33 @@ await t('canonical link to the original site',async()=>await p.evaluate(()=>{con
    return r.join()==='1,1,1'||r});
  await t('second guard works without the first script',async()=>{if(noFirst===html)return 'first guard not found';const q=await foreign(noFirst);const n=await q.locator('.ufq-copy').count();await q.close();return n===1||n});
  await t('no strip on the real site files',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);return await p.locator('.ufq-copy, .ufq-orig').count()===0});}
+// وضع المزح (1.9): مطفي من البداية، ويشغّله الزائر، ولا يغيّر البحث
+await t('fun mode off by default',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);const on=await p.evaluate(()=>document.documentElement.classList.contains('fun-on'));
+  return !on&&await p.locator('#fun-teaser').isVisible()&&!(await p.locator('#fun-day').isVisible())||[on]});
+await t('fun comments hidden when off',async()=>{await p.goto(base+'#k-K30');await p.waitForTimeout(400);const c=p.locator('details.q[data-id=K30] .fun');const n=await c.count();return n===2&&!(await c.first().isVisible())||n});
+await t('fun switch in settings turns it on',async()=>{await p.click('#set-open');await p.waitForTimeout(100);const before=await p.getAttribute('#set-fun','aria-checked');await p.click('#set-fun');
+  const after=await p.getAttribute('#set-fun','aria-checked');await p.click('#set-x');await p.waitForTimeout(100);
+  const vis=await p.locator('details.q[data-id=K30] .fun').first().isVisible(),saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').fun);
+  await p.reload();await p.waitForTimeout(300);const early=await p.evaluate(()=>document.documentElement.classList.contains('fun-on'));
+  return before==='false'&&after==='true'&&vis&&saved===true&&early||[before,after,vis,saved,early]});
+await t('history comment shows its own source',async()=>{const h=await p.locator('details.q[data-id=K30] .fun[data-t=hist] .fun-src a').getAttribute('href');return h==='https://science.nasa.gov/dwarf-planets/pluto/facts/'||h});
+await t('drum plays without errors',async()=>{await p.goto(base+'#k-K30');await p.waitForTimeout(400);const d=p.locator('details.q[data-id=K30] .fun').first().locator('.fun-b').first();await d.click();await p.waitForTimeout(150);return await d.evaluate(x=>x.classList.contains('hit'))});
+await t('laugh counts once without personal data',async()=>{await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};localStorage.removeItem('ufuq-fun-likes');});
+  const l=p.locator('details.q[data-id=K30] .fun').first().locator('.fun-b').nth(1);await l.click();await p.waitForTimeout(100);const pressed=await l.getAttribute('aria-pressed');await l.click();await p.waitForTimeout(100);
+  const ev=await p.evaluate(()=>window.__gc);return pressed==='true'&&ev.length===1&&ev[0].path==='fun-K30-0'&&ev[0].event===true&&!/[0-9]{3,}|@/.test(ev[0].title)||JSON.stringify(ev)});
+await t('share joke makes an image',async()=>{const r=await p.evaluate(async()=>{const c=await funCard('K30',1);return [c.width,c.height,c.toDataURL('image/jpeg',.5).length]});return r[0]===1080&&r[1]===1350&&r[2]>20000||r});
+await t('joke of the day on home when on',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);const s=await p.locator('#fun-day .fun-day-text').textContent();
+  return await p.locator('#fun-day').isVisible()&&!(await p.locator('#fun-teaser').isVisible())&&s.length>20||s});
+await t('another joke changes it',async()=>{const a=await p.locator('#fun-day .fun-day-text').textContent();await p.click('#fun-day .btn-soft');const c=await p.locator('#fun-day .fun-day-text').textContent();return a!==c||'same'});
+await t('ufuq jokes when it declines',async()=>{await p.click('#fab');await p.fill('#ask-input','من فاز بكأس العالم 2022');await p.press('#ask-input','Enter');await p.waitForTimeout(300);
+  const s=await p.locator('.msg.bot').last().locator('.fun-say').textContent();const ok=await p.evaluate(s=>FUN_NO.includes(s),s);await p.evaluate(()=>closeDrawer());return ok||s});
+await t('ask answer shows the fact comment',async()=>{await p.click('#fab');await p.fill('#ask-input','لماذا لم يعد بلوتو كوكبا');await p.press('#ask-input','Enter');await p.waitForTimeout(300);
+  const c=p.locator('.msg.bot').last().locator('.fun');const n=await c.count(),v=n?await c.first().isVisible():false;await p.evaluate(()=>closeDrawer());return n===2&&v||[n,v]});
+await t('quiz comment after an answer',async()=>{await p.goto(base+'#quiz');await p.waitForTimeout(200);await p.click('.lv:nth-child(1)');await p.waitForTimeout(150);await p.click('.opt >> nth=0');await p.waitForTimeout(150);
+  const s=await p.locator('.explain .fun-say').textContent();return await p.evaluate(s=>FUN_QOK.includes(s)||FUN_QBAD.includes(s),s)||s});
+await t('wink hidden behind a tap',async()=>{await p.goto(base+'#k-K144');await p.waitForTimeout(400);const w=p.locator('details.q[data-id=K144] .fun-wink');const closed=await w.evaluate(x=>!x.open);
+  await w.locator('summary').click();await p.waitForTimeout(100);return closed&&await w.evaluate(x=>x.open)});
+await t('fun mode does not change search',async()=>await p.evaluate(()=>kbPick(searchKB('ليش المريخ احمر')).e.id)==='K20');
+await t('fun switch turns it off again',async()=>{await p.click('#set-open');await p.click('#set-fun');await p.click('#set-x');await p.waitForTimeout(100);
+  return !(await p.evaluate(()=>document.documentElement.classList.contains('fun-on')))&&!(await p.locator('details.q[data-id=K144] .fun').first().isVisible())});
 console.log(log.join('\n'));await b.close();})();

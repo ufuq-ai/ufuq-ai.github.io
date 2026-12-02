@@ -35,6 +35,12 @@ const r=await p.evaluate(()=>{
  out.citiesBad=typeof SK_CITIES==='undefined'?[]:[...SK_CITIES.filter(c=>{let tz=true;try{new Intl.DateTimeFormat('en',{timeZone:c[3]});}catch(_){tz=false;}return !c[0]||!(Math.abs(c[1])<=90)||!(Math.abs(c[2])<=180)||!tz||!c[4];}).map(c=>c[0]||'?'),...(SK_CITIES.slice(0,14).every(c=>c[4]==='السعودية')&&SK_CITIES[0][0]==='الرياض'&&SK_CITIES[13][0]==='سكاكا'?[]:['saudi order changed'])];
  // بيضة «November 2011»: every crew row has a year, name, status, line and an https NASA source
  out.eggBad=typeof EGG_CREW==='undefined'?[]:EGG_CREW.filter(r=>!/^\d{4}$/.test(r[0])||!r[1]||!r[2]||!r[4]||!/^https:\/\/[a-z.]*nasa\.gov\//.test(r[5])).map(r=>r[1]||'?');
+ // وضع المزح (1.9): كل تعليق على معلومة موجودة، بنوع معروف وطول معقول، و«من التاريخ» له مصدر خاص، والغمزات قليلة
+ out.funBad=typeof FUN==='undefined'?['FUN missing']:Object.entries(FUN).flatMap(([id,a])=>a.map((f,i)=>{const e=KB_BY_ID[id],n=String(f.x||'').length,q=[];
+   if(!e||e.c==='glossary')q.push('no fact');if(!FUN_T[f.t])q.push('type '+f.t);if(n<20||n>260)q.push('length '+n);
+   if(f.t==='hist'&&!f.s)q.push('history needs its own source');if(f.s&&!(/^https:\/\//.test(f.s[0])&&f.s[1]))q.push('bad source');
+   if(/[\u200B\u2060-\u2064]/.test(f.x))q.push('fingerprint chars');return q.length?id+'#'+i+': '+q.join(', '):null;})).filter(Boolean);
+ if(typeof FUN_ALL!=='undefined'&&FUN_ALL.filter(x=>x.f.t==='wink').length>3)out.funBad.push('too many winks');
  // «سجل التحديثات»: the newest entry must match the footer version, entries newest first, fixes under their own release
  out.changelog=[];
  if(typeof CHANGELOG==='undefined')out.changelog.push('no CHANGELOG');else{
