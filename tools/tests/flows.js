@@ -212,4 +212,21 @@ await t('teachers print only the sheet',async()=>{await p.evaluate(()=>{window._
   await p.evaluate(()=>dispatchEvent(new Event('afterprint')));const off=!(await p.evaluate(()=>document.documentElement.classList.contains('print-on')));return r.join()==='1,true,5'&&off||[r,off]});
 await t('teachers 15 questions',async()=>{await p.selectOption('#tc-topic','all');await p.locator('#tc-make').locator('xpath=ancestor::section').locator('.seg').first().locator('button',{hasText:'15'}).click();await p.click('#tc-make');await p.waitForTimeout(150);return await p.locator('#tc-quiz .pr-q').count()===15});
 await t('teachers cards',async()=>{await p.click('#tc-cmake');await p.waitForTimeout(150);const n=await p.locator('#tc-cards .pr-card').count(),s=await p.locator('#tc-cards .pr-src').count();return n===6&&s===6||[n,s]});
+// «لا تحسب زياراتي» (1.10.3، لخالد فقط): الرابط السري يوقف العدّ، والوصف لا يظهر للزوار إلا بعد الإيقاف
+await t('no-count row hidden for visitors',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);await p.click('#set-open');await p.waitForTimeout(80);
+  const h=await p.locator('#set-nc-row').isHidden();await p.click('#set-x');return h});
+await t('secret link stops counting now',async()=>{await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});
+  await p.goto(base+'#no-count');await p.waitForTimeout(250);const hash=await p.evaluate(()=>location.hash);
+  await p.evaluate(()=>askCount('open'));const ev=await p.evaluate(()=>window.__gc.length),saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').nocount);
+  return hash==='#home'&&ev===0&&saved===true||[hash,ev,saved]});
+await t('no-count row lets it come back',async()=>{await p.click('#set-open');await p.waitForTimeout(80);const vis=await p.locator('#set-nc-row').isVisible(),on=await p.getAttribute('#set-nc','aria-checked');
+  await p.click('#set-nc');const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').nocount),hid=await p.locator('#set-nc-row').isHidden();await p.click('#set-x');
+  return vis&&on==='true'&&saved===false&&hid||[vis,on,saved,hid]});
+{const fs=require('fs'),html=fs.readFileSync(process.cwd()+'/site.html','utf8');
+ const real=async(nocount,hash)=>{const c=await b.newContext();if(nocount)await c.addInitScript(()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({nocount:true}))}catch(_){}});
+   const q=await c.newPage(),seen=[];await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith('https://ufuq-ai.github.io/')&&r.request().resourceType()==='document')return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html});if(/gc\.zgo\.at/.test(u))seen.push(u);return r.abort();});
+   await q.goto('https://ufuq-ai.github.io/'+(hash||''));await q.waitForTimeout(800);await c.close();return seen.length;};
+ await t('counter loads on the real site',async()=>{const n=await real(false);return n>=1||n});
+ await t('counter not loaded with no-count',async()=>{const n=await real(true);return n===0||n});
+ await t('counter not loaded on the secret link',async()=>{const n=await real(false,'#no-count');return n===0||n});}
 console.log(log.join('\n'));await b.close();})();
