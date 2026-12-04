@@ -52,7 +52,8 @@ SW=('<script>if("serviceWorker"in navigator&&/^(ufuq-ai\\.github\\.io|localhost|
 # visit counter (GoatCounter: no cookies, no personal data stored): only on the real site, never in tests or the Claude copy.
 # The site navigates by #hash, so each section and fact is counted as its own path (e.g. /#tools, /#k-K123).
 # Dashboard: https://ufuq-ai.goatcounter.com (Khalid's account). The privacy line is in the «الحقوق وشروط الاستخدام» card.
-GC=('<script>if(location.hostname==="ufuq-ai.github.io"){'
+# «لا تحسب زياراتي» (1.10.3): إن كان ufuq-set.nocount، أو فُتح الرابط السري #no-count، فلا يُحمَّل العدّاد أصلًا.
+GC=('<script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-count"&&!(function(){try{return (JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{}).nocount}catch(e){return false}})()){'
  'window.goatcounter={path:function(){return location.pathname+location.hash}};'
  'addEventListener("hashchange",function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.hash})});'
  'var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";'
