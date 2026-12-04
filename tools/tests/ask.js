@@ -300,7 +300,17 @@ const CHECK7=[
  ["خارج","ليش النبات يموت اذا ما سقيته","none"],
  ["خارج","كم سنة تعيش القطط","none"],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7]];
+const GROWTH_2026_12_04=[
+ ["صيغة","كم تستغرق الرحلة إلى المريخ؟","K321"],
+ ["عامية","كم ياخذ وقت الوصول للمريخ","K321"],
+ ["إملاء","كم مدة الرحله للمريخ","K321"],
+ ["صيغة","هل يوجد صوت في الفضاء؟","K322"],
+ ["عامية","ليش ما فيه صوت بالفضاء","K322"],
+ ["إملاء","هل نسمع اصوات في الفضا","K322"],
+ ["خارج","كم تستغرق الرحلة من الرياض إلى جدة","none"],
+ ["خارج","كيف اعزل صوت الغرفة","none"],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');
