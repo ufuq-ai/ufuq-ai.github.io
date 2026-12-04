@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-04",
+ "changed": [
+  {"id":"K267","old":"وتمرّ قرب الأرض في 3 ديسمبر 2026 على بُعد نحو 3,200 كيلومتر","new":"ومرّت قرب الأرض في 3 ديسمبر 2026 على ارتفاع 3,228 كيلومترًا","url":"https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/","evidence":["NASA's Europa Clipper swung by Earth","at an altitude of only 2,006 miles (3,228 kilometers)","on track for Jupiter's moon Europa, where it will arrive in 2030"]},
+  {"id":"K254","old":"تحليل الجزء الأول (128 حدثًا)، أكثر من ضعف ما سبق","new":"GWTC-5.0 في 26 مايو 2026: 161 إشارة جديدة، والمجموع 390، والجزء الأخير يُنشر في ديسمبر","url":"https://ligo.org/detections/o4b-catalog/","evidence":["On May 26, 2026, the LIGO-Virgo-KAGRA Collaboration released results from the second part of their fourth observing run (O4b).","It includes 161 new significant signals from compact binary coalescences.","This brings the number of detections to 390.","(ligo.caltech.edu/news/ligo20260526) with the final portion set to be publicly released in December."]},
+  {"id":"WEEK_EVENT","old":"يوروبا كليبر تمرّ قرب الأرض (3 ديسمبر)","new":"انفصال مركبتي بيبي كولومبو (9 و10 ديسمبر)","url":"https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury","evidence":["These changes do not affect MPO–Mio separation on 9–10 December.","The mission's science phase is set to begin in April 2027."]}
+ ],
+ "checked_no_change": {
+  "K25":"ناسا: Saturn has 293 confirmed moons in its orbit as of August 2026",
+  "K99":"ناسا: Jupiter has 115 moons that are officially recognized by the International Astronomical Union.",
+  "K17":"STScI 2026-107: MoM-z14 ما زالت أبعد مجرة مؤكدة",
+  "K266":"وكالة الفضاء الأوروبية 23 نوفمبر: دخلت المدار في 21 نوفمبر، والانفصال في 9–10 ديسمبر كما هو",
+  "K271":"وكالة الفضاء الأوروبية 11 نوفمبر: هيرا وصلت وتدور على بعد 25–30 كم، والمرحلة التالية الشهر القادم؛ النص الحالي ما زال صحيحًا",
+  "K265/K51/K155, K316, K258":"لا جديد من المصادر الرسمية"
+ },
+ "sky_events": "لا أحداث جديدة: القائمة فيها البدر العملاق (24 ديسمبر) والقمر مع المشتري والمريخ (27 ديسمبر) والتوأميات والربعيات السنوية. اقتران القمر بالزهرة في 5 ديسمبر بعيد (6.6 درجة) فلم يُضف؛ ومقابلة المشتري القادمة تُراجع الأسبوع القادم إن دخلت نافذة 35 يومًا."
+}

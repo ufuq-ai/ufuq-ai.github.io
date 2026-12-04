@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-04",
+ "task": "النمو الأسبوعي: أسئلة يسألها الناس بالعربية ولم يكن «اسأل أفق» يجيب عنها (قبل الإضافة: 2 من 12، ثم صارت المجموعة 8 أسئلة بعد تأجيل سؤال سور الصين في مجموعة GROWTH_2026_12_04 في ask.js، وكلاهما سؤالان خارج الموسوعة).",
+ "why_these": "أسئلة متكررة في صفحات الأسئلة والمقالات العربية (عربي بوست، ناسا بالعربي، مواقع الأسئلة): مدة السفر إلى المريخ، ورؤية سور الصين من الفضاء، والصوت في الفضاء. تحقق «اسأل أفق» منها قبل الإضافة: الأول يجيب خطأً بـK308، والآخران يعتذران.",
+ "entries": [
+  {
+   "id": "K321",
+   "section": "exploration",
+   "q": "كم تستغرق الرحلة من الأرض إلى المريخ؟",
+   "keywords": "كم تستغرق الرحلة إلى المريخ مدة الرحلة إلى المريخ مدة السفر للمريخ كم شهر للمريخ كم يوم للمريخ الوصول للمريخ كم ياخذ وقت how long does it take to get to Mars travel time",
+   "a": "بحسب ناسا، يستغرق الوصول إلى المريخ عادة ما بين سبعة وعشرة أشهر في مسار مباشر نسبيًا. فقد احتاجت مركبة «مستطلع المريخ المداري» نحو سبعة أشهر ونصف لتصل إليه، واحتاجت مركبة «مافن» نحو عشرة أشهر. أما رحلات برنامج أبولو المأهولة إلى القمر فكانت تستغرق بضعة أيام فقط.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/directorates/smd/how-long-does-it-take-to-get-to-the-moon-mars-jupiter-we-asked-a-nasa-expert-episode-51/",
+   "evidence": [
+    "And reaching Mars generally takes somewhere between seven to ten months, flying a relatively direct route.",
+    "NASA's Mars Reconnaissance Orbiter mission took about seven and a half months to reach Mars.",
+    "And NASA's MAVEN mission took about ten months to reach Mars.",
+    "During the Apollo program, when NASA sent humans to the Moon, those missions took several days to reach the Moon."
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K322",
+   "section": "astrophysics",
+   "q": "هل يمكن سماع الصوت في الفضاء؟",
+   "keywords": "صوت الصوت اصوات أصوات نسمع سماع صامت ما فيه صوت sound in space silent vacuum",
+   "a": "لا نستطيع سماع الأصوات في الفضاء. فالصوت اهتزازات تنتقل في وسط مثل الهواء أو الماء، والفضاء الخالي لا هواء فيه، فلا ينتقل فيه الصوت. أما موجات الراديو فموجات كهرومغناطيسية مثل الضوء، فتعبر الفضاء، ثم تحوّلها أجهزة الاستقبال، مثل جهاز الراديو، إلى صوت نسمعه.",
+   "tag": "",
+   "source_name": "وكالة الفضاء الأوروبية",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Space_sensations/LISTEN_UP",
+   "evidence": [
+    "Well, that is right, you cannot hear sounds in space.",
+    "What we call 'sound' is actually vibrations in air, water or any medium for the vibrations to travel in.",
+    "In empty space, there is no air, so sound cannot propagate.",
+    "(ملخص الصفحة) Radio waves, which are electromagnetic like light, do travel through space ... receiving equipment, such as a radio or a satellite instrument, converts them into sound."
+   ],
+   "confidence": "🟢"
+  }
+ ],
+ "dropped": [
+  {
+   "section": "exploration",
+   "q": "هل يمكن رؤية سور الصين العظيم من الفضاء؟",
+   "keywords": "سور الصين العظيم سور الصين يرى من الفضاء يبان من الفضاء يرى من القمر رؤية سور الصين Great Wall of China visible from space",
+   "a": "هذه فكرة شائعة لكنها غير صحيحة. تقول ناسا إن سور الصين العظيم لا يُرى من القمر، ويصعب أو يستحيل رؤيته من مدار الأرض دون عدسات تصوير قوية. وقد صوّره رائد الفضاء ليروي تشياو من محطة الفضاء الدولية مستعينًا بهذه العدسات.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/image-article/great-wall/",
+   "evidence": [
+    "Despite myths to the contrary, the wall isn't visible from the moon",
+    "is difficult or impossible to see from Earth orbit without the high-powered lenses used for this photo",
+    "Expedition 10 Commander Leroy Chiao ... aboard the International Space Station"
+   ],
+   "confidence": "🟢",
+   "reason": "سرق سؤالًا خارج الموسوعة: «كم طول سور الصين العظيم» صار يجيب بها (التغطية 56% حتى بعد حذف «العظيم» من العنوان والكلمات)، ولا مصدر من ناسا يذكر طول السور. وأيضًا مصدر ناسا الآخر (great_wall_less_great_from_space.pdf) ينقل أن تشياو نفسه لم يكن متأكدًا أن صورته تُظهر السور، فالجملة الأخيرة تحتاج إعادة صياغة. أُجّلت."
+  }
+ ]
+}
