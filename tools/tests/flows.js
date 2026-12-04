@@ -212,6 +212,21 @@ await t('teachers print only the sheet',async()=>{await p.evaluate(()=>{window._
   await p.evaluate(()=>dispatchEvent(new Event('afterprint')));const off=!(await p.evaluate(()=>document.documentElement.classList.contains('print-on')));return r.join()==='1,true,5'&&off||[r,off]});
 await t('teachers 15 questions',async()=>{await p.selectOption('#tc-topic','all');await p.locator('#tc-make').locator('xpath=ancestor::section').locator('.seg').first().locator('button',{hasText:'15'}).click();await p.click('#tc-make');await p.waitForTimeout(150);return await p.locator('#tc-quiz .pr-q').count()===15});
 await t('teachers cards',async()=>{await p.click('#tc-cmake');await p.waitForTimeout(150);const n=await p.locator('#tc-cards .pr-card').count(),s=await p.locator('#tc-cards .pr-src').count();return n===6&&s===6||[n,s]});
+// رسومات بيانية داخل المعلومات (1.11): سبعة رسوم تحت جواب معلومتها، بجدول أرقام، ولا تخرج عن عرض الجوال
+await t('seven charts on existing facts',async()=>await p.evaluate(()=>Object.keys(CHARTS).length===7&&Object.keys(CHARTS).every(id=>KB_BY_ID[id]&&KB_BY_ID[id].c!=='glossary')));
+await t('chart inside its fact with a table',async()=>{await p.goto(base+'#k-K97');await p.waitForTimeout(400);
+  const d=p.locator('details.q[data-id="K97"]'),open=await d.evaluate(x=>x.open),c=await d.locator('figure.chart svg circle').count(),rows=await d.locator('.ch-tbl tbody tr').count();
+  await d.locator('.ch-tbl summary').click();const tbl=await d.locator('.ch-tbl table').isVisible(),still=await d.evaluate(x=>x.open);return open&&c===8&&rows===8&&tbl&&still||[open,c,rows,tbl,still]});
+await t('charts only on their own facts',async()=>{const ids=await p.$$eval('details.q figure.chart',f=>f.map(x=>x.closest('details.q').dataset.id+'='+x.dataset.chart)),want=await p.evaluate(()=>Object.keys(CHARTS).filter(id=>KB_BY_ID[id].c==='planets').length);
+  return ids.length===want&&want>0&&ids.every(s=>s.split('=')[0]===s.split('=')[1])||ids});
+await t('every chart fits a phone screen',async()=>{const bad=[];for(const id of await p.evaluate(()=>Object.keys(CHARTS))){await p.goto(base+'#k-'+id);await p.waitForTimeout(250);
+  const r=await p.evaluate(id=>{const f=document.querySelector(`details.q[data-id="${id}"] figure.chart`);if(!f)return 'missing';const b=f.querySelector('svg').getBoundingClientRect();
+    return document.documentElement.scrollWidth<=innerWidth&&b.left>=0&&b.right<=innerWidth&&b.height>20||[b.left,b.right,b.height,document.documentElement.scrollWidth];},id);if(r!==true)bad.push(id+':'+JSON.stringify(r));}return bad.length?bad:true});
+await t('chart colors follow the theme',async()=>{const f=()=>p.evaluate(()=>getComputedStyle(document.querySelector('figure.chart .ch-c1')).fill);const a=await f();
+  await p.evaluate(()=>{document.documentElement.dataset.theme='dark';});const d=await f();await p.evaluate(()=>{delete document.documentElement.dataset.theme;});return a!==d&&/106, 47, 245/.test(a)||[a,d]});
+await t('chart in search results',async()=>{await p.goto(base);await p.waitForTimeout(300);await p.fill('#q','مم يتكون الكون');await p.waitForTimeout(150);
+  const r=p.locator('.res',{has:p.locator('summary b',{hasText:'مم يتكون الكون؟'})}).first();await r.locator(':scope>summary').click();await p.waitForTimeout(80);
+  const n=await r.locator('figure.chart svg rect.ch-m').count();await p.fill('#q','');return n===3||n});
 // «لا تحسب زياراتي» (1.10.3، لخالد فقط): الرابط السري يوقف العدّ، والوصف لا يظهر للزوار إلا بعد الإيقاف
 await t('no-count row hidden for visitors',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);await p.click('#set-open');await p.waitForTimeout(80);
   const h=await p.locator('#set-nc-row').isHidden();await p.click('#set-x');return h});

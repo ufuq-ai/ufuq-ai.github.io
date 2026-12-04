@@ -45,6 +45,13 @@ const r=await p.evaluate(()=>{
    if(/[\u200B\u2060-\u2064]/.test(f.x))q.push('fingerprint chars');return q.length?id+'#'+i+': '+q.join(', '):null;})).filter(Boolean);
  // الغمزات (آليات القتل واستوديو قليتش) خلف ضغطة، ولا تطغى على الوضع: 40 على الأكثر
  if(typeof FUN_ALL!=='undefined'&&FUN_ALL.filter(x=>x.f.t==='wink'||x.f.t==='glitch').length>40)out.funBad.push('too many winks');
+ // رسومات بيانية (1.11): كل رسم على معلومة موجودة، ويُرسم دون خطأ، وصفوف جدوله بعدد أعمدته، وروابطه https أو معلومات موجودة
+ out.chartsBad=typeof CHARTS==='undefined'?['CHARTS missing']:Object.entries(CHARTS).flatMap(([id,c])=>{const q=[],e=KB_BY_ID[id];
+   if(!e||e.c==='glossary')q.push('no fact');if(!c.t||!c.cols||!c.rows||!c.rows.length||typeof c.draw!=='function')q.push('missing parts');
+   (c.rows||[]).forEach((r,i)=>{if(r.length!==c.cols.length)q.push('row '+i+' cells');});
+   (c.src||[]).filter(x=>typeof x!=='string').forEach(x=>{const m=/^#k-([KG]\d+)$/.exec(x[1]);if(!/^https:\/\//.test(x[1])&&!(m&&KB_BY_ID[m[1]]))q.push('bad link '+x[1]);});
+   try{const f=e&&chartFor(e);if(!f||!f.querySelector('svg .ch-m'))q.push('no marks');}catch(err){q.push('draw: '+err.message);}
+   return q.length?[id+': '+q.join(', ')]:[];});
  // «سجل التحديثات»: the newest entry must match the footer version, entries newest first, fixes under their own release
  out.changelog=[];
  if(typeof CHANGELOG==='undefined')out.changelog.push('no CHANGELOG');else{
