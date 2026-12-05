@@ -21,6 +21,8 @@ const clean=async()=>{const a=await arabicLeft();return a.length?a.slice(0,8):tr
 
 await page('');
 await t('home: lang en, ltr',async()=>await p.evaluate(()=>document.documentElement.lang==='en'&&document.documentElement.dir==='ltr'&&getComputedStyle(document.body).direction==='ltr'));
+await t('home: search engines may show it, with its Arabic sister page',async()=>await p.evaluate(()=>!document.querySelector('meta[name=robots]')&&document.querySelector('link[rel=canonical]').href==='https://ufuq-ai.github.io/en/'&&
+  [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l=>l.hreflang+'='+l.href).join(' ')==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'));
 await t('home: title',async()=>(await p.title())==='AI Horizon'||await p.title());
 await t('home: no Arabic on screen',clean);
 await t('home: fits the phone',fits);

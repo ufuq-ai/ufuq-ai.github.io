@@ -13,7 +13,8 @@ The Arabic site is never touched. This script reads tools/src/ai-horizon.html, t
 
 Stage 1 (December 2026): the topics and the glossary. Stage 2 (December 2026): the 322 facts and the
 names of their sources. The charts, tools, lab, quiz and Ask Ufuq are still Arabic-only, so they are
-hidden in English and the page is marked noindex.
+hidden in English. Since 1.13 «English» in the Arabic Settings opens this page, and since 1.13.1 search engines
+may show it (no noindex; it is in sitemap.xml, and the two pages link to each other with hreflang).
 A fact shows in English only when its translation matches the Arabic it was translated from (same text,
 same numbers). Otherwise the build lists it and leaves it out, and the topic page says how many questions
 are still only in Arabic: an English page never shows a fact the Arabic has since corrected.
@@ -281,10 +282,10 @@ GC = ('<script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-
       'gc.setAttribute("data-goatcounter","https://ufuq-ai.goatcounter.com/count");document.head.appendChild(gc)}</script>')
 out = ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">' + SIG +
        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-       '<meta name="robots" content="noindex">'  # stage 1 is a preview: search engines wait for the full edition
-       '<meta name="description" content="AI Horizon: an encyclopedia of astronomy, space and the role of artificial intelligence in them. English edition, in preview.">'
+       '<meta name="description" content="AI Horizon: an encyclopedia of astronomy, space and the role of artificial intelligence in them, with eight topics, a glossary and sourced facts. The English edition of a student project.">'
        '<meta name="theme-color" content="#0b0822"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">'
        '<link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/en/">'
+       '<link rel="alternate" hreflang="ar" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="en" href="https://ufuq-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://ufuq-ai.github.io/">'
        '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
        + head + '</head><body>' + body + GUARD + COPYSRC + GC + '</body></html>')
 for p in sys.argv[1:]:
