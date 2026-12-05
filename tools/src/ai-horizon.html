@@ -1531,7 +1531,7 @@ html.fun-on .fun-offx{display:none!important}
 .ch-cand{fill-opacity:.4;stroke:var(--ch-2);stroke-width:1.2;stroke-dasharray:3 2}
 /* نشرة أفق (1.12): بطاقة في آخر الرئيسية بألوان سماء أفق، ورابط في أسفل كل صفحة */
 .nl{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;border-radius:18px;padding:22px 24px;color:var(--sky-fg);border:1px solid var(--sky-line);background:radial-gradient(80% 120% at 0% 100%,rgba(140,80,255,.42),transparent 62%),radial-gradient(60% 90% at 100% 0%,rgba(247,198,106,.16),transparent 60%),var(--sky-2)}
-.nl-art{flex:none;width:56px;height:56px;align-self:flex-start}
+.nl-art{flex:none;width:56px;height:56px;align-self:flex-start;border-radius:13px;box-shadow:0 0 18px rgba(150,110,255,.35)}
 .nl-txt{flex:1 1 190px;min-width:0}
 .nl .kick{color:#ffd796;font-size:.85rem}
 .nl h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;line-height:1.6;color:var(--sky-fg);margin-top:2px}
@@ -1579,7 +1579,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.13.1 · آخر تحديث 5 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.13.2 · آخر تحديث 5 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3790,7 +3790,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"1.13",date:"2026-12-05",title:"النسخة الإنجليزية",fixes:[{v:"1.13.1",date:"2026-12-05",text:"النسخة الإنجليزية AI Horizon صارت تظهر في محركات البحث، ليجدها من يبحث بالإنجليزية."}],items:[
+ {v:"1.13",date:"2026-12-05",title:"النسخة الإنجليزية",fixes:[{v:"1.13.2",date:"2026-12-05",text:"رسمة بطاقة «نشرة أفق» في الرئيسية صارت شعار أفق نفسه."},{v:"1.13.1",date:"2026-12-05",text:"النسخة الإنجليزية AI Horizon صارت تظهر في محركات البحث، ليجدها من يبحث بالإنجليزية."}],items:[
   "نسخة إنجليزية من «أفق الذكاء» باسم AI Horizon، فيها المواضيع الثمانية بمستوييها، والقاموس بأدواته، والمعلومات الـ322 بمصادرها. افتحها من الإعدادات ← لغة الموقع ← English.",
   "«جرّب» والمختبر والاختبار و«اسأل أفق» ما زالت بالعربية فقط، وزر «العربية» في إعدادات النسخة الإنجليزية يعيدك إلى هنا."]},
  {v:"1.12",date:"2026-12-05",title:"نشرة أفق",fixes:[{v:"1.12.1",date:"2026-12-05",text:"أضفنا إلى فقرة «الخصوصية» في صفحة «عن المشروع» أننا نعدّ كم مرة فُتح رابط «نشرة أفق»، دون أي بيانات شخصية عن الزائر."}],items:[
@@ -3991,7 +3991,7 @@ function renderAbout(){
 const EGG_EV={vault:"قبو أفق الذكاء: انفتح",hk:"بيضة: هولو نايت",silk:"بيضة: سلكسونغ",drone:"بيضة: آليات القتل",exit:"بيضة: السرك الرقمي",dash:"بيضة: جيومتري داش",glitch:"بيضة: قليتش"};
 /* نشرة أفق (1.12): سبستاك @ufuqai. البطاقة في الرئيسية، والرابط في أسفل كل صفحة، وكل ضغطة حدث «newsletter-home» أو «newsletter-foot» بلا بيانات شخصية */
 const NL_URL="https://ufuqai.substack.com/";
-const NL_CARD=`<div class="nl"><svg class="nl-art" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="nl-sun"><stop offset="0" stop-color="#f7c66a"/><stop offset=".45" stop-color="#f7c66a" stop-opacity=".55"/><stop offset="1" stop-color="#f7c66a" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="30" r="29" fill="#0b0822" stroke="rgba(200,175,255,.3)"/><circle cx="38" cy="22" r="10" fill="url(#nl-sun)"/><circle cx="38" cy="22" r="3.6" fill="#f7c66a"/><circle cx="18" cy="18" r=".9" fill="#fff" opacity=".8"/><circle cx="24" cy="12" r=".7" fill="#fff" opacity=".6"/><path d="M4 40 Q30 31 56 40 L56 52 Q30 64 4 52Z" fill="#5a37c9"/><path d="M4 40 Q30 31 56 40" fill="none" stroke="#c9b3ff" stroke-width="1.6"/></svg><div class="nl-txt"><span class="kick">نشرة أفق</span><h3>قبل الشروق بقليل...</h3><p>نشرة «أفق الذكاء» على سبستاك، فيها جديد الموقع ومقالات من الفريق.</p></div><a class="btn btn-accent nl-btn" href="${NL_URL}" target="_blank" rel="noopener" data-nl="home">اقرأ النشرة ←</a></div>`;
+const NL_CARD=`<div class="nl"><svg class="nl-art" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="nl-bg" cx="30%" cy="18%" r="100%"><stop offset="0" stop-color="#3d1f96"/><stop offset=".55" stop-color="#1a1245"/><stop offset="1" stop-color="#0b0822"/></radialGradient><linearGradient id="nl-pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset=".6" stop-color="#3b2296"/><stop offset="1" stop-color="#1b1150"/></linearGradient><radialGradient id="nl-gl"><stop offset="0" stop-color="#ffcd7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcd7a" stop-opacity="0"/></radialGradient><clipPath id="nl-cl"><rect width="64" height="64" rx="15"/></clipPath></defs><rect width="64" height="64" rx="15" fill="url(#nl-bg)"/><g clip-path="url(#nl-cl)"><circle cx="20" cy="17" r=".9" fill="#fff" opacity=".8"/><circle cx="50" cy="26" r=".8" fill="#fff" opacity=".6"/><circle cx="13" cy="31" r=".7" fill="#fff" opacity=".6"/><circle cx="41" cy="22" r="9" fill="url(#nl-gl)"/><circle cx="41" cy="22" r="5" fill="#ffcd7a"/><path d="M-2 47Q32 31 66 47V66H-2z" fill="url(#nl-pl)"/><path d="M-2 47Q32 31 66 47" fill="none" stroke="#e6dbff" stroke-width="2.4"/></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="14.3" fill="none" stroke="#c4abff" stroke-opacity=".3" stroke-width="1.5"/></svg><div class="nl-txt"><span class="kick">نشرة أفق</span><h3>قبل الشروق بقليل...</h3><p>نشرة «أفق الذكاء» على سبستاك، فيها جديد الموقع ومقالات من الفريق.</p></div><a class="btn btn-accent nl-btn" href="${NL_URL}" target="_blank" rel="noopener" data-nl="home">اقرأ النشرة ←</a></div>`;
 function nlCount(w){try{const g=window.goatcounter;if(g&&typeof g.count==="function")g.count({path:"newsletter-"+w,title:"نشرة أفق: "+(w==="home"?"من الرئيسية":"من أسفل الصفحة"),event:true});}catch(_){}}
 document.addEventListener("click",e=>{const a=e.target&&e.target.closest&&e.target.closest("a[data-nl]");if(a)nlCount(a.dataset.nl);});
 function eggCount(k){try{const g=window.goatcounter;if(EGG_EV[k]&&g&&typeof g.count==="function")g.count({path:"egg-"+k,title:EGG_EV[k],event:true});}catch(_){}}
