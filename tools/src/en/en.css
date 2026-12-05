@@ -1,0 +1,36 @@
+/* ===== English edition (tools/src/en/en.css, added by tools/build_en.py after the Arabic styles) ===== */
+:root{
+  --f-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-display:"Cairo","IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;
+}
+body{direction:ltr;line-height:1.75}
+/* Arabic inside the English pages: an Arabic font, and never letter-spaced (that would break the joined letters) */
+:lang(ar){font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;letter-spacing:0}
+.en:lang(ar){direction:rtl}
+.page-head .en:lang(ar){font-size:.95rem}
+.term .en:lang(ar),.g-card .en:lang(ar){font-size:.9rem}
+/* the few rules written for right-to-left, mirrored */
+.fact .v{text-align:left}
+.pager a.next{text-align:right}
+.topic{background:radial-gradient(130% 130% at 0% 0%,hsl(var(--h,262) 90% 60% / var(--wash)),transparent 58%),var(--surface)}
+.links.more-s{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem);mask-image:linear-gradient(to right,transparent,#000 2.5rem)}
+.links.more-e{-webkit-mask-image:linear-gradient(to left,transparent,#000 2.5rem);mask-image:linear-gradient(to left,transparent,#000 2.5rem)}
+/* not in English yet: the assistant */
+#fab,#drawer{display:none!important}
+/* the preview note on the home page */
+.en-pv{max-width:56ch;margin:22px auto 0;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,215,150,.4);background:rgba(255,215,150,.1);color:#ffe7c2;font-size:.9rem;line-height:1.65;text-align:center}
+.en-pv b{color:#ffd796}
+.en-pv a{color:#ffd796;text-decoration:underline;text-underline-offset:3px}
+/* topic pages: the questions that are still being translated */
+.en-later{border:1px dashed var(--line);border-radius:16px;padding:18px 20px;margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--surface)}
+.en-later p{margin:0;color:var(--muted)}
+/* home: term of the day */
+#en-term .en{font-size:.9rem;color:var(--muted);margin-top:-6px}
+#en-term p{margin:0}
+/* link cards on the home page read as cards, not as underlined text */
+#view a.card{text-decoration:none;color:inherit}
+/* the Arabic name under an English title starts on the left like the title; Arabic words and the team's names never break across lines */
+.term .en:lang(ar),#en-term .en:lang(ar){align-self:flex-start}
+span[lang=ar],.nm{white-space:nowrap}
+/* phones: the logo already opens the home page, so the menu keeps Glossary and About fully visible */
+@media (max-width:480px){.links a[data-r="home"]{display:none}}

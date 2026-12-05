@@ -1,0 +1,107 @@
+// English edition (en/index.html). Run from tools/tests after: cp ../../en/index.html en.html
+// Checks every English page for Arabic left on screen (Arabic is allowed only inside [lang=ar], such as the
+// Arabic name under each term), JS errors, pages wider than a phone, the hidden pages, and the glossary tools.
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const log=[];const base='file://'+process.cwd()+'/en.html';
+const p=await b.newPage({viewport:{width:390,height:844},colorScheme:'light'});await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+let away=false;p.on('pageerror',e=>{if(!away)log.push('JS ERROR: '+e.message);});  // away: on the Arabic page (a folder listing in file:)
+const t=async(name,fn)=>{try{const r=await fn();log.push((r===true?'ok   ':'FAIL ')+name+(r===true?'':' -> '+JSON.stringify(r)));}catch(e){log.push('EXC  '+name+' -> '+e.message.split('\n')[0]);}};
+// visible text with Arabic letters, outside [lang=ar]; also titles, labels and placeholders of visible elements
+const arabicLeft=()=>p.evaluate(()=>{const AR=/[؀-ۿ]/,out=[];
+  const vis=e=>{for(let x=e;x&&x!==document;x=x.parentElement){if(x.hidden)return false;const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden')return false;}return true;};
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const e=n.parentElement;if(!AR.test(n.data)||!e||e.closest('[lang=ar],script,style'))continue;if(vis(e))out.push(n.data.trim().slice(0,60));}
+  document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(e=>{if(e.closest('[lang=ar]')||!vis(e))return;['title','aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v&&AR.test(v))out.push(a+': '+v.slice(0,60));});});
+  if(AR.test(document.title))out.push('title: '+document.title);
+  return out;});
+const fits=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1||document.documentElement.scrollWidth);
+const page=async h=>{await p.goto('about:blank');await p.goto(base+h);await p.waitForTimeout(250);};  // a fresh load every time
+const clean=async()=>{const a=await arabicLeft();return a.length?a.slice(0,8):true;};
+
+await page('');
+await t('home: lang en, ltr',async()=>await p.evaluate(()=>document.documentElement.lang==='en'&&document.documentElement.dir==='ltr'&&getComputedStyle(document.body).direction==='ltr'));
+await t('home: title',async()=>(await p.title())==='AI Horizon'||await p.title());
+await t('home: no Arabic on screen',clean);
+await t('home: fits the phone',fits);
+await t('home: eight topics',async()=>await p.locator('.topics .topic').count()===8);
+await t('home: term of the day has its Arabic name marked',async()=>await p.locator('#en-term .en[lang=ar]').count()===1);
+await t('home: another term changes it',async()=>{const a=await p.textContent('#en-term h3');await p.click('#en-term button');return (await p.textContent('#en-term h3'))!==a});
+await t('home: term link opens it in the glossary',async()=>{await p.click('#en-term a');await p.waitForTimeout(400);const h=await p.textContent('#en-term h3').catch(()=>null);
+  return (await p.evaluate(()=>location.hash))==='#glossary'&&await p.locator('.term.flash').count()===1});
+await t('menu: only the English pages',async()=>{const r=await p.$$eval('.links a:not([hidden])',a=>a.map(x=>x.dataset.r).join(','));return r==='home,glossary,about'||r});
+await t('assistant hidden',async()=>await p.locator('#fab').isHidden()&&await p.locator('#drawer').isHidden());
+
+for(const s of ['astronomy','galaxies','planets','blackholes','astrophysics','exploration','phenomena','ai']){
+  await page('#topic-'+s);
+  await t('topic '+s+': no Arabic on screen',clean);
+  await t('topic '+s+': fits the phone',fits);
+  await t('topic '+s+': Arabic name marked',async()=>await p.locator('.page-head .en[lang=ar]').count()===1);
+  await t('topic '+s+': questions note links to the Arabic page',async()=>(await p.getAttribute('.en-later a','href'))==='../#topic-'+s);
+  await t('topic '+s+': no links to pages that are not in English',async()=>{const bad=await p.$$eval('#view a[href^="#"]',a=>a.map(x=>x.getAttribute('href')).filter(h=>!/^#(home|about|glossary|topic-[a-z]+|k-G\d+)$/.test(h)));return bad.length?bad:true});
+}
+await page('#topic-planets');
+await t('topic: in-depth level',async()=>{await p.click('.art-bar .seg button:nth-child(2)');return (await p.locator('.art-body p').count())>=3&&!/[؀-ۿ]/.test(await p.textContent('.art-body'))});
+await t('topic: level remembered',async()=>{await page('#topic-galaxies');return await p.getAttribute('.art-bar .seg button:nth-child(2)','aria-pressed')==='true'});
+await t('topic: tags in English',async()=>{const tags=await p.$$eval('.facts .tag',x=>x.map(e=>e.textContent));return tags.length>0&&tags.every(x=>/^(Estimate|Inference|Open question)$/.test(x))||tags});
+await t('topic: estimate tag styled',async()=>await p.locator('.facts .tag.est').count()>0);
+await t('topic: pager next',async()=>{await p.click('.pager a.next');await p.waitForTimeout(200);return (await p.evaluate(()=>location.hash))==='#topic-planets'});
+
+await page('#glossary');
+await t('glossary: no Arabic on screen',clean);
+await t('glossary: fits the phone',fits);
+await t('glossary: all terms + term of the day',async()=>{const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});
+await t('glossary: sorted A to Z',async()=>{const a=await p.$$eval('.term:not(.g-spot) h3',x=>x.map(e=>e.textContent));const s=[...a].sort((x,y)=>x.localeCompare(y,'en'));return a.join('|')===s.join('|')||a.slice(0,5)});
+await t('glossary: Arabic names marked',async()=>await p.evaluate(()=>[...document.querySelectorAll('.term .en')].every(e=>e.lang==='ar'&&e.dir==='rtl')));
+await t('glossary: letters A to Z',async()=>{const l=await p.$$eval('.g-letters button',x=>x.slice(1).map(e=>e.textContent).join(''));return /^[A-Z]+$/.test(l)||l});
+await t('glossary: search english',async()=>{await p.fill('#gloss-q','redshift');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
+await t('glossary: search arabic',async()=>{await p.fill('#gloss-q','سديم');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
+await t('glossary: none',async()=>{await p.fill('#gloss-q','qqq');await p.waitForTimeout(50);return (await p.textContent('.terms p.muted'))==='No term by that name yet. Try another word.'});
+await t('glossary: letter filter',async()=>{await p.fill('#gloss-q','');await p.click('.g-letters button:has-text("Q")');const a=await p.$$eval('.term h3',x=>x.map(e=>e.textContent));return a.length>0&&a.every(x=>x[0]==='Q')||a});
+await t('glossary: count line',async()=>/^\d+ terms?$/.test(await p.textContent('.g-count'))||await p.textContent('.g-count'));
+await page('#glossary');
+await t('glossary: links between terms',async()=>{const n=await p.locator('.term .g-x').count();return n>=40||n});
+await t('glossary: plural links ("galaxies")',async()=>await p.evaluate(()=>[...document.querySelectorAll('.term .g-x')].some(b=>/^galaxies$/i.test(b.textContent))));
+await t('glossary: a link jumps to its term',async()=>{const b=p.locator('.term:not(.g-spot) .g-x').first();const name=(await b.getAttribute('title')).replace(/^Show the term “|”$/g,'');await b.click();await p.waitForTimeout(500);
+  return (await p.locator('.term.flash h3').textContent())===name});
+await t('glossary: no ask button',async()=>await p.locator('.term .g-act .link-btn:not(.tts-only)').count()===0);
+await t('glossary: flashcards',async()=>{await p.click('.g-tools .seg button:nth-child(2)');await p.waitForTimeout(100);const a=await clean();if(a!==true)return a;
+  await p.click('.g-fc .btn-accent');const b2=await clean();if(b2!==true)return b2;return await p.locator('.g-card p').count()===1});
+await t('glossary: flashcards round to the end',async()=>{for(let i=0;i<60;i++){const y=p.locator('.g-fc-row .btn-accent').first();if(!(await y.count()))break;const tx=await y.textContent();if(/Review|New/.test(tx))break;await y.click();await p.waitForTimeout(20);}
+  return /Round complete/.test(await p.textContent('.g-fc'))&&await clean()});
+await t('glossary: matching game in English',async()=>{await p.click('.g-tools .seg button:nth-child(3)');await p.waitForTimeout(100);return await clean()});
+await t('glossary: matching hints hide the term',async()=>p.evaluate(()=>{const terms=[...document.querySelectorAll('.g-mt')].map(b=>b.textContent.toLowerCase());
+  const hints=[...document.querySelectorAll('.g-md')].map(b=>b.textContent.toLowerCase());return terms.every(t=>hints.every(h=>!h.includes(t.replace(/\s*\(.*\)$/,''))))||{terms,hints};}));
+await t('glossary: matching game solved',async()=>{const k=await p.locator('.g-mt').count();for(let i=0;i<k;i++){await p.click('.g-mt[data-k="'+i+'"]');await p.click('.g-md[data-k="'+i+'"]');}
+  await p.waitForTimeout(100);return /Well done!/.test(await p.textContent('.g-mdone'))&&await clean()});
+await t('glossary: fits after the games',fits);
+
+await page('#about');
+await t('about: no Arabic on screen',clean);
+await t('about: fits the phone',fits);
+await t('about: rights and built cards',async()=>await p.locator('#rights').count()===1&&await p.locator('#built').count()===1);
+await t('footer: terms link scrolls to the rights',async()=>{await page('#home');await p.click('#rights-link');await p.waitForTimeout(500);return (await p.evaluate(()=>location.hash))==='#about'&&(await p.evaluate(()=>document.getElementById('rights').getBoundingClientRect().top))<300});
+await t('footer: version line, no link',async()=>{const v=await p.textContent('.foot .ver');return /^Version \d+(\.\d+)+ · Updated \d{1,2} [A-Z][a-z]+ \d{4}$/.test(v.trim())&&await p.locator('a[href="#changelog"]').count()===0||v});
+await t('footer and rights: team names in English',async()=>{await page('#about');return await p.evaluate(()=>{const b=[...document.querySelectorAll('.foot .team b')],n='Khalid Yazid Al-Anazi and Turki Abdulkareem Al-Dughaiman';
+  return b.map(e=>e.textContent).join(' and ')===n&&b.every(e=>!e.lang)&&document.querySelector('.foot .copy').textContent.includes('© 2026 '+n+'.')&&document.getElementById('rights').textContent.includes('© 2026 '+n+'.');})});
+
+// pages that are not in English yet open the home page
+for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#k-K12','#nonsense']){
+  await t('hidden '+h+' → home',async()=>{await page(h);return (await p.evaluate(()=>location.hash))==='#home'&&await p.locator('.hero h1').textContent()==='AI Horizon'});
+}
+await t('glossary deep link',async()=>{await page('#k-G9');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash))==='#glossary'&&/Redshift/.test(await p.textContent('.term.flash h3'))});
+
+// settings
+await page('#home');
+await t('settings: no Arabic except the Arabic button',async()=>{await p.click('#set-open');await p.waitForTimeout(150);return await clean()});
+await t('settings: only the rows that work in English',async()=>{const v=await p.$$eval('#settings .set-row',r=>r.filter(x=>!x.hidden).map(x=>x.querySelector('b,label').textContent));
+  return v.join('|')==='Site language|Appearance|Text size|Explanation level|Red night mode|Clear my data'||v});
+await t('settings: theme dark',async()=>{await p.click('#set-theme button:has-text("Dark")');return await p.evaluate(()=>document.documentElement.dataset.theme==='dark')});
+await t('settings: level switch',async()=>{await p.click('#set-lv button[data-v="deep"]');return await p.evaluate(()=>store.get("ufuq-level")==='deep')});
+await t('settings: clear asks first',async()=>{await p.click('#set-clear');return (await p.textContent('#set-clear'))==='Sure? Press again'});
+await t('settings: Arabic button goes to the Arabic page',async()=>{await p.click('#set-x');await page('#topic-ai');await p.click('#set-open');
+  away=true;await p.click('#set-lang-ar');await p.waitForTimeout(300);const u=p.url();await page('#home');away=false;return /\/tools\/#topic-ai$/.test(u)||u});
+await page('#home');
+await t('dark home: no Arabic, fits',async()=>{const a=await clean();return a===true?await fits():a});
+await t('eggs quiet: brand tapped 5 times',async()=>{for(let i=0;i<5;i++)await p.click('.brand');await p.waitForTimeout(300);return await p.locator('.egg,.egg-fx').count()===0&&await clean()});
+
+console.log(log.join('\n'));const f=log.filter(l=>!l.startsWith('ok')).length;console.log(f?`\n${f} problem(s)`:`\nall ${log.length} passed`);await b.close();})();

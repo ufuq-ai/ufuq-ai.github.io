@@ -237,6 +237,9 @@ await t('newsletter clicks count without personal data',async()=>{await p.evalua
   await p.click('footer a[data-nl="foot"]');await p.goto(base+'#home');await p.waitForTimeout(250);await p.click('#view .nl a[data-nl="home"]');
   const ev=await p.evaluate(()=>{removeEventListener('click',window.__nlStop,true);return window.__gc;}),keys=ev.map(e=>Object.keys(e).sort().join('+'));
   return ev.map(e=>e.path).join(',')==='newsletter-foot,newsletter-home'&&ev.every(e=>e.event===true)&&keys.every(k=>k==='event+path+title')||ev});
+await t('privacy line names the newsletter count (1.12.1)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
+  const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
+  return s.includes('وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال.')||s});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
