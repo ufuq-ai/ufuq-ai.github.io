@@ -14,7 +14,8 @@ The Arabic site is never touched. This script reads tools/src/ai-horizon.html, t
 Stage 1 (December 2026): the topics and the glossary. Stage 2 (December 2026): the 322 facts and the
 names of their sources. The charts, tools, lab, quiz and Ask Ufuq are still Arabic-only, so they are
 hidden in English. Since 1.13 «English» in the Arabic Settings opens this page, and since 1.13.1 search engines
-may show it (no noindex; it is in sitemap.xml, and the two pages link to each other with hreflang).
+may show it (no noindex; it is in sitemap.xml, and the two pages link to each other with hreflang). Its link shows
+its own picture in chat apps (og: tags and og-en.jpg, made from tools/brand/og-en.html).
 A fact shows in English only when its translation matches the Arabic it was translated from (same text,
 same numbers). Otherwise the build lists it and leaves it out, and the topic page says how many questions
 are still only in Arabic: an English page never shows a fact the Arabic has since corrected.
@@ -286,6 +287,11 @@ out = ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">' +
        '<meta name="theme-color" content="#0b0822"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">'
        '<link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/en/">'
        '<link rel="alternate" hreflang="ar" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="en" href="https://ufuq-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://ufuq-ai.github.io/">'
+       '<meta property="og:type" content="website"><meta property="og:site_name" content="AI Horizon"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">'
+       '<meta property="og:url" content="https://ufuq-ai.github.io/en/"><meta property="og:title" content="AI Horizon · An encyclopedia of astronomy and space">'
+       '<meta property="og:description" content="Eight topics, a glossary and facts with their sources, on astronomy, space and the role of artificial intelligence in them. The English edition of a student project.">'
+       '<meta property="og:image" content="https://ufuq-ai.github.io/og-en.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+       '<meta property="og:image:alt" content="AI Horizon: an encyclopedia of astronomy, space and artificial intelligence"><meta name="twitter:card" content="summary_large_image">'
        '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
        + head + '</head><body>' + body + GUARD + COPYSRC + GC + '</body></html>')
 for p in sys.argv[1:]:
