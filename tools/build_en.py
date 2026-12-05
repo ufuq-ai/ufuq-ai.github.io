@@ -11,8 +11,12 @@ The Arabic site is never touched. This script reads tools/src/ai-horizon.html, t
      the pages not translated yet, the language switch in Settings),
   4. wraps it all in an English page (lang="en" dir="ltr").
 
-Stage 1 (December 2026): the topics and the glossary. The facts, tools, lab, quiz and Ask Ufuq are
-still Arabic-only, so their pages are hidden in English and the page is marked noindex.
+Stage 1 (December 2026): the topics and the glossary. Stage 2 (December 2026): the 322 facts and the
+names of their sources. The charts, tools, lab, quiz and Ask Ufuq are still Arabic-only, so they are
+hidden in English and the page is marked noindex.
+A fact shows in English only when its translation matches the Arabic it was translated from (same text,
+same numbers). Otherwise the build lists it and leaves it out, and the topic page says how many questions
+are still only in Arabic: an English page never shows a fact the Arabic has since corrected.
 It is separate from build_public.py on purpose: a problem here never blocks the Arabic site.
 """
 import sys
@@ -145,16 +149,69 @@ EN_TERMS = '\n'.join(L)
 for a, b, new in sorted([(sa, sb, EN_SECTIONS), (la, lb, EN_LEVELS), (ba, bb, EN_BLURB), (ta, tb, EN_TERMS)], reverse=True):
     src = src[:a] + new + src[b:]
 
-# stage 1: no facts yet (the 322 facts, their sources and charts stay Arabic-only for now)
+# ---------- the facts (stage 2): English rows in the Arabic layout (fingerprint.mark_kb reads it) ----------
 ka = src.index('const KB_RAW = [\n')
 kb = src.index('\n];', ka) + 3
-cats = re.findall(r'\[\s*"K\d+"\s*,\s*"([a-z_]+)"', src[ka:kb])
-n_facts = len(cats)
-per_topic = {c: cats.count(c) for c in dict.fromkeys(cats)}
-src = src[:ka] + 'const KB_RAW = [\n];' + src[kb:]
-src, n = re.subn(r'^const SRC = \{.*\};$', 'const SRC = {};', src, flags=re.M)
-if n != 1:
-    stop('could not find the SRC line')
+KB_AR = js_data(src[ka + len('const KB_RAW = '):kb - 1])
+n_facts = len(KB_AR)
+per_topic = {}
+for r in KB_AR:
+    if len(r) != 7:
+        stop('fact %s has %d fields, not 7: teach build_en.py about it' % (r[0], len(r)))
+    per_topic[r[1]] = per_topic.get(r[1], 0) + 1
+# the source of each fact: the first SRC line and the Object.assign lines after it, each one object on one line
+s1, s2 = src.index('const SRC = {'), src.index('\nconst KB = [')
+SRC_AR = {}
+for line in src[s1:s2].split('\n'):
+    m = re.match(r'^(?:const SRC = |Object\.assign\(SRC,)(\{.*\})\)?;$', line)
+    if m:
+        SRC_AR.update(js_data(m.group(1)))
+    elif not re.match(r'^\s*(/\*.*\*/)?\s*$', line):
+        stop('unexpected line in the SRC block: %r' % line[:90])
+ARABIC = re.compile('[؀-ۿ]')
+NUM = re.compile(r'\d+(?:[.,]\d+)*')
+nums = lambda t: {re.sub(r',(?=\d{3}\b)', '', x) for x in NUM.findall(t)}  # without thousands commas
+facts_en = {f['id']: f for f in content.get('facts', [])}
+names_en, new_names = content.get('sources', {}), set()
+
+
+def src_en(name, url=''):
+    """the English name of a source (content.json "sources"); a new Arabic name shows as the link's host until it is added"""
+    if not name or name in names_en or not ARABIC.search(name):
+        return names_en.get(name, name)
+    new_names.add(name)
+    return re.sub(r'^www\.', '', re.sub(r'^https?://([^/]+).*$', r'\1', url)) if url.startswith('http') else ''
+
+
+rows, left = [], {'not translated yet': [], 'the Arabic changed after translation': [], 'its numbers differ from the Arabic': []}
+for k, c, t, kw, a, tag, sname in KB_AR:
+    if tag and tag not in AR_TAG:
+        stop('fact %s: unknown tag %r (teach AR_TAG in build_en.py)' % (k, tag))
+    e = facts_en.get(k)
+    if not e:
+        left['not translated yet'].append(k)
+    elif (e['ar']['t'], e['ar']['a'], e['ar']['tag']) != (t, a, tag):
+        left['the Arabic changed after translation'].append(k)
+    elif nums(t + ' ' + a) - set(e.get('nums_ok', [])) != nums(e['t'] + ' ' + e['a']) - set(e.get('nums_ok', [])):
+        left['its numbers differ from the Arabic'].append(k)
+    elif ARABIC.search(e['t'] + e['a']):
+        stop('fact %s: Arabic letters in the English of content.json' % k)
+    else:  # keywords: the Latin ones from the Arabic keywords (the filter also searches the question and answer)
+        # the source shown is SRC's when the fact has one there (as in the KB line of the Arabic site), else the row's own
+        name = src_en(SRC_AR[k][1], SRC_AR[k][0]) if k in SRC_AR else src_en(sname)
+        rows.append([k, c, e['t'], ' '.join(w for w in kw.split() if not ARABIC.search(w)), e['a'], AR_TAG.get(tag, ''), name])
+gone = sorted(set(facts_en) - {r[0] for r in KB_AR}, key=lambda x: int(x[1:]))
+EN_KB = 'const KB_RAW = [\n' + ''.join('[%s]%s\n' % (', '.join(q(x) for x in r), ',' if i < len(rows) - 1 else '') for i, r in enumerate(rows)) + '];'
+EN_SRC = 'const SRC = {' + ', '.join('%s: [%s, %s]' % (q(k), q(v[0]), q(src_en(v[1], v[0]))) for k, v in SRC_AR.items()) + '};'
+src = src[:s1] + EN_SRC + src[s2:]  # SRC comes after KB_RAW, so it goes first
+src = src[:ka] + EN_KB + src[kb:]
+for why, ids in left.items():
+    if ids:
+        print('build_en: %d fact(s) left out of English, %s: %s' % (len(ids), why, ' '.join(ids)))
+if new_names:
+    print('build_en: no English name yet for the source(s) %s; add them to "sources" in content.json' % ', '.join('«%s»' % x for x in sorted(new_names)))
+if gone:
+    print('build_en: content.json has facts the Arabic no longer has (remove them):', ' '.join(gone))
 
 # ---------- interface text ----------
 for p in PAIRS:
@@ -182,7 +239,9 @@ i = src.index('</style>') + len('</style>')
 head, body = src[:i], src[i:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
 bid = fp.build_id(src, 'en' + version)
+body, marked_kb = fp.mark_kb(body)  # the facts' answers, as in the Arabic site
 body, marked = fp.mark_more(body)
+marked += marked_kb
 SIG = ('<!-- AI Horizon (أفق الذكاء), English edition · https://ufuq-ai.github.io/en/ · © 2026 Khalid Yazid Al-Anazi and Turki Abdulkareem Al-Dughaiman. '
        'All rights reserved. Copying or republishing the code or content without written permission is not allowed. Build: ' + bid + ' -->'
        '<meta name="ufuq-build" content="' + bid + '">')
@@ -231,4 +290,4 @@ out = ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">' +
 for p in sys.argv[1:]:
     os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(out)
-print('built en', len(out), 'marked', marked, 'build', bid, 'stale', len(stale), 'facts left in Arabic', n_facts)
+print('built en', len(out), 'marked', marked, 'build', bid, 'stale', len(stale), 'facts in English', len(rows), 'of', n_facts)

@@ -1,9 +1,10 @@
-/* AI Horizon, English edition, stage 1 (December 2026): the topics, the glossary and the about page.
+/* AI Horizon, English edition (December 2026). Stage 1: the topics, the glossary and the about page.
+   Stage 2: the facts under each topic, with their sources, the share picture and «Report a mistake».
    tools/build_en.py adds this at the end of the site's code. A function declared here replaces the Arabic
-   one of the same name (renderHome, renderAbout, renderTopic, the easter eggs). */
+   one of the same name (renderHome, renderAbout, renderTopic, factCard, the easter eggs). */
 const EN_AR_FACTS=__AR_FACTS__,EN_AR_Q=__AR_Q__;
-/* the pages that exist in English; any other address opens the home page */
-function enRouteOk(h){return /^(#(home|about|glossary|topic-[a-z]+|k-G\d+|no-count|count-me))?$/.test(h||"");}
+/* the pages that exist in English; any other address opens the home page. #k-K12 opens a fact that is in English */
+function enRouteOk(h){const k=/^#k-([KG]\d+)$/.exec(h||"");if(k)return !!KB_BY_ID[k[1]];return /^(#(home|about|glossary|topic-[a-z]+|no-count|count-me))?$/.test(h||"");}
 /* the same page in the Arabic edition (the addresses after # are the same in both) */
 function enArabic(h){return "../"+(h&&h!=="#home"?h:"");}
 function arEl(tag,cls,text){const e=el(tag,cls,text);e.lang="ar";e.dir="rtl";return e;}
@@ -16,16 +17,51 @@ function eggDoor(){}
 /* Settings → Language → العربية */
 {const b=document.getElementById("set-lang-ar");if(b)b.onclick=()=>{location.href=enArabic(location.hash);};}
 
-/* topic pages: the article and the number cards are in English; the questions are not yet */
+/* topic pages: a question shows in English once its translation matches the Arabic (tools/build_en.py checks);
+   the questions that are not in English yet are counted here, with a link to the Arabic page */
 function renderTopic(id){
   const kept=renderTopicBase(id),qs=view.querySelector(".qs"),s=SECTIONS.find(x=>x.id===id);
-  if(qs&&s&&!KQ.some(e=>e.c===id)){
-    const n=EN_AR_Q[id]||0,box=el("div","en-later");
-    box.append(el("p",null,`This topic has ${n} questions with short answers, each linked to its source. We are translating them into English. Until then, you can read them in the Arabic edition.`));
-    const a=el("a","btn btn-line","Read them in Arabic");a.href=enArabic("#topic-"+id);box.append(a);
-    qs.replaceChildren(el("h2",null,"Questions about "+s.name),box);
+  const have=KQ.filter(e=>e.c===id&&!e.custom).length,rest=(EN_AR_Q[id]||0)-have;
+  if(qs&&s&&rest>0){
+    const box=el("div","en-later"),a=el("a","btn btn-line",have?"Read them in Arabic":"Read the questions in Arabic");a.href=enArabic("#topic-"+id);
+    box.append(el("p",null,have?`${rest===1?"One more question is":rest+" more questions are"} still only in the Arabic edition, while we translate ${rest===1?"it":"them"}.`
+      :`This topic has ${rest} questions with short answers, each linked to its source. We are translating them into English. Until then, you can read them in the Arabic edition.`),a);
+    if(have)qs.append(box);else qs.replaceChildren(el("h2",null,"Questions about "+s.name),box);
   }
   return kept;
+}
+
+/* the jokes of «joke mode» and the charts inside the answers are still Arabic, so they wait for a later stage
+   (joke mode is saved in the browser and shared with the Arabic page, so it may be on here too) */
+function funFor(){return null;}
+function chartFor(){return null;}
+
+/* the share picture (1080×1350), the Arabic design drawn left to right */
+async function factCard(e){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  try{await Promise.race([Promise.all([document.fonts.load('700 64px Cairo'),document.fonts.load('400 42px "IBM Plex Sans"'),document.fonts.load('600 32px "IBM Plex Sans"')]),new Promise(r=>setTimeout(r,800))]);}catch(_){}
+  const D='Cairo,"IBM Plex Sans","Segoe UI",sans-serif',B='"IBM Plex Sans","Segoe UI",system-ui,sans-serif',M=84,R=W-M,TW=W-2*M;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0b0822");g.addColorStop(.55,"#1d1150");g.addColorStop(1,"#3a1a6e");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const glow=x.createRadialGradient(W*.1,0,0,W*.1,0,760);glow.addColorStop(0,"rgba(140,80,255,.42)");glow.addColorStop(1,"rgba(140,80,255,0)");x.fillStyle=glow;x.fillRect(0,0,W,H);
+  let a=(parseInt(String(e.id).replace(/\D/g,""),10)||7)*977+3;const rnd=()=>(a=(a*16807)%2147483647)/2147483647;
+  for(let i=0;i<150;i++){x.globalAlpha=rnd()*.55+.15;x.fillStyle="#fff";x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*1.7+.4,0,7);x.fill();}x.globalAlpha=1;
+  x.direction="ltr";x.textAlign="left";x.textBaseline="alphabetic";
+  const lg=await cardLogoImg();if(lg)x.drawImage(lg,M,74,92,92);
+  x.fillStyle="#fff";x.font=`700 46px ${D}`;x.fillText("AI Horizon",M+(lg?114:0),134);
+  const cat=CAT_NAMES[e.c]||"";
+  if(cat){x.font=`600 30px ${B}`;const cw=x.measureText(cat).width+48;x.fillStyle="rgba(196,171,255,.18)";x.beginPath();if(x.roundRect)x.roundRect(R-cw,94,cw,56,28);else x.rect(R-cw,94,cw,56);x.fill();x.fillStyle="#c4abff";x.textAlign="center";x.fillText(cat,R-cw/2,132);x.textAlign="left";}
+  x.fillStyle="#ffd796";x.font=`700 62px ${D}`;let y=300;
+  wrapLines(x,e.t,TW,4).lines.forEach(l=>{x.fillText(l,M,y);y+=92;});
+  y+=4;x.strokeStyle="rgba(255,215,150,.5)";x.lineWidth=4;x.beginPath();x.moveTo(M,y);x.lineTo(M+150,y);x.stroke();y+=78;
+  x.fillStyle="#ece8ff";x.font=`400 41px ${B}`;
+  const ans=wrapLines(x,e.a,TW,Math.max(3,Math.floor((H-262-y)/66)+1));ans.lines.forEach(l=>{x.fillText(l,M,y);y+=66;});
+  x.strokeStyle="rgba(196,171,255,.28)";x.lineWidth=2;x.beginPath();x.moveTo(M,H-176);x.lineTo(R,H-176);x.stroke();
+  const from=e.src?"Source: "+cleanTxt(e.src):"From the AI Horizon encyclopedia";let fs=32;x.font=`500 ${fs}px ${B}`;
+  while(fs>24&&x.measureText(from).width>TW){fs-=2;x.font=`500 ${fs}px ${B}`;}
+  x.fillStyle="#d8d0ff";x.fillText(from,M,H-112,TW);
+  x.fillStyle="#a99fd6";x.font=`400 28px ${B}`;x.fillText(ans.cut?"Read the rest on the site":"An encyclopedia of astronomy and space",M,H-64);
+  x.textAlign="right";x.fillStyle="#c4abff";x.font=`600 32px ${B}`;x.fillText("ufuq-ai.github.io/en",R,H-64);
+  return c;
 }
 
 function renderHome(){
@@ -38,7 +74,7 @@ function renderHome(){
       <h1>AI Horizon</h1>
       <p class="lede">An encyclopedia of astronomy and space that uses artificial intelligence. It began in Arabic, and this is its English edition.</p>
       <div class="hero-stats" id="hero-stats"></div>
-      <p class="en-pv"><b>Preview.</b> The topics and the glossary are in English now. The ${EN_AR_FACTS} sourced facts, the AI Lab, the quiz and the assistant come next. For now, they are in the <a href="../">Arabic edition</a>.</p>
+      <p class="en-pv"><b>Preview.</b> The topics, the glossary and ${KN>=EN_AR_FACTS?"all "+KN:KN+" of the "+EN_AR_FACTS} sourced facts are in English now. The AI Lab, the quiz and the assistant come next. For now, they are in the <a href="../">Arabic edition</a>.</p>
     </div>
   </section>
   <section class="sec"><div class="wrap">
@@ -53,12 +89,14 @@ function renderHome(){
   </div></section>`;
   stopStars=stars(view.querySelector(".hero canvas"));
   const hs=$("#hero-stats");
-  [[SECTIONS.length,"topics"],[2,"reading levels for each"],[TERMS.length,"glossary terms"],[3,"ways to learn the terms"]].forEach(([n,l])=>{const d=el("div");d.append(el("b",null,String(n)),el("span",null,l));hs.append(d);});
+  [[KN,"sourced facts"],[SECTIONS.length,"topics, at two levels each"],[TERMS.length,"glossary terms"],[3,"ways to learn the terms"]].forEach(([n,l])=>{const d=el("div");d.append(el("b",null,String(n)),el("span",null,l));hs.append(d);});
   const grid=$("#topics");
   SECTIONS.forEach(s=>{
     const a=el("a","topic");a.href="#topic-"+s.id;a.style.setProperty("--h",HUE[s.id]);
     const ic=el("span","ic");ic.innerHTML=icon(s.id);
     const box=el("div");box.append(el("h3",null,s.name),el("p",null,BLURB[s.id]));
+    const n=KQ.filter(e=>e.c===s.id).length,r=readIn(s.id);
+    if(n){const c=el("span","cnt");c.innerHTML=r?`Read <b>${r}</b> of ${n}`:n===1?"1 question":n+" questions";box.append(c);}
     a.append(ic,box);grid.append(a);
   });
   let ti=Math.floor((Date.now()+SK_OFF)/864e5)%TERMS.length;
