@@ -121,6 +121,11 @@ await t('vault locked, then opens with all eggs',async()=>{await p.evaluate(()=>
   await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'#home');await p.waitForTimeout(100);await p.goto(base+'#vault');await p.waitForTimeout(300);
   const open=await p.locator('.v-cmp img').count()===2&&await p.locator('.v-tl li').count()===await p.evaluate(()=>CHANGELOG.length+2)&&await p.locator('.v-flip').count()===7&&await p.locator('.v-first h3').count()===10;
   await p.evaluate(()=>localStorage.removeItem('ufuq-eggs'));await p.emulateMedia({reducedMotion:'no-preference'});return locked&&open||[locked,open]});
+// 1.13: قسم «اللغة» أول الإعدادات: «العربية» مضغوط، و«English» يفتح en/ على الصفحة نفسها إن كانت مترجمة، وإلا رئيستها
+await t('settings: language row with the English button',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);await p.click('#set-open');await p.waitForTimeout(100);
+  const r=await p.evaluate(()=>{const b=[...document.querySelectorAll('#set-lang button')];const first=document.querySelector('#settings .set-sec h3').textContent;
+    return [first,b.map(x=>x.textContent+':'+x.getAttribute('aria-pressed')).join(','),enHref('#about'),enHref('#topic-planets'),enHref('#quiz'),enHref('#home'),enHref('')].join('|');});
+  await p.click('#set-x');return r==='اللغة|العربية:true,English:false|en/#about|en/#topic-planets|en/|en/|en/'||r});
 // الوضع الفاتح والداكن (1.7): الزر يبدّل ويُحفظ، و«تلقائي» يرجع لإعداد الجهاز
 // 1.10.1: زر المظهر أُزيل من رأس الصفحة بطلب خالد، والمظهر يُغيَّر من الإعدادات فقط
 await t('theme set from settings and persists',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);
@@ -263,5 +268,15 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.goto('https://ufuq-ai.github.io/'+(hash||''));await q.waitForTimeout(800);await c.close();return seen.length;};
  await t('counter loads on the real site',async()=>{const n=await real(false);return n>=1||n});
  await t('counter not loaded with no-count',async()=>{const n=await real(true);return n===0||n});
- await t('counter not loaded on the secret link',async()=>{const n=await real(false,'#no-count');return n===0||n});}
+ await t('counter not loaded on the secret link',async()=>{const n=await real(false,'#no-count');return n===0||n});
+ // 1.13: زر «English»: في الموقع رابط نسبي إلى en/ على الصفحة نفسها، ومن عنوان آخر (مثل نسخة Claude) إلى الموقع
+ await t('English button opens en/ on the same page',async()=>{const c=await b.newContext(),q=await c.newPage(),doc=(r,body)=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body});
+   await q.route('**/*',r=>{const u=r.request().url();if(r.request().resourceType()!=='document')return r.abort();
+     if(u.startsWith('https://ufuq-ai.github.io/en/'))return doc(r,'<!doctype html><title>en</title>');
+     if(u.startsWith('https://ufuq-ai.github.io/')||u.startsWith('https://copy.example/'))return doc(r,html);return r.abort();});
+   const go=async(u,want)=>{await q.goto(u);await q.waitForTimeout(500);await q.click('#set-open');await q.waitForTimeout(100);
+     await Promise.all([q.waitForURL(/\/en\//,{timeout:5000}),q.click('#set-lang-en')]);return q.url()===want||q.url();};
+   const r=[await go('https://ufuq-ai.github.io/#topic-ai','https://ufuq-ai.github.io/en/#topic-ai'),await go('https://ufuq-ai.github.io/#lab','https://ufuq-ai.github.io/en/'),
+     await go('https://ufuq-ai.github.io/#k-G9','https://ufuq-ai.github.io/en/#glossary'),await go('https://copy.example/x/#about','https://ufuq-ai.github.io/en/#about')];
+   await c.close();return r.every(x=>x===true)||r;});}
 console.log(log.join('\n'));await b.close();})();

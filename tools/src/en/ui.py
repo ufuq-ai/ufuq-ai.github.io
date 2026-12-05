@@ -12,6 +12,14 @@ LANG_SECTION = ('<section class="set-sec" aria-labelledby="set-h-lang">\n'
                 '<button type="button" id="set-lang-ar" aria-pressed="false" lang="ar">العربية</button></div></div>\n'
                 '    </section>\n    ')
 
+# the Arabic Settings have the same section since 1.13 («English» opens this edition); here it becomes the one above
+AR_LANG_SECTION = ('<section class="set-sec" aria-labelledby="set-h-lang">\n'
+                   '      <h3 id="set-h-lang">اللغة</h3>\n'
+                   '      <div class="set-row"><div><b id="set-lang-l">لغة الموقع</b><small>في النسخة الإنجليزية الآن: المواضيع والقاموس والمعلومات.</small></div>'
+                   '<div class="seg" id="set-lang" role="group" aria-labelledby="set-lang-l"><button type="button" aria-pressed="true">العربية</button>'
+                   '<button type="button" id="set-lang-en" aria-pressed="false" lang="en" dir="ltr">English</button></div></div>\n'
+                   '    </section>\n    ')
+
 PAIRS = [
     # ---------- page head and header ----------
     ('<title>أفق الذكاء</title>', '<title>AI Horizon</title>'),
@@ -46,8 +54,8 @@ PAIRS = [
     # ---------- Settings ----------
     ('<h2 id="set-title">الإعدادات</h2><button class="d-close" id="set-x" type="button" aria-label="إغلاق الإعدادات">✕</button>',
      '<h2 id="set-title">Settings</h2><button class="d-close" id="set-x" type="button" aria-label="Close settings">✕</button>'),
-    ('<section class="set-sec" aria-labelledby="set-h-read">\n      <h3 id="set-h-read">القراءة</h3>',
-     LANG_SECTION + '<section class="set-sec" aria-labelledby="set-h-read">\n      <h3 id="set-h-read">Reading</h3>'),
+    (AR_LANG_SECTION, LANG_SECTION),
+    ('<h3 id="set-h-read">القراءة</h3>', '<h3 id="set-h-read">Reading</h3>'),
     ('<b id="set-theme-l">المظهر</b><small>«تلقائي» يتبع إعداد جهازك.</small>',
      '<b id="set-theme-l">Appearance</b><small>“Auto” follows your device.</small>'),
     ('<b id="set-fs-l">حجم الخط</b>', '<b id="set-fs-l">Text size</b>'),
