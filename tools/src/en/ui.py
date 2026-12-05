@@ -106,6 +106,44 @@ PAIRS = [
     ('pa.append(el("small",null,"الموضوع السابق"),el("b",null,prev.name));', 'pa.append(el("small",null,"Previous topic"),el("b",null,prev.name));'),
     ('na.append(el("small",null,"الموضوع التالي"),el("b",null,next.name));', 'na.append(el("small",null,"Next topic"),el("b",null,next.name));'),
 
+    # ---------- the questions under each topic (stage 2) ----------
+    ('qs.append(el("h2",null,"أسئلة عن "+s.name));', 'qs.append(el("h2",null,"Questions about "+s.name));'),
+    ('const upd=()=>{prog.textContent=`قرأت ${readIn(s.id)} من ${items.length}. افتح أي سؤال لتقرأ إجابته ومصدره.`;};upd();',
+     'const upd=()=>{prog.textContent=`You have read ${readIn(s.id)} of ${items.length}. Open any question to read its answer and its source.`;};upd();'),
+    # Ask Ufuq is not in English yet (en.css hides .ai-only)
+    ('const more=el("button","link-btn ai-only","اسأل أفق عن هذا أكثر ←");more.type="button";more.hidden=aiOff;\n    more.onclick=()=>openDrawer("أريد أن أعرف أكثر عن: "+e.t);',
+     'const more=el("button","link-btn ai-only","Ask Ufuq more about this →");more.type="button";more.hidden=true;\n    more.onclick=()=>openDrawer("I want to know more about: "+e.t);'),
+    ('const rb=el("button","link-btn quiet","بلّغ عن خطأ");', 'const rb=el("button","link-btn quiet","Report a mistake");'),
+    ('f.placeholder="ابحث في أسئلة هذا القسم…";f.setAttribute("aria-label","ابحث في أسئلة هذا القسم");',
+     'f.placeholder="Search the questions in this topic…";f.setAttribute("aria-label","Search the questions in this topic");'),
+    ('const moreBtn=el("button","btn btn-line",`أظهر كل الأسئلة (${items.length})`);', 'const moreBtn=el("button","btn btn-line",`Show all the questions (${items.length})`);'),
+    ('const none=el("p","muted","لا يوجد سؤال بهذه الكلمات في هذا القسم. جرّب البحث من الصفحة الرئيسية، أو اسأل أفق.");',
+     'const none=el("p","muted","No question in this topic has these words. Try other words.");'),
+    # under each answer: its source, its tag and the share button
+    ('if(e.url){const a=el("a","src-link","المصدر: "+(e.src||"رابط"));', 'if(e.url){const a=el("a","src-link","Source: "+(e.src||"link"));'),
+    ('else if(e.src) m.append(el("span",null,"للتحقق: "+e.src));', 'else if(e.src) m.append(el("span",null,"Source: "+e.src));'),
+    ('if(e.custom) m.append(el("span","tag","أضافها الفريق"));', 'if(e.custom) m.append(el("span","tag","Added by the team"));'),
+    ('sb.setAttribute("aria-label","شارك هذه المعلومة صورة");sb.innerHTML=SHARE_SVG+"<span>شارك</span>";',
+     'sb.setAttribute("aria-label","Share this fact as a picture");sb.innerHTML=SHARE_SVG+"<span>Share</span>";'),
+    # the shared picture and link open the fact in the English edition (overrides.js draws the picture left to right)
+    ('const factLink=e=>e.custom?SITE:SITE+"#k-"+e.id;', 'const factLink=e=>e.custom?SITE+"en/":SITE+"en/#k-"+e.id;'),
+    ('while(k>0&&!/[.؟!]$/.test(kept[k]))k--;', 'while(k>0&&!/[.?!”)]$/.test(kept[k]))k--;'),
+    ('text=title+"\\nمن موسوعة «أفق الذكاء»: "+factLink(e);', 'text=title+"\\nFrom the AI Horizon encyclopedia: "+factLink(e);'),
+    ('toast("الصورة جاهزة، اضغط «شارك» مرة أخرى.");', 'toast("The picture is ready. Press “Share” again.");', 2),
+    ('toast(await qSaveImage(cv.toDataURL("image/png"),name)?"حفظنا صورة المعلومة في جهازك.":"تعذّر حفظ الصورة.");',
+     'toast(await qSaveImage(cv.toDataURL("image/png"),name)?"The picture of the fact is saved on your device.":"The picture could not be saved.");'),
+    ('}catch(_){toast("تعذّر تجهيز الصورة. جرّب مرة أخرى.");}', '}catch(_){toast("The picture could not be made. Try again.");}', 2),
+    ('if(c==="rate_limited"){toast("انتظر قليلًا ثم جرّب مرة أخرى.");return true;}', 'if(c==="rate_limited"){toast("Wait a little, then try again.");return true;}'),
+    # «Report a mistake»
+    ('try{const r=await c.openComposer({element:anchor});if(r&&r.opened){toast("اكتب ملاحظتك في خانة التعليق التي فُتحت.");return;}}',
+     'try{const r=await c.openComposer({element:anchor});if(r&&r.opened){toast("Write your note in the comment box that opened.");return;}}'),
+    ('const lab=el("label","field","اكتب ما تراه خطأ، ثم انسخ البلاغ وأرسله إلى فريق أفق الذكاء أو إلى من شاركك الموقع:");',
+     'const lab=el("label","field","Write what you think is wrong, then copy the report and send it to the AI Horizon team, or to the person who shared the site with you:");'),
+    ('ta.value=`ملاحظة على معلومة «${title}» في موسوعة أفق الذكاء:\\n`;', 'ta.value=`A note on the fact “${title}” in AI Horizon (English edition):\\n`;'),
+    ('const b=el("button","btn btn-soft","انسخ البلاغ");', 'const b=el("button","btn btn-soft","Copy the report");'),
+    ('b.textContent="نُسخ البلاغ";}catch(_){ta.focus();ta.select();b.textContent="حدّدنا النص، انسخه يدويًا";}};',
+     'b.textContent="Report copied";}catch(_){ta.focus();ta.select();b.textContent="The text is selected. Copy it yourself";}};'),
+
     # ---------- glossary: English names first, the Arabic name under each ----------
     ('const G_NOLINK=new Set(["التصنيف"]);\nconst glossKey=t=>t.replace(/^ال/,"");\nconst glossLetter=t=>{const c=glossKey(t)[0]||"";return "أإآ".includes(c)?"ا":c;};',
      'const G_NOLINK=new Set(["Classification"]);\nconst glossKey=t=>t;\nconst glossLetter=t=>(t[0]||"").toUpperCase();'),

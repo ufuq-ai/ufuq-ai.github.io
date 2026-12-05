@@ -1,6 +1,7 @@
 // English edition (en/index.html). Run from tools/tests after: cp ../../en/index.html en.html
 // Checks every English page for Arabic left on screen (Arabic is allowed only inside [lang=ar], such as the
-// Arabic name under each term), JS errors, pages wider than a phone, the hidden pages, and the glossary tools.
+// Arabic name under each term), JS errors, pages wider than a phone, the hidden pages, the glossary tools,
+// and (stage 2) the questions under each topic: all of them in English, each with its source, and the share picture.
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const log=[];const base='file://'+process.cwd()+'/en.html';
 const p=await b.newPage({viewport:{width:390,height:844},colorScheme:'light'});await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
@@ -30,15 +31,49 @@ await t('home: term link opens it in the glossary',async()=>{await p.click('#en-
   return (await p.evaluate(()=>location.hash))==='#glossary'&&await p.locator('.term.flash').count()===1});
 await t('menu: only the English pages',async()=>{const r=await p.$$eval('.links a:not([hidden])',a=>a.map(x=>x.dataset.r).join(','));return r==='home,glossary,about'||r});
 await t('assistant hidden',async()=>await p.locator('#fab').isHidden()&&await p.locator('#drawer').isHidden());
+await page('#home');
+await t('home: all the facts counted',async()=>{const n=await p.evaluate(()=>EN_AR_FACTS),b=await p.textContent('#hero-stats b'),pv=await p.textContent('.en-pv');
+  return n>=300&&b===String(n)&&pv.includes('all '+n+' sourced facts')||[n,b,pv]});
+await t('home: each topic card counts its questions',async()=>{const c=await p.$$eval('.topics .topic .cnt',x=>x.map(e=>e.textContent));const N=await p.evaluate(()=>EN_AR_FACTS);
+  const sum=c.reduce((a,x)=>a+Number((/(\d+)(?: questions?)?$/.exec(x)||[0,0])[1]),0);return c.length===8&&c.every(x=>/^(\d+ questions|1 question|Read \d+ of \d+)$/.test(x))&&sum===N||[c,sum]});
 
 for(const s of ['astronomy','galaxies','planets','blackholes','astrophysics','exploration','phenomena','ai']){
   await page('#topic-'+s);
   await t('topic '+s+': no Arabic on screen',clean);
   await t('topic '+s+': fits the phone',fits);
   await t('topic '+s+': Arabic name marked',async()=>await p.locator('.page-head .en[lang=ar]').count()===1);
-  await t('topic '+s+': questions note links to the Arabic page',async()=>(await p.getAttribute('.en-later a','href'))==='../#topic-'+s);
-  await t('topic '+s+': no links to pages that are not in English',async()=>{const bad=await p.$$eval('#view a[href^="#"]',a=>a.map(x=>x.getAttribute('href')).filter(h=>!/^#(home|about|glossary|topic-[a-z]+|k-G\d+)$/.test(h)));return bad.length?bad:true});
+  await t('topic '+s+': all its questions in English, no «still in Arabic» note',async()=>{const n=await p.locator('.qlist details.q').count(),N=await p.evaluate(id=>EN_AR_Q[id],s);
+    return N>0&&n===N&&await p.locator('.en-later').count()===0||[n,N]});
+  await t('topic '+s+': every answer open: no Arabic, fits the phone',async()=>{await p.evaluate(()=>document.querySelectorAll('.qlist details.q').forEach(d=>{d.hidden=false;d.open=true;}));
+    await p.waitForTimeout(150);const a=await clean();return a===true?await fits():a});
+  await t('topic '+s+': every answer has its source link',async()=>{const bad=await p.$$eval('.qlist details.q',ds=>ds.filter(d=>{const a=d.querySelector('.meta a.src-link');
+    return !(a&&/^https?:\/\/\S+$/.test(a.getAttribute('href'))&&/^Source: \S/.test(a.textContent));}).map(d=>d.dataset.id));
+    return bad.length===0||(s==='ai'&&bad.join()==='K187')||bad});  // K187 is about the site itself, with no source in Arabic either
+  await t('topic '+s+': answer tags in English',async()=>{const tags=await p.$$eval('.qlist .meta .tag',x=>x.map(e=>e.textContent));return tags.every(x=>/^(Estimate|Inference|Open question)$/.test(x))||tags});
+  await t('topic '+s+': no charts, jokes or assistant links yet',async()=>await p.locator('.qlist figure.chart,.qlist .fun-x').count()===0&&await p.locator('.qlist .ai-only:visible').count()===0);
+  await t('topic '+s+': no links to pages that are not in English',async()=>{const bad=await p.$$eval('#view a[href^="#"]',a=>a.map(x=>x.getAttribute('href')).filter(h=>!/^#(home|about|glossary|topic-[a-z]+|k-[KG]\d+)$/.test(h)));return bad.length?bad:true});
 }
+// the questions: the first ten, «Show all», the search box, a fact's own address, the share picture
+await page('#topic-planets');
+await t('questions: ten shown, then all',async()=>{const v=()=>p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).length);const a=await v(),N=await p.evaluate(()=>EN_AR_Q.planets);
+  const btn=p.locator('.qs button',{hasText:'Show all the questions'}),label=await btn.textContent();await btn.click();const b2=await v();
+  return a===10&&label==='Show all the questions ('+N+')'&&b2===N||[a,label,b2,N]});
+await t('questions: progress line',async()=>/^You have read \d+ of \d+\. Open any question to read its answer and its source\.$/.test(await p.textContent('.qs > p.muted'))||await p.textContent('.qs > p.muted'));
+await t('questions: search in English, any letter case',async()=>{await p.fill('#q-filter','olympus MONS');await p.waitForTimeout(50);
+  const v=await p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).map(x=>x.textContent));return v.length>0&&v.every(x=>/olympus mons/i.test(x))||v.length});
+await t('questions: search placeholder',async()=>(await p.getAttribute('#q-filter','placeholder'))==='Search the questions in this topic…');
+await t('questions: nothing found',async()=>{await p.fill('#q-filter','qqqq');await p.waitForTimeout(50);const m=p.locator('.qlist + p.muted');
+  return await m.isVisible()&&(await m.textContent())==='No question in this topic has these words. Try other words.'});
+await t('questions: opening one counts it as read',async()=>{await p.evaluate(()=>localStorage.removeItem('ufuq-read'));await page('#topic-galaxies');const n0=await p.evaluate(()=>readIn('galaxies'));await p.click('.qlist details.q:not([open]) summary');await p.waitForTimeout(100);
+  return await p.evaluate(()=>readIn('galaxies'))===n0+1&&new RegExp('^You have read '+(n0+1)+' of ').test(await p.textContent('.qs > p.muted'))});
+await t('questions: «Report a mistake» stays hidden, as in the Arabic edition',async()=>await p.locator('.qlist button:has-text("Report a mistake")').count()===0);
+await t('fact address opens its answer',async()=>{await page('#k-K12');await p.waitForTimeout(300);return await p.evaluate(()=>{const d=document.querySelector('details[data-id=K12]'),r=d&&d.getBoundingClientRect();
+  return location.hash==='#topic-'+KB_BY_ID.K12.c&&!!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;})});
+await t('fact address deep in a long list (#k-K1 to the last)',async()=>{const ids=await p.evaluate(()=>{const x=KQ.filter(e=>e.c==='exploration');return [x[0].id,x[x.length-1].id];});
+  for(const k of ids){await page('#k-'+k);await p.waitForTimeout(300);const ok=await p.evaluate(k=>{const d=document.querySelector('details[data-id='+k+']'),r=d&&d.getBoundingClientRect();return !!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;},k);if(!ok)return k;}return true});
+await t('share button in English',async()=>{await page('#k-K12');return (await p.getAttribute('details[data-id=K12] .share-btn','aria-label'))==='Share this fact as a picture'&&(await p.textContent('details[data-id=K12] .share-btn'))==='Share'});
+await t('share picture: drawn in English, left to right',async()=>await p.evaluate(async()=>{const c=await factCard(KB_BY_ID.K12);return c.width===1080&&c.height===1350&&c.toDataURL('image/png').length>50000&&factLink(KB_BY_ID.K12)===SITE+'en/#k-K12';}));
+await t('share picture: a long question and a long source still fit',async()=>await p.evaluate(async()=>{const e=KQ.reduce((a,b)=>(b.t+b.a+b.src).length>(a.t+a.a+a.src).length?b:a);const c=await factCard(e);return c.width===1080||e.id;}));
 await page('#topic-planets');
 await t('topic: in-depth level',async()=>{await p.click('.art-bar .seg button:nth-child(2)');return (await p.locator('.art-body p').count())>=3&&!/[؀-ۿ]/.test(await p.textContent('.art-body'))});
 await t('topic: level remembered',async()=>{await page('#topic-galaxies');return await p.getAttribute('.art-bar .seg button:nth-child(2)','aria-pressed')==='true'});
@@ -63,6 +98,10 @@ await t('glossary: links between terms',async()=>{const n=await p.locator('.term
 await t('glossary: plural links ("galaxies")',async()=>await p.evaluate(()=>[...document.querySelectorAll('.term .g-x')].some(b=>/^galaxies$/i.test(b.textContent))));
 await t('glossary: a link jumps to its term',async()=>{const b=p.locator('.term:not(.g-spot) .g-x').first();const name=(await b.getAttribute('title')).replace(/^Show the term “|”$/g,'');await b.click();await p.waitForTimeout(500);
   return (await p.locator('.term.flash h3').textContent())===name});
+await t('glossary: «In the encyclopedia» opens the answer',async()=>{const n=await p.locator('.term:not(.g-spot) .g-rel .link-btn').count();if(n<40)return n;
+  const b=p.locator('.term:not(.g-spot) .g-rel .link-btn').first(),q=await b.textContent();await b.click();await p.waitForTimeout(500);
+  const ok=await p.evaluate(q=>{const d=[...document.querySelectorAll('.qlist details.q')].find(x=>x.querySelector('summary').textContent===q);return /^#topic-/.test(location.hash)&&!!d&&d.open;},q);
+  await page('#glossary');return ok||q});
 await t('glossary: no ask button',async()=>await p.locator('.term .g-act .link-btn:not(.tts-only)').count()===0);
 await t('glossary: flashcards',async()=>{await p.click('.g-tools .seg button:nth-child(2)');await p.waitForTimeout(100);const a=await clean();if(a!==true)return a;
   await p.click('.g-fc .btn-accent');const b2=await clean();if(b2!==true)return b2;return await p.locator('.g-card p').count()===1});
@@ -85,7 +124,7 @@ await t('footer and rights: team names in English',async()=>{await page('#about'
   return b.map(e=>e.textContent).join(' and ')===n&&b.every(e=>!e.lang)&&document.querySelector('.foot .copy').textContent.includes('© 2026 '+n+'.')&&document.getElementById('rights').textContent.includes('© 2026 '+n+'.');})});
 
 // pages that are not in English yet open the home page
-for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#k-K12','#nonsense']){
+for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#k-K9999','#nonsense']){
   await t('hidden '+h+' → home',async()=>{await page(h);return (await p.evaluate(()=>location.hash))==='#home'&&await p.locator('.hero h1').textContent()==='AI Horizon'});
 }
 await t('glossary deep link',async()=>{await page('#k-G9');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash))==='#glossary'&&/Redshift/.test(await p.textContent('.term.flash h3'))});
