@@ -183,8 +183,7 @@ head, body = src[:i], src[i:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
 bid = fp.build_id(src, 'en' + version)
 body, marked = fp.mark_more(body)
-NAMES = '<span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>'
-SIG = ('<!-- AI Horizon (أفق الذكاء), English edition · https://ufuq-ai.github.io/en/ · © 2026 خالد يزيد العنزي and تركي عبدالكريم الدغيمان. '
+SIG = ('<!-- AI Horizon (أفق الذكاء), English edition · https://ufuq-ai.github.io/en/ · © 2026 Khalid Yazid Al-Anazi and Turki Abdulkareem Al-Dughaiman. '
        'All rights reserved. Copying or republishing the code or content without written permission is not allowed. Build: ' + bid + ' -->'
        '<meta name="ufuq-build" content="' + bid + '">')
 # the same two guards as the Arabic site (build_public.py), in English: a copy on another host gets a banner

@@ -29,8 +29,8 @@ body{direction:ltr;line-height:1.75}
 #en-term p{margin:0}
 /* link cards on the home page read as cards, not as underlined text */
 #view a.card{text-decoration:none;color:inherit}
-/* the Arabic name under an English title starts on the left like the title; names never break across lines */
+/* the Arabic name under an English title starts on the left like the title; Arabic words and the team's names never break across lines */
 .term .en:lang(ar),#en-term .en:lang(ar){align-self:flex-start}
-span[lang=ar]{white-space:nowrap}
+span[lang=ar],.nm{white-space:nowrap}
 /* phones: the logo already opens the home page, so the menu keeps Glossary and About fully visible */
 @media (max-width:480px){.links a[data-r="home"]{display:none}}

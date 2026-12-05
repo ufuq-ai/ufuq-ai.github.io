@@ -81,7 +81,8 @@ await t('about: fits the phone',fits);
 await t('about: rights and built cards',async()=>await p.locator('#rights').count()===1&&await p.locator('#built').count()===1);
 await t('footer: terms link scrolls to the rights',async()=>{await page('#home');await p.click('#rights-link');await p.waitForTimeout(500);return (await p.evaluate(()=>location.hash))==='#about'&&(await p.evaluate(()=>document.getElementById('rights').getBoundingClientRect().top))<300});
 await t('footer: version line, no link',async()=>{const v=await p.textContent('.foot .ver');return /^Version \d+(\.\d+)+ · Updated \d{1,2} [A-Z][a-z]+ \d{4}$/.test(v.trim())&&await p.locator('a[href="#changelog"]').count()===0||v});
-await t('footer: names marked Arabic',async()=>await p.evaluate(()=>[...document.querySelectorAll('.foot .team b')].every(e=>e.lang==='ar')));
+await t('footer and rights: team names in English',async()=>{await page('#about');return await p.evaluate(()=>{const b=[...document.querySelectorAll('.foot .team b')],n='Khalid Yazid Al-Anazi and Turki Abdulkareem Al-Dughaiman';
+  return b.map(e=>e.textContent).join(' and ')===n&&b.every(e=>!e.lang)&&document.querySelector('.foot .copy').textContent.includes('© 2026 '+n+'.')&&document.getElementById('rights').textContent.includes('© 2026 '+n+'.');})});
 
 // pages that are not in English yet open the home page
 for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#k-K12','#nonsense']){

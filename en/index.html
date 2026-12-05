@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><!-- AI Horizon (أفق الذكاء), English edition · https://ufuq-ai.github.io/en/ · © 2026 خالد يزيد العنزي and تركي عبدالكريم الدغيمان. All rights reserved. Copying or republishing the code or content without written permission is not allowed. Build: ven1.12-85bddeb7 --><meta name="ufuq-build" content="ven1.12-85bddeb7"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="description" content="AI Horizon: an encyclopedia of astronomy, space and the role of artificial intelligence in them. English edition, in preview."><meta name="theme-color" content="#0b0822"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/en/"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>AI Horizon</title>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><!-- AI Horizon (أفق الذكاء), English edition · https://ufuq-ai.github.io/en/ · © 2026 Khalid Yazid Al-Anazi and Turki Abdulkareem Al-Dughaiman. All rights reserved. Copying or republishing the code or content without written permission is not allowed. Build: ven1.12.1-43de584c --><meta name="ufuq-build" content="ven1.12.1-43de584c"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="description" content="AI Horizon: an encyclopedia of astronomy, space and the role of artificial intelligence in them. English edition, in preview."><meta name="theme-color" content="#0b0822"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/en/"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>AI Horizon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cairo:wght@600;700;800&display=swap">
@@ -1574,9 +1574,9 @@ body{direction:ltr;line-height:1.75}
 #en-term p{margin:0}
 /* link cards on the home page read as cards, not as underlined text */
 #view a.card{text-decoration:none;color:inherit}
-/* the Arabic name under an English title starts on the left like the title; names never break across lines */
+/* the Arabic name under an English title starts on the left like the title; Arabic words and the team's names never break across lines */
 .term .en:lang(ar),#en-term .en:lang(ar){align-self:flex-start}
-span[lang=ar]{white-space:nowrap}
+span[lang=ar],.nm{white-space:nowrap}
 /* phones: the logo already opens the home page, so the menu keeps Glossary and About fully visible */
 @media (max-width:480px){.links a[data-r="home"]{display:none}}
 
@@ -1604,12 +1604,12 @@ span[lang=ar]{white-space:nowrap}
 <footer class="foot">
   <div class="wrap">
     <blockquote>AI Horizon: where the edge of knowledge meets the horizons of the future.</blockquote>
-    <div class="team"><div><b lang="ar" dir="rtl">خالد يزيد العنزي</b></div><div><b lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</b></div></div>
-    <p class="copy">© 2026 <span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>
+    <div class="team"><div><b>Khalid Yazid Al-Anazi</b></div><div><b>Turki Abdulkareem Al-Dughaiman</b></div></div>
+    <p class="copy">© 2026 <span class="nm">Khalid Yazid Al-Anazi</span> and <span class="nm">Turki Abdulkareem Al-Dughaiman</span>. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>
     <p class="copy">Built with Claude by Anthropic; the idea and the planning are the team’s. <a href="#about" id="built-link">How was the site built?</a></p>
     <p class="copy">Follow our news in the <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">AI Horizon newsletter on Substack</a> (in Arabic).</p>
     <small>The information is simplified for learning, and every fact links to its source.</small>
-    <p class="ver"><small>Version 1.12 · Updated 5 December 2026</small></p>
+    <p class="ver"><small>Version 1.12.1 · Updated 5 December 2026</small></p>
   </div>
 </footer>
 
@@ -3485,7 +3485,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"1.12",date:"2026-12-05",title:"نشرة أفق",fixes:[],items:[
+ {v:"1.12",date:"2026-12-05",title:"نشرة أفق",fixes:[{v:"1.12.1",date:"2026-12-05",text:"أضفنا إلى فقرة «الخصوصية» في صفحة «عن المشروع» أننا نعدّ كم مرة فُتح رابط «نشرة أفق»، دون أي بيانات شخصية عن الزائر."}],items:[
   "رابط «نشرة أفق» في الرئيسية وفي أسفل كل صفحة: نشرتنا الجديدة على سبستاك، فيها جديد الموقع ومقالات من الفريق.",
   "ثلاثة رسومات بيانية جديدة داخل المعلومات: المسافة إلى القمر بمقياس حقيقي، وجبل أوليمبوس على المريخ بجانب إيفرست، وكتل ثقوب سوداء معروفة من أصغرها إلى أضخمها.",
   "ومفاجأة مخفية صار لها شكل جديد لمحبي استوديو «قليتش»."]},
@@ -3671,7 +3671,7 @@ function renderAbout(){
           <li><b>مسموح:</b> تصفّح الموقع، ومشاركة رابطه، والاقتباس منه مع ذكر «أفق الذكاء» مصدرًا.</li>
           <li><b>غير مسموح دون إذن من الفريق:</b> نسخ النصوص أو التصميم أو الكود، أو إعادة نشرها، أو تقديمها مشروعًا باسم شخص آخر.</li>
           <li>المعلومات العلمية مأخوذة من المصادر المذكورة مع كل معلومة، وحقوق تلك المصادر لأصحابها.</li>
-          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، دون أن نحفظ نص أي سؤال.</li>
+          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال.</li>
         </ul>
       </div>
     </div>
@@ -7274,7 +7274,7 @@ function renderAbout(){
       </div>
       <div class="card rights" id="rights">
         <span class="kick">Rights and terms of use</span>
-        <p>© 2026 <span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>. All rights reserved by the AI Horizon team.</p>
+        <p>© 2026 <span class="nm">Khalid Yazid Al-Anazi</span> and <span class="nm">Turki Abdulkareem Al-Dughaiman</span>. All rights reserved by the AI Horizon team.</p>
         <ul>
           <li><b>Allowed:</b> browsing the site, sharing its link, and quoting it with “AI Horizon” named as the source.</li>
           <li><b>Not allowed without the team’s permission:</b> copying the texts, the design or the code, republishing them, or presenting them as someone else’s project.</li>
@@ -7288,4 +7288,4 @@ function renderAbout(){
 
 route();
 </script>
-<script>/* AI Horizon · ven1.12-85bddeb7 */(function(){try{var o=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")}),h=(location.hostname||"").toLowerCase(),p=location.protocol;if(p==="file:"||!h||h==="localhost"||h==="127.0.0.1"||o.indexOf(h)>=0||/\.translate\.goog$/.test(h)||h==="web.archive.org")return;console.log("%cAI Horizon","font:700 20px sans-serif;color:#7b45ff","\n© 2026 the AI Horizon team. All rights reserved.\nThe original site: https://ufuq-ai.github.io/en/\nCopying the code or content without written permission is not allowed.\nBuild: ven1.12-85bddeb7");var a="<a href=\"https://ufuq-ai.github.io/en/\" style=\"color:#5a2d00;text-decoration:underline;white-space:nowrap\">ufuq-ai.github.io/en</a>";if(!document.querySelector(".ufq-copy")){var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 system-ui,sans-serif;padding:8px 14px;direction:ltr";b.innerHTML="This is a copy of AI Horizon. The original site: "+a;document.body.insertBefore(b,document.body.firstChild);}}catch(e){}})();</script><script>document.addEventListener("copy",function(e){try{var t=e.target,el=t&&(t.nodeType===1?t:t.parentElement);if(el&&el.closest&&el.closest("input,textarea,[contenteditable]"))return;var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount||!e.clipboardData)return;var x=s.toString();if(x.replace(/[\s\u200b\u2060-\u2064]/g,"").length<40)return;var h=location.hash,u="https://ufuq-ai.github.io/en/"+(/^#[\w-]+$/.test(h)?h:""),l="Source: AI Horizon "+u,d=document.createElement("div");for(var i=0;i<s.rangeCount;i++)d.appendChild(s.getRangeAt(i).cloneContents());e.clipboardData.setData("text/plain",x+"\n\n"+l);e.clipboardData.setData("text/html",d.innerHTML+"<p>Source: AI Horizon <a href=\""+u+"\">"+u+"</a></p>");e.preventDefault();}catch(_){}});</script><script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-count"&&!(function(){try{return (JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{}).nocount}catch(e){return false}})()){window.goatcounter={path:function(){return location.pathname+location.hash}};addEventListener("hashchange",function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.hash})});var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";gc.setAttribute("data-goatcounter","https://ufuq-ai.goatcounter.com/count");document.head.appendChild(gc)}</script></body></html>
+<script>/* AI Horizon · ven1.12.1-43de584c */(function(){try{var o=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")}),h=(location.hostname||"").toLowerCase(),p=location.protocol;if(p==="file:"||!h||h==="localhost"||h==="127.0.0.1"||o.indexOf(h)>=0||/\.translate\.goog$/.test(h)||h==="web.archive.org")return;console.log("%cAI Horizon","font:700 20px sans-serif;color:#7b45ff","\n© 2026 the AI Horizon team. All rights reserved.\nThe original site: https://ufuq-ai.github.io/en/\nCopying the code or content without written permission is not allowed.\nBuild: ven1.12.1-43de584c");var a="<a href=\"https://ufuq-ai.github.io/en/\" style=\"color:#5a2d00;text-decoration:underline;white-space:nowrap\">ufuq-ai.github.io/en</a>";if(!document.querySelector(".ufq-copy")){var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 system-ui,sans-serif;padding:8px 14px;direction:ltr";b.innerHTML="This is a copy of AI Horizon. The original site: "+a;document.body.insertBefore(b,document.body.firstChild);}}catch(e){}})();</script><script>document.addEventListener("copy",function(e){try{var t=e.target,el=t&&(t.nodeType===1?t:t.parentElement);if(el&&el.closest&&el.closest("input,textarea,[contenteditable]"))return;var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount||!e.clipboardData)return;var x=s.toString();if(x.replace(/[\s\u200b\u2060-\u2064]/g,"").length<40)return;var h=location.hash,u="https://ufuq-ai.github.io/en/"+(/^#[\w-]+$/.test(h)?h:""),l="Source: AI Horizon "+u,d=document.createElement("div");for(var i=0;i<s.rangeCount;i++)d.appendChild(s.getRangeAt(i).cloneContents());e.clipboardData.setData("text/plain",x+"\n\n"+l);e.clipboardData.setData("text/html",d.innerHTML+"<p>Source: AI Horizon <a href=\""+u+"\">"+u+"</a></p>");e.preventDefault();}catch(_){}});</script><script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-count"&&!(function(){try{return (JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{}).nocount}catch(e){return false}})()){window.goatcounter={path:function(){return location.pathname+location.hash}};addEventListener("hashchange",function(){var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+location.hash})});var gc=document.createElement("script");gc.async=true;gc.src="https://gc.zgo.at/count.js";gc.setAttribute("data-goatcounter","https://ufuq-ai.goatcounter.com/count");document.head.appendChild(gc)}</script></body></html>

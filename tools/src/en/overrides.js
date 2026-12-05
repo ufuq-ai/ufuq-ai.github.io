@@ -125,7 +125,7 @@ function renderAbout(){
       </div>
       <div class="card rights" id="rights">
         <span class="kick">Rights and terms of use</span>
-        <p>© 2026 <span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>. All rights reserved by the AI Horizon team.</p>
+        <p>© 2026 <span class="nm">Khalid Yazid Al-Anazi</span> and <span class="nm">Turki Abdulkareem Al-Dughaiman</span>. All rights reserved by the AI Horizon team.</p>
         <ul>
           <li><b>Allowed:</b> browsing the site, sharing its link, and quoting it with “AI Horizon” named as the source.</li>
           <li><b>Not allowed without the team’s permission:</b> copying the texts, the design or the code, republishing them, or presenting them as someone else’s project.</li>

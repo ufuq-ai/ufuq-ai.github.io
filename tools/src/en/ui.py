@@ -3,7 +3,7 @@
 # If the Arabic source changes, the build stops and names the entry, so English pages never silently show
 # stale or Arabic text. Pages not translated yet (tools, lab, quiz, ...) are hidden in English, so their
 # text is not here.
-NAMES = '<span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>'
+NAMES = '<span class="nm">Khalid Yazid Al-Anazi</span> and <span class="nm">Turki Abdulkareem Al-Dughaiman</span>'
 
 LANG_SECTION = ('<section class="set-sec" aria-labelledby="set-h-lang">\n'
                 '      <h3 id="set-h-lang">Language</h3>\n'
@@ -33,7 +33,7 @@ PAIRS = [
     ('<blockquote>أفق الذكاء.. حيث تلتقي حدود المعرفة بآفاق المستقبل.</blockquote>',
      '<blockquote>AI Horizon: where the edge of knowledge meets the horizons of the future.</blockquote>'),
     ('<div class="team"><div><b>خالد يزيد العنزي</b></div><div><b>تركي عبدالكريم الدغيمان</b></div></div>',
-     '<div class="team"><div><b lang="ar" dir="rtl">خالد يزيد العنزي</b></div><div><b lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</b></div></div>'),
+     '<div class="team"><div><b>Khalid Yazid Al-Anazi</b></div><div><b>Turki Abdulkareem Al-Dughaiman</b></div></div>'),
     ('<p class="copy">© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. <a href="#about" id="rights-link">شروط الاستخدام</a></p>',
      '<p class="copy">© 2026 ' + NAMES + '. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>'),
     ('<p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>',
