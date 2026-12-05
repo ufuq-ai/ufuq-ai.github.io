@@ -1,0 +1,189 @@
+# The interface of AI Horizon's English edition, read by tools/build_en.py.
+# Each entry: (text exactly as in tools/src/ai-horizon.html, its English, and how many times it appears if not once).
+# If the Arabic source changes, the build stops and names the entry, so English pages never silently show
+# stale or Arabic text. Pages not translated yet (tools, lab, quiz, ...) are hidden in English, so their
+# text is not here.
+NAMES = '<span lang="ar" dir="rtl">خالد يزيد العنزي</span> and <span lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</span>'
+
+LANG_SECTION = ('<section class="set-sec" aria-labelledby="set-h-lang">\n'
+                '      <h3 id="set-h-lang">Language</h3>\n'
+                '      <div class="set-row"><div><b id="set-lang-l">Site language</b><small>The Arabic edition has everything; the English one is still growing.</small></div>'
+                '<div class="seg" id="set-lang" role="group" aria-labelledby="set-lang-l"><button type="button" aria-pressed="true">English</button>'
+                '<button type="button" id="set-lang-ar" aria-pressed="false" lang="ar">العربية</button></div></div>\n'
+                '    </section>\n    ')
+
+PAIRS = [
+    # ---------- page head and header ----------
+    ('<title>أفق الذكاء</title>', '<title>AI Horizon</title>'),
+    ('family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic',
+     'family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic'),
+    ('      أفق الذكاء\n    </a>\n    <nav class="links" aria-label="التنقل">',
+     '      AI Horizon\n    </a>\n    <nav class="links" aria-label="Main">'),
+    ('<a href="#home" data-r="home">الرئيسية</a>', '<a href="#home" data-r="home">Home</a>'),
+    # not translated yet, so not in the English menu
+    ('\n      <a href="#tools" data-r="tools">جرّب</a>\n      <a href="#lab" data-r="lab">المختبر</a>\n      <a href="#saudi" data-r="saudi">السعودية والفضاء</a>', ''),
+    ('<a href="#glossary" data-r="glossary">القاموس</a>\n      <a href="#quiz" data-r="quiz">اختبر نفسك</a>\n'
+     '      <a href="#students" data-r="students">للطلاب</a>\n      <a href="#teachers" data-r="teachers">للمعلمين</a>\n'
+     '      <a href="#about" data-r="about">عن المشروع</a>\n      <a href="#panel" data-r="panel" id="nav-panel" hidden>لوحة الفريق</a>',
+     '<a href="#glossary" data-r="glossary">Glossary</a>\n      <a href="#about" data-r="about">About</a>\n'
+     '      <a href="#panel" data-r="panel" id="nav-panel" hidden>Team panel</a>'),
+    ('aria-label="الإعدادات" title="الإعدادات"', 'aria-label="Settings" title="Settings"'),
+
+    # ---------- footer (the version line is built from the Arabic one in build_en.py) ----------
+    ('<blockquote>أفق الذكاء.. حيث تلتقي حدود المعرفة بآفاق المستقبل.</blockquote>',
+     '<blockquote>AI Horizon: where the edge of knowledge meets the horizons of the future.</blockquote>'),
+    ('<div class="team"><div><b>خالد يزيد العنزي</b></div><div><b>تركي عبدالكريم الدغيمان</b></div></div>',
+     '<div class="team"><div><b lang="ar" dir="rtl">خالد يزيد العنزي</b></div><div><b lang="ar" dir="rtl">تركي عبدالكريم الدغيمان</b></div></div>'),
+    ('<p class="copy">© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. <a href="#about" id="rights-link">شروط الاستخدام</a></p>',
+     '<p class="copy">© 2026 ' + NAMES + '. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>'),
+    ('<p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>',
+     '<p class="copy">Built with Claude by Anthropic; the idea and the planning are the team’s. <a href="#about" id="built-link">How was the site built?</a></p>'),
+    ('<p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>',
+     '<p class="copy">Follow our news in the <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">AI Horizon newsletter on Substack</a> (in Arabic).</p>'),
+    ('<small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>',
+     '<small>The information is simplified for learning, and every fact links to its source.</small>'),
+
+    # ---------- Settings ----------
+    ('<h2 id="set-title">الإعدادات</h2><button class="d-close" id="set-x" type="button" aria-label="إغلاق الإعدادات">✕</button>',
+     '<h2 id="set-title">Settings</h2><button class="d-close" id="set-x" type="button" aria-label="Close settings">✕</button>'),
+    ('<section class="set-sec" aria-labelledby="set-h-read">\n      <h3 id="set-h-read">القراءة</h3>',
+     LANG_SECTION + '<section class="set-sec" aria-labelledby="set-h-read">\n      <h3 id="set-h-read">Reading</h3>'),
+    ('<b id="set-theme-l">المظهر</b><small>«تلقائي» يتبع إعداد جهازك.</small>',
+     '<b id="set-theme-l">Appearance</b><small>“Auto” follows your device.</small>'),
+    ('<b id="set-fs-l">حجم الخط</b>', '<b id="set-fs-l">Text size</b>'),
+    ('<b id="set-lv-l">مستوى الشرح</b><small>في صفحات المواضيع.</small></div><div class="seg" id="set-lv" role="group" aria-labelledby="set-lv-l">'
+     '<button type="button" data-v="easy">مبسّط</button><button type="button" data-v="deep">متعمق</button>',
+     '<b id="set-lv-l">Explanation level</b><small>On the topic pages.</small></div><div class="seg" id="set-lv" role="group" aria-labelledby="set-lv-l">'
+     '<button type="button" data-v="easy">Simple</button><button type="button" data-v="deep">In depth</button>'),
+    # fun mode jokes about the facts, the city is for the sky tools, the tour is on the Arabic home page: later
+    ('<div class="set-row"><div><b id="set-fun-l">', '<div class="set-row" hidden><div><b id="set-fun-l">'),
+    ('<div class="set-row"><div><label for="set-city">', '<div class="set-row" hidden><div><label for="set-city">'),
+    ('<div class="set-row"><div><b>جولة «ابدأ من هنا»</b>', '<div class="set-row" hidden><div><b>جولة «ابدأ من هنا»</b>'),
+    ('<h3 id="set-h-sky">الرصد</h3>', '<h3 id="set-h-sky">Stargazing</h3>'),
+    ('<b id="set-red-l">وضع الرصد الأحمر</b><small>أحمر خافت يحافظ على رؤية عينيك للنجوم في الظلام.</small>'
+     '<small class="set-tip" id="set-red-tip" hidden>خفّف سطوع شاشتك أيضًا لترى النجوم أوضح.</small>',
+     '<b id="set-red-l">Red night mode</b><small>Dim red light keeps your eyes used to the dark, so you can still see the stars.</small>'
+     '<small class="set-tip" id="set-red-tip" hidden>Turn your screen brightness down too, to see the stars better.</small>'),
+    ('<h3 id="set-h-data">بياناتك</h3>', '<h3 id="set-h-data">Your data</h3>'),
+    ('<b id="set-nc-l">لا تحسب زياراتي</b><small>عدّاد الزيارات متوقف في هذا الجهاز. أطفئ الزر ليعود العدّ.</small>',
+     '<b id="set-nc-l">Don’t count my visits</b><small>The visit counter is off on this device. Switch this off to be counted again.</small>'),
+    ('<div class="set-row"><div><b>امسح بياناتي</b><small>تقدّمك وعلاماتك ونتائجك وإعداداتك.</small></div>'
+     '<button class="btn btn-ghost set-danger" id="set-clear" type="button">امسح</button></div>\n      <p class="set-note">كل هذا محفوظ في متصفحك فقط.</p>',
+     '<div class="set-row"><div><b>Clear my data</b><small>Your progress, marks, scores and settings, in both languages.</small></div>'
+     '<button class="btn btn-ghost set-danger" id="set-clear" type="button">Clear</button></div>\n      <p class="set-note">All of this is saved only in your browser.</p>'),
+    ('FS=[[.9,"صغير"],[1,"عادي"],[1.15,"كبير"],[1.3,"أكبر"]]', 'FS=[[.9,"Small"],[1,"Normal"],[1.15,"Large"],[1.3,"Larger"]]'),
+    ('const THEMES=[["auto","تلقائي"],["light","فاتح"],["dark","داكن"]]', 'const THEMES=[["auto","Auto"],["light","Light"],["dark","Dark"]]'),
+    ('x.textContent===(v==="easy"?"مبسّط":"متعمق")', 'x.textContent===(v==="easy"?"Simple":"In depth")'),
+    ('toast(on?"تمام، لن تُحسب زياراتك من هذا الجهاز.":"رجع العدّ في هذا الجهاز من زيارتك القادمة.");',
+     'toast(on?"Done. Your visits from this device won’t be counted.":"Counting is back on this device from your next visit.");'),
+    ('setClear.textContent="امسح";}', 'setClear.textContent="Clear";}'),
+    ('setClear.textContent="متأكد؟ اضغط مرة ثانية";', 'setClear.textContent="Sure? Press again";'),
+    ('setTimeout(()=>toast("مسحنا بياناتك من هذا الجهاز."),300);', 'setTimeout(()=>toast("Your data on this device is cleared."),300);'),
+    # the English page is not saved for offline use yet, so no offline messages
+    ('const swOn=()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller);', 'const swOn=()=>false;'),
+
+    # ---------- pages: which ones open, and the tab title ----------
+    ('function route(){\n', 'function route(){\n  if(!enRouteOk(location.hash))history.replaceState(null,"","#home");\n'),
+    ('document.title=nm&&nm!=="أفق الذكاء"&&h&&h!=="home"?nm+" · أفق الذكاء":"أفق الذكاء";',
+     'document.title=nm&&nm!=="AI Horizon"&&h&&h!=="home"?nm+" · AI Horizon":"AI Horizon";'),
+    ('const CAT_NAMES = {glossary:"المصطلحات"};', 'const CAT_NAMES = {glossary:"Glossary"};'),
+    ('const tagCls=t=>"tag"+(t==="سؤال مفتوح"?" open":t==="تقدير"?" est":"");',
+     'const tagCls=t=>"tag"+(t==="Open question"?" open":t==="Estimate"?" est":"");'),
+
+    # ---------- topic pages (overrides.js wraps this to show the questions note) ----------
+    ('function renderTopic(id){', 'function renderTopicBase(id){'),
+    ('crumb.innerHTML=`<a href="#home">الرئيسية</a> / ${s.name}`;', 'crumb.innerHTML=`<a href="#home">Home</a> / ${s.name}`;'),
+    ('tb.append(el("span","en",s.en));', 'tb.append(arEl("span","en",s.en));'),
+    ('seg.setAttribute("aria-label","مستوى الشرح");\n  const bE=el("button",null,"مبسّط"),bD=el("button",null,"متعمق");',
+     'seg.setAttribute("aria-label","Explanation level");\n  const bE=el("button",null,"Simple"),bD=el("button",null,"In depth");'),
+    ('const b=el("button","link-btn","أريد شرحًا أعمق ←");', 'const b=el("button","link-btn","Read the in-depth version →");'),
+    ('el("p","legend","الأرقام بلا وسم قياسات أو أحداث موثقة. «تقدير» قيمة تقريبية، و«استنتاج» ناتج عن نموذج علمي، و«سؤال مفتوح» لم يُحسم بعد.")',
+     'el("p","legend","Numbers without a tag are measurements or documented events. “Estimate” is an approximate value, “Inference” comes from a scientific model, and “Open question” is not settled yet.")'),
+    # the rocket and the lab are not in English yet
+    ('  if(s.id==="exploration")art.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، وتابع رحلة ريانة برناوي وعلي القرني دقيقة بدقيقة."));\n', ''),
+    ('  if(s.id==="ai")art.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));\n', ''),
+    ('pager.setAttribute("aria-label","المواضيع");', 'pager.setAttribute("aria-label","Topics");'),
+    ('pa.append(el("small",null,"الموضوع السابق"),el("b",null,prev.name));', 'pa.append(el("small",null,"Previous topic"),el("b",null,prev.name));'),
+    ('na.append(el("small",null,"الموضوع التالي"),el("b",null,next.name));', 'na.append(el("small",null,"Next topic"),el("b",null,next.name));'),
+
+    # ---------- glossary: English names first, the Arabic name under each ----------
+    ('const G_NOLINK=new Set(["التصنيف"]);\nconst glossKey=t=>t.replace(/^ال/,"");\nconst glossLetter=t=>{const c=glossKey(t)[0]||"";return "أإآ".includes(c)?"ا":c;};',
+     'const G_NOLINK=new Set(["Classification"]);\nconst glossKey=t=>t;\nconst glossLetter=t=>(t[0]||"").toUpperCase();'),
+    ('.sort((a,b)=>glossKey(a.ar).localeCompare(glossKey(b.ar),"ar"));', '.sort((a,b)=>glossKey(a.ar).localeCompare(glossKey(b.ar),"en"));'),
+    # term names inside other definitions: any letter case, and the plural
+    (r'''  /* every way a term can appear inside another definition: with or without «ال» on each word, and «لل» after the preposition */
+  const variant=new Map();
+  all.filter(t=>!G_NOLINK.has(t.ar)).forEach(t=>{const ws=t.ar.split(" ");
+    for(let m=0;m<(1<<ws.length);m++){const v=ws.map((w,i)=>(m>>i&1)&&w.startsWith("ال")&&w.length>4?w.slice(2):w).join(" ");if(!variant.has(v))variant.set(v,t.ar);}
+    if(t.ar.startsWith("ال")&&t.ar.length>4)variant.set("لل"+t.ar.slice(2),t.ar);});
+  const AR="\u0621-\u064A";
+  const nameRe=new RegExp(`(?<![${AR}])([وفبك]?)(${[...variant.keys()].sort((a,b)=>b.length-a.length).map(glossEsc).join("|")})(?![${AR}])`,"g");''',
+     r'''  /* every way a term can appear inside another definition: its name without the bracket, in any letter case, singular or plural */
+  const variant=new Map();
+  all.filter(t=>!G_NOLINK.has(t.ar)).forEach(t=>{const v=t.ar.replace(/\s*\(.*\)$/,"").toLowerCase();
+    [v,/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":/(s|x|ch|sh)$/.test(v)?v+"es":v+"s"].forEach(k=>{if(!variant.has(k))variant.set(k,t.ar);});});
+  const AR="A-Za-z";
+  const nameRe=new RegExp(`(?<![${AR}])()(${[...variant.keys()].sort((a,b)=>b.length-a.length).map(glossEsc).join("|")})(?![${AR}])`,"gi");'''),
+    ('hw.append(el("h1",null,"قاموس المصطلحات"),el("p","muted",`${N} مصطلحًا في علوم الفلك والفضاء والذكاء الاصطناعي، بشرح مختصر، مرتبة أبجديًا ومصنفة حسب مواضيع الموسوعة.`));',
+     'hw.append(el("h1",null,"Glossary"),el("p","muted",`${N} terms in astronomy, space and artificial intelligence, each with a short explanation, sorted from A to Z and grouped by the encyclopedia’s topics.`));'),
+    ('f.placeholder="ابحث… مثل: سديم أو Redshift";f.setAttribute("aria-label","ابحث في المصطلحات");',
+     'f.placeholder="Search… e.g. nebula or redshift";f.setAttribute("aria-label","Search the glossary");'),
+    ('seg.setAttribute("aria-label","طريقة العرض");\n  const bL=el("button",null,"القائمة"),bF=el("button",null,"بطاقات المراجعة"),bM=el("button",null,"لعبة التوصيل");',
+     'seg.setAttribute("aria-label","View");\n  const bL=el("button",null,"List"),bF=el("button",null,"Flashcards"),bM=el("button",null,"Matching game");'),
+    ('chips.setAttribute("aria-label","المواضيع");', 'chips.setAttribute("aria-label","Topics");'),
+    ('letters.setAttribute("aria-label","الحروف");', 'letters.setAttribute("aria-label","Letters");'),
+    ('prog.append(el("span",null,`تعرف ${k} من ${N}`),bar);', 'prog.append(el("span",null,`You know ${k} of ${N}`),bar);'),
+    ('const r=el("button","link-btn","ابدأ من جديد");', 'const r=el("button","link-btn","Start over");'),
+    ('mk("all","الكل",N);', 'mk("all","All",N);'),
+    ('if(l)b.setAttribute("aria-label","الحرف "+l);', 'if(l)b.setAttribute("aria-label","Letter "+l);'),
+    ('lb("","كل الحروف");', 'lb("","All letters");'),
+    ('r.append(el("small",null,"في الموسوعة:"));', 'r.append(el("small",null,"In the encyclopedia:"));'),
+    ('while((m=nameRe.exec(t.d))){const name=variant.get(m[2]);', 'while((m=nameRe.exec(t.d))){const name=variant.get(m[2].toLowerCase());'),
+    ('b.title="اعرض مصطلح «"+name+"»";', 'b.title="Show the term “"+name+"”";'),
+    ('if(spot)c.append(el("span","kick","مصطلح اليوم"));', 'if(spot)c.append(el("span","kick","Term of the day"));'),
+    ('top.append(el("span","g-known","✓ تعرفه"));', 'top.append(el("span","g-known","✓ You know it"));'),
+    ('c.append(top,el("span","en",t.en),el("span","g-tag",CAT_NAMES[t.c]));', 'c.append(top,arEl("span","en",t.en),el("span","g-tag",CAT_NAMES[t.c]));'),
+    # «اسأل أفق» is not in English yet
+    ('    const ask=el("button","link-btn","اسأل أفق عنه ←");ask.type="button";ask.onclick=()=>openDrawer(`اشرح لي مصطلح «${t.ar}» (${t.en})`+GLOSS_TAIL);act.append(ask);\n', ''),
+    ('grid.append(el("p","muted","لا يوجد مصطلح بهذا الاسم بعد. جرّب كلمة أخرى، أو اسأل أفق مباشرة."));',
+     'grid.append(el("p","muted","No term by that name yet. Try another word."));'),
+    ('body.append(el("p","g-count",`${list.length===1?"مصطلح واحد":list.length===2?"مصطلحان":list.length<=10?list.length+" مصطلحات":list.length+" مصطلحًا"}`));',
+     'body.append(el("p","g-count",list.length===1?"1 term":list.length+" terms"));'),
+    ('box.append(el("p","muted","لا توجد مصطلحات في هذا الاختيار. اختر موضوعًا آخر."));', 'box.append(el("p","muted","No terms in this choice. Pick another topic."));'),
+    ('topr.append(el("span",null,`البطاقة ${i+1} من ${src.length}`),el("span",null,`عرفت ${right}`));',
+     'topr.append(el("span",null,`Card ${i+1} of ${src.length}`),el("span",null,`Known: ${right}`));'),
+    ('c.setAttribute("aria-label",flipped?"البطاقة مقلوبة":"اقلب البطاقة لترى الشرح");',
+     'c.setAttribute("aria-label",flipped?"The card is flipped":"Flip the card to see the meaning");'),
+    ('c.append(el("span","g-tag",CAT_NAMES[t.c]),el("h2",null,t.ar),el("span","en",t.en));',
+     'c.append(el("span","g-tag",CAT_NAMES[t.c]),el("h2",null,t.ar),arEl("span","en",t.en));'),
+    ('else c.append(el("small","muted","هل تعرف معناه؟ فكّر ثم اقلب البطاقة"));', 'else c.append(el("small","muted","Do you know what it means? Think, then flip the card"));'),
+    ('const b=el("button","btn btn-accent","اقلب البطاقة");', 'const b=el("button","btn btn-accent","Flip the card");'),
+    ('const y=el("button","btn btn-accent","عرفته ✓"),n=el("button","btn btn-line","أحتاج مراجعة");',
+     'const y=el("button","btn btn-accent","I knew it ✓"),n=el("button","btn btn-line","I need to review it");'),
+    ('r.append(el("span","kick","انتهت الجولة"),el("h2",null,`عرفت ${right} من ${src.length}`),',
+     'r.append(el("span","kick","Round complete"),el("h2",null,`You knew ${right} of ${src.length}`),'),
+    ('el("p",null,right===src.length?"ممتاز! كل المصطلحات واضحة لك.":"المصطلحات التي احتجت مراجعتها تقدر تعيدها الآن، أو ابدأ مجموعة جديدة."));',
+     'el("p",null,right===src.length?"Excellent! You know every one of these terms.":"You can go over the terms you needed to review now, or start a new set."));'),
+    ('const a=el("button","btn btn-accent",`راجع ما لم تعرفه (${missed.length})`);', 'const a=el("button","btn btn-accent",`Review the ones you missed (${missed.length})`);'),
+    ('const b=el("button","btn btn-line","مجموعة جديدة");', 'const b=el("button","btn btn-line","New set");'),
+    ('const G_LV=[["سهل",4],["متوسط",6],["صعب",8]];', 'const G_LV=[["Easy",4],["Medium",6],["Hard",8]];'),
+    # the matching game hides the term's own words in its definition
+    (r'''    t.ar.split(" ").forEach(w=>{if(w.length>=4){words.add(w);if(w.startsWith("ال")&&w.length>4)words.add(w.slice(2));}});
+    [...words].sort((a,b)=>b.length-a.length).forEach(w=>{d=d.replace(new RegExp(`(?<![\\u0621-\\u064A])([وفبكل]?)${glossEsc(w)}(?![\\u0621-\\u064A])`,"g"),"$1ــــ");});''',
+     r'''    t.ar.replace(/[()]/g,"").split(/[\s-]+/).forEach(w=>{if(w.length>=4)words.add(w);});
+    [...words].sort((a,b)=>b.length-a.length).forEach(w=>{d=d.replace(new RegExp(`(?<![A-Za-z])()${glossEsc(w)}(?:e?s)?(?![A-Za-z])`,"gi"),"$1____");});'''),
+    ('seg2.setAttribute("aria-label","المستوى");', 'seg2.setAttribute("aria-label","Level");'),
+    ('box.append(el("p","muted","اختر مصطلحًا ثم اختر تعريفه، أو العكس. كل خطأ يضيف 5 ثوانٍ إلى وقتك."),head);',
+     'box.append(el("p","muted","Pick a term, then its definition, or the other way round. Each mistake adds 5 seconds to your time."),head);'),
+    ('box.append(el("p","muted","لا توجد مصطلحات كافية في هذا الموضوع. اختر «الكل»."));', 'box.append(el("p","muted","This topic does not have enough terms. Choose “All”."));'),
+    ('colT.setAttribute("aria-label","المصطلحات");colD.setAttribute("aria-label","التعريفات");', 'colT.setAttribute("aria-label","Terms");colD.setAttribute("aria-label","Definitions");'),
+    ('stat.replaceChildren(el("span",null,`الوقت ${s.toFixed(1)} ث`),el("span",null,`الأخطاء ${miss}`),el("span",null,`${done} من ${k}`));',
+     'stat.replaceChildren(el("span",null,`Time ${s.toFixed(1)} s`),el("span",null,`Mistakes ${miss}`),el("span",null,`${done} of ${k}`));'),
+    ('stat.append(el("span","bst",`أفضل نتيجة ${best[bkey].toFixed(1)} ث`));', 'stat.append(el("span","bst",`Best ${best[bkey].toFixed(1)} s`));'),
+    ('''r.append(el("span","kick","أحسنت!"),el("h3",null,`وصّلت ${k} مصطلحات في ${secs.toFixed(1)} ثانية${miss?` مع ${miss===1?"خطأ واحد":miss===2?"خطأين":miss+" أخطاء"}`:" بلا أي خطأ"}`),
+        el("p",null,`نتيجتك ${score.toFixed(1)} ثانية${isBest?"، وهي أفضل نتيجة لك في هذا المستوى!":"."}`));''',
+     '''r.append(el("span","kick","Well done!"),el("h3",null,`You matched ${k} terms in ${secs.toFixed(1)} seconds${miss?` with ${miss===1?"1 mistake":miss+" mistakes"}`:" without a single mistake"}`),
+        el("p",null,`Your score: ${score.toFixed(1)} seconds${isBest?", your best at this level!":"."}`));'''),
+    ('const again=el("button","btn btn-accent","جولة جديدة");', 'const again=el("button","btn btn-accent","New round");'),
+    ('const up=el("button","btn btn-line","المستوى التالي");', 'const up=el("button","btn btn-line","Next level");'),
+]

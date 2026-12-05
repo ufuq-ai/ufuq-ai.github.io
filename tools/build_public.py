@@ -80,3 +80,11 @@ SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.site
 for p in sys.argv[1:]:
     open(os.path.join(os.path.dirname(os.path.abspath(p)),'sitemap.xml'),'w',encoding='utf-8').write(SITEMAP)
 print('built',len(out),'marked',marked,'+',marked_more,'build',bid,'calendar files',ncal,'sitemap',last)
+# The English edition (en/index.html, from tools/build_en.py) is rebuilt with the site's own index.html, so it never
+# falls behind the Arabic. A problem there is printed here but never stops the Arabic build.
+import subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for p in sys.argv[1:]:
+    if os.path.abspath(p) == os.path.join(ROOT, 'index.html'):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_en.py'), os.path.join(ROOT, 'en', 'index.html')], capture_output=True, text=True)
+        print(((r.stdout + r.stderr).strip() or 'build_en: no output') + ('' if r.returncode == 0 else '\nبنينا الموقع العربي، لكن النسخة الإنجليزية لم تُبنَ: راجع tools/README.md («النسخة الإنجليزية»).'))
