@@ -1273,6 +1273,456 @@
    }
   },
   {
+   "id": "K19",
+   "t": "What makes Mercury special?",
+   "a": "Mercury is the planet closest to the Sun and the smallest, and its year lasts only 88 Earth days. Because it has almost no atmosphere, its temperature swings wildly: about 430°C in the day and about −180°C at night.",
+   "ar": {
+    "t": "ما الذي يميز كوكب عطارد؟",
+    "a": "عطارد أقرب الكواكب إلى الشمس وأصغرها، وسنته 88 يومًا أرضيًا فقط. ولأنه بلا غلاف جوي يُذكر تتقلب حرارته بشدة: نحو 430°م في النهار، ونحو −180°م في الليل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K20",
+   "t": "Why is Mars red?",
+   "a": "The surface of Mars is covered with dust rich in iron oxide, the same material we call rust, so the planet looks red. Mars also has the highest known volcano in the Solar System, Olympus Mons, nearly 22 kilometers high, about two and a half times the height of Everest.",
+   "ar": {
+    "t": "لماذا لون المريخ أحمر؟",
+    "a": "يغطي سطح المريخ غبار غني بأكسيد الحديد، وهو المادة نفسها التي نسميها الصدأ، فيبدو الكوكب أحمر. وعلى المريخ أعلى بركان معروف في المجموعة الشمسية، جبل أوليمبوس، بارتفاع يقارب 22 كيلومترًا، أي نحو مرتين ونصف ارتفاع إيفرست.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K21",
+   "t": "Is there water or life on Mars?",
+   "a": "Mars has water ice at its poles and under its surface, and ancient valleys and sediments show that it had rivers and lakes billions of years ago. Liquid water does not last long on its surface today, because the air pressure is so low. No confirmed evidence of life on Mars has been found so far, and the question is still open.",
+   "ar": {
+    "t": "هل يوجد ماء أو حياة على المريخ؟",
+    "a": "يوجد على المريخ جليد مائي في قطبيه وتحت سطحه، وتدل وديان ورواسب قديمة على أنه كانت عليه أنهار وبحيرات قبل مليارات السنين. أما الماء السائل فلا يبقى طويلًا على سطحه اليوم بسبب ضعف الضغط الجوي. ولم يُعثر حتى الآن على دليل مؤكد لحياة على المريخ، والسؤال ما زال مفتوحًا.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K22",
+   "t": "What is Jupiter's Great Red Spot?",
+   "a": "The Great Red Spot is a giant storm in Jupiter's atmosphere, bigger than Earth, and it has been observed without a break for more than 150 years. Observations show that it has been slowly shrinking for decades.",
+   "ar": {
+    "t": "ما البقعة الحمراء العظيمة في المشتري؟",
+    "a": "البقعة الحمراء العظيمة عاصفة عملاقة في الغلاف الجوي للمشتري، أكبر من الأرض، وتُرصد بلا انقطاع منذ أكثر من 150 عامًا. وتشير الأرصاد إلى أنها تتقلص تدريجيًا منذ عقود.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K23",
+   "t": "What are Saturn's rings made of?",
+   "a": "Saturn's rings are made mainly of pieces of water ice, ranging in size from grains of dust to chunks as big as houses. They stretch for hundreds of thousands of kilometers, but they are mostly no more than tens of meters thick. A fun fact: Saturn's average density is lower than that of water.",
+   "ar": {
+    "t": "مم تتكون حلقات زحل؟",
+    "a": "حلقات زحل مكونة أساسًا من قطع جليد مائي يتراوح حجمها بين حبيبات الغبار وقطع بحجم البيوت. وهي تمتد مئات آلاف الكيلومترات، لكن سمكها في الغالب لا يتجاوز عشرات الأمتار. ومن الطرائف أن متوسط كثافة زحل أقل من كثافة الماء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K24",
+   "t": "Why does Uranus spin on its side?",
+   "a": "The axis of Uranus is tilted about 98 degrees, so it looks as if it is rolling on its side around the Sun. The most likely explanation is that a huge body crashed into it early in the history of the Solar System, but this is an inference that has not been settled for good.",
+   "ar": {
+    "t": "لماذا يدور أورانوس على جنبه؟",
+    "a": "يميل محور أورانوس نحو 98 درجة، فيبدو كأنه يتدحرج على جنبه حول الشمس. والتفسير الأرجح أن جسمًا ضخمًا اصطدم به في بدايات المجموعة الشمسية، لكن هذا استنتاج لم يُحسم بشكل نهائي.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K25",
+   "t": "Which planet has the most moons?",
+   "a": "Saturn has the most known moons: according to NASA, it had 293 confirmed moons as of August 2026, followed by Jupiter. These numbers change with new discoveries, and most of these moons are very small.",
+   "ar": {
+    "t": "أي الكواكب لديه أكبر عدد من الأقمار؟",
+    "a": "زحل صاحب أكبر عدد من الأقمار المعروفة، إذ بلغ عدد أقماره المؤكدة 293 قمرًا حتى أغسطس 2026 بحسب ناسا، يليه المشتري. وهذه الأرقام تتغير مع الاكتشافات الجديدة، ومعظم هذه الأقمار صغيرة جدًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K26",
+   "t": "Are there oceans under the surface of some moons?",
+   "a": "Strong evidence points to oceans of salty water under the icy crusts of Jupiter's moon Europa and Saturn's moon Enceladus, and the Cassini spacecraft photographed jets of water vapor shooting out of Enceladus. That is why they are among the most important places to search for life. The Europa Clipper spacecraft was launched in 2024 to study Europa.",
+   "ar": {
+    "t": "هل توجد محيطات تحت سطح بعض الأقمار؟",
+    "a": "تشير أدلة قوية إلى وجود محيطات من الماء المالح تحت القشرة الجليدية لقمر المشتري يوروبا وقمر زحل إنسيلادوس، وقد صوّرت مركبة كاسيني نوافير بخار ماء تنطلق من إنسيلادوس. لهذا يُعدّان من أهم الأماكن للبحث عن حياة. وأُطلقت مركبة يوروبا كليبر عام 2024 لدراسة يوروبا.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K27",
+   "t": "What makes Titan, Saturn's largest moon, special?",
+   "a": "Titan is the only moon known to have a thick atmosphere, which is mostly nitrogen. Its surface has lakes and rivers, but they are made of liquid methane and ethane, not water, because it is so cold. NASA plans to send a flying spacecraft, Dragonfly, to explore it.",
+   "ar": {
+    "t": "ما الذي يميز تيتان أكبر أقمار زحل؟",
+    "a": "تيتان هو القمر الوحيد المعروف الذي له غلاف جوي كثيف، معظمه من النيتروجين. وعلى سطحه بحيرات وأنهار، لكنها من الميثان والإيثان السائلين لا من الماء، بسبب برودته الشديدة. وتخطط ناسا لإرسال المركبة الطائرة دراغونفلاي لاستكشافه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K28",
+   "t": "Why is Earth suitable for life?",
+   "a": "Earth lies in the habitable zone around the Sun, where water can stay liquid on the surface. Its magnetic field protects it from the solar wind, and its atmosphere keeps in heat and blocks a large part of the harmful radiation.",
+   "ar": {
+    "t": "لماذا الأرض صالحة للحياة؟",
+    "a": "تقع الأرض في المنطقة الصالحة للحياة حول الشمس، حيث يمكن أن يبقى الماء سائلًا على السطح. ويحميها مجالها المغناطيسي من الرياح الشمسية، ويحفظ غلافها الجوي الحرارة ويحجب جزءًا كبيرًا من الأشعة الضارة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K29",
+   "t": "Is there an unknown ninth planet?",
+   "a": "In 2016, two scientists proposed that there is a huge ninth planet very far away beyond Neptune, to explain a strange clustering in the orbits of some distant objects. But this planet has not been observed so far, and some scientists think the clustering may be an effect of the way the observations were made.",
+   "ar": {
+    "t": "هل يوجد كوكب تاسع مجهول؟",
+    "a": "في عام 2016 اقترح عالمان وجود كوكب تاسع ضخم بعيد جدًا خلف نبتون، لتفسير تجمع غريب في مدارات بعض الأجرام البعيدة. لكن هذا الكوكب لم يُرصد حتى الآن، ويرى بعض العلماء أن التجمع قد يكون أثرًا لطريقة الرصد نفسها.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K30",
+   "t": "Why is Pluto no longer a planet?",
+   "a": "In 2006, the International Astronomical Union set three conditions for a planet: it must orbit the Sun, be nearly round because of its own gravity, and have cleared other objects from the neighborhood of its orbit. Pluto does not meet the third condition, because it shares its region with many objects in the Kuiper Belt, so it was classified as a dwarf planet.",
+   "ar": {
+    "t": "لماذا لم يعد بلوتو كوكبًا؟",
+    "a": "في عام 2006 وضع الاتحاد الفلكي الدولي ثلاثة شروط للكوكب: أن يدور حول الشمس، وأن يكون كرويًا تقريبًا بفعل جاذبيته، وأن يكون قد أزاح الأجسام الأخرى من جوار مداره. بلوتو لم يحقق الشرط الثالث لأنه يشارك منطقته أجرامًا كثيرة في حزام كايبر، فصُنّف كوكبًا قزمًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K31",
+   "t": "What is the life cycle of a star?",
+   "a": "A star is born in a cloud of gas and dust, then spends most of its life burning hydrogen in its core. An average star like the Sun swells into a red giant at the end of its life, then puffs off its outer layers, and its core is left as a white dwarf. A massive star ends in a supernova explosion and leaves behind a neutron star or a black hole.",
+   "ar": {
+    "t": "ما دورة حياة النجم؟",
+    "a": "يولد النجم في سحابة من الغاز والغبار، ثم يقضي معظم عمره يحرق الهيدروجين في قلبه. النجم المتوسط مثل الشمس يتضخم في آخر عمره إلى عملاق أحمر، ثم ينفث طبقاته الخارجية ويبقى قلبه قزمًا أبيض. أما النجم الضخم فينتهي بانفجار مستعر أعظم، ويترك نجمًا نيوترونيًا أو ثقبًا أسود.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K32",
+   "t": "What will happen to the Sun?",
+   "a": "In about 5 billion years, the hydrogen in the Sun's core will run out, and it will swell into a red giant that may swallow Mercury and Venus; what happens to Earth itself is not settled. Then it will puff off its outer layers and be left as a white dwarf that slowly cools. The Sun is too light to explode as a supernova or to become a black hole.",
+   "ar": {
+    "t": "ما مصير الشمس؟",
+    "a": "بعد نحو 5 مليارات سنة ينفد الهيدروجين في قلب الشمس فتتضخم إلى عملاق أحمر، وقد تبتلع عطارد والزهرة، ومصير الأرض نفسها غير محسوم. ثم تنفث طبقاتها الخارجية وتبقى قزمًا أبيض يبرد ببطء. والشمس أخف من أن تنفجر مستعرًا أعظم أو تصبح ثقبًا أسود.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K33",
+   "t": "What would happen if you got close to a black hole?",
+   "a": "Near a stellar black hole, the difference in gravity between your feet and your head is enormous, so your body would be stretched like spaghetti before reaching the event horizon. With a supermassive black hole, you might cross the horizon before feeling that stretching. Someone watching you from far away would see you slow down and fade near the horizon, but would never see you cross it. These are predictions of general relativity, and they cannot be tested directly.",
+   "ar": {
+    "t": "ماذا يحدث لو اقتربت من ثقب أسود؟",
+    "a": "قرب ثقب أسود نجمي يكون فرق الجاذبية بين قدميك ورأسك هائلًا، فيتمدد الجسم كخيوط المعكرونة قبل الوصول إلى أفق الحدث. أما الثقب الفائق الكتلة فقد تعبر أفقه قبل أن تشعر بذلك التمدد. ومن يراقبك من بعيد يراك تتباطأ وتخفت قرب الأفق ولا يراك تعبره. هذه تنبؤات النسبية العامة، ولا يمكن تجربتها مباشرة.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K34",
+   "t": "Does a black hole swallow everything around it?",
+   "a": "No. From far away, a black hole's gravity acts like the gravity of any object with the same mass. If the Sun were replaced, in theory, by a black hole of the same mass, Earth would keep moving in the same orbit, but it would be dark and cold.",
+   "ar": {
+    "t": "هل يبتلع الثقب الأسود كل ما حوله؟",
+    "a": "لا. من مسافة بعيدة تؤثر جاذبية الثقب الأسود مثل جاذبية أي جسم له الكتلة نفسها. ولو استُبدلت الشمس افتراضيًا بثقب أسود له كتلتها، لبقيت الأرض تدور في مدارها نفسه، لكنها ستكون مظلمة وباردة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K35",
+   "t": "What is Hawking radiation?",
+   "a": "In 1974, Stephen Hawking predicted that black holes give off very weak radiation because of quantum effects near the event horizon, so they lose mass very slowly and may evaporate in the end. This prediction is widely accepted in theory, but it has not been observed so far, because it is too weak for us to measure.",
+   "ar": {
+    "t": "ما إشعاع هوكينغ؟",
+    "a": "في عام 1974 تنبأ ستيفن هوكينغ بأن الثقوب السوداء تطلق إشعاعًا ضعيفًا جدًا بفعل تأثيرات كمومية قرب أفق الحدث، فتفقد كتلتها ببطء شديد وقد تتبخر في النهاية. هذا التنبؤ مقبول نظريًا على نطاق واسع، لكنه لم يُرصد حتى الآن لأنه أضعف من أن نقيسه.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K36",
+   "t": "What is the mass of the black hole in the galaxy M87?",
+   "a": "The black hole at the center of the galaxy M87, the first black hole ever photographed, in 2019, has a mass of about 6.5 billion times the mass of the Sun. That is more than a thousand times more massive than the black hole at the center of our galaxy.",
+   "ar": {
+    "t": "كم كتلة الثقب الأسود في مجرة M87؟",
+    "a": "الثقب الأسود في مركز مجرة M87، صاحب أول صورة لثقب أسود عام 2019، تبلغ كتلته نحو 6.5 مليار ضعف كتلة الشمس، أي أضخم بأكثر من ألف مرة من الثقب في مركز مجرتنا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K37",
+   "t": "What are pulsars?",
+   "a": "A pulsar is a neutron star that spins fast and sends out beams of radiation. When a beam sweeps toward Earth, we detect regular pulses, like the ticks of a clock. Jocelyn Bell Burnell discovered the first pulsar in 1967, and some pulsars spin hundreds of times a second.",
+   "ar": {
+    "t": "ما النجوم النابضة؟",
+    "a": "النابض نجم نيوتروني يدور بسرعة ويطلق حزمًا من الإشعاع، فإذا مرت الحزمة باتجاه الأرض رصدنا نبضات منتظمة كدقات ساعة. اكتشفت جوسلين بيل بورنيل أول نابض عام 1967، وبعض النوابض يدور مئات المرات في الثانية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K38",
+   "t": "What is the Chandrasekhar limit?",
+   "a": "The Chandrasekhar limit is the largest mass a white dwarf can have, about 1.4 times the mass of the Sun. If a white dwarf goes over it, for example by pulling material from a companion star, it explodes as a Type Ia supernova. These explosions all have about the same brightness, which is why they are used to measure cosmic distances.",
+   "ar": {
+    "t": "ما حد شاندراسيخار؟",
+    "a": "حد شاندراسيخار هو أقصى كتلة يمكن أن يبلغها القزم الأبيض، نحو 1.4 ضعف كتلة الشمس. إذا تجاوزها، مثلًا بسحب مادة من نجم مرافق، انفجر مستعرًا أعظم من النوع Ia. هذه الانفجارات متقاربة السطوع، ولذلك تُستخدم لقياس المسافات الكونية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K39",
+   "t": "What is the story of the Crab Nebula?",
+   "a": "The Crab Nebula is the remains of a supernova that Chinese astronomers recorded in 1054, and it stayed visible in daytime for weeks. At the heart of the nebula today is a pulsar that spins about 30 times a second.",
+   "ar": {
+    "t": "ما قصة سديم السرطان؟",
+    "a": "سديم السرطان بقايا مستعر أعظم سجّل الفلكيون الصينيون ظهوره عام 1054، وقد بقي مرئيًا في النهار أسابيع. وفي قلب السديم اليوم نجم نابض يدور نحو 30 مرة في الثانية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K40",
+   "t": "How did scientists learn the age of the universe, and that it began with the Big Bang?",
+   "a": "The Big Bang was not an explosion somewhere in space, but an expansion of space itself from an extremely dense and hot state. There are three main pieces of evidence for it: galaxies are moving away at speeds that increase with distance (Hubble, 1929), the cosmic background radiation (1965), and the proportions of light elements such as hydrogen and helium. From measuring the expansion of the universe and studying the background radiation, its age is calculated at about 13.8 billion years.",
+   "ar": {
+    "t": "كيف عرف العلماء عمر الكون وأنه بدأ بالانفجار العظيم؟",
+    "a": "الانفجار العظيم ليس انفجارًا في مكان ما، بل تمدد للفضاء نفسه من حالة شديدة الكثافة والحرارة. وأدلته الرئيسة ثلاثة: ابتعاد المجرات بسرعات تزيد مع المسافة (هابل 1929)، وإشعاع الخلفية الكونية (1965)، ونسب العناصر الخفيفة كالهيدروجين والهيليوم. ومن قياس تمدد الكون ودراسة إشعاع الخلفية يُحسب عمره بنحو 13.8 مليار سنة.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K41",
+   "t": "What is the cosmic microwave background?",
+   "a": "It is the oldest light we can observe. It set out when the universe became transparent, about 380 thousand years after the Big Bang. The expansion of the universe has stretched this light into microwaves with a temperature of about 2.725 degrees above absolute zero. It was discovered by chance in 1965.",
+   "ar": {
+    "t": "ما إشعاع الخلفية الكونية الميكروي؟",
+    "a": "هو أقدم ضوء نستطيع رصده، انطلق حين صار الكون شفافًا بعد نحو 380 ألف سنة من الانفجار العظيم. تمدد الكون مدّ هذا الضوء حتى صار موجات ميكروية حرارتها نحو 2.725 درجة فوق الصفر المطلق. اكتُشف مصادفة عام 1965.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K42",
+   "t": "Why can't anything go faster than light?",
+   "a": "According to Einstein's special relativity, the closer an object with mass gets to the speed of light, the more energy it needs to speed up further, and reaching the speed of light itself would take infinite energy. This result has been confirmed by many experiments in particle accelerators.",
+   "ar": {
+    "t": "لماذا لا يمكن تجاوز سرعة الضوء؟",
+    "a": "وفق النسبية الخاصة لأينشتاين، كلما اقترب جسم له كتلة من سرعة الضوء احتاج إلى طاقة أكبر لزيادة سرعته، ويصبح الوصول إلى سرعة الضوء نفسها محتاجًا لطاقة لا نهائية. هذه النتيجة مؤكدة بتجارب كثيرة في مسرعات الجسيمات.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K43",
+   "t": "What is the Hubble tension?",
+   "a": "Two ways of measuring how fast the universe is expanding give two different results: measurements of the cosmic background radiation give about 67 km/s per megaparsec, and measurements of nearby stars and supernovae give about 73. The difference is bigger than the margins of error, and no one knows yet whether it comes from a measurement error or from new physics.",
+   "ar": {
+    "t": "ما توتر هابل؟",
+    "a": "طريقتان لقياس سرعة تمدد الكون تعطيان نتيجتين مختلفتين: قياسات إشعاع الخلفية الكونية تعطي نحو 67 كم/ث لكل ميغافرسخ، وقياسات النجوم والمستعرات العظمى القريبة تعطي نحو 73. الفرق أكبر من هوامش الخطأ، ولا يُعرف هل سببه خطأ في القياس أم فيزياء جديدة.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K44",
+   "t": "How do we know what stars are made of when we have never been to them?",
+   "a": "By analyzing the spectrum of a star's light: each element absorbs specific colors of light, so dark lines appear, like a fingerprint. This is how helium was discovered in the Sun's spectrum in 1868, before it was found on Earth in 1895. Its name comes from “Helios”, the Sun.",
+   "ar": {
+    "t": "كيف نعرف مكونات النجوم ونحن لم نصل إليها؟",
+    "a": "بتحليل طيف ضوء النجم: كل عنصر يمتص ألوانًا محددة من الضوء فتظهر خطوط داكنة تشبه البصمة. وبهذه الطريقة اكتُشف الهيليوم في طيف الشمس عام 1868 قبل أن يُعثر عليه على الأرض عام 1895، واسمه مشتق من «هيليوس» أي الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K45",
+   "t": "What do the colors of stars mean?",
+   "a": "A star's color shows the temperature of its surface: red stars are the coolest (about 3,000 kelvin), yellow ones like the Sun are in the middle (about 5,800 kelvin), and blue ones are the hottest and can go over 30,000 kelvin. So in stars, blue is hotter than red, the opposite of what we are used to on water taps.",
+   "ar": {
+    "t": "ماذا تعني ألوان النجوم؟",
+    "a": "لون النجم يدل على حرارة سطحه: النجوم الحمراء أبردها (نحو 3,000 كلفن)، والصفراء مثل الشمس متوسطة (نحو 5,800 كلفن)، والزرقاء أسخنها وقد تتجاوز 30,000 كلفن. أي أن الأزرق في النجوم أسخن من الأحمر، عكس ما نعتاده في صنابير الماء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K46",
+   "t": "How did Einstein explain gravity?",
+   "a": "In general relativity (1915), gravity is a curve in the fabric of spacetime caused by mass, and objects move along this curve. This was confirmed in 1919 by observing starlight bending near the Sun during an eclipse. Even GPS needs relativity corrections of about 38 microseconds a day; otherwise, an error of nearly 10 kilometers a day would build up.",
+   "ar": {
+    "t": "كيف فسّر أينشتاين الجاذبية؟",
+    "a": "في النسبية العامة (1915) الجاذبية انحناء في نسيج الزمكان تسببه الكتلة، والأجسام تتحرك على هذا الانحناء. تأكد ذلك عام 1919 برصد انحناء ضوء النجوم قرب الشمس أثناء كسوف. وحتى نظام GPS يحتاج تصحيحات نسبية نحو 38 ميكروثانية يوميًا، وإلا تراكم خطأ يقارب 10 كيلومترات في اليوم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K47",
+   "t": "How old is the sunlight that reaches us?",
+   "a": "The energy made in the Sun's core needs tens or hundreds of thousands of years to work its way to the surface, because it is absorbed and given off again countless times. Then the light crosses the distance from the Sun's surface to Earth in only about 8 minutes and 20 seconds.",
+   "ar": {
+    "t": "كم عمر ضوء الشمس الذي يصلنا؟",
+    "a": "الطاقة المتولدة في قلب الشمس تحتاج عشرات أو مئات آلاف السنين لتشق طريقها إلى السطح، لأنها تُمتص ويعاد إطلاقها مرات لا تُحصى. ثم يقطع الضوء المسافة من سطح الشمس إلى الأرض في نحو 8 دقائق و20 ثانية فقط.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K48",
+   "t": "What is dark energy?",
+   "a": "In 1998, two teams using distant supernovae discovered that the expansion of the universe is speeding up, and they won the 2011 Nobel Prize for it. The cause of this acceleration is called “dark energy”, and it makes up about 68% of the content of the universe. Recent results from the DESI survey suggest that it may change over time, but these are early hints that are not settled.",
+   "ar": {
+    "t": "ما الطاقة المظلمة؟",
+    "a": "في عام 1998 اكتشف فريقان، باستخدام مستعرات عظمى بعيدة، أن تمدد الكون يتسارع، ونالوا عليه جائزة نوبل 2011. يسمى سبب هذا التسارع «الطاقة المظلمة»، وتشكل نحو 68% من محتوى الكون. وتشير نتائج حديثة من مسح DESI إلى أنها قد تتغير مع الزمن، لكنها مؤشرات أولية لم تُحسم.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K70",
+   "t": "What is the Sun, and how big is it?",
+   "a": "The Sun is a yellow dwarf star, about 4.5 billion years old. It is about 1.4 million kilometers across, about 109 times wider than Earth and about 10 times wider than Jupiter. It alone holds 99.8% of the mass of the whole Solar System.",
+   "ar": {
+    "t": "ما هي الشمس وكم حجمها؟",
+    "a": "الشمس نجم من نوع القزم الأصفر، عمرها نحو 4.5 مليار سنة. قطرها نحو 1.4 مليون كيلومتر، أي أعرض من الأرض بنحو 109 مرات ومن المشتري بنحو 10 مرات. وفيها وحدها 99.8% من كتلة المجموعة الشمسية كلها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K71",
+   "t": "How hot is the Sun?",
+   "a": "The Sun's core is about 15 million degrees Celsius, and its visible surface about 5,500 degrees. Strangely, the corona, the Sun's outer atmosphere, can reach two million degrees, hundreds of times hotter than the surface. The reason is still being studied, and finding it is one of the goals of the Parker Solar Probe.",
+   "ar": {
+    "t": "كم تبلغ حرارة الشمس؟",
+    "a": "حرارة قلب الشمس نحو 15 مليون درجة مئوية، وحرارة سطحها المرئي نحو 5,500 درجة. والغريب أن الهالة، وهي الغلاف الخارجي للشمس، قد تصل إلى مليوني درجة، أي أسخن من السطح بمئات المرات. وسبب ذلك ما زال موضع دراسة، وهو من أهداف مسبار باركر الشمسي.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K72",
+   "t": "Does the Sun spin?",
+   "a": "Yes. Because it is a ball of gas, not a solid body, its parts do not all spin at the same speed: it turns once every 25 Earth days at its equator, and once every 36 days at its poles. Together with the Solar System, it also travels around the center of the galaxy, once every 230 million years or so.",
+   "ar": {
+    "t": "هل تدور الشمس حول نفسها؟",
+    "a": "نعم. ولأنها كرة من الغاز لا جسم صلب، فأجزاؤها لا تدور بالسرعة نفسها: تكمل دورة كل 25 يومًا أرضيًا عند خط استوائها، وكل 36 يومًا عند قطبيها. وهي تدور أيضًا مع المجموعة الشمسية حول مركز المجرة مرة كل 230 مليون سنة تقريبًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K73",
+   "t": "How far is the Sun from Earth?",
+   "a": "The Sun is about 150 million kilometers from Earth on average, and this distance is called the astronomical unit. Sunlight crosses it in about 8 minutes and 20 seconds.",
+   "ar": {
+    "t": "كم تبعد الشمس عن الأرض؟",
+    "a": "تبعد الشمس عن الأرض نحو 150 مليون كيلومتر في المتوسط، وهذه المسافة تُسمى الوحدة الفلكية. يقطعها ضوء الشمس في نحو 8 دقائق و20 ثانية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K74",
+   "t": "What is the nearest star to the Sun?",
+   "a": "The nearest star to the Sun is Proxima Centauri, 4.24 light-years away. That means the light we see from it tonight left it more than four years ago.",
+   "ar": {
+    "t": "ما أقرب نجم إلى الشمس؟",
+    "a": "أقرب نجم إلى الشمس هو بروكسيما قنطورس، ويبعد 4.24 سنة ضوئية. أي أن ضوءه الذي نراه الليلة غادره قبل أكثر من أربع سنوات.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K75",
+   "t": "What are sunspots?",
+   "a": "Sunspots are areas on the Sun's surface that look dark because they are cooler than their surroundings: about 3,300 degrees Celsius, compared with 5,500 for the rest of the surface. They are caused by bundles of magnetic field lines that stop heat from reaching the surface. They range from 1,600 to 160,000 kilometers across, and they last from days to months.",
+   "ar": {
+    "t": "ما البقع الشمسية؟",
+    "a": "البقع الشمسية مناطق على سطح الشمس تبدو داكنة لأنها أبرد مما حولها: حرارتها نحو 3,300 درجة مئوية مقابل 5,500 لبقية السطح. سببها تركّز خطوط المجال المغناطيسي الذي يمنع الحرارة من الوصول إلى السطح. يتراوح عرضها بين 1,600 و160,000 كيلومتر، وتدوم من أيام إلى أشهر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K76",
+   "t": "What is the solar cycle?",
+   "a": "The number of sunspots rises and falls in a cycle about 11 years long, and in each cycle the Sun's magnetic poles flip. At the peak, there are more sunspots, solar flares and coronal mass ejections, all of which burst out of the active regions around the spots. The current cycle is number 25, and it began in December 2019.",
+   "ar": {
+    "t": "ما الدورة الشمسية؟",
+    "a": "يزداد عدد البقع الشمسية وينقص في دورة طولها نحو 11 سنة، وفي كل دورة ينقلب قطبا الشمس المغناطيسيان. عند الذروة تكثر البقع والتوهجات الشمسية والانبعاثات الكتلية الإكليلية، وكلها تنطلق من المناطق النشطة حول البقع. والدورة الحالية رقمها 25، وبدأت في ديسمبر 2019.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K77",
+   "t": "Why is Venus the hottest planet?",
+   "a": "The surface temperature of Venus is about 465 degrees Celsius, hot enough to melt lead. The reason is its very thick atmosphere, which traps heat: the pressure at its surface is 93 times the air pressure at Earth's surface.",
+   "ar": {
+    "t": "لماذا الزهرة أسخن الكواكب؟",
+    "a": "حرارة سطح الزهرة نحو 465 درجة مئوية، وهي كافية لصهر الرصاص. والسبب غلافها الجوي الكثيف جدًا الذي يحبس الحرارة، فالضغط على سطحها يعادل 93 مرة ضغط الهواء على سطح الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K78",
+   "t": "Is a day on Venus longer than its year?",
+   "a": "Yes. Venus spins once on its axis every 243 Earth days, while it goes around the Sun in only 225 days. It also spins in the opposite direction to Earth, so on Venus the Sun rises in the west, and 117 Earth days pass between one sunrise and the next.",
+   "ar": {
+    "t": "هل يوم الزهرة أطول من سنتها؟",
+    "a": "نعم. تدور الزهرة حول نفسها مرة كل 243 يومًا أرضيًا، بينما تكمل دورتها حول الشمس في 225 يومًا فقط. وهي تدور بعكس اتجاه دوران الأرض، فتشرق الشمس فيها من الغرب، ويمر 117 يومًا أرضيًا بين شروق الشمس وشروقها التالي.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K79",
+   "t": "Why is Venus called Earth's twin?",
+   "a": "Because it is very close to Earth in size: its diameter is 12,104 kilometers, compared with Earth's 12,756. It is also the planet closest to us, coming as near as 38 million kilometers. But that is where the likeness ends: its surface is an unbearable inferno.",
+   "ar": {
+    "t": "لماذا تُسمى الزهرة توأم الأرض؟",
+    "a": "لأنها قريبة جدًا من الأرض في الحجم: قطرها 12,104 كيلومترات مقابل 12,756 للأرض. وهي أقرب الكواكب إلينا، فتقترب حتى 38 مليون كيلومتر. لكن التشابه ينتهي هنا، فسطحها جحيم لا يُحتمل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K80",
+   "t": "Is there anywhere mild on Venus?",
+   "a": "Not on the surface. But at a height of about 50 kilometers, the temperature is only between 30 and 70 degrees Celsius. At the cloud tops, winds blow at up to 360 kilometers per hour.",
+   "ar": {
+    "t": "هل يوجد مكان معتدل على الزهرة؟",
+    "a": "على السطح لا. لكن على ارتفاع نحو 50 كيلومترًا تتراوح الحرارة بين 30 و70 درجة مئوية فقط. وعند قمم السحب تهب رياح تصل سرعتها إلى 360 كيلومترًا في الساعة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K81",
+   "t": "How old is Earth, and when did life begin on it?",
+   "a": "Earth formed about 4.5 billion years ago, and life began in its oceans about 3.8 billion years ago. It is the only planet in the Solar System with liquid water on its surface.",
+   "ar": {
+    "t": "كم عمر الأرض ومتى بدأت الحياة عليها؟",
+    "a": "تكوّنت الأرض قبل نحو 4.5 مليار سنة، وبدأت الحياة في محيطاتها قبل نحو 3.8 مليار سنة. وهي الكوكب الوحيد في المجموعة الشمسية الذي على سطحه ماء سائل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K82",
+   "t": "What is Earth's air made of?",
+   "a": "Near Earth's surface, the air is 78% nitrogen, 21% oxygen and 1% other gases.",
+   "ar": {
+    "t": "مم يتكون هواء الأرض؟",
+    "a": "يتكون الهواء قرب سطح الأرض من 78% نيتروجين و21% أكسجين و1% غازات أخرى.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K83",
+   "t": "How much of Earth's surface do the oceans cover?",
+   "a": "The oceans cover about 71% of Earth's surface. Their average depth is about 3.6 kilometers, and they hold 97% of the planet's water.",
+   "ar": {
+    "t": "كم تغطي المحيطات من سطح الأرض؟",
+    "a": "تغطي المحيطات نحو 71% من سطح الأرض، ومتوسط عمقها نحو 3.6 كيلومتر، وفيها 97% من ماء الكوكب.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K84",
+   "t": "How big is Earth, and where does it rank among the planets?",
+   "a": "Earth is the third planet from the Sun and the fifth largest. Its diameter at the equator is 12,756 kilometers, and its axis is tilted 23.4 degrees.",
+   "ar": {
+    "t": "كم حجم الأرض وما ترتيبها بين الكواكب؟",
+    "a": "الأرض ثالث الكواكب بُعدًا عن الشمس، وخامسها حجمًا. قطرها عند خط الاستواء 12,756 كيلومترًا، وميل محورها 23.4 درجة.",
+    "tag": ""
+   }
+  },
+  {
    "id": "K85",
    "t": "Why is there a leap year?",
    "a": "Because Earth goes around the Sun in 365.25 days, not exactly 365. That quarter of a day adds up, so we add a day every four years to keep the seasons on time. Earth spins once on its axis relative to the stars in 23.9 hours. We count a day as 24 hours because Earth also moves along its orbit while it spins, so it needs a few extra minutes for the Sun to return to the same place in the sky.",
@@ -1343,6 +1793,286 @@
    }
   },
   {
+   "id": "K92",
+   "t": "How long are a day and a year on Mars?",
+   "a": "A day on Mars is very close to ours: 24.6 hours, and it is called a “sol”. Its year equals 687 Earth days. Mars is about 228 million kilometers from the Sun on average, and sunlight takes 13 minutes to reach it.",
+   "ar": {
+    "t": "كم طول اليوم والسنة على المريخ؟",
+    "a": "يوم المريخ قريب جدًا من يومنا: 24.6 ساعة، ويسمى «سول». أما سنته فتعادل 687 يومًا أرضيًا. ويبعد عن الشمس نحو 228 مليون كيلومتر في المتوسط، ويصله ضوؤها في 13 دقيقة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K93",
+   "t": "Does Mars have seasons like Earth?",
+   "a": "Yes, because its axis is tilted 25 degrees, close to the tilt of Earth's axis (23.4 degrees). But its seasons are longer, because its year is almost twice as long as ours, and the longest season is spring in its northern hemisphere.",
+   "ar": {
+    "t": "هل للمريخ فصول مثل الأرض؟",
+    "a": "نعم، لأن محوره مائل 25 درجة، وهو قريب من ميل محور الأرض (23.4 درجة). لكن فصوله أطول لأن سنته تقارب ضعف سنتنا، وأطولها الربيع في نصفه الشمالي.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K94",
+   "t": "How hot does it get on Mars?",
+   "a": "Mars is cold: its surface temperature ranges from 20 degrees Celsius at its warmest to about 153 below zero. Its atmosphere is very thin, mostly carbon dioxide with a little nitrogen and argon.",
+   "ar": {
+    "t": "كم تبلغ الحرارة على المريخ؟",
+    "a": "المريخ بارد: تتراوح حرارة سطحه بين 20 درجة مئوية في أدفأ حالاته ونحو 153 تحت الصفر. وغلافه الجوي رقيق جدًا، معظمه ثاني أكسيد الكربون مع قليل من النيتروجين والأرجون.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K95",
+   "t": "What is Valles Marineris on Mars?",
+   "a": "Valles Marineris is a huge canyon on Mars, about 3,870 kilometers long, about 600 kilometers wide at its widest point, and several kilometers deep. On Earth, it would stretch across a whole continent.",
+   "ar": {
+    "t": "ما وادي مارينر على المريخ؟",
+    "a": "وادي مارينر أخدود هائل على المريخ، طوله نحو 3,870 كيلومترًا وعرضه في أوسع نقطة نحو 600 كيلومتر، وعمقه عدة كيلومترات. لو كان على الأرض لامتد بعرض قارة كاملة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K96",
+   "t": "Does Mars have a magnetic field?",
+   "a": "Today, Mars has no magnetic field surrounding the whole planet, as Earth does. But parts of its southern crust are strongly magnetized, which shows that it had a field in its distant past.",
+   "ar": {
+    "t": "هل للمريخ مجال مغناطيسي؟",
+    "a": "ليس للمريخ اليوم مجال مغناطيسي يحيط بالكوكب كله كما للأرض. لكن أجزاء من قشرته الجنوبية ممغنطة بشدة، وهذا يدل على أنه كان له مجال في ماضيه البعيد.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K97",
+   "t": "How big is Jupiter?",
+   "a": "Jupiter is the largest planet in the Solar System: it is 11 times wider than Earth, and if it were hollow, about a thousand Earths could fit inside it. It has more than twice as much material as all the other objects in the Solar System put together, not counting the Sun.",
+   "ar": {
+    "t": "كم حجم المشتري؟",
+    "a": "المشتري أكبر كواكب المجموعة الشمسية: أعرض من الأرض 11 مرة، ولو كان مجوفًا لاتسع لنحو ألف أرض. ومادته أكثر من ضعف مادة بقية أجرام المجموعة الشمسية مجتمعة، عدا الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K98",
+   "t": "What is Jupiter made of?",
+   "a": "Jupiter's makeup is similar to the Sun's: mostly hydrogen and helium, and it has no solid surface to stand on. Its magnetic field is between 16 and 54 times stronger than Earth's.",
+   "ar": {
+    "t": "مم يتكون المشتري؟",
+    "a": "تركيب المشتري يشبه تركيب الشمس: معظمه هيدروجين وهيليوم، وليس له سطح صلب نقف عليه. ومجاله المغناطيسي أقوى من مجال الأرض بما بين 16 و54 مرة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K99",
+   "t": "How many moons does Jupiter have?",
+   "a": "Jupiter has 115 officially recognized moons, and the number grows with new discoveries. The largest is Ganymede, the biggest moon in the Solar System.",
+   "ar": {
+    "t": "كم قمرًا للمشتري؟",
+    "a": "للمشتري 115 قمرًا معترفًا بها رسميًا، والعدد يزداد مع الاكتشافات. أكبرها غانيميد، وهو أكبر قمر في المجموعة الشمسية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K100",
+   "t": "Does Jupiter have rings?",
+   "a": "Yes, but they are very faint compared with Saturn's rings, which is why they were not discovered until 1979, when the Voyager 1 spacecraft flew past it.",
+   "ar": {
+    "t": "هل للمشتري حلقات؟",
+    "a": "نعم، لكنها خافتة جدًا مقارنة بحلقات زحل، ولهذا لم تُكتشف إلا عام 1979 حين مرّت المركبة فوييجر 1 بجواره.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K101",
+   "t": "What is the largest moon in the Solar System?",
+   "a": "Ganymede, one of Jupiter's moons. It is about 5,260 kilometers across, bigger than the planet Mercury and bigger than Pluto. It is the only moon known to have its own magnetic field. Hubble observations point to a salty ocean under its icy crust, about 100 kilometers deep.",
+   "ar": {
+    "t": "ما أكبر قمر في المجموعة الشمسية؟",
+    "a": "غانيميد، أحد أقمار المشتري. قطره نحو 5,260 كيلومترًا، فهو أكبر من كوكب عطارد ومن بلوتو. وهو القمر الوحيد المعروف الذي له مجال مغناطيسي خاص به. وتدل أرصاد هابل على محيط مالح تحت قشرته الجليدية، سمكه نحو 100 كيلومتر.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K102",
+   "t": "Which planets have the shortest and the longest days?",
+   "a": "The shortest day is on Jupiter: it spins once in only 9.9 hours. The longest day is on Venus: 243 Earth days. The longest year belongs to Neptune, about 165 Earth years.",
+   "ar": {
+    "t": "ما أقصر يوم وأطول يوم بين الكواكب؟",
+    "a": "أقصر يوم على المشتري: يدور حول نفسه في 9.9 ساعة فقط. وأطول يوم على الزهرة: 243 يومًا أرضيًا. أما أطول سنة فسنة نبتون، وتعادل نحو 165 سنة أرضية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K103",
+   "t": "How long are a day and a year on Saturn?",
+   "a": "A day on Saturn is short: only 10.7 hours, the second shortest day among the planets. Its year is long: about 29.4 Earth years.",
+   "ar": {
+    "t": "كم طول اليوم والسنة على زحل؟",
+    "a": "يوم زحل قصير: 10.7 ساعة فقط، وهو ثاني أقصر يوم بين الكواكب. أما سنته فطويلة: نحو 29.4 سنة أرضية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K104",
+   "t": "What is the hexagon at Saturn's pole?",
+   "a": "At Saturn's north pole there is a jet stream shaped like a regular hexagon, about 30,000 kilometers wide, in which the winds blow at 322 kilometers per hour. Near the equator, Saturn's winds reach about 1,800 kilometers per hour.",
+   "ar": {
+    "t": "ما الشكل السداسي في قطب زحل؟",
+    "a": "عند القطب الشمالي لزحل تيار هوائي على شكل سداسي منتظم، عرضه نحو 30,000 كيلومتر، وتدور فيه الرياح بسرعة 322 كيلومترًا في الساعة. أما قرب خط الاستواء فتصل رياح زحل إلى نحو 1,800 كيلومتر في الساعة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K105",
+   "t": "What is the Cassini Division in Saturn's rings?",
+   "a": "The Cassini Division is a dark gap that separates Saturn's two main rings, A and B, and it is about 4,700 kilometers wide. It can be seen even with a medium-sized telescope on a clear night.",
+   "ar": {
+    "t": "ما فجوة كاسيني في حلقات زحل؟",
+    "a": "فجوة كاسيني فراغ داكن يفصل بين حلقتي زحل الرئيستين A وB، وعرضها نحو 4,700 كيلومتر. تُرى حتى بتلسكوب متوسط في ليلة صافية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K106",
+   "t": "How was Neptune discovered?",
+   "a": "Neptune was the first planet discovered by calculation before it was seen: mathematicians predicted its position, and then it was found in 1846. It is the farthest planet, about 4.5 billion kilometers from the Sun, 30 times Earth's distance.",
+   "ar": {
+    "t": "كيف اكتُشف كوكب نبتون؟",
+    "a": "نبتون أول كوكب يُكتشف بالحساب قبل الرصد: تنبأ الرياضيون بموقعه، ثم عُثر عليه عام 1846. وهو أبعد الكواكب، على بُعد نحو 4.5 مليار كيلومتر من الشمس، أي 30 ضعف بُعد الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K107",
+   "t": "Where are the fastest winds in the Solar System?",
+   "a": "On Neptune: its winds blow at more than 2,000 kilometers per hour, three times stronger than Jupiter's winds. Its day is about 16 hours long.",
+   "ar": {
+    "t": "ما أسرع رياح في المجموعة الشمسية؟",
+    "a": "على نبتون: تتجاوز سرعة رياحه 2,000 كيلومتر في الساعة، وهي أقوى بثلاث مرات من رياح المشتري. ويومه 16 ساعة تقريبًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K108",
+   "t": "What is the moon Triton?",
+   "a": "Triton is the largest of Neptune's sixteen known moons, and it was discovered only 17 days after Neptune itself. It is strange because it goes around Neptune in the opposite direction to the planet's spin, and its surface temperature is about 235 degrees Celsius below zero.",
+   "ar": {
+    "t": "ما قمر ترايتون؟",
+    "a": "ترايتون أكبر أقمار نبتون الستة عشر المعروفة، واكتُشف بعد اكتشاف نبتون بـ17 يومًا فقط. وهو غريب لأنه يدور حول نبتون بعكس اتجاه دوران الكوكب، وحرارة سطحه نحو 235 تحت الصفر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K109",
+   "t": "Has a spacecraft ever visited Neptune?",
+   "a": "Only one spacecraft has flown past it so far: Voyager 2, in 1989.",
+   "ar": {
+    "t": "هل زارت مركبة فضائية نبتون؟",
+    "a": "مرّت به مركبة واحدة فقط حتى الآن: فوييجر 2 عام 1989.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K110",
+   "t": "Which planets can we see with the naked eye?",
+   "a": "Neptune is the only planet that can never be seen with the naked eye. Mercury, Venus, Mars, Jupiter and Saturn are easy to see at the right times, and they look like bright stars that do not twinkle. Uranus can barely be seen in a very dark sky.",
+   "ar": {
+    "t": "أي الكواكب نراها بالعين المجردة؟",
+    "a": "نبتون هو الكوكب الوحيد الذي لا يُرى بالعين المجردة أبدًا. أما عطارد والزهرة والمريخ والمشتري وزحل فتُرى بسهولة في أوقاتها، وتبدو نجومًا لامعة لا تتلألأ. وأورانوس بالكاد يُرى في سماء مظلمة جدًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K111",
+   "t": "How did the Solar System form?",
+   "a": "It formed about 4.6 billion years ago from a dense cloud of gas and dust between the stars. The Sun took more than 99% of the cloud's material, and the planets, moons, asteroids and comets formed from the rest.",
+   "ar": {
+    "t": "كيف تكوّنت المجموعة الشمسية؟",
+    "a": "تكوّنت قبل نحو 4.6 مليار سنة من سحابة كثيفة من الغاز والغبار بين النجوم. أخذت الشمس أكثر من 99% من مادة السحابة، وتكوّنت الكواكب والأقمار والكويكبات والمذنبات من الباقي.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K112",
+   "t": "What is the asteroid belt?",
+   "a": "The asteroid belt is a region between Mars and Jupiter where most asteroids orbit. They are rocky leftovers from the time the planets formed, and they range in size from a few meters to hundreds of kilometers.",
+   "ar": {
+    "t": "ما حزام الكويكبات؟",
+    "a": "حزام الكويكبات منطقة بين المريخ والمشتري تدور فيها معظم الكويكبات، وهي بقايا صخرية من زمن تكوّن الكواكب. تتراوح أحجامها بين أمتار قليلة ومئات الكيلومترات.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K113",
+   "t": "What is Ceres?",
+   "a": "Ceres is the largest object in the asteroid belt, discovered by Giuseppe Piazzi in 1801. It was counted as an asteroid until it was classified as a dwarf planet in 2006, and it is the only dwarf planet in the inner Solar System. In March 2015, the Dawn spacecraft went into orbit around it, so it became the first dwarf planet visited by a spacecraft.",
+   "ar": {
+    "t": "ما سيريس؟",
+    "a": "سيريس أكبر أجرام حزام الكويكبات، واكتشفه جوزيبي بيازي عام 1801. ظل يُعد كويكبًا حتى صُنّف كوكبًا قزمًا عام 2006، وهو الكوكب القزم الوحيد في المجموعة الشمسية الداخلية. وفي مارس 2015 دخلت المركبة «دون» مداره، فكان أول كوكب قزم تزوره مركبة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K114",
+   "t": "What are dwarf planets?",
+   "a": "The Solar System has five officially named dwarf planets: Ceres, Pluto, Eris, Haumea and Makemake. The last four are beyond Neptune and each of them has moons; Pluto alone has five. Eris is a little heavier than Pluto.",
+   "ar": {
+    "t": "ما الكواكب القزمة؟",
+    "a": "في المجموعة الشمسية خمسة كواكب قزمة مسماة رسميًا: سيريس وبلوتو وإيريس وهاوميا وماكيماكي. الأربعة الأخيرة خلف نبتون ولكل منها أقمار، ولبلوتو وحده خمسة. وإيريس أثقل قليلًا من بلوتو.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K115",
+   "t": "What is the Kuiper Belt?",
+   "a": "The Kuiper Belt is a ring of icy objects that starts at Neptune's orbit, 30 astronomical units from the Sun, and stretches to about 50 units. Pluto was the first of its objects to be discovered, in 1930, and today more than two thousand objects in it have been cataloged. Even though there are so many, their combined mass is no more than a tenth of Earth's.",
+   "ar": {
+    "t": "ما حزام كايبر؟",
+    "a": "حزام كايبر حلقة من الأجرام الجليدية تبدأ عند مدار نبتون، على بُعد 30 وحدة فلكية من الشمس، وتمتد إلى نحو 50 وحدة. بلوتو أول ما اكتُشف منه عام 1930، واليوم صُنّف فيه أكثر من ألفي جرم. ومع كثرتها، لا تزيد كتلتها مجتمعة على عُشر كتلة الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K116",
+   "t": "What is the Oort Cloud?",
+   "a": "The Oort Cloud is a huge spherical shell of icy objects that surrounds the Solar System. It is thought to stretch from 5,000 to 100,000 astronomical units from the Sun, and it may hold hundreds of billions of objects. The astronomer Jan Oort proposed that it exists in 1950, and it has not been observed directly so far.",
+   "ar": {
+    "t": "ما سحابة أورط؟",
+    "a": "سحابة أورط غلاف كروي هائل من الأجرام الجليدية يحيط بالمجموعة الشمسية، ويُعتقد أنه يمتد بين 5,000 و100,000 وحدة فلكية من الشمس، وقد يضم مئات المليارات من الأجرام. اقترح وجودها الفلكي يان أورط عام 1950، ولم تُرصد مباشرة حتى الآن.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K117",
+   "t": "When will Voyager 1 reach the Oort Cloud?",
+   "a": "Even though Voyager 1 is the farthest and fastest traveler ever made by people, it will not enter the Oort Cloud for about 300 years, and it may need about 30,000 years to come out of its far edge.",
+   "ar": {
+    "t": "متى يصل فوييجر 1 إلى سحابة أورط؟",
+    "a": "مع أن فوييجر 1 أبعد وأسرع مسافر صنعه الإنسان، فلن يدخل سحابة أورط قبل نحو 300 سنة، وقد يحتاج نحو 30,000 سنة ليخرج من طرفها البعيد.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K119",
+   "t": "Which planets have no moons?",
+   "a": "Only Mercury and Venus. All the other planets have moons, from Earth's single moon to Saturn's hundreds.",
+   "ar": {
+    "t": "أي الكواكب ليس لها أقمار؟",
+    "a": "عطارد والزهرة فقط. أما بقية الكواكب فلها أقمار، من قمر واحد للأرض إلى مئات لزحل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K120",
+   "t": "Where does the Solar System end?",
+   "a": "There is no single edge. The solar wind starts to slow down 80 to 100 astronomical units from the Sun. But the Sun's gravity reaches much farther, all the way to the Oort Cloud, which may extend to 100,000 astronomical units.",
+   "ar": {
+    "t": "أين تنتهي المجموعة الشمسية؟",
+    "a": "لا يوجد حد واحد. الرياح الشمسية تبدأ بالتباطؤ على بُعد 80 إلى 100 وحدة فلكية من الشمس. لكن جاذبية الشمس تمتد أبعد بكثير، حتى سحابة أورط التي قد تبلغ 100,000 وحدة فلكية.",
+    "tag": ""
+   }
+  },
+  {
    "id": "K121",
    "t": "Where is our Solar System in the galaxy?",
    "a": "It is in a small arm of the Milky Way called the Orion Arm, between the Sagittarius and Perseus arms. Together with the Sun, we travel around the center of the galaxy at about 828,000 kilometers per hour, and even so, one trip around takes about 230 million years.",
@@ -1405,6 +2135,76 @@
     "1930",
     "1970"
    ]
+  },
+  {
+   "id": "K127",
+   "t": "How is a neutron star born?",
+   "a": "It is born when the core of a star with roughly 7 to 19 times the mass of the Sun collapses at the end of its life. Stars of more than about 20 Suns become black holes. A neutron star squeezes up to two Suns' worth of mass into a ball the size of a city.",
+   "ar": {
+    "t": "كيف يولد النجم النيوتروني؟",
+    "a": "يولد حين ينهار قلب نجم كتلته بين 7 و19 ضعف كتلة الشمس تقريبًا في نهاية حياته. أما النجوم التي تتجاوز كتلتها نحو 20 شمسًا فتصير ثقوبًا سوداء. والنجم النيوتروني يحشر ما يصل إلى كتلتي شمس في كرة بحجم مدينة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K128",
+   "t": "How dense is a neutron star?",
+   "a": "A piece of its material the size of a sugar cube would weigh about a billion tons on Earth. It is the densest matter we can observe directly, because whatever is inside black holes is hidden behind the event horizon.",
+   "ar": {
+    "t": "كم تبلغ كثافة النجم النيوتروني؟",
+    "a": "قطعة من مادته بحجم مكعب السكر تزن نحو مليار طن على الأرض. وهو أكثف مادة نستطيع رصدها مباشرة، لأن ما في داخل الثقوب السوداء محجوب خلف أفق الحدث.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K129",
+   "t": "What is the fastest known pulsar?",
+   "a": "The fastest known pulsar spins 43,000 times a minute, almost twice as fast as the blades of a kitchen blender. The pulses of some pulsars are so regular that they rival atomic clocks in precision.",
+   "ar": {
+    "t": "ما أسرع نجم نابض معروف؟",
+    "a": "أسرع نابض معروف يدور حول نفسه 43,000 مرة في الدقيقة، أي أسرع مرتين تقريبًا من شفرات الخلاط المنزلي. ونبضات بعض النوابض منتظمة إلى حد أنها تضاهي الساعات الذرية دقةً.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K130",
+   "t": "What is a magnetar?",
+   "a": "All neutron stars have magnetic fields billions of times stronger than Earth's. A magnetar is a kind of neutron star whose field is a thousand times stronger still. “Starquakes” on its surface release flashes of gamma rays whose effect reaches Earth's upper atmosphere from thousands of light-years away.",
+   "ar": {
+    "t": "ما النجم المغناطيسي (الماغنيتار)؟",
+    "a": "كل النجوم النيوترونية لها مجالات مغناطيسية أقوى من مجال الأرض بمليارات المرات. والماغنيتار نوع منها مجاله أقوى من ذلك بألف مرة أخرى. وتحدث على سطحه «زلازل نجمية» تطلق ومضات من أشعة غاما، يصل أثرها إلى الغلاف الجوي العلوي للأرض من مسافة آلاف السنين الضوئية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K131",
+   "t": "Why was the first pulsar nicknamed “Little Green Men”?",
+   "a": "When the first pulsar signal was picked up in 1967, its radio pulses were so regular that they amazed the scientists, who jokingly named it LGM-1, short for “Little Green Men”. It later turned out to be a spinning neutron star.",
+   "ar": {
+    "t": "لماذا سُمّي أول نابض «الرجال الخضر الصغار»؟",
+    "a": "حين التُقطت أول إشارة نابض عام 1967 كانت نبضاتها الراديوية منتظمة إلى حد أدهش العلماء، فأطلقوا عليها مازحين اسم LGM-1، اختصارًا لعبارة «الرجال الخضر الصغار». ثم تبيّن أنها نجم نيوتروني يدور.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K132",
+   "t": "What is a quasar?",
+   "a": "A quasar is the extremely bright core of a distant galaxy, powered by a supermassive black hole into which huge amounts of matter are falling. This matter heats up to millions of degrees as it swirls around the black hole, and it glows. Although the glowing region is roughly the size of the Solar System, it shines a hundred to a thousand times brighter than a whole galaxy.",
+   "ar": {
+    "t": "ما الكوازار؟",
+    "a": "الكوازار قلب مجرة بعيدة شديد السطوع، يغذيه ثقب أسود فائق الكتلة تسقط فيه كميات هائلة من المادة. تسخن هذه المادة إلى ملايين الدرجات وهي تدور حوله فتتوهج. ومع أن المنطقة المضيئة بحجم المجموعة الشمسية تقريبًا، فهي تشع أكثر من مجرة كاملة بمئة إلى ألف مرة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K133",
+   "t": "Why do we see quasars as they were in the past?",
+   "a": "Because even the nearest ones are hundreds of millions of light-years away, so the light reaching us today left them long ago in the history of the universe. Their name comes from the phrase “quasi-stellar radio source”, because to the people who discovered them they looked like points of light, like stars, but they gave off radio waves.",
+   "ar": {
+    "t": "لماذا نرى الكوازارات كما كانت في الماضي؟",
+    "a": "لأن أقربها يبعد مئات الملايين من السنين الضوئية، فضوؤها الذي يصلنا اليوم غادرها في زمن قديم من عمر الكون. واسمها مأخوذ من عبارة «مصدر راديوي شبه نجمي»، لأنها بدت لمكتشفيها نقاطًا كالنجوم لكنها تبث موجات راديوية.",
+    "tag": ""
+   }
   },
   {
    "id": "K162",
@@ -1797,6 +2597,269 @@
    }
   },
   {
+   "id": "K230",
+   "t": "What is the comet 3I/ATLAS, and why is it special?",
+   "a": "Comet 3I/ATLAS is a visitor from outside the Solar System. Its discovery was announced on 1 July 2025, by the ATLAS survey telescope in Chile. It is the third interstellar object ever observed, after Oumuamua in 2017 and Borisov in 2019. Scientists knew where it came from because of its high speed and its open orbit, which is not bound to the Sun. It passed closest to the Sun on 30 October 2025, at about 246,000 kilometers per hour, and it posed no danger to Earth.",
+   "ar": {
+    "t": "ما المذنب 3I/ATLAS؟ ولماذا يُعد مميزًا؟",
+    "a": "المذنب 3I/ATLAS زائر قادم من خارج المجموعة الشمسية، أُعلن اكتشافه في 1 يوليو 2025 بتلسكوب المسح ATLAS في تشيلي. وهو ثالث جرم بين نجمي يُرصد في التاريخ، بعد أومواموا عام 2017 وبوريسوف عام 2019. عرف العلماء أصله من سرعته الكبيرة ومداره المفتوح الذي لا يرتبط بالشمس. اقترب منها في 30 أكتوبر 2025 بسرعة نحو 246,000 كيلومتر في الساعة، ولم يشكّل أي خطر على الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K231",
+   "t": "How many moons does Uranus have?",
+   "a": "Uranus has 29 known moons. The latest to be added is a small moon that the James Webb telescope spotted in images taken on 2 February 2025; NASA announced its discovery in August 2025, under the temporary name S/2025 U1. It is estimated to be about 10 kilometers across, and it orbits about 56,000 kilometers from the planet's center. Because it is so small, the Voyager 2 spacecraft most likely missed it when it flew past Uranus.",
+   "ar": {
+    "t": "كم قمرًا لكوكب أورانوس؟",
+    "a": "لأورانوس 29 قمرًا معروفًا. وآخر ما أُضيف إليها قمر صغير رصده تلسكوب جيمس ويب في صور التُقطت في 2 فبراير 2025، وأعلنت ناسا اكتشافه في أغسطس 2025 باسمه المؤقت S/2025 U1. يُقدَّر قطره بنحو 10 كيلومترات، ويدور على بُعد نحو 56,000 كيلومتر من مركز الكوكب. ولصغره الشديد لم تلحظه على الأرجح المركبة فوييجر 2 حين مرّت بأورانوس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K232",
+   "t": "Did Perseverance find a sign of ancient life on Mars?",
+   "a": "In September 2025, NASA announced that a sample named “Sapphire Canyon”, which the Perseverance rover took from a rock called “Cheyava Falls” in Jezero Crater, contains a “potential biosignature”. The rock holds two iron-rich minerals, vivianite and greigite, and on Earth greigite is made by some microbes. But this is not confirmed evidence of life: the two minerals can also form through chemical processes without life, and more data and study are needed.",
+   "ar": {
+    "t": "هل وجدت بيرسيفيرانس أثرًا لحياة قديمة على المريخ؟",
+    "a": "في سبتمبر 2025 أعلنت ناسا أن عينة اسمها «وادي الياقوت» (Sapphire Canyon)، أخذتها المركبة بيرسيفيرانس من صخرة في فوهة جيزيرو تسمى «شلالات تشيافا»، تحمل «بصمة حيوية محتملة». ففي الصخرة معدنان غنيان بالحديد هما الفيفيانيت والغريغيت، والغريغيت تنتجه بعض الميكروبات على الأرض. لكن هذا ليس دليلًا مؤكدًا على حياة، فقد يتكوّن المعدنان بعمليات كيميائية بلا حياة، والأمر يحتاج مزيدًا من البيانات والدراسة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K233",
+   "t": "What kinds of black holes are there?",
+   "a": "Scientists sort black holes by their mass. Stellar black holes form from massive stars, and their masses range from a few times to hundreds of times the mass of the Sun; our galaxy alone may have about 100 million of them. Supermassive black holes have hundreds of thousands to billions of times the mass of the Sun, and they are found at the centers of most large galaxies. Between them are intermediate-mass black holes, with many candidates that are hard to confirm. Scientists also suggest a fourth kind, “primordial” black holes, which may have formed in the first second of the universe, but their existence has not been proven.",
+   "ar": {
+    "t": "ما أنواع الثقوب السوداء؟",
+    "a": "يصنّف العلماء الثقوب السوداء حسب كتلتها. فالثقوب النجمية تنشأ من نجوم ضخمة، وتتراوح كتلتها بين بضعة أضعاف كتلة الشمس ومئات الأضعاف، وقد يكون في مجرتنا وحدها نحو 100 مليون منها. أما الثقوب الفائقة الكتلة فتبلغ مئات الآلاف إلى مليارات أضعاف كتلة الشمس، وتوجد في مراكز معظم المجرات الكبيرة. وبينهما الثقوب المتوسطة الكتلة، ولها مرشحات كثيرة يصعب تأكيدها. ويفترض العلماء نوعًا رابعًا هو الثقوب «البدائية» التي ربما نشأت في أول ثانية من عمر الكون، لكن وجودها لم يثبت.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K234",
+   "t": "What is the event horizon? And what is at the center of a black hole?",
+   "a": "The event horizon is the boundary around a black hole, and it can be thought of as its “surface”: anything that crosses it stays trapped inside, even light. According to theory, at the center of the black hole there is a “singularity”, a point where matter is crushed to infinite density, and everything that falls through the horizon ends up there. But astronomers do not know yet whether the singularity is a real physical structure or just a mathematical result.",
+   "ar": {
+    "t": "ما أفق الحدث؟ وماذا يوجد في مركز الثقب الأسود؟",
+    "a": "أفق الحدث هو الحد المحيط بالثقب الأسود، ويمكن اعتباره «سطحه»: كل ما يعبره يبقى محبوسًا داخله، حتى الضوء. وفي مركز الثقب توجد بحسب النظرية «متفردة»، وهي نقطة تنسحق فيها المادة إلى كثافة لا نهائية، وإليها ينتهي كل ما يسقط عبر الأفق. لكن الفلكيين لا يعرفون بعد هل المتفردة بنية فيزيائية حقيقية أم مجرد نتيجة رياضية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K235",
+   "t": "If light cannot escape from a black hole, how do we see it?",
+   "a": "We do not see the black hole itself, but what is around it. Gas that comes close to it settles into a hot, bright, fast-spinning disk called an “accretion disk”, which is the main source of the light coming from a black hole. Some black holes also shoot out two opposite jets of particles at nearly the speed of light. In images, the black hole appears as a dark region called the “event horizon shadow”, surrounded by thin rings of light that went around the black hole several times before reaching us.",
+   "ar": {
+    "t": "إذا كان الضوء لا يفلت من الثقب الأسود، فكيف نراه؟",
+    "a": "نحن لا نرى الثقب الأسود نفسه بل ما حوله. فالغاز الذي يقترب منه يستقر في قرص ساخن ساطع يدور بسرعة يسمى «قرص التنامي»، وهو المصدر الرئيس للضوء القادم من الثقب الأسود. وتطلق بعض الثقوب نفاثتين متعاكستين من الجسيمات بسرعة تقارب سرعة الضوء. وفي الصور يظهر الثقب منطقة مظلمة تسمى «ظل أفق الحدث»، تحيط بها حلقات رفيعة من ضوء دار حول الثقب عدة مرات قبل أن يصل إلينا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K236",
+   "t": "Have scientists taken a picture of the black hole at the center of our galaxy?",
+   "a": "Yes. On 12 May 2022, the Event Horizon Telescope team revealed the first image of the black hole at the center of the Milky Way, called Sagittarius A*. It shows a dark region called the shadow, surrounded by a bright ring. Its mass is about 4 million times the mass of the Sun, it is about 27,000 light-years away, and in our sky it looks as big as a donut placed on the surface of the Moon. To make the image, 8 radio observatories around the world were linked to work as a single telescope the size of Earth.",
+   "ar": {
+    "t": "هل التقط العلماء صورة للثقب الأسود في مركز مجرتنا؟",
+    "a": "نعم. في 12 مايو 2022 كشف فريق «تلسكوب أفق الحدث» أول صورة للثقب الأسود في مركز درب التبانة، واسمه القوس أ* (Sagittarius A*)، وتظهر فيها منطقة مظلمة تسمى الظل تحيط بها حلقة مضيئة. كتلته نحو 4 ملايين ضعف كتلة الشمس، ويبعد عنا نحو 27,000 سنة ضوئية، ويبدو في سمائنا بحجم كعكة دونات موضوعة على سطح القمر. وللحصول على الصورة رُبطت 8 مراصد راديوية حول العالم لتعمل كتلسكوب واحد بحجم الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K237",
+   "t": "How did scientists find out that there is a supermassive black hole at the center of our galaxy?",
+   "a": "Since the early 1990s, two teams led by Reinhard Genzel and Andrea Ghez have used the world's largest telescopes to track the orbits of the brightest stars near the center of the Milky Way. They found that about 4 million solar masses are packed into a region no bigger than our Solar System, and the only known explanation for this is a supermassive black hole. For this, they shared half of the 2020 Nobel Prize in Physics. The other half went to Roger Penrose, who showed in 1965 that black holes really can form.",
+   "ar": {
+    "t": "كيف عرف العلماء أن في مركز مجرتنا ثقبًا أسود فائق الكتلة؟",
+    "a": "منذ أوائل التسعينيات تتبّع فريقان بقيادة راينهارد غنزل وأندريا غيز، بأكبر تلسكوبات العالم، مدارات ألمع النجوم القريبة من مركز درب التبانة. فوجدا أن نحو 4 ملايين كتلة شمسية محشورة في منطقة لا تزيد على حجم مجموعتنا الشمسية، والتفسير الوحيد المعروف لذلك ثقب أسود فائق الكتلة. ونالا عن ذلك نصف جائزة نوبل في الفيزياء 2020، ونال نصفها الآخر روجر بنروز الذي أثبت عام 1965 أن الثقوب السوداء يمكن أن تتكوّن فعلًا.",
+    "tag": ""
+   },
+   "nums_ok": [
+    "1990"
+   ]
+  },
+  {
+   "id": "K238",
+   "t": "What is the closest known black hole to Earth?",
+   "a": "The closest known black hole is Gaia BH1, about 1,600 light-years away in the constellation Ophiuchus, three times closer than the previous record holder. Its mass is about 10 times the mass of the Sun, and it is a “dormant” black hole that is not feeding on material around it. It was first spotted by the European satellite Gaia, then scientists followed it up with the Gemini North telescope and found a Sun-like star orbiting it at about the same distance as Earth is from the Sun.",
+   "ar": {
+    "t": "ما أقرب ثقب أسود معروف إلى الأرض؟",
+    "a": "أقرب ثقب أسود معروف هو Gaia BH1، ويبعد عنا نحو 1,600 سنة ضوئية في كوكبة الحواء، أي أقرب بثلاث مرات من صاحب الرقم السابق. كتلته نحو 10 أضعاف كتلة الشمس، وهو ثقب «خامد» لا يلتهم مادة من حوله. رصده أولًا القمر الصناعي الأوروبي غايا، ثم تابعه العلماء بتلسكوب جيميني الشمالي، فوجدوا نجمًا شبيهًا بالشمس يدور حوله على بعد يقارب بعد الأرض عن الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K239",
+   "t": "What is the most massive known stellar black hole in our galaxy?",
+   "a": "It is Gaia BH3, whose discovery the European Space Agency announced on 16 April 2024. Its mass is about 33 times the mass of the Sun, and it is 1,926 light-years away in the constellation Aquila. It is the first stellar black hole this massive found in our galaxy: the known stellar black holes in it average about 10 times the mass of the Sun, and the previous record holder, Cygnus X-1, about 20 times. It was found from the wobble of an old companion star that formed in the first two billion years after the Big Bang.",
+   "ar": {
+    "t": "ما أضخم ثقب أسود نجمي معروف في مجرتنا؟",
+    "a": "هو Gaia BH3، الذي أعلنت وكالة الفضاء الأوروبية اكتشافه في 16 أبريل 2024. كتلته نحو 33 ضعف كتلة الشمس، ويبعد 1,926 سنة ضوئية في كوكبة العقاب. وهو أول ثقب أسود نجمي بهذه الضخامة يُكتشف في مجرتنا، فمتوسط كتلة الثقوب النجمية المعروفة فيها نحو 10 أضعاف كتلة الشمس، وصاحب الرقم السابق «الدجاجة X-1» نحو 20 ضعفًا. واكتُشف من تمايل نجم مرافق قديم تكوّن في أول ملياري سنة بعد الانفجار العظيم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K240",
+   "t": "Do intermediate-mass black holes exist?",
+   "a": "Scientists have long searched for them, because they are the “missing link” in how black holes grow. In July 2024, a team that analyzed more than 500 Hubble telescope images taken over two decades announced that it had found 7 very fast stars in the heart of the star cluster Omega Centauri, which is 17,700 light-years away and holds about 10 million stars. For these stars to stay in the cluster, something with at least 8,200 times the mass of the Sun must be holding on to them. It is most likely an intermediate-mass black hole, which still needs to be confirmed.",
+   "ar": {
+    "t": "هل توجد ثقوب سوداء متوسطة الكتلة؟",
+    "a": "يبحث العلماء عنها طويلًا لأنها «الحلقة المفقودة» في تطور الثقوب السوداء. وفي يوليو 2024 أعلن فريق حلّل أكثر من 500 صورة لتلسكوب هابل على مدى عقدين أنه وجد 7 نجوم سريعة جدًا في قلب العنقود النجمي أوميغا قنطورس، الذي يبعد 17,700 سنة ضوئية ويضم نحو 10 ملايين نجم. ولكي تبقى هذه النجوم في العنقود لا بد أن يمسكها جسم كتلته 8,200 ضعف كتلة الشمس على الأقل، ويُرجَّح أنه ثقب أسود متوسط الكتلة ما زال يحتاج إلى تأكيد.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K241",
+   "t": "What is the most massive merger of two black holes ever observed?",
+   "a": "On 23 November 2023, the LIGO-Virgo-KAGRA network detected a gravitational wave signal named GW231123, from the merger of two black holes of about 100 and 140 times the mass of the Sun, which made a black hole of more than 225 times the mass of the Sun. When it was announced, it was the most massive merger ever observed, beating the previous record, GW190521, whose total mass was about 140 times the mass of the Sun. The event puzzles scientists, because the usual models of how stars evolve do not allow black holes this massive, and because they spin very fast.",
+   "ar": {
+    "t": "ما أضخم اندماج لثقبين أسودين رُصد؟",
+    "a": "في 23 نوفمبر 2023 رصدت شبكة ليغو-فيرغو-كاغرا إشارة موجات جاذبية سُميت GW231123، صادرة عن اندماج ثقبين أسودين كتلتاهما نحو 100 و140 ضعف كتلة الشمس، فنتج ثقب أسود كتلته أكثر من 225 ضعف كتلة الشمس. وكان عند الإعلان عنه أضخم اندماج رُصد، متجاوزًا الرقم السابق GW190521 الذي بلغت كتلته الإجمالية نحو 140 ضعف كتلة الشمس. ويحيّر هذا الحدث العلماء لأن النماذج المعتادة لتطور النجوم لا تسمح بثقوب بهذه الضخامة، ولأنها تدور حول نفسها بسرعة كبيرة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K242",
+   "t": "Did gravitational waves confirm one of Stephen Hawking's theories?",
+   "a": "Yes. On 14 January 2025, the signal GW250114 reached Earth. When it was announced, it was the clearest signal LIGO had ever recorded, from the merger of two black holes of between 30 and 40 times the mass of the Sun each, about 1.3 billion light-years away. Because it was so clear, scientists could test Hawking's “area theorem”, which says that the total surface area of black holes can never decrease: the two black holes together had an area of about 240,000 square kilometers, and the black hole they formed had about 400,000, with a confidence level of 99.999%.",
+   "ar": {
+    "t": "هل أكدت موجات الجاذبية إحدى نظريات ستيفن هوكينغ؟",
+    "a": "نعم. في 14 يناير 2025 وصلت إلى الأرض الإشارة GW250114، وكانت أوضح إشارة سجلها مرصد ليغو حتى إعلانها، من اندماج ثقبين أسودين كتلة كل منهما بين 30 و40 ضعف كتلة الشمس، على بعد نحو 1.3 مليار سنة ضوئية. وبفضل وضوحها اختبر العلماء «مبرهنة المساحة» لهوكينغ، التي تنص على أن مجموع مساحات سطوح الثقوب السوداء لا يمكن أن يتناقص: كانت مساحة الثقبين معًا نحو 240,000 كيلومتر مربع، فصارت مساحة الثقب الناتج نحو 400,000، بمستوى ثقة 99.999%.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K243",
+   "t": "What is the universe made of?",
+   "a": "NASA estimates that ordinary matter, which makes up stars, planets, gas and our bodies, is only about 5% of the universe. The rest is two things we cannot see: dark matter, about 27%, and dark energy, about 68%. Dark matter does not reflect, absorb or give off light in any amount we can detect, and it is not made of any particles we know.",
+   "ar": {
+    "t": "مم يتكون الكون؟",
+    "a": "تقدّر ناسا أن المادة العادية، التي تتكون منها النجوم والكواكب والغاز وأجسامنا، لا تشكل إلا نحو 5% من الكون. والباقي مكونان لا نراهما: المادة المظلمة بنحو 27%، والطاقة المظلمة بنحو 68%. والمادة المظلمة لا تعكس الضوء ولا تمتصه ولا تشعه بقدر نستطيع كشفه، ولا تتكون من أي جسيمات نعرفها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K244",
+   "t": "What is redshift?",
+   "a": "The universe has been expanding since the Big Bang, and when light travels through expanding space, it stretches with it, so its wavelength becomes longer: we say it has shifted toward the red. The more the light has shifted toward the red, the greater the distance it has traveled. Because the light of the first galaxies has stretched so much, we needed telescopes that work in infrared light, like James Webb, to see them.",
+   "ar": {
+    "t": "ما الانزياح نحو الأحمر؟",
+    "a": "الكون يتمدد منذ الانفجار العظيم، وحين يسافر الضوء عبر الفضاء المتمدد يتمدد معه فيصبح طول موجته أطول، فنقول إنه انزاح نحو الأحمر. وكلما زاد انزياح الضوء نحو الأحمر كانت المسافة التي قطعها أكبر. ولأن ضوء المجرات الأولى تمدد كثيرًا، احتجنا إلى تلسكوبات تعمل بالأشعة تحت الحمراء، مثل جيمس ويب، لرؤيتها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K245",
+   "t": "How are stars born?",
+   "a": "Stars are born in huge clouds of gas and dust called molecular clouds, with masses of a thousand to ten million times the mass of the Sun, and some of them stretch for hundreds of light-years. Gravity makes some clumps inside them collapse, and the material heats up from friction, forming a “protostar”, a baby star. Then hydrogen nuclei in its core begin to fuse into helium, which is called nuclear fusion. Clouds full of young star clusters are called “stellar nurseries”.",
+   "ar": {
+    "t": "كيف تولد النجوم؟",
+    "a": "تولد النجوم في سحب ضخمة من الغاز والغبار تسمى السحب الجزيئية، تتراوح كتلتها بين ألف وعشرة ملايين ضعف كتلة الشمس، وقد يمتد بعضها مئات السنين الضوئية. تجعل الجاذبية بعض الكتل داخلها تنهار على نفسها، فتسخن المادة بالاحتكاك ويتكوّن «نجم أولي»، أي نجم رضيع. ثم تبدأ أنوية الهيدروجين في قلبه بالاندماج لتكوّن الهيليوم، وهو ما يسمى الاندماج النووي. وتسمى السحب المليئة بالعناقيد النجمية الحديثة «حضانات نجمية».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K246",
+   "t": "Do all stars live for the same length of time?",
+   "a": "No. A star's mass decides how fast it uses up its fuel. A star spends the longest stage of its life in what is called the “main sequence”, when it steadily fuses hydrogen into helium in its core, and our Sun is about halfway through this stage. Small stars burn their fuel slowly, so they are fainter and cooler but live longer; some of them will shine for trillions of years. Some very massive stars, on the other hand, live only a few million years.",
+   "ar": {
+    "t": "هل تعيش النجوم كلها المدة نفسها؟",
+    "a": "لا، فكتلة النجم هي التي تحدد سرعة استهلاكه لوقوده. يقضي النجم أطول مراحل حياته فيما يسمى «النسق الأساسي»، حين يدمج الهيدروجين في قلبه ليكوّن الهيليوم باستقرار، وشمسنا في منتصف هذه المرحلة تقريبًا. والنجوم الصغيرة تحرق وقودها ببطء فتكون أخفت وأبرد لكنها تعيش أطول، حتى إن بعضها سيضيء تريليونات السنين، بينما لا تعيش بعض النجوم الضخمة جدًا إلا بضعة ملايين من السنين.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K247",
+   "t": "How does a massive star explode as a supernova?",
+   "a": "A massive star keeps fusing heavier and heavier elements in its core, until, in the largest stars, silicon turns into iron. But fusing iron uses up energy instead of releasing it, so the iron core collapses until the forces between the nuclei stop it and it bounces back, setting off a shock wave that races out through the star. The result is a huge explosion called a supernova, and what is left of the core is an extremely dense object: a neutron star or a black hole.",
+   "ar": {
+    "t": "كيف ينفجر النجم الضخم مستعرًا أعظم؟",
+    "a": "يواصل النجم الضخم دمج عناصر أثقل فأثقل في قلبه، حتى يتحول السيليكون في أكبر النجوم إلى حديد. لكن دمج الحديد يستهلك طاقة بدل أن يطلقها، فينهار قلب الحديد على نفسه حتى توقفه القوى بين الأنوية فيرتد، مولّدًا موجة صدمية تنطلق عبر النجم إلى الخارج. والنتيجة انفجار هائل يسمى المستعر الأعظم، ويبقى من القلب جرم شديد الكثافة: نجم نيوتروني أو ثقب أسود.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K248",
+   "t": "What is a white dwarf?",
+   "a": "A white dwarf is what is left of a star like the Sun at the end of its life. After the star swells into a giant, all its outer layers drift away and spread into space as a cloud of dust and gas called a “planetary nebula”, until only its core is left. That core is the white dwarf: a stellar ember about the size of Earth that slowly cools over billions of years.",
+   "ar": {
+    "t": "ما القزم الأبيض؟",
+    "a": "القزم الأبيض هو ما يتبقى من نجم مثل الشمس في نهاية حياته. فبعد أن يتضخم النجم إلى عملاق، تنفصل طبقاته الخارجية كلها وتتمدد في الفضاء سحابةً من الغبار والغاز تسمى «السديم الكوكبي»، ولا يبقى منه إلا قلبه. وهذا القلب هو القزم الأبيض: جمرة نجمية بحجم الأرض تقريبًا، تبرد تدريجيًا على مدى مليارات السنين.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K249",
+   "t": "Where did the gold in the universe come from?",
+   "a": "On 17 August 2017, the LIGO observatory detected gravitational waves from the merger of two neutron stars in the galaxy NGC 4993, about 130 million light-years away. Two seconds later, the Fermi satellite detected a flash of gamma rays from the same spot: it was the first time a single event was observed in both gravitational waves and light. The glow of the explosion, called a “kilonova”, showed that the heaviest elements in the periodic table, such as gold and platinum, are made in these mergers, and a single merger can produce more precious metals than the mass of Earth.",
+   "ar": {
+    "t": "من أين جاء الذهب الموجود في الكون؟",
+    "a": "في 17 أغسطس 2017 رصد مرصد ليغو موجات جاذبية من اندماج نجمين نيوترونيين في مجرة NGC 4993 على بعد نحو 130 مليون سنة ضوئية، وبعد ثانيتين رصد القمر الصناعي فيرمي ومضة أشعة غاما من الموضع نفسه، فكانت أول مرة يُرصد فيها حدث واحد بموجات الجاذبية والضوء معًا. وأظهر توهج الانفجار، المسمى «المستعر الكيلوي»، أن أثقل عناصر الجدول الدوري، كالذهب والبلاتين، تُصنع في هذه الاندماجات، وقد ينتج الاندماج الواحد من المعادن الثمينة أكثر من كتلة الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K250",
+   "t": "Why did the star Betelgeuse suddenly dim?",
+   "a": "In late 2019, Betelgeuse, the red supergiant star in the constellation Orion, dimmed mysteriously. Then observations by the Hubble telescope revealed that the star had thrown off a huge part of its visible surface, and the ejected material cooled and formed a cloud of dust that blocked part of its light for a while. After that, its regular pulse of about every 400 days, which astronomers have measured for more than 200 years, was disturbed. This does not mean it will explode soon. It is about 1.6 billion kilometers across, so if it were put in the Sun's place, it would reach out to the orbit of Jupiter.",
+   "ar": {
+    "t": "لماذا خفت نجم منكب الجوزاء فجأة؟",
+    "a": "في أواخر 2019 خفت منكب الجوزاء، النجم العملاق الأحمر الفائق في كوكبة الجبار، خفوتًا غامضًا. ثم كشفت أرصاد تلسكوب هابل أن النجم قذف جزءًا هائلًا من سطحه المرئي، فبردت المادة المقذوفة وكوّنت سحابة غبار حجبت جزءًا من ضوئه مؤقتًا. واضطرب بعدها نبضه المنتظم كل 400 يوم تقريبًا، الذي يقيسه الفلكيون منذ أكثر من 200 عام. ولا يعني ذلك أنه سينفجر قريبًا. وقطره نحو 1.6 مليار كيلومتر، فلو وُضع مكان الشمس لامتد إلى مدار المشتري.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K251",
+   "t": "Does Betelgeuse have a companion star?",
+   "a": "Most likely, yes. In July 2025, NASA announced that a team led by Steve Howell of the Ames Research Center had observed a very faint companion star in the position predicted by earlier studies, orbiting very close to the outer edge of Betelgeuse. The team used the Alopeke instrument on the Gemini North telescope in Hawaii, and named the companion “Siwarha”. The research paper described the discovery as “probable”, and the best chance to observe it again is in November 2027, when it will be at its farthest point from the star.",
+   "ar": {
+    "t": "هل لنجم منكب الجوزاء نجم مرافق؟",
+    "a": "على الأرجح نعم. في يوليو 2025 أعلنت ناسا أن فريقًا بقيادة ستيف هاول من مركز أيمز رصد نجمًا مرافقًا خافتًا جدًا في الموضع الذي تنبأت به دراسات سابقة، يدور قريبًا جدًا من الحافة الخارجية لمنكب الجوزاء. استخدم الفريق أداة «ألوبيكي» على تلسكوب جيميني الشمالي في هاواي، وسمّى المرافق «سِوارها» (Siwarha). ووصف البحث العلمي الاكتشاف بأنه «محتمل»، وأفضل فرصة لرصده مجددًا في نوفمبر 2027، حين يبلغ أبعد نقطة عن النجم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K252",
+   "t": "What are gravitational waves?",
+   "a": "Gravitational waves are “ripples” in the fabric of spacetime caused by the most violent and energetic events in the universe; the strongest come from colliding black holes. Einstein predicted them in 1916 in his general theory of relativity, and they travel at the speed of light. But they become very weak by the time they reach Earth: the first wave ever detected shook spacetime by an amount ten thousand times smaller than the nucleus of an atom.",
+   "ar": {
+    "t": "ما موجات الجاذبية؟",
+    "a": "موجات الجاذبية «تموجات» في نسيج الزمكان تسببها أعنف الأحداث وأشدها طاقة في الكون، وأقواها ينتج عن اصطدام الثقوب السوداء. تنبأ بها أينشتاين عام 1916 في نظريته النسبية العامة، وهي تنتشر بسرعة الضوء. لكنها تضعف كثيرًا حتى تصل إلى الأرض، فالاهتزاز الذي أحدثته في الزمكان أول موجة رُصدت كان أصغر من نواة الذرة بعشرة آلاف مرة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K253",
+   "t": "When were gravitational waves first detected?",
+   "a": "On 14 September 2015, the LIGO observatory detected gravitational waves directly for the first time. They came from two black holes colliding 1.3 billion light-years away, about a century after Einstein predicted them. Before that, the first indirect evidence that they exist came from a binary pulsar discovered by the scientists Hulse and Taylor in 1974: they observed a change in the system's orbital period showing that the two stars are getting closer to each other.",
+   "ar": {
+    "t": "متى رُصدت موجات الجاذبية لأول مرة؟",
+    "a": "في 14 سبتمبر 2015 التقط مرصد ليغو لأول مرة موجات جاذبية بشكل مباشر، صادرة عن اصطدام ثقبين أسودين على بعد 1.3 مليار سنة ضوئية، أي بعد نحو قرن من تنبؤ أينشتاين بها. وقبل ذلك جاء أول دليل غير مباشر على وجودها من نجم نابض مزدوج اكتشفه العالمان هولس وتايلور عام 1974، إذ رصدا تغيرًا في دورة النظام يدل على أن النجمين يقتربان من بعضهما.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K254",
+   "t": "How many gravitational wave signals have scientists detected so far?",
+   "a": "The LIGO, Virgo and KAGRA observatories detected 90 signals in their first three observing runs. Then the fourth observing run lasted from 24 May 2023 to 18 November 2025. On 26 May 2026, the results of its second part were published, with 161 new signals, which brought the number of confirmed detections to 390. The last part is still being analyzed, and it is planned to be published in December 2026.",
+   "ar": {
+    "t": "كم إشارة موجات جاذبية رصدها العلماء حتى الآن؟",
+    "a": "رصدت مراصد ليغو وفيرغو وكاغرا 90 إشارة في جولات الرصد الثلاث الأولى. ثم امتدت جولة الرصد الرابعة من 24 مايو 2023 حتى 18 نوفمبر 2025. وفي 26 مايو 2026 نُشرت نتائج جزئها الثاني، وفيها 161 إشارة جديدة، فبلغ عدد الرصود المؤكدة 390. وما زال الجزء الأخير منها قيد التحليل، ومن المخطط نشره في ديسمبر 2026.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K302",
+   "t": "How many planets are there in the Solar System?",
+   "a": "Our Solar System has eight planets. Closest to the Sun are Mercury, Venus, Earth and Mars, called the terrestrial planets because they have solid surfaces. Then come the four giants, which have no solid surface: Jupiter and Saturn, the gas giants, and Uranus and Neptune, the ice giants. The planets were counted as nine until 2006, when the International Astronomical Union set a definition of a planet and Pluto became a dwarf planet. Today the IAU recognizes five dwarf planets: Ceres, Pluto, Haumea, Makemake and Eris.",
+   "ar": {
+    "t": "كم كوكبًا في المجموعة الشمسية؟",
+    "a": "في مجموعتنا الشمسية ثمانية كواكب. أولها من الشمس عطارد والزهرة والأرض والمريخ، وتسمى الكواكب الأرضية لأن لها أسطحًا صلبة. ثم العمالقة الأربعة التي لا سطح صلبًا لها: المشتري وزحل وهما عملاقان غازيان، وأورانوس ونبتون وهما عملاقان جليديان. وكانت تُعد تسعة حتى عام 2006، حين وضع الاتحاد الفلكي الدولي تعريفًا للكوكب فصار بلوتو كوكبًا قزمًا. ويعترف الاتحاد اليوم بخمسة كواكب قزمة: سيريس وبلوتو وهاوميا وماكيماكي وإيريس.",
+    "tag": ""
+   }
+  },
+  {
    "id": "K303",
    "t": "Why doesn't the Moon fall down onto Earth?",
    "a": "Because it really is falling, it just never hits Earth! NASA explains that without gravity, a satellite going around Earth would fly off into space in a straight line, and that gravity pulls it toward Earth. When the two balance, it keeps falling toward the planet all the time, but it also moves sideways fast enough that it never crashes into it. That is an orbit. The Moon is Earth's natural satellite, moving in an orbit like this, and so is the International Space Station, a satellite made by people.",
@@ -1817,6 +2880,16 @@
    }
   },
   {
+   "id": "K305",
+   "t": "How does the Sun glow without oxygen in space?",
+   "a": "The Sun does not “burn” the way wood or paper burns, so it does not need oxygen at all. It glows because it is a huge ball of gas with nuclear fusion going on in its core: a proton slams into another proton so hard that they fuse together and release energy. This energy heats up everything around it, travels from the core to the surface, and then leaves into space as heat and light. When people say the Sun “burns hydrogen”, it is a figure of speech: the hydrogen does not burn, it fuses into helium.",
+   "ar": {
+    "t": "كيف تتوهج الشمس دون أكسجين في الفضاء؟",
+    "a": "الشمس لا «تحترق» كما يحترق الحطب أو الورق، فلا تحتاج إلى أكسجين أصلًا. إنها تتوهج لأنها كرة هائلة من الغاز يحدث في قلبها اندماج نووي: يصطدم بروتون ببروتون آخر بقوة تجعلهما يلتحمان ويطلقان طاقة. هذه الطاقة تسخّن ما حولها، وتنتقل من القلب إلى السطح ثم تخرج إلى الفضاء حرارةً وضوءًا. وحين يقال إن الشمس «تحرق الهيدروجين» فهذا مجاز، فالهيدروجين لا يحترق بل يندمج ليصير هيليوم.",
+    "tag": ""
+   }
+  },
+  {
    "id": "K306",
    "t": "How did people long ago know that the Earth is round?",
    "a": "They have known it since ancient times. The Greek philosopher Aristotle (384–322 BCE) argued that Earth's shadow on the Moon during an eclipse is round, and that some stars seen from Egypt cannot be seen farther north. Sailors noticed that a ship sailing away disappears hull first, then its masts, as if it were going down behind a hill, and that hill is the curve of the Earth. Later, Eratosthenes estimated its size: on 21 June, the noon Sun was straight overhead at Aswan but at an angle of 7.2 degrees in Alexandria, which is 1/50 of a circle, and from this he calculated the Earth's circumference. In Baghdad, the caliph al-Ma'mun (ruled 813–833 CE) sent two teams of surveyors who measured a line from north to south, and they calculated a radius for the Earth close to the one known today.",
@@ -1824,6 +2897,16 @@
     "t": "كيف عرف الناس قديمًا أن الأرض كروية؟",
     "a": "منذ القدم. احتج الفيلسوف اليوناني أرسطو (384–322 ق.م) بأن ظل الأرض على القمر أثناء الخسوف دائري، وبأن نجومًا تُرى من مصر لا تُرى في الشمال. ولاحظ البحارة أن السفينة المبتعدة يختفي هيكلها أولًا ثم صواريها، كأنها تنزل خلف تل هو انحناء الأرض. ثم قدّر إراتوستينس حجمها: كانت شمس الظهر في 21 يونيو عمودية فوق أسوان، وتميل في الإسكندرية بزاوية 7.2 درجة، أي 1/50 من الدائرة، فحسب منها محيط الأرض. وفي بغداد أرسل الخليفة المأمون (حكم 813–833م) فريقين من المسّاحين قاسوا خطًا من الشمال إلى الجنوب، فحسبوا نصف قطر الأرض بقيمة قريبة من المعروفة اليوم.",
     "tag": ""
+   }
+  },
+  {
+   "id": "K307",
+   "t": "Did the universe have a beginning? And what was there before the Big Bang?",
+   "a": "Scientists describe the history of the universe from about 13.8 billion years ago: for a fraction of a second, the universe expanded faster than light, a period called “cosmic inflation”. When inflation stopped, its energy went into matter and light, and this is the “Big Bang”. One second later, the universe was an extremely hot soup of light and particles, at about 10 billion degrees Celsius. As for what came before inflation and what powered it, NASA says that scientists are not sure, and that many questions about the origin of the universe are still unanswered.",
+   "ar": {
+    "t": "هل للكون بداية؟ وماذا كان قبل الانفجار العظيم؟",
+    "a": "يصف العلماء تاريخ الكون منذ نحو 13.8 مليار سنة: تمدد الكون لجزء من الثانية أسرع من الضوء، وهي فترة «التضخم الكوني». ولما توقف التضخم انتقلت طاقته إلى المادة والضوء، وهذا هو «الانفجار العظيم». وبعده بثانية كان الكون حساءً شديد الحرارة من الضوء والجسيمات، حرارته نحو 10 مليارات درجة مئوية. أما ما كان قبل التضخم وما الذي غذّاه، فتقول ناسا إن العلماء ليسوا متأكدين منه، وإن كثيرًا من أسئلة نشأة الكون ما زال مجهولًا.",
+    "tag": "سؤال مفتوح"
    }
   },
   {
@@ -1843,6 +2926,26 @@
    "ar": {
     "t": "هل نرى النجوم كما هي الآن؟",
     "a": "لا، نرى كل نجم كما كان حين خرج منه ضوؤه، لأن الضوء يحتاج وقتًا ليصل إلينا. فنرى الشمس كما كانت قبل نحو ثماني دقائق، ونرى منكب الجوزاء، الذي يبعد نحو 700 سنة ضوئية، كما كان قبل نحو 700 سنة، فلو انفجر اليوم لما رأينا انفجاره إلا بعد قرون. وحين سجّل فلكيون صينيون عام 1054 نجمًا جديدًا ساطعًا يُرى حتى في النهار، كانوا يرون انفجار نجم حدث قبل ذلك بنحو 6,500 عام، وبقاياه اليوم «سديم السرطان».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K317",
+   "t": "Does the universe have an edge?",
+   "a": "Scientists do not see an edge to the universe, like the edge of a schoolyard with another place behind it. The best comparison is the surface of a balloon being blown up: the points on its surface move apart as it expands, and yet its surface has no edge. And if the universe holds everything, all space, time, matter and energy, then there is nothing outside it for it to expand into, and “outside” it is not defined.",
+   "ar": {
+    "t": "هل للكون حافة؟",
+    "a": "لا يرى العلماء للكون حافة، كحافة ساحة المدرسة التي يقع خلفها مكان آخر. وأفضل تشبيه له سطح بالون يُنفخ: تتباعد النقاط على سطحه كلما تمدد، ومع ذلك لا حافة لسطحه. وإذا كان الكون يضم كل شيء، من مكان وزمان ومادة وطاقة، فلا شيء خارجه يتمدد فيه، وما «خارجه» أمر غير معرّف.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K322",
+   "t": "Can sound be heard in space?",
+   "a": "We cannot hear sounds in space. Sound is vibrations that travel through a medium like air or water, and empty space has no air, so sound cannot travel through it. Radio waves, on the other hand, are electromagnetic waves like light, so they can cross space, and then receivers, like a radio set, turn them into sound we can hear.",
+   "ar": {
+    "t": "هل يمكن سماع الصوت في الفضاء؟",
+    "a": "لا نستطيع سماع الأصوات في الفضاء. فالصوت اهتزازات تنتقل في وسط مثل الهواء أو الماء، والفضاء الخالي لا هواء فيه، فلا ينتقل فيه الصوت. أما موجات الراديو فموجات كهرومغناطيسية مثل الضوء، فتعبر الفضاء، ثم تحوّلها أجهزة الاستقبال، مثل جهاز الراديو، إلى صوت نسمعه.",
     "tag": ""
    }
   }
