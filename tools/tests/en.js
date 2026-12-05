@@ -32,18 +32,22 @@ await t('home: term link opens it in the glossary',async()=>{await p.click('#en-
 await t('menu: only the English pages',async()=>{const r=await p.$$eval('.links a:not([hidden])',a=>a.map(x=>x.dataset.r).join(','));return r==='home,glossary,about'||r});
 await t('assistant hidden',async()=>await p.locator('#fab').isHidden()&&await p.locator('#drawer').isHidden());
 await page('#home');
-await t('home: all the facts counted',async()=>{const n=await p.evaluate(()=>EN_AR_FACTS),b=await p.textContent('#hero-stats b'),pv=await p.textContent('.en-pv');
-  return n>=300&&b===String(n)&&pv.includes('all '+n+' sourced facts')||[n,b,pv]});
-await t('home: each topic card counts its questions',async()=>{const c=await p.$$eval('.topics .topic .cnt',x=>x.map(e=>e.textContent));const N=await p.evaluate(()=>EN_AR_FACTS);
-  const sum=c.reduce((a,x)=>a+Number((/(\d+)(?: questions?)?$/.exec(x)||[0,0])[1]),0);return c.length===8&&c.every(x=>/^(\d+ questions|1 question|Read \d+ of \d+)$/.test(x))&&sum===N||[c,sum]});
+// the one check that fails while a fact waits for its translation (the build lists it as «left out of English»); every other check passes either way
+await t('every fact is in English (the build left none out)',async()=>{const r=await p.evaluate(()=>[KN,EN_AR_FACTS]);return r[0]===r[1]||r});
+await t('home: the facts count',async()=>{const [kn,n]=await p.evaluate(()=>[KN,EN_AR_FACTS]),b=await p.textContent('#hero-stats b'),pv=await p.textContent('.en-pv');
+  return kn>=300&&b===String(kn)&&pv.includes(kn>=n?'all '+kn+' sourced facts':kn+' of the '+n+' sourced facts')||[kn,n,b,pv]});
+await t('home: each topic card counts its questions',async()=>{const c=await p.$$eval('.topics .topic .cnt',x=>x.map(e=>e.textContent));const kn=await p.evaluate(()=>KN);
+  const sum=c.reduce((a,x)=>a+Number((/(\d+)(?: questions?)?$/.exec(x)||[0,0])[1]),0);return c.length===8&&c.every(x=>/^(\d+ questions|1 question|Read \d+ of \d+)$/.test(x))&&sum===kn||[c,sum]});
 
 for(const s of ['astronomy','galaxies','planets','blackholes','astrophysics','exploration','phenomena','ai']){
   await page('#topic-'+s);
   await t('topic '+s+': no Arabic on screen',clean);
   await t('topic '+s+': fits the phone',fits);
   await t('topic '+s+': Arabic name marked',async()=>await p.locator('.page-head .en[lang=ar]').count()===1);
-  await t('topic '+s+': all its questions in English, no «still in Arabic» note',async()=>{const n=await p.locator('.qlist details.q').count(),N=await p.evaluate(id=>EN_AR_Q[id],s);
-    return N>0&&n===N&&await p.locator('.en-later').count()===0||[n,N]});
+  await t('topic '+s+': questions listed + still in Arabic = the Arabic count',async()=>{const n=await p.locator('.qlist details.q').count(),N=await p.evaluate(id=>EN_AR_Q[id],s);
+    const note=await p.locator('.en-later p').count()?await p.textContent('.en-later p'):'',m=/^(One|\d+) more questions? (?:is|are) still only in the Arabic edition/.exec(note)||/^This topic has (\d+) questions/.exec(note);
+    const rest=m?(m[1]==='One'?1:+m[1]):0,link=await p.locator('.en-later a[href="../#topic-'+s+'"]').count();
+    return N>0&&n+rest===N&&link===(rest?1:0)&&!!note===rest>0||[n,rest,N,note]});
   await t('topic '+s+': every answer open: no Arabic, fits the phone',async()=>{await p.evaluate(()=>document.querySelectorAll('.qlist details.q').forEach(d=>{d.hidden=false;d.open=true;}));
     await p.waitForTimeout(150);const a=await clean();return a===true?await fits():a});
   await t('topic '+s+': every answer has its source link',async()=>{const bad=await p.$$eval('.qlist details.q',ds=>ds.filter(d=>{const a=d.querySelector('.meta a.src-link');
@@ -55,24 +59,28 @@ for(const s of ['astronomy','galaxies','planets','blackholes','astrophysics','ex
 }
 // the questions: the first ten, «Show all», the search box, a fact's own address, the share picture
 await page('#topic-planets');
-await t('questions: ten shown, then all',async()=>{const v=()=>p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).length);const a=await v(),N=await p.evaluate(()=>EN_AR_Q.planets);
+const FK=await p.evaluate(()=>{const x=KQ.filter(e=>e.c==='galaxies');return x[Math.min(2,x.length-1)].id;});
+await t('questions: ten shown, then all',async()=>{const v=()=>p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).length);const a=await v(),N=await p.evaluate(()=>KQ.filter(e=>e.c==='planets').length);
   const btn=p.locator('.qs button',{hasText:'Show all the questions'}),label=await btn.textContent();await btn.click();const b2=await v();
   return a===10&&label==='Show all the questions ('+N+')'&&b2===N||[a,label,b2,N]});
 await t('questions: progress line',async()=>/^You have read \d+ of \d+\. Open any question to read its answer and its source\.$/.test(await p.textContent('.qs > p.muted'))||await p.textContent('.qs > p.muted'));
-await t('questions: search in English, any letter case',async()=>{await p.fill('#q-filter','olympus MONS');await p.waitForTimeout(50);
-  const v=await p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).map(x=>x.textContent));return v.length>0&&v.every(x=>/olympus mons/i.test(x))||v.length});
+await t('questions: search in English, any letter case',async()=>{const [k,w]=await p.evaluate(()=>{const e=KQ.filter(x=>x.c==='planets')[1];
+    return [e.id,e.t.replace(/[^A-Za-z ]/g,' ').split(/\s+/).sort((a,b)=>b.length-a.length)[0]];});  // the longest word of a question, typed in capitals
+  await p.fill('#q-filter',w.toUpperCase());await p.waitForTimeout(50);const ids=await p.$$eval('.qlist details.q',d=>d.filter(x=>!x.hidden).map(x=>x.dataset.id));
+  const all=await p.evaluate(([ids,w])=>ids.every(i=>{const e=KB_BY_ID[i];return (e.t+' '+e.k+' '+e.a).toLowerCase().includes(w.toLowerCase());}),[ids,w]);
+  return ids.includes(k)&&all||[w,ids]});
 await t('questions: search placeholder',async()=>(await p.getAttribute('#q-filter','placeholder'))==='Search the questions in this topic…');
 await t('questions: nothing found',async()=>{await p.fill('#q-filter','qqqq');await p.waitForTimeout(50);const m=p.locator('.qlist + p.muted');
   return await m.isVisible()&&(await m.textContent())==='No question in this topic has these words. Try other words.'});
 await t('questions: opening one counts it as read',async()=>{await p.evaluate(()=>localStorage.removeItem('ufuq-read'));await page('#topic-galaxies');const n0=await p.evaluate(()=>readIn('galaxies'));await p.click('.qlist details.q:not([open]) summary');await p.waitForTimeout(100);
   return await p.evaluate(()=>readIn('galaxies'))===n0+1&&new RegExp('^You have read '+(n0+1)+' of ').test(await p.textContent('.qs > p.muted'))});
 await t('questions: «Report a mistake» stays hidden, as in the Arabic edition',async()=>await p.locator('.qlist button:has-text("Report a mistake")').count()===0);
-await t('fact address opens its answer',async()=>{await page('#k-K12');await p.waitForTimeout(300);return await p.evaluate(()=>{const d=document.querySelector('details[data-id=K12]'),r=d&&d.getBoundingClientRect();
-  return location.hash==='#topic-'+KB_BY_ID.K12.c&&!!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;})});
+await t('fact address opens its answer',async()=>{await page('#k-'+FK);await p.waitForTimeout(300);return await p.evaluate(k=>{const d=document.querySelector('details[data-id='+k+']'),r=d&&d.getBoundingClientRect();
+  return location.hash==='#topic-'+KB_BY_ID[k].c&&!!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;},FK)||FK});
 await t('fact address deep in a long list (#k-K1 to the last)',async()=>{const ids=await p.evaluate(()=>{const x=KQ.filter(e=>e.c==='exploration');return [x[0].id,x[x.length-1].id];});
   for(const k of ids){await page('#k-'+k);await p.waitForTimeout(300);const ok=await p.evaluate(k=>{const d=document.querySelector('details[data-id='+k+']'),r=d&&d.getBoundingClientRect();return !!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;},k);if(!ok)return k;}return true});
-await t('share button in English',async()=>{await page('#k-K12');return (await p.getAttribute('details[data-id=K12] .share-btn','aria-label'))==='Share this fact as a picture'&&(await p.textContent('details[data-id=K12] .share-btn'))==='Share'});
-await t('share picture: drawn in English, left to right',async()=>await p.evaluate(async()=>{const c=await factCard(KB_BY_ID.K12);return c.width===1080&&c.height===1350&&c.toDataURL('image/png').length>50000&&factLink(KB_BY_ID.K12)===SITE+'en/#k-K12';}));
+await t('share button in English',async()=>{await page('#k-'+FK);const b='details[data-id='+FK+'] .share-btn';return (await p.getAttribute(b,'aria-label'))==='Share this fact as a picture'&&(await p.textContent(b))==='Share'});
+await t('share picture: drawn in English, left to right',async()=>await p.evaluate(async k=>{const c=await factCard(KB_BY_ID[k]);return c.width===1080&&c.height===1350&&c.toDataURL('image/png').length>50000&&factLink(KB_BY_ID[k])===SITE+'en/#k-'+k;},FK));
 await t('share picture: a long question and a long source still fit',async()=>await p.evaluate(async()=>{const e=KQ.reduce((a,b)=>(b.t+b.a+b.src).length>(a.t+a.a+a.src).length?b:a);const c=await factCard(e);return c.width===1080||e.id;}));
 await page('#topic-planets');
 await t('topic: in-depth level',async()=>{await p.click('.art-bar .seg button:nth-child(2)');return (await p.locator('.art-body p').count())>=3&&!/[؀-ۿ]/.test(await p.textContent('.art-body'))});
@@ -134,6 +142,8 @@ await page('#home');
 await t('settings: no Arabic except the Arabic button',async()=>{await p.click('#set-open');await p.waitForTimeout(150);return await clean()});
 await t('settings: only the rows that work in English',async()=>{const v=await p.$$eval('#settings .set-row',r=>r.filter(x=>!x.hidden).map(x=>x.querySelector('b,label').textContent));
   return v.join('|')==='Site language|Appearance|Text size|Explanation level|Red night mode|Clear my data'||v});
+await t('settings: language row of this edition (English pressed, no «English» button of the Arabic page)',async()=>{const r=await p.evaluate(()=>[...document.querySelectorAll('#set-lang button')].map(x=>x.textContent+':'+x.getAttribute('aria-pressed')).join(','));
+  return r==='English:true,العربية:false'&&await p.locator('#set-lang-en').count()===0||r});
 await t('settings: theme dark',async()=>{await p.click('#set-theme button:has-text("Dark")');return await p.evaluate(()=>document.documentElement.dataset.theme==='dark')});
 await t('settings: level switch',async()=>{await p.click('#set-lv button[data-v="deep"]');return await p.evaluate(()=>store.get("ufuq-level")==='deep')});
 await t('settings: clear asks first',async()=>{await p.click('#set-clear');return (await p.textContent('#set-clear'))==='Sure? Press again'});

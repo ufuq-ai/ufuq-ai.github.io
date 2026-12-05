@@ -1579,7 +1579,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.12.1 · آخر تحديث 5 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.13 · آخر تحديث 5 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -1617,6 +1617,10 @@ html.fun-on .fun-offx{display:none!important}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="red-only" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.702 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter></svg>
   <div class="set-card">
     <div class="set-head"><h2 id="set-title">الإعدادات</h2><button class="d-close" id="set-x" type="button" aria-label="إغلاق الإعدادات">✕</button></div>
+    <section class="set-sec" aria-labelledby="set-h-lang">
+      <h3 id="set-h-lang">اللغة</h3>
+      <div class="set-row"><div><b id="set-lang-l">لغة الموقع</b><small>في النسخة الإنجليزية الآن: المواضيع والقاموس والمعلومات.</small></div><div class="seg" id="set-lang" role="group" aria-labelledby="set-lang-l"><button type="button" aria-pressed="true">العربية</button><button type="button" id="set-lang-en" aria-pressed="false" lang="en" dir="ltr">English</button></div></div>
+    </section>
     <section class="set-sec" aria-labelledby="set-h-read">
       <h3 id="set-h-read">القراءة</h3>
       <div class="set-row"><div><b id="set-theme-l">المظهر</b><small>«تلقائي» يتبع إعداد جهازك.</small></div><div class="seg" id="set-theme" role="group" aria-labelledby="set-theme-l"></div></div>
@@ -3786,6 +3790,9 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"1.13",date:"2026-12-05",title:"النسخة الإنجليزية",fixes:[],items:[
+  "نسخة إنجليزية من «أفق الذكاء» باسم AI Horizon، فيها المواضيع الثمانية بمستوييها، والقاموس بأدواته، والمعلومات الـ322 بمصادرها. افتحها من الإعدادات ← لغة الموقع ← English.",
+  "«جرّب» والمختبر والاختبار و«اسأل أفق» ما زالت بالعربية فقط، وزر «العربية» في إعدادات النسخة الإنجليزية يعيدك إلى هنا."]},
  {v:"1.12",date:"2026-12-05",title:"نشرة أفق",fixes:[{v:"1.12.1",date:"2026-12-05",text:"أضفنا إلى فقرة «الخصوصية» في صفحة «عن المشروع» أننا نعدّ كم مرة فُتح رابط «نشرة أفق»، دون أي بيانات شخصية عن الزائر."}],items:[
   "رابط «نشرة أفق» في الرئيسية وفي أسفل كل صفحة: نشرتنا الجديدة على سبستاك، فيها جديد الموقع ومقالات من الفريق.",
   "ثلاثة رسومات بيانية جديدة داخل المعلومات: المسافة إلى القمر بمقياس حقيقي، وجبل أوليمبوس على المريخ بجانب إيفرست، وكتل ثقوب سوداء معروفة من أصغرها إلى أضخمها.",
@@ -7422,6 +7429,10 @@ setTour.onclick=()=>{store.set(TOUR_OFF,false);store.set(TOUR_K,{});setClose();
   if(location.hash&&location.hash!=="#home")location.hash="#home";else route();
   toast("رجعت جولة «ابدأ من هنا» إلى الرئيسية.");};
 $("#set-open").onclick=setOpen;$("#set-x").onclick=setClose;
+/* «English» (1.13): النسخة الإنجليزية على الصفحة نفسها إن كانت مترجمة، وإلا رئيستها. الرابط نسبي في الموقع وفي نسخة محفوظة
+   بجانب مجلد en/، وإلى الموقع في غيرهما (مثل نسخة Claude). ولا يوجد الزر في النسخة الإنجليزية (فيها «العربية» مكانه) */
+function enHref(h){const p=/^#(about|glossary|topic-[a-z]+)$/.test(h||"")?h:"";return (location.protocol==="file:"||location.hostname==="ufuq-ai.github.io"?"en/":SITE+"en/")+p;}
+{const b=$("#set-lang-en");if(b)b.onclick=()=>{location.href=enHref(location.hash);};}
 setDlg.addEventListener("click",e=>{if(e.target===setDlg)setClose();});
 /* ثبّت أفق: في الموقع العام فقط (فيه manifest.webmanifest و sw.js) */
 let installEvt=null;
