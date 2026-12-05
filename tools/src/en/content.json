@@ -3,6 +3,8 @@
   "English text of AI Horizon (the English edition at /en/), read by tools/build_en.py.",
   "topics: the eight topic pages (name, card blurb, deep article paragraphs 'body', the simple 'easy' text, the extra 'deep' paragraph, and the number cards 'facts' with tag k = Estimate, Inference or Open question).",
   "terms: the glossary. 'en' is the English name already written in the Arabic glossary; 'def' is the English definition.",
+  "facts: the encyclopedia's questions and answers (KB_RAW in the Arabic source), by id, with the Arabic question, answer and tag they were translated from in 'ar'. 'nums_ok' lists numbers the English writes in digits where the Arabic uses words (such as the 1970s). The build checks that every number in the Arabic answer is in the English one.",
+  "sources: the English name of every source name in the Arabic SRC map (the links stay the same).",
   "Each item keeps the Arabic it was translated from ('ar' for topics, 'def_ar' for terms). When the Arabic changes, the build warns until the English is updated and the Arabic copied here again.",
   "A 'note' says where the English deliberately differs from the Arabic."
  ],
@@ -1085,5 +1087,835 @@
    "def": "A method in which a system first searches for reliable information and then builds its answer on it, instead of relying on its memory alone. It is the idea behind how AI Horizon answers questions.",
    "def_ar": "طريقة يبحث فيها النظام أولًا عن معلومات موثقة ثم يبني إجابته عليها، بدل أن يعتمد على ذاكرته وحدها. وهي الفكرة التي يعمل بها «أفق»."
   }
- ]
+ ],
+ "facts": [
+  {
+   "id": "K1",
+   "t": "Why do stars twinkle?",
+   "a": "Starlight passes through layers of air that differ in temperature and density and are always moving, so the light bends slightly in changing directions and the star seems to blink. Planets twinkle less, because we see them as tiny disks rather than points.",
+   "ar": {
+    "t": "لماذا تتلألأ النجوم؟",
+    "a": "يمر ضوء النجم عبر طبقات من الهواء تختلف في حرارتها وكثافتها وتتحرك باستمرار، فينحني الضوء قليلًا في اتجاهات متغيرة ويبدو النجم كأنه يرمش. أما الكواكب فتتلألأ أقل لأنها تظهر لنا أقراصًا صغيرة لا نقاطًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K2",
+   "t": "Why is the sky dark at night when there are so many stars?",
+   "a": "If the universe were eternal, infinite and unchanging, the sky would be filled with starlight in every direction. But the universe has a limited age (about 13.8 billion years), so the light of very distant galaxies has not reached us yet. The expansion of the universe also stretches light coming from far away into wavelengths our eyes cannot see.",
+   "ar": {
+    "t": "لماذا السماء مظلمة ليلًا رغم كثرة النجوم؟",
+    "a": "لو كان الكون أزليًا لا نهائيًا وثابتًا لامتلأت السماء بضوء النجوم في كل اتجاه. لكن عمر الكون محدود (نحو 13.8 مليار سنة)، فضوء المجرات البعيدة جدًا لم يصلنا بعد، كما أن تمدد الكون يمدّ الضوء القادم من بعيد نحو أطوال موجية لا تراها أعيننا.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K3",
+   "t": "What is the North Star, and why does it show the way north?",
+   "a": "The North Star, known in the Arabic tradition as al-Jady, lies very close to the north celestial pole, so it seems almost still while the other stars turn around it. That is why people use it to find north. It is not the brightest star in the sky, as many people think, but a star of average brightness.",
+   "ar": {
+    "t": "ما النجم القطبي ولماذا يدل على الشمال؟",
+    "a": "النجم القطبي، ويُعرف في التراث العربي بالجدي، يقع قريبًا جدًا من القطب السماوي الشمالي، فيبدو ثابتًا تقريبًا بينما تدور النجوم من حوله، ولهذا يُستدل به على جهة الشمال. وليس ألمع نجوم السماء كما يظن كثيرون، بل نجم متوسط السطوع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K4",
+   "t": "What is the brightest star in the night sky?",
+   "a": "The brightest star in the night sky is Sirius (al-Shi'ra al-Yamaniya in Arabic). Its apparent magnitude is about −1.46, and it is nearly 8.6 light-years away. The planets Venus and Jupiter are sometimes brighter, but they are planets, not stars.",
+   "ar": {
+    "t": "ما ألمع نجم في سماء الليل؟",
+    "a": "ألمع نجم في سماء الليل هو الشعرى اليمانية (Sirius)، وقدره الظاهري نحو −1.46، ويبعد عنا قرابة 8.6 سنة ضوئية. ويفوقه في السطوع أحيانًا كوكبا الزهرة والمشتري، لكنهما كوكبان لا نجمان.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K5",
+   "t": "How many stars can we see with the naked eye?",
+   "a": "In a completely dark sky, about 9,000 stars can be seen across the whole sky, but only half of them are above the horizon at any moment, and with dust and humidity an observer usually sees between two and three thousand. In brightly lit cities, the number may be no more than a few dozen stars, because of light pollution.",
+   "ar": {
+    "t": "كم نجمًا نستطيع رؤيته بالعين المجردة؟",
+    "a": "في سماء مظلمة تمامًا يُرى في السماء كلها نحو 9,000 نجم، لكن نصفها فقط فوق الأفق في أي لحظة، ومع الغبار والرطوبة يرى الراصد عادة بين ألفين وثلاثة آلاف. وفي المدن المضاءة قد لا يتجاوز العدد عشرات النجوم بسبب التلوث الضوئي.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K6",
+   "t": "What are constellations? Do the zodiac signs have anything to do with personality?",
+   "a": "The International Astronomical Union recognizes 88 constellations that divide up the whole sky. The stars of one constellation look close together, but they may be hundreds of light-years apart. Astrology, which links the zodiac signs to personality and the future, is not science, and no scientific study has supported it.",
+   "ar": {
+    "t": "ما الكوكبات؟ وهل للأبراج علاقة بالشخصية؟",
+    "a": "يعترف الاتحاد الفلكي الدولي بـ88 كوكبة تقسم السماء كلها. ونجوم الكوكبة الواحدة تبدو متجاورة لكنها قد تبعد عن بعضها مئات السنين الضوئية. أما التنجيم وربط الأبراج بالشخصية والمستقبل فليس علمًا، ولم تدعمه أي دراسة علمية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K7",
+   "t": "Why do we only see one side of the Moon?",
+   "a": "The Moon is tidally locked to Earth: it spins once on its axis in the same time it takes to go around Earth, about 27.3 days, so the same side always faces us. The far side is not always dark; the Sun lights it just like the near side.",
+   "ar": {
+    "t": "لماذا نرى وجهًا واحدًا فقط من القمر؟",
+    "a": "القمر مقيّد مديًا بالأرض: يدور حول نفسه في المدة نفسها التي يدور فيها حول الأرض، نحو 27.3 يومًا، فيبقى وجهه نفسه متجهًا نحونا. والجانب البعيد ليس مظلمًا دائمًا، بل يُضاء بالشمس مثل الجانب القريب.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K8",
+   "t": "Why do the Moon's phases change?",
+   "a": "The Sun always lights half of the Moon. What changes is how much of that lit half we see from Earth as the Moon goes around it: from new moon to crescent, then first quarter, gibbous and full moon, and back again. The cycle takes about 29.5 days, which is why a Hijri (Islamic) month has 29 or 30 days.",
+   "ar": {
+    "t": "لماذا تتغير أطوار القمر؟",
+    "a": "الشمس تضيء دائمًا نصف القمر، وما يتغير هو الجزء المضاء الذي نراه من الأرض مع دوران القمر حولها: من المحاق إلى الهلال ثم التربيع الأول فالأحدب فالبدر، ثم يعود. وتستغرق الدورة نحو 29.5 يومًا، ولهذا يكون الشهر الهجري 29 أو 30 يومًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K9",
+   "t": "What causes the seasons?",
+   "a": "The seasons come from the tilt of Earth's axis, about 23.4 degrees: sunlight reaches the Northern Hemisphere more directly in summer and at a lower angle in winter. They are not caused by how close Earth is to the Sun. In fact, Earth is at its closest point to the Sun in early January, which is winter in our Northern Hemisphere.",
+   "ar": {
+    "t": "ما سبب فصول السنة؟",
+    "a": "سبب الفصول ميل محور الأرض نحو 23.4 درجة، فيصل ضوء الشمس إلى نصف الكرة الشمالي أكثر تعامدًا في الصيف وأكثر ميلًا في الشتاء. وليس السبب قرب الأرض من الشمس، بدليل أن الأرض تكون في أقرب نقطة من الشمس في أوائل يناير، أي في شتاء نصفنا الشمالي.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K10",
+   "t": "How does a telescope work?",
+   "a": "A telescope collects far more light than the eye does, and the wider its opening, the fainter the objects and the finer the details we can see. There are two main kinds: the refractor, which uses lenses, and the reflector, which uses mirrors. Galileo pointed his telescope at the sky in 1609, and the next year he discovered Jupiter's four largest moons.",
+   "ar": {
+    "t": "كيف يعمل التلسكوب؟",
+    "a": "التلسكوب يجمع ضوءًا أكثر بكثير مما تجمعه العين، وكلما كبرت فتحته رأينا أجرامًا أخفت وتفاصيل أدق. هناك نوعان رئيسان: الكاسر ويعتمد على العدسات، والعاكس ويعتمد على المرايا. ووجّه غاليليو تلسكوبه إلى السماء عام 1609، واكتشف في العام التالي أكبر أربعة أقمار للمشتري.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K11",
+   "t": "How many galaxies are there in the observable universe?",
+   "a": "A 2016 study based on data from the Hubble telescope estimated that the observable universe holds at least ten times more galaxies than had been thought: about two trillion galaxies instead of 100 to 200 billion. It also estimated that about 90% of them are too faint and too far away for us to observe today. The number is an estimate based on models of how many faint galaxies there are, and it may change.",
+   "ar": {
+    "t": "كم مجرة في الكون المرئي؟",
+    "a": "قدّرت دراسة اعتمدت على بيانات تلسكوب هابل عام 2016 أن الكون المرئي يضم عشرة أضعاف ما كان يُظن على الأقل، أي نحو تريليوني مجرة بدل 100 إلى 200 مليار، وأن نحو 90% منها أخفت وأبعد من أن نرصدها حاليًا. والرقم تقدير يعتمد على نماذج لعدد المجرات الخافتة، وقد يتغير.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K12",
+   "t": "How big is the observable universe?",
+   "a": "The radius of the observable universe is about 46 billion light-years, even though the universe is only 13.8 billion years old. The reason is that space itself expanded while the light was on its way to us, so the objects that light left are now much farther away. The universe as a whole may be much bigger than that, or even infinite; this is not settled.",
+   "ar": {
+    "t": "ما حجم الكون المرئي؟",
+    "a": "يبلغ نصف قطر الكون المرئي نحو 46 مليار سنة ضوئية، مع أن عمر الكون 13.8 مليار سنة فقط. السبب أن الفضاء نفسه تمدد بينما كان الضوء في طريقه إلينا، فالأجرام التي انطلق منها ذلك الضوء صارت اليوم أبعد بكثير. أما الكون كله فقد يكون أكبر من ذلك بكثير أو لا نهائيًا، وهذا غير محسوم.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K13",
+   "t": "Will the Milky Way collide with the Andromeda Galaxy?",
+   "a": "Andromeda is coming closer to us, and older predictions said the two galaxies would most likely merge. Then a 2025 study put the chance of a merger within 10 billion years at only about 50%, because of the pull of nearby galaxies. But a study published in 2026, with more precise measurements of Andromeda's motion, raised the chance to about 90%, after about 6.5 billion years on average. So the question is not settled yet, and it needs more precise measurements. And even if the merger happens, two stars hitting each other head-on is very rare, because the distances between stars are enormous.",
+   "ar": {
+    "t": "هل ستصطدم درب التبانة بمجرة أندروميدا؟",
+    "a": "تقترب أندروميدا منا، وكانت التوقعات القديمة ترجّح أن تندمج المجرتان. ثم قدّرت دراسة عام 2025 احتمال الاندماج خلال 10 مليارات سنة بنحو 50% فقط بسبب تأثير مجرات مجاورة. لكن دراسة نُشرت عام 2026 بقياسات أدق لحركة أندروميدا رفعت الاحتمال إلى نحو 90%، بعد نحو 6.5 مليار سنة في المتوسط. فالمسألة لم تُحسم بعد، وتحتاج قياسات أدق. وحتى لو حدث الاندماج، فاصطدام نجمين مباشرة نادر جدًا لأن المسافات بين النجوم هائلة.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K14",
+   "t": "What is the Local Group?",
+   "a": "The Local Group is the family of galaxies that the Milky Way belongs to. It includes Andromeda, the Triangulum Galaxy and dozens of dwarf galaxies, and it is about 10 million light-years across. It is in turn part of larger structures in the universe.",
+   "ar": {
+    "t": "ما المجموعة المحلية؟",
+    "a": "المجموعة المحلية هي العائلة المجرية التي تنتمي إليها درب التبانة، وتضم أندروميدا ومجرة المثلث وعشرات المجرات القزمة، ويمتد قطرها نحو 10 ملايين سنة ضوئية. وهي بدورها جزء من بنى أكبر في الكون.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K15",
+   "t": "How do we know that dark matter exists?",
+   "a": "In the 1970s, Vera Rubin and her colleagues measured how fast stars orbit in spiral galaxies, and found that stars far from the center move faster than the visible matter alone allows. This effect, along with other evidence such as gravitational lensing, led scientists to conclude that there is invisible matter. Its existence is supported by a lot of evidence, but what it is remains unknown.",
+   "ar": {
+    "t": "كيف نعرف أن المادة المظلمة موجودة؟",
+    "a": "في السبعينيات قاست فيرا روبن وزملاؤها سرعة دوران النجوم في المجرات الحلزونية، فوجدوا أن النجوم البعيدة عن المركز تدور أسرع مما تسمح به المادة المرئية وحدها. هذا الأثر، مع أدلة أخرى مثل العدسات الثقالية، جعل العلماء يستنتجون وجود مادة غير مرئية. وجودها مدعوم بأدلة كثيرة، لكن طبيعتها ما زالت مجهولة.",
+    "tag": "استنتاج"
+   },
+   "nums_ok": [
+    "1970"
+   ]
+  },
+  {
+   "id": "K16",
+   "t": "What are galaxy clusters?",
+   "a": "Galaxy clusters are the largest structures in the universe held together by gravity, with hundreds or thousands of galaxies. Most of their mass is not in the galaxies themselves, but in very hot gas that fills the space between them, and in dark matter.",
+   "ar": {
+    "t": "ما العناقيد المجرية؟",
+    "a": "العناقيد المجرية أكبر البنى في الكون التي تربطها الجاذبية، وتضم مئات أو آلاف المجرات. ومعظم كتلتها ليس في المجرات نفسها، بل في غاز شديد الحرارة يملأ ما بينها وفي المادة المظلمة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K17",
+   "t": "What are the most distant galaxies ever observed?",
+   "a": "The most distant confirmed galaxy so far is MoM-z14. The James Webb telescope confirmed that it existed only about 280 million years after the Big Bang, and its redshift is 14.44. Records in this field change with every new discovery.",
+   "ar": {
+    "t": "ما أبعد المجرات التي رُصدت؟",
+    "a": "أبعد مجرة مؤكدة حتى الآن هي MoM-z14، التي أكّد تلسكوب جيمس ويب أنها كانت موجودة بعد نحو 280 مليون سنة فقط من الانفجار العظيم، وانزياحها نحو الأحمر 14.44. والأرقام القياسية في هذا المجال تتغير مع كل اكتشاف جديد.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K18",
+   "t": "How many stars are there in the Milky Way?",
+   "a": "Scientists estimate that the Milky Way has between 100 and 400 billion stars. The number is approximate because we observe the galaxy from the inside, and dust hides large parts of it, especially toward the center.",
+   "ar": {
+    "t": "كم نجمًا في مجرة درب التبانة؟",
+    "a": "يقدّر العلماء أن في درب التبانة ما بين 100 و400 مليار نجم. الرقم تقريبي لأننا نرصد المجرة من داخلها، والغبار يحجب أجزاء كبيرة منها، خاصة باتجاه المركز.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K85",
+   "t": "Why is there a leap year?",
+   "a": "Because Earth goes around the Sun in 365.25 days, not exactly 365. That quarter of a day adds up, so we add a day every four years to keep the seasons on time. Earth spins once on its axis relative to the stars in 23.9 hours. We count a day as 24 hours because Earth also moves along its orbit while it spins, so it needs a few extra minutes for the Sun to return to the same place in the sky.",
+   "ar": {
+    "t": "لماذا توجد سنة كبيسة؟",
+    "a": "لأن الأرض تكمل دورتها حول الشمس في 365.25 يومًا لا 365 بالضبط. هذا الربع يتراكم، فنضيف يومًا كل أربع سنوات لتبقى الفصول في مواعيدها. أما دورة الأرض حول محورها بالنسبة إلى النجوم فتستغرق 23.9 ساعة، ونحسب اليوم 24 ساعة لأن الأرض تتقدم في مدارها أثناء دورانها، فتحتاج دقائق إضافية لتعود الشمس إلى الموضع نفسه في السماء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K86",
+   "t": "How far is the Moon from Earth?",
+   "a": "The Moon is about 384,400 kilometers from Earth on average, and it goes around Earth once in about 27 days. It is slowly moving away from us, by a few centimeters every year.",
+   "ar": {
+    "t": "كم يبعد القمر عن الأرض؟",
+    "a": "يبعد القمر عن الأرض نحو 384,400 كيلومتر في المتوسط، ويكمل دورته حولها في نحو 27 يومًا. وهو يبتعد عنا ببطء، بضعة سنتيمترات كل عام.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K87",
+   "t": "How did the Moon form?",
+   "a": "The most likely explanation is that a body the size of Mars crashed into Earth billions of years ago, and the flying debris came together to form the Moon. At first, the Moon was covered by an ocean of molten rock.",
+   "ar": {
+    "t": "كيف تكوّن القمر؟",
+    "a": "التفسير الأرجح أن جسمًا بحجم المريخ اصطدم بالأرض قبل مليارات السنين، وتجمّع الحطام المتطاير ليكوّن القمر. وكان القمر في بدايته مغطى بمحيط من الصخور المنصهرة.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K88",
+   "t": "How hot is the Moon's surface, and how strong is its gravity?",
+   "a": "The Moon has no atmosphere to hold in heat, so its surface reaches 127 degrees Celsius in sunlight and drops to 173 below zero in the dark. Its gravity is one-sixth of Earth's: someone who weighs 60 kilograms here would feel as if they weighed only 10 there.",
+   "ar": {
+    "t": "كم حرارة سطح القمر وكم جاذبيته؟",
+    "a": "القمر بلا غلاف جوي يحفظ الحرارة، فتصل حرارة سطحه إلى 127 درجة مئوية تحت الشمس وتهبط إلى 173 تحت الصفر في الظلام. وجاذبيته سدس جاذبية الأرض، فمن يزن 60 كيلوغرامًا هنا يشعر هناك كأنه يزن 10 فقط.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K89",
+   "t": "Is there water on the Moon?",
+   "a": "Yes. India's Chandrayaan-1 spacecraft, launched in 2008, found evidence of water spread across the surface and concentrated at the poles. There are high concentrations of ice in polar craters that sunlight never reaches, which matters for future astronauts.",
+   "ar": {
+    "t": "هل يوجد ماء على القمر؟",
+    "a": "نعم. رصدت المركبة الهندية تشاندرايان-1، التي أُطلقت عام 2008، أدلة على وجود الماء منتشرًا على سطحه ومتركزًا عند القطبين. وتوجد تراكيز عالية من الجليد في فوهات قطبية لا تصلها الشمس أبدًا، وهذا مهم لرواد المستقبل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K90",
+   "t": "How does the Moon cause the tides?",
+   "a": "The Moon's gravity makes ocean water bulge out on two sides: the side facing the Moon and the side away from it. As Earth turns, coasts pass through these two bulges, so most beaches have two high tides and two low tides every day, with a little more than 12 hours between one high tide and the next.",
+   "ar": {
+    "t": "كيف يسبب القمر المد والجزر؟",
+    "a": "جاذبية القمر تجعل ماء المحيطات ينتفخ في جهتين: الجهة المقابلة للقمر والجهة البعيدة عنه. ومع دوران الأرض تمر السواحل بهذين الانتفاخين، فتشهد معظم الشواطئ مدّين وجزرين كل يوم، وبين المد والمد الذي يليه أكثر من 12 ساعة بقليل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K91",
+   "t": "Does the Sun play a part in the tides?",
+   "a": "Yes, but its effect is a little less than half the Moon's, because it is about 390 times farther away. When the Sun, the Moon and Earth line up, at full moon and new moon, the two effects add up and the highest tides happen. When they are at right angles, at the first and last quarter, the tides are moderate.",
+   "ar": {
+    "t": "هل للشمس دور في المد والجزر؟",
+    "a": "نعم، لكن أثرها أقل من نصف أثر القمر بقليل، لأنها أبعد منه بنحو 390 مرة. وحين تصطف الشمس والقمر والأرض في البدر والمحاق يجتمع الأثران فيحدث أعلى مد. وحين يكونان متعامدين في التربيعين يكون المد معتدلًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K121",
+   "t": "Where is our Solar System in the galaxy?",
+   "a": "It is in a small arm of the Milky Way called the Orion Arm, between the Sagittarius and Perseus arms. Together with the Sun, we travel around the center of the galaxy at about 828,000 kilometers per hour, and even so, one trip around takes about 230 million years.",
+   "ar": {
+    "t": "أين تقع مجموعتنا الشمسية في المجرة؟",
+    "a": "تقع في ذراع صغيرة من درب التبانة تسمى ذراع الجبار، بين ذراعي القوس وبرشاوس. وندور مع الشمس حول مركز المجرة بسرعة نحو 828,000 كيلومتر في الساعة، ومع ذلك تحتاج الدورة الواحدة نحو 230 مليون سنة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K122",
+   "t": "What are the biggest and the smallest galaxies?",
+   "a": "The biggest galaxies have trillions of stars and are more than a million light-years across. The smallest are dwarf galaxies that may have only a few thousand stars and are just hundreds of light-years across.",
+   "ar": {
+    "t": "ما أكبر المجرات وما أصغرها؟",
+    "a": "أكبر المجرات تضم تريليونات النجوم ويتجاوز عرضها مليون سنة ضوئية. وأصغرها مجرات قزمة قد لا يكون فيها إلا بضعة آلاف من النجوم، وعرضها مئات السنين الضوئية فقط.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K123",
+   "t": "How old are galaxies?",
+   "a": "Most galaxies are between 10 and 13.6 billion years old, and some are almost as old as the universe itself (about 13.8 billion years).",
+   "ar": {
+    "t": "كم عمر المجرات؟",
+    "a": "معظم المجرات عمرها بين 10 و13.6 مليار سنة، وبعضها يكاد يكون بعمر الكون نفسه (نحو 13.8 مليار سنة).",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K124",
+   "t": "Is there a black hole at the center of every galaxy?",
+   "a": "Most large galaxies have supermassive black holes at their centers, and some of them have masses billions of times the mass of the Sun.",
+   "ar": {
+    "t": "هل في مركز كل مجرة ثقب أسود؟",
+    "a": "معظم المجرات الكبيرة في مراكزها ثقوب سوداء فائقة الكتلة، وبعضها تبلغ كتلته مليارات المرات كتلة الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K125",
+   "t": "How are galaxies grouped in the universe?",
+   "a": "Galaxies are not scattered at random: they gather in groups of up to about 100 galaxies, and in clusters that can hold thousands. These in turn form huge superclusters, but gravity does not hold superclusters together for good.",
+   "ar": {
+    "t": "كيف تتجمع المجرات في الكون؟",
+    "a": "المجرات لا تتوزع عشوائيًا: تتجمع في مجموعات تضم حتى نحو 100 مجرة، وفي عناقيد قد تضم الآلاف. وتنتظم هذه في عناقيد فائقة هائلة، لكن العناقيد الفائقة لا تربطها الجاذبية ببعضها ربطًا دائمًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K126",
+   "t": "Who first talked about dark matter?",
+   "a": "The astronomer Fritz Zwicky coined the term “dark matter” in the 1930s, when he noticed that the galaxies of the Coma Cluster move faster than the visible matter allows. Then Vera Rubin confirmed that it exists in the 1970s, by studying how galaxies rotate.",
+   "ar": {
+    "t": "من أول من تحدث عن المادة المظلمة؟",
+    "a": "صاغ الفلكي فريتز زفيكي مصطلح «المادة المظلمة» في ثلاثينيات القرن الماضي، حين لاحظ أن مجرات عنقود الذؤابة تتحرك أسرع مما تسمح به المادة المرئية. ثم أكدت فيرا روبن وجودها في السبعينيات من دراسة دوران المجرات.",
+    "tag": ""
+   },
+   "nums_ok": [
+    "1930",
+    "1970"
+   ]
+  },
+  {
+   "id": "K162",
+   "t": "Who was Abd al-Rahman al-Sufi?",
+   "a": "Abd al-Rahman al-Sufi (903–986 CE) was an astronomer who wrote the “Book of Fixed Stars”, in which he drew the constellations star by star. NASA notes that his book, from the year 964 CE, contains the first known description of the Andromeda Galaxy, which can be seen with the naked eye as a faint smudge.",
+   "ar": {
+    "t": "من عبد الرحمن الصوفي؟",
+    "a": "عبد الرحمن الصوفي (903–986م) فلكي ألّف كتاب «صور الكواكب الثابتة» ورسم فيه الكوكبات نجمًا نجمًا. وتذكر ناسا أن كتابه، الذي يعود إلى عام 964م، يحوي أول وصف معروف لمجرة أندروميدا، التي تُرى بالعين المجردة لطخةً خافتة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K163",
+   "t": "Who was al-Battani?",
+   "a": "Al-Battani (about 858–929 CE) was one of the most famous Arab astronomers. He observed the sky for many years in Raqqa, starting in 877. He refined the length of the year and of the seasons, showed that an annular solar eclipse is possible, and used trigonometry instead of the old geometric methods. His tables were translated into Latin around 1116, and Europe's astronomers learned from them.",
+   "ar": {
+    "t": "من البتّاني؟",
+    "a": "البتّاني (نحو 858–929م) من أشهر الفلكيين العرب، ورصد السماء سنوات طويلة في الرقة ابتداءً من عام 877. دقّق طول السنة والفصول، وأثبت أن الكسوف الحلقي ممكن، واستخدم حساب المثلثات بدل الطرق الهندسية القديمة. وتُرجمت جداوله إلى اللاتينية نحو عام 1116، فتعلّم منها فلكيو أوروبا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K164",
+   "t": "What is an astrolabe?",
+   "a": "The astrolabe is an old astronomical instrument used to tell the time by measuring how high the Sun or a star is above the horizon. Muslim scholars excelled at making and improving it.",
+   "ar": {
+    "t": "ما الأسطرلاب؟",
+    "a": "الأسطرلاب آلة فلكية قديمة تُستخدم لمعرفة الوقت بقياس ارتفاع الشمس أو أحد النجوم عن الأفق. برع العلماء المسلمون في صناعته وتطويره.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K165",
+   "t": "Why were Muslims interested in astronomy?",
+   "a": "Because they needed it in daily life: to find the prayer times and the direction of the qibla, to know the moment of sunrise and sunset in Ramadan, and to watch for the crescent moon that begins each month. Between the eighth and tenth centuries, Baghdad was a major center of this science, under the caliphs al-Mansur and al-Ma'mun.",
+   "ar": {
+    "t": "لماذا اهتم المسلمون بعلم الفلك؟",
+    "a": "لأنهم احتاجوا إليه في حياتهم اليومية: لتحديد أوقات الصلاة واتجاه القبلة، ومعرفة لحظة الشروق والغروب في رمضان، ورصد الهلال لبدء الشهر. وكانت بغداد بين القرنين الثامن والعاشر مركزًا كبيرًا لهذا العلم في عهد الخليفتين المنصور والمأمون.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K166",
+   "t": "What did al-Biruni and Ibn al-Haytham give to astronomy?",
+   "a": "Al-Biruni (973–1048 CE) wrote “al-Qanun al-Mas'udi”, a book on astronomy and the motions of the Sun, the Moon and the planets. Ibn al-Haytham (died around 1040 CE) became famous for his “Book of Optics”, on light and vision.",
+   "ar": {
+    "t": "ماذا قدّم البيروني وابن الهيثم للفلك؟",
+    "a": "ألّف البيروني (973–1048م) «القانون المسعودي» في الفلك وحركات الشمس والقمر والكواكب. أما ابن الهيثم (توفي نحو 1040م) فاشتهر بكتاب «المناظر» في علم الضوء والإبصار.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K167",
+   "t": "Where is the best place to watch the stars in Saudi Arabia?",
+   "a": "In AlUla, DarkSky International has certified four sites as dark sky parks: AlUla Manara and AlGharameel Nature Reserve, the first two in Saudi Arabia and the Gulf, then Sharaan and Wadi Nakhlah, with a total area of 6,146 square kilometers. In 2025, the AlNufud Dark Sky Park in Hail was certified too. In general, the farther you go from city lights, the more stars you will see.",
+   "ar": {
+    "t": "أين أفضل مكان لرصد النجوم في السعودية؟",
+    "a": "في العلا أربعة مواقع اعتمدتها منظمة DarkSky الدولية متنزهات للسماء المظلمة: منارة العلا ومحمية الغراميل، وهما الأولان في السعودية والخليج، ثم شرعان ووادي نخلة، بمساحة إجمالية 6,146 كيلومترًا مربعًا. واعتُمد عام 2025 أيضًا متنزه النفود للسماء المظلمة في حائل. وعمومًا كلما ابتعدت عن أضواء المدن ظهرت لك نجوم أكثر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K168",
+   "t": "What is light pollution?",
+   "a": "Light pollution is the glow of artificial lights that brightens the night sky and hides the stars. Because of it, more than a third of humanity can no longer see the Milky Way, including 60% of people in Europe and about 80% of people in North America.",
+   "ar": {
+    "t": "ما التلوث الضوئي؟",
+    "a": "التلوث الضوئي هو وهج الأضواء الصناعية الذي يضيء سماء الليل ويحجب النجوم. بسببه فقد أكثر من ثلث البشر رؤية درب التبانة، ومنهم 60% من سكان أوروبا ونحو 80% من سكان أمريكا الشمالية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K198",
+   "t": "Does the International Astronomical Union recognize Arabic star names?",
+   "a": "Yes. In May 2016, the International Astronomical Union set up a “Working Group on Star Names” to choose which traditional star names from the world's cultures become official, and to standardize how they are written. In November of the same year, it published its first list of 227 approved names. The IAU notes that most star names used today have their roots in Greek, Latin and Arabic cultures.",
+   "ar": {
+    "t": "هل يعترف الاتحاد الفلكي الدولي بأسماء النجوم العربية؟",
+    "a": "نعم. في مايو 2016 أنشأ الاتحاد الفلكي الدولي «فريق عمل أسماء النجوم» ليختار من الأسماء التقليدية للنجوم في ثقافات العالم ما يصبح رسميًا، ويوحّد طريقة كتابتها. وفي نوفمبر من العام نفسه نشر أول قائمة تضم 227 اسمًا معتمدًا. ويذكر الاتحاد أن معظم أسماء النجوم المستعملة اليوم ترجع جذورها إلى الثقافات اليونانية واللاتينية والعربية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K199",
+   "t": "What does the star name Aldebaran mean?",
+   "a": "Aldebaran is the brightest star in the constellation Taurus, an orange giant star. Its Arabic name, al-Dabaran, means “the follower”, because it appears to follow the Pleiades star cluster across the sky, which rises a little before it. The name used around the world today, Aldebaran, comes from this Arabic name. In Persian, it is called “the eye of the bull”.",
+   "ar": {
+    "t": "ما معنى اسم نجم الدبران؟",
+    "a": "الدبران ألمع نجوم كوكبة الثور، وهو نجم عملاق برتقالي اللون. واسمه عربي معناه «التابع»، لأنه يظهر في السماء تابعًا لعنقود الثريا الذي يشرق قبله بقليل. ومن هذا الاسم العربي جاء اسمه المستعمل عالميًا اليوم Aldebaran. أما في الفارسية فيُسمى «عين الثور».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K200",
+   "t": "What is the star Algol (Ra's al-Ghul)?",
+   "a": "Ra's al-Ghul (Arabic for “the demon's head”) is a star in the constellation Perseus, and its international name, Algol, comes from this Arabic name. Its brightness changes regularly between magnitude 2.2 and magnitude 3.5, because it is not one star but two main stars that orbit each other in about 68.8 hours, one partly hiding the other and dimming its light. It was the first eclipsing binary star to be discovered.",
+   "ar": {
+    "t": "ما نجم رأس الغول (ألغول)؟",
+    "a": "رأس الغول نجم في كوكبة برشاوس، ومن اسمه العربي جاء اسمه العالمي Algol. يتغير لمعانه بانتظام بين القدر 2.2 والقدر 3.5، لأنه ليس نجمًا واحدًا، بل نجمان رئيسان يدور كل منهما حول الآخر في نحو 68.8 ساعة، فيحجب أحدهما الآخر جزئيًا فيخفت ضوؤه. وهو أول نجم ثنائي كسوفي اكتُشف.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K201",
+   "t": "What was the Maragha Observatory?",
+   "a": "The Maragha Observatory is one of the most famous observatories in the history of astronomy. Building began in 1259, west of the city of Maragha, with Hulagu's approval, following a plan by the astronomer Nasir al-Din al-Tusi (1201–1274 CE). It had large instruments, including a copper wall quadrant 4 meters in size, and a library rich in scientific books. After 12 years of observations, al-Tusi published the “Zij-i Ilkhani”, with tables for calculating the positions of the planets and a catalog of stars.",
+   "ar": {
+    "t": "ما مرصد مراغة؟",
+    "a": "مرصد مراغة من أشهر المراصد في تاريخ الفلك، بدأ بناؤه عام 1259 غرب مدينة مراغة بموافقة هولاكو، بناءً على خطة الفلكي نصير الدين الطوسي (1201–1274م). ضم أدوات كبيرة منها ربع دائرة جداري من النحاس بقياس 4 أمتار، ومكتبة غنية بالكتب العلمية. وبعد 12 عامًا من الأرصاد أصدر الطوسي «الزيج الإيلخاني»، وفيه جداول لحساب مواقع الكواكب وفهرس للنجوم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K202",
+   "t": "What is the “Tusi couple”?",
+   "a": "The Tusi couple is a mathematical idea invented by Nasir al-Din al-Tusi, which he discussed in his book “al-Tadhkira fi Ilm al-Hay'a” (Memoir on Astronomy): two circular motions combined produce a motion along a straight line. Al-Tusi used it in his astronomical models. Many historians think Copernicus used it after learning of it from al-Tusi's work, while others think he arrived at it from another source.",
+   "ar": {
+    "t": "ما «مزدوجة الطوسي»؟",
+    "a": "مزدوجة الطوسي فكرة رياضية ابتكرها نصير الدين الطوسي، وناقشها في كتابه «التذكرة في علم الهيئة»، وفيها تتحول حركتان دائريتان مجتمعتان إلى حركة على خط مستقيم. واستخدمها الطوسي في نماذجه الفلكية. ويرى كثير من المؤرخين أن كوبرنيكوس استخدمها بعد أن عرفها من أعمال الطوسي، بينما يرى آخرون أنه وصل إليها من مصدر آخر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K203",
+   "t": "What was Ulugh Beg's observatory in Samarkand?",
+   "a": "The ruler and astronomer Ulugh Beg (1394–1449 CE) built a huge observatory in Samarkand, begun in 1428, more than 50 meters across and 35 meters high. In 1437, he published the “Zij-i Sultani”, which gives the positions of 992 stars and remained the standard for such catalogs until the seventeenth century. He measured the length of the year as 365 days, 5 hours, 49 minutes and 15 seconds, a remarkably accurate value.",
+   "ar": {
+    "t": "ما مرصد أولوغ بيك في سمرقند؟",
+    "a": "بنى الحاكم والفلكي أولوغ بيك (1394–1449م) مرصدًا ضخمًا في سمرقند بدأ إنشاؤه عام 1428، قطره أكثر من 50 مترًا وارتفاعه 35 مترًا. ونشر عام 1437 «الزيج السلطاني» الذي يحدد مواقع 992 نجمًا، وظل معيارًا لهذه الفهارس حتى القرن السابع عشر. وقدّر طول السنة بـ365 يومًا و5 ساعات و49 دقيقة و15 ثانية، وهي قيمة دقيقة إلى حد كبير.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K204",
+   "t": "Who was Ibn al-Shatir?",
+   "a": "Ibn al-Shatir (about 1305–1375 CE) was an astronomer from Damascus and the chief timekeeper of the Umayyad Mosque, which means he was responsible for setting the prayer times by astronomy. In 1371 or 1372, he designed a large horizontal marble sundial, about one meter by two. In modern times, it was discovered that his models of planetary motion are mathematically the same as those of Copernicus, except that they put Earth at the center.",
+   "ar": {
+    "t": "من ابن الشاطر؟",
+    "a": "ابن الشاطر فلكي دمشقي (نحو 1305–1375م)، كان رئيس المؤقتين في الجامع الأموي، أي المسؤول عن ضبط مواقيت الصلاة فلكيًا. وصمّم عام 1371 أو 1372 مزولة شمسية أفقية كبيرة من الرخام بقياس متر في مترين تقريبًا. واكتُشف في العصر الحديث أن نماذجه لحركة الكواكب مطابقة رياضيًا لنماذج كوبرنيكوس، مع فرق أنها تجعل الأرض في المركز.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K205",
+   "t": "What did Ibn al-Haytham discover about light and vision?",
+   "a": "In his “Book of Optics”, Ibn al-Haytham showed that we see because light reflects off objects and reaches the eye, not because rays come out of the eye. He relied on experiment, observation and controlled testing, and his book explains how readers can repeat his experiments themselves, which is why he is credited with laying the foundations of the scientific method. Among the anniversaries celebrated in the 2015 “International Year of Light” was a thousand years since his work in optics.",
+   "ar": {
+    "t": "ماذا اكتشف ابن الهيثم عن الضوء والإبصار؟",
+    "a": "أثبت ابن الهيثم في «كتاب المناظر» أن الإبصار يحدث بضوء ينعكس عن الأشياء ويصل إلى العين، لا بأشعة تخرج من العين. واعتمد على التجربة والملاحظة والاختبار المضبوط، وشرح في كتابه كيف يعيد القارئ تجاربه بنفسه، ولهذا يُنسب إليه وضع أسس المنهج العلمي. ومن المناسبات التي احتفت بها «السنة الدولية للضوء» عام 2015 مرور ألف عام على أعماله في البصريات.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K206",
+   "t": "What did al-Biruni find for the radius of the Earth?",
+   "a": "Abu Rayhan al-Biruni (973–1048 CE) was a scholar born in Khwarazm. He invented ways to measure the Earth and distances on it using triangulation, that is, calculating distances from the angles of triangles. He found the Earth's radius to be 6339.6 kilometers, a value the West did not reach until the sixteenth century. It is very close to the Earth's average radius known today, about 6371 kilometers.",
+   "ar": {
+    "t": "كم قدّر البيروني نصف قطر الأرض؟",
+    "a": "أبو الريحان البيروني (973–1048م) عالم وُلد في خوارزم، وابتكر طرقًا لقياس الأرض والمسافات عليها باستخدام التثليث، أي حساب المسافات من زوايا المثلثات. ووجد أن نصف قطر الأرض 6339.6 كيلومترًا، وهي قيمة لم يصل إليها الغرب إلا في القرن السادس عشر. وهذه القيمة قريبة جدًا من متوسط نصف قطر الأرض المعروف اليوم، وهو نحو 6371 كيلومترًا.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K207",
+   "t": "Are there craters on the Moon named after Muslim scholars?",
+   "a": "Yes. Many craters on the Moon are named after scholars from Islamic civilization, and an article published in 2007 by the website “Muslim Heritage” counted twenty-four of them. They include Albategnius, after al-Battani; Alhazen, after Ibn al-Haytham; Azophi, after Abd al-Rahman al-Sufi; Al-Biruni, after al-Biruni; Arzachel, after al-Zarqali; Nasireddin, after Nasir al-Din al-Tusi; and Ulugh Beigh, after Ulugh Beg.",
+   "ar": {
+    "t": "هل على القمر فوهات تحمل أسماء علماء مسلمين؟",
+    "a": "نعم. تحمل فوهات كثيرة على القمر أسماء علماء من الحضارة الإسلامية، وأحصى منها مقال نشره موقع «التراث الإسلامي» عام 2007 أربعًا وعشرين فوهة. منها Albategnius باسم البتاني، وAlhazen باسم ابن الهيثم، وAzophi باسم عبد الرحمن الصوفي، وAl-Biruni باسم البيروني، وArzachel باسم الزرقالي، وNasireddin باسم نصير الدين الطوسي، وUlugh Beigh باسم أولوغ بيك.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K208",
+   "t": "Who estimated the height of the atmosphere from the light of dawn?",
+   "a": "In the eleventh century, the Andalusian astronomer Ibn Mu'adh al-Jayyani wrote a treatise on twilight, in which he tried to estimate the height of the atmosphere from the moment the first light of dawn reaches its upper layers. He took the Sun to be about 19 degrees below the horizon at that moment (the value accepted today is 18 degrees) and estimated the height at about 52 miles, an estimate that was accepted until the seventeenth century. For a long time in Europe, his treatise was wrongly credited to Ibn al-Haytham.",
+   "ar": {
+    "t": "من قدّر ارتفاع الغلاف الجوي من ضوء الفجر؟",
+    "a": "في القرن الحادي عشر كتب الفلكي الأندلسي ابن معاذ الجيّاني رسالة في الشفق، حاول فيها تقدير ارتفاع الغلاف الجوي من لحظة وصول أول ضوء الفجر إلى طبقاته العليا. واعتمد على أن الشمس تكون حينها تحت الأفق بنحو 19 درجة، والقيمة المعتمدة اليوم 18 درجة، فقدّر الارتفاع بنحو 52 ميلًا، وبقي تقديره معتمدًا حتى القرن السابع عشر. وقد نُسبت رسالته في أوروبا طويلًا إلى ابن الهيثم خطأً.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K209",
+   "t": "What is the zodiacal light?",
+   "a": "The zodiacal light is a faint column of light rising from the horizon, seen in dark places shortly before dawn or after dusk. It is sunlight reflected off a cloud of tiny dust grains that orbit the Sun. In 2021, researchers from the team of the Juno spacecraft suggested that Mars may be the source of this dust, not asteroids and comets as had long been thought. This is a recent idea that has not been settled yet.",
+   "ar": {
+    "t": "ما الضوء البروجي؟",
+    "a": "الضوء البروجي عمود خافت من الضوء يرتفع من الأفق، ويُرى في الأماكن المظلمة قبيل الفجر أو بعد الغسق. وسببه ضوء الشمس المنعكس عن سحابة من حبيبات الغبار الدقيقة التي تدور حول الشمس. وفي عام 2021 رجّح باحثون من فريق المركبة «جونو» أن يكون المريخ مصدرًا لهذا الغبار، لا الكويكبات والمذنبات كما كان يُعتقد طويلًا، وهي فرضية حديثة لم تُحسم بعد.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K210",
+   "t": "What is the Bortle scale of sky darkness?",
+   "a": "The Bortle scale ranks the darkness of the night sky in nine classes. The astronomer John Bortle published it in Sky & Telescope magazine in February 2001. In class 1, the darkest sky, the zodiacal light is visible, the Milky Way in Scorpius and Sagittarius casts faint shadows on the ground, and stars as faint as magnitude 7.6 or 8 can be seen with the naked eye. In class 9, an inner-city sky, the whole sky is lit up, and only stars of magnitude 4 or brighter can be seen with the naked eye.",
+   "ar": {
+    "t": "ما مقياس بورتل لظلمة السماء؟",
+    "a": "مقياس بورتل يصنّف ظلمة سماء الليل في تسع درجات، ونشره الفلكي جون بورتل في مجلة Sky & Telescope في فبراير 2001. في الدرجة 1، وهي أظلم سماء، يُرى الضوء البروجي، ويُلقي درب التبانة في منطقتي العقرب والقوس ظلالًا خافتة على الأرض، وتُرى بالعين نجوم يصل قدرها إلى 7.6 أو 8. أما الدرجة 9، سماء وسط المدن، فالسماء كلها مضاءة، ولا تُرى بالعين إلا نجوم قدرها 4 أو أسطع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K211",
+   "t": "Are there dark sky places in Saudi Arabia other than AlUla?",
+   "a": "Yes. In 2025, DarkSky International certified the “AlNufud Dark Sky Park” in the Hail region, in the north of the Kingdom, inside the Great Nafud desert. It covers 13,416 square kilometers. The organization describes the Nafud as one of the largest deserts of the Arabian Peninsula, and one of the most special for its environment.",
+   "ar": {
+    "t": "هل توجد محميات سماء مظلمة في السعودية غير العلا؟",
+    "a": "نعم. اعتمدت منظمة DarkSky الدولية عام 2025 «متنزه النفود للسماء المظلمة» في منطقة حائل شمال المملكة، داخل صحراء النفود الكبير، وتبلغ مساحته 13,416 كيلومترًا مربعًا. وتصف المنظمة صحراء النفود بأنها من أكبر صحاري شبه الجزيرة العربية وأكثرها تميزًا من الناحية البيئية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K212",
+   "t": "What is a “supermoon”?",
+   "a": "“Supermoon” is not an official astronomical term, but a popular name for a full moon that happens when the Moon is near the point of its oval orbit closest to Earth, called perigee. At perigee, the Moon is about 363,300 kilometers away, compared with about 405,500 kilometers at its farthest point. So a supermoon can look up to 14% bigger and about 30% brighter than the faintest full moon of the year.",
+   "ar": {
+    "t": "ما «القمر العملاق» أو السوبر مون؟",
+    "a": "«القمر العملاق» ليس مصطلحًا فلكيًا رسميًا، بل وصف شائع للبدر حين يتزامن مع اقتراب القمر من أقرب نقطة إلى الأرض في مداره البيضاوي، وتسمى الحضيض. يكون القمر في الحضيض على بُعد نحو 363,300 كيلومتر، مقابل نحو 405,500 كيلومتر في أبعد نقطة. لذلك قد يبدو البدر العملاق أكبر بما يصل إلى 14% وأسطع بنحو 30% مقارنةً بأخفت بدر في السنة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K213",
+   "t": "What is a “blue moon”? Does the Moon really turn blue?",
+   "a": "“Blue moon” is the name for the second full moon when two full moons fall in one calendar month, which happens once every two to three years. There is another definition too: the third full moon in a season that has four full moons instead of three. The Moon's color does not change, but in rare cases smoke from fires or dust in the air can make it look bluish.",
+   "ar": {
+    "t": "ما «القمر الأزرق»؟ وهل يصبح القمر أزرق فعلًا؟",
+    "a": "«القمر الأزرق» اسم يُطلق على البدر الثاني إذا وقع بدران في شهر ميلادي واحد، ويحدث ذلك مرة كل سنتين إلى ثلاث سنوات. وله تعريف آخر: البدر الثالث في فصل فيه أربعة بدور بدل ثلاثة. ولا يتغير لون القمر فيه، لكن دخان الحرائق أو الغبار في الجو قد يجعله يبدو مائلًا إلى الزرقة في حالات نادرة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K214",
+   "t": "Why does the Moon look bigger near the horizon?",
+   "a": "It is an optical illusion called the “Moon illusion”: photos prove that the Moon is just as wide near the horizon as when it is high in the sky. You can test this by stretching out your arm and comparing the Moon with your fingernail both times, or by looking at it through a paper tube. The illusion is linked to the way the brain judges size and distance, but scientists have not yet agreed on a definite explanation for it. Even astronauts in orbit notice it.",
+   "ar": {
+    "t": "لماذا يبدو القمر أكبر قرب الأفق؟",
+    "a": "هذا وهم بصري يسمى «خداع القمر»، فالصور الفوتوغرافية تثبت أن عرض القمر قرب الأفق هو نفسه حين يكون عاليًا في السماء. ويمكنك اختبار ذلك بأن تمد ذراعك وتقارن القمر بظفر إصبعك في الحالتين، أو تنظر إليه عبر أنبوب من الورق. ويرتبط الوهم بطريقة تقدير الدماغ للحجم والمسافة، لكن العلماء لم يتفقوا بعد على تفسير قاطع له، حتى إن رواد الفضاء في المدار يلاحظونه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K215",
+   "t": "Why can we see the dark part of a crescent Moon glowing faintly?",
+   "a": "This faint light is called “earthshine” or the “ashen glow”: sunlight reflects off Earth, especially off its oceans, and reaches the night side of the Moon, lighting it faintly. It is also called “the old Moon in the new Moon's arms”. Leonardo da Vinci wrote down this explanation about 500 years ago.",
+   "ar": {
+    "t": "لماذا نرى الجزء المظلم من الهلال مضيئًا قليلًا؟",
+    "a": "هذا الضوء الخافت يسمى «ضوء الأرض» أو «الوهج الرمادي»: ضوء الشمس ينعكس عن الأرض، وخاصة عن محيطاتها، فيصل إلى الجانب الليلي من القمر ويضيئه قليلًا. ويُسمى أيضًا «القمر القديم في أحضان القمر الجديد». وقد كتب ليوناردو دافنشي هذا التفسير قبل نحو 500 سنة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K216",
+   "t": "Why does Venus show phases like the Moon?",
+   "a": "Because Venus goes around the Sun and reflects its light, it goes through phases like the Moon's. Galileo observed these phases with his telescope in 1610: he saw Venus change from a small, almost full disk into a crescent that grew thinner and bigger at the same time. Its crescent grows bigger because Venus is then closer to Earth. These observations were convincing evidence that Venus goes around the Sun.",
+   "ar": {
+    "t": "لماذا تظهر الزهرة بأطوار مثل القمر؟",
+    "a": "لأن الزهرة تدور حول الشمس وتعكس ضوءها، فتمر بأطوار تشبه أطوار القمر. رصد غاليليو هذه الأطوار بتلسكوبه عام 1610، فرأى الزهرة تتحول من قرص صغير شبه مكتمل إلى هلال يزداد نحافة وكِبرًا في الوقت نفسه. ويكبر هلالها لأنها تكون حينها أقرب إلى الأرض. وكانت هذه الأرصاد دليلًا مقنعًا على أن الزهرة تدور حول الشمس.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K217",
+   "t": "Does the Sun pass in front of 12 constellations or 13? And what is Ophiuchus?",
+   "a": "Over the year, the Sun passes in front of 13 constellations, not 12. The thirteenth is Ophiuchus (the Serpent Bearer), and the Sun is in front of it roughly from 30 November to 18 December. The dates when the Sun passes the constellations also no longer match the old dates of the zodiac signs, because of “precession”, the slow change in the direction of Earth's spin axis. This is an astronomical description of the Sun's apparent path, and it has nothing to do with astrology.",
+   "ar": {
+    "t": "هل تمر الشمس أمام 12 كوكبة أم 13؟ وما كوكبة الحواء؟",
+    "a": "تمر الشمس خلال السنة أمام 13 كوكبة لا 12، والثالثة عشرة هي كوكبة الحواء (حامل الحية)، وتكون الشمس أمامها تقريبًا من 30 نوفمبر إلى 18 ديسمبر. كما أن مواعيد مرور الشمس بالكوكبات لم تعد تطابق التواريخ القديمة للأبراج، بسبب «المبادرة»، وهي التغير البطيء في اتجاه محور دوران الأرض. وهذا وصف فلكي لمسار الشمس الظاهري، لا علاقة له بالتنجيم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K218",
+   "t": "What shape is the Milky Way, and how big is it?",
+   "a": "The Milky Way is a barred spiral galaxy about 100,000 light-years across. The Sun is in the Orion Arm, about 8 kiloparsecs from the center, which is nearly 26,000 light-years. Because we observe the galaxy from the inside, it is hard for us to see its whole shape, so in the night sky we see it as a band of faint stars. A large halo of dark matter is thought to surround it.",
+   "ar": {
+    "t": "ما شكل مجرة درب التبانة وكم حجمها؟",
+    "a": "درب التبانة مجرة حلزونية ذات قضيب، يبلغ قطرها نحو 100,000 سنة ضوئية. وتقع الشمس في ذراع الجبار على بُعد نحو 8 كيلوفرسخ من المركز، أي قرابة 26,000 سنة ضوئية. ولأننا نرصد المجرة من داخلها يصعب علينا رؤية شكلها كاملًا، فنراها في سماء الليل شريطًا من النجوم الخافتة. ويُعتقد أن هالة كبيرة من المادة المظلمة تحيط بها.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K219",
+   "t": "What is the mass of the Milky Way?",
+   "a": "In 2019, astronomers estimated the mass of the Milky Way at about 1.5 trillion times the mass of the Sun, most of it dark matter. They found this by using the Hubble and Gaia telescopes to measure the motion of the globular star clusters that orbit the galaxy: the more mass the galaxy has, the faster these clusters move. For comparison, the masses of galaxies range from about a billion to 30 trillion times the mass of the Sun.",
+   "ar": {
+    "t": "كم تبلغ كتلة مجرة درب التبانة؟",
+    "a": "في عام 2019 قدّر الفلكيون كتلة درب التبانة بنحو 1.5 تريليون ضعف كتلة الشمس، معظمها مادة مظلمة. وتوصلوا إلى ذلك بقياس حركة العناقيد النجمية الكروية التي تدور حول المجرة بتلسكوبي هابل وغايا، فكلما زادت كتلة المجرة تحركت هذه العناقيد أسرع. وللمقارنة، تتراوح كتل المجرات بين نحو مليار و30 تريليون ضعف كتلة الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K220",
+   "t": "Has the Milky Way swallowed other galaxies?",
+   "a": "Yes. About 10 billion years ago, a galaxy known as “Gaia-Sausage-Enceladus” merged with it, and more than 6 billion years ago it began swallowing the Sagittarius Dwarf Galaxy, which is still going on. In August 2026, astronomers who studied 39 globular star clusters with the Hubble and Gaia telescopes announced evidence of an older merger, with a dwarf galaxy they named “LKH”, about 11.8 billion years ago, only about two billion years after the Big Bang.",
+   "ar": {
+    "t": "هل ابتلعت درب التبانة مجرات أخرى؟",
+    "a": "نعم. فقبل نحو 10 مليارات سنة اندمجت بها مجرة تُعرف باسم «غايا-سوسيج-إنسيلادوس»، وقبل أكثر من 6 مليارات سنة بدأت تبتلع مجرة القوس القزمة، وما زال ذلك مستمرًا. وفي أغسطس 2026 أعلن فلكيون، بدراسة 39 عنقودًا نجميًا كرويًا بتلسكوبي هابل وغايا، أدلة على اندماج أقدم مع مجرة قزمة سمّوها «LKH» قبل نحو 11.8 مليار سنة، أي بعد نحو ملياري سنة فقط من الانفجار العظيم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K221",
+   "t": "What are elliptical, lenticular and irregular galaxies?",
+   "a": "Elliptical galaxies range in shape from perfectly round to oval. They are less common than spirals, and scientists think they form when spiral galaxies collide and merge. Lenticular galaxies are a mix of the two types: they have a central bulge and a disk like spirals, but no arms. Irregular galaxies have strange shapes, like rods, rings or small clumps of stars, and their masses range from 100 million to 10 billion times the mass of the Sun.",
+   "ar": {
+    "t": "ما المجرات الإهليلجية والعدسية وغير المنتظمة؟",
+    "a": "المجرات الإهليلجية أشكالها بين الدائري تمامًا والبيضاوي، وهي أقل شيوعًا من الحلزونية، ويرى العلماء أنها تنشأ من تصادم المجرات الحلزونية واندماجها. والعدسية مزيج بين النوعين: لها انتفاخ مركزي وقرص كالحلزونية لكن بلا أذرع. أما غير المنتظمة فأشكالها غريبة، كالأعواد أو الحلقات أو تجمعات نجمية صغيرة، وتتراوح كتلتها بين 100 مليون و10 مليارات ضعف كتلة الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K222",
+   "t": "What are the Magellanic Clouds?",
+   "a": "The Large Magellanic Cloud and the Small Magellanic Cloud are two small galaxies that orbit the Milky Way. They are among about 50 satellite galaxies of our galaxy, and each has billions of stars. They are about 160,000 and 200,000 light-years away; the large one is about 14,000 light-years across, and the small one about 7,000. They can only be seen from the Southern Hemisphere, in a sky far from city lights.",
+   "ar": {
+    "t": "ما سحابتا ماجلان؟",
+    "a": "سحابة ماجلان الكبرى وسحابة ماجلان الصغرى مجرتان صغيرتان تدوران حول درب التبانة، وهما من نحو 50 مجرة تابعة لمجرتنا، وفي كل منهما مليارات النجوم. تبعدان عنا نحو 160,000 و200,000 سنة ضوئية، وقطر الكبرى نحو 14,000 سنة ضوئية والصغرى نحو 7,000. ولا تُريان إلا من نصف الكرة الجنوبي، في سماء بعيدة عن أضواء المدن.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K223",
+   "t": "Will the Large Magellanic Cloud crash into our galaxy?",
+   "a": "Researchers at Durham University in Britain predicted, in a study published in 2019, that the Large Magellanic Cloud, the brightest of the Milky Way's satellite galaxies, will crash into our galaxy in about two billion years. The reason is that it contains almost twice as much dark matter as was thought, so it is losing energy and coming closer to us. This collision may wake up the sleeping black hole at the center of our galaxy, which could grow up to 10 times bigger.",
+   "ar": {
+    "t": "هل ستصطدم سحابة ماجلان الكبرى بمجرتنا؟",
+    "a": "يتوقع باحثون من جامعة دورهام البريطانية، في دراسة نُشرت عام 2019، أن تصطدم سحابة ماجلان الكبرى، ألمع المجرات التابعة لدرب التبانة، بمجرتنا بعد نحو ملياري سنة. والسبب أنها تحوي من المادة المظلمة قرابة ضعف ما كان يُظن، فهي تفقد طاقتها وتقترب منا. وقد يوقظ هذا الاصطدام الثقب الأسود الخامل في مركز مجرتنا فيكبر حتى 10 أضعاف.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K224",
+   "t": "How far away is the Andromeda Galaxy? Can we see it with the naked eye?",
+   "a": "The Andromeda Galaxy (M31) is the closest large galaxy to the Milky Way. It is about 2.5 million light-years away, which means the light we see from it tonight left it about 2.5 million years ago. It is a spiral galaxy with an apparent magnitude of 3.1, so it is easy to see with the naked eye from a dark place, and the best month to see it is November.",
+   "ar": {
+    "t": "كم تبعد مجرة أندروميدا؟ وهل نراها بالعين المجردة؟",
+    "a": "مجرة أندروميدا (M31) أقرب مجرة كبرى إلى درب التبانة، وتبعد عنا نحو 2.5 مليون سنة ضوئية، أي أن ضوءها الذي نراه الليلة غادرها قبل نحو 2.5 مليون سنة. وهي مجرة حلزونية قدرها الظاهري 3.1، فتُرى بالعين المجردة بسهولة من مكان مظلم، وأفضل شهر لرصدها نوفمبر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K225",
+   "t": "Which supercluster of galaxies do we belong to?",
+   "a": "In 2014, astronomers led by Brent Tully of the University of Hawaii mapped the borders of the supercluster that our galaxy belongs to, and named it “Laniakea”, which means “immense heaven” in Hawaiian. It is about 500 million light-years across, holds about 100,000 galaxies, and its mass equals a hundred million billion Suns.",
+   "ar": {
+    "t": "ما العنقود المجري الفائق الذي ننتمي إليه؟",
+    "a": "في عام 2014 رسم فلكيون بقيادة برنت تولي من جامعة هاواي حدود العنقود المجري الفائق الذي تنتمي إليه مجرتنا، وسمّوه «لانياكيا»، أي «السماء الهائلة» بلغة هاواي. يبلغ قطره نحو 500 مليون سنة ضوئية، ويضم نحو 100,000 مجرة، وكتلته تعادل مئة مليون مليار شمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K226",
+   "t": "What is the Bullet Cluster, and why is it seen as evidence of dark matter?",
+   "a": "The Bullet Cluster (1E0657-56) formed when a small cluster of galaxies crashed into a larger one at enormous speed. During the collision, the hot gas, which the Chandra telescope observed in X-rays, slowed down, but the dark matter kept going, because it interacts only through gravity. Astronomers located the dark matter from the way it bends the light of galaxies behind it, and found it separated from the gas. In 2006, the team described the result as “direct proof of the existence of dark matter”.",
+   "ar": {
+    "t": "ما عنقود الرصاصة؟ ولماذا يُعد دليلًا على المادة المظلمة؟",
+    "a": "عنقود الرصاصة (1E0657-56) نتج عن تصادم عنقود مجري صغير بعنقود أكبر بسرعة هائلة. أثناء التصادم تباطأ الغاز الساخن، الذي رصده تلسكوب تشاندرا بالأشعة السينية، أما المادة المظلمة فواصلت حركتها لأنها لا تتفاعل إلا بالجاذبية. وحدد الفلكيون موقعها من انحناء ضوء المجرات الخلفية، فوجدوها منفصلة عن الغاز، ووصف الفريق عام 2006 النتيجة بأنها «دليل مباشر على وجود المادة المظلمة».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K227",
+   "t": "What are gravitational lensing and an Einstein ring?",
+   "a": "Gravitational lensing is an effect that Einstein predicted in his general theory of relativity: the gravity of a massive object, such as a cluster of galaxies, bends the light of a more distant object behind it and magnifies its image. Sometimes the light of the background galaxy wraps around the foreground object in an almost complete ring, called an Einstein ring. These lenses help astronomers study galaxies that would otherwise be too faint and too far away to see.",
+   "ar": {
+    "t": "ما العدسة الثقالية وحلقة أينشتاين؟",
+    "a": "العدسة الثقالية ظاهرة تنبأ بها أينشتاين في نظرية النسبية العامة: جاذبية جسم ضخم، كعنقود من المجرات، تحني ضوء جرم أبعد يقع خلفه وتكبّر صورته. وأحيانًا يلتف ضوء المجرة الخلفية حول الجسم الأمامي على شكل حلقة شبه كاملة تُسمى حلقة أينشتاين. وتساعد هذه العدسات الفلكيين على دراسة مجرات أخفت وأبعد من أن تُرى بدونها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K228",
+   "t": "Why did the first galaxies seen by the James Webb telescope surprise scientists?",
+   "a": "One of the most distant galaxies confirmed by the James Webb telescope is MoM-z14, which existed only about 280 million years after the Big Bang. The surprise is that bright early galaxies like it are far more common than theories predicted. MoM-z14 also holds an amount of nitrogen that is hard to explain, because there was not enough time for generations of stars, one after another, to make it. That is why researchers say the early universe does not look like what we expected.",
+   "ar": {
+    "t": "لماذا فاجأت المجرات الأولى التي رصدها جيمس ويب العلماء؟",
+    "a": "من أبعد المجرات التي أكّدها تلسكوب جيمس ويب مجرة MoM-z14، التي كانت موجودة بعد نحو 280 مليون سنة فقط من الانفجار العظيم. والمفاجأة أن المجرات المبكرة الساطعة مثلها أكثر عددًا بكثير مما توقعته النظريات، وفي MoM-z14 كمية من النيتروجين يصعب تفسيرها، لأن الوقت لم يكن كافيًا لتصنعها أجيال متعاقبة من النجوم. ولهذا يقول الباحثون إن الكون المبكر لا يشبه ما توقعناه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K229",
+   "t": "What is the Hubble Ultra Deep Field?",
+   "a": "It is an image taken by the Hubble telescope between September 2003 and January 2004 of a very small patch of sky in the constellation Fornax, only a tenth of the width of the full Moon. It needed an exposure of a million seconds, more than 11 days, and it shows about 10,000 galaxies, some of which existed only 400 to 800 million years after the Big Bang.",
+   "ar": {
+    "t": "ما حقل هابل فائق العمق؟",
+    "a": "صورة التقطها تلسكوب هابل بين سبتمبر 2003 ويناير 2004 لرقعة صغيرة جدًا من السماء في كوكبة الكور، عرضها عُشر قطر البدر فقط. احتاجت تعريضًا مدته مليون ثانية، أي أكثر من 11 يومًا، وظهر فيها نحو 10,000 مجرة، بعضها كان موجودًا بعد 400 إلى 800 مليون سنة فقط من الانفجار العظيم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K303",
+   "t": "Why doesn't the Moon fall down onto Earth?",
+   "a": "Because it really is falling, it just never hits Earth! NASA explains that without gravity, a satellite going around Earth would fly off into space in a straight line, and that gravity pulls it toward Earth. When the two balance, it keeps falling toward the planet all the time, but it also moves sideways fast enough that it never crashes into it. That is an orbit. The Moon is Earth's natural satellite, moving in an orbit like this, and so is the International Space Station, a satellite made by people.",
+   "ar": {
+    "t": "لماذا لا يسقط القمر على الأرض؟",
+    "a": "لأنه يسقط فعلًا، لكنه لا يصيب الأرض! تشرح ناسا أن التابع الذي يدور حول الأرض لولا الجاذبية لانطلق في خط مستقيم إلى الفضاء، والجاذبية تشده نحو الأرض. وحين يتوازن الأمران يظل يسقط نحو الكوكب باستمرار، لكنه يتحرك جانبيًا بسرعة كافية فلا يصطدم به أبدًا، وهذا هو المدار. والقمر تابع طبيعي للأرض يدور في مدار كهذا، ومثله في ذلك محطة الفضاء الدولية، وهي تابع من صنع الإنسان.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K304",
+   "t": "Why isn't moonlight hot like sunlight?",
+   "a": "Because the Moon does not make its own light: “moonlight” is really sunlight reflected off its surface. The Moon's surface is darker than it looks: much of it is dark gray volcanic rock that absorbs most of the light reaching it, and only about a tenth of the sunlight falling on it bounces back into space. This fraction is called “albedo”, and Earth's is about three tenths. So only a tiny part of the Sun's light reaches us from the Moon: enough to make it look bright in the night sky, but not enough to carry heat we can feel.",
+   "ar": {
+    "t": "لماذا ضوء القمر ليس حارًا مثل ضوء الشمس؟",
+    "a": "لأن القمر لا يصنع ضوءه: «ضوء القمر» في الحقيقة ضوء شمس منعكس عن سطحه. وسطح القمر أغمق مما يبدو، فكثير منه صخور بركانية رمادية داكنة تمتص أغلب الضوء الذي يصلها، ولا يرتد منه إلى الفضاء إلا نحو عُشر ضوء الشمس الساقط عليه. وتسمى هذه النسبة «البياض» (الألبيدو)، وهي للأرض نحو ثلاثة أعشار. لذلك لا يصلنا من القمر إلا جزء ضئيل من ضوء الشمس، يكفي ليبدو لامعًا في سماء الليل، لكنه لا يحمل حرارة نشعر بها.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K306",
+   "t": "How did people long ago know that the Earth is round?",
+   "a": "They have known it since ancient times. The Greek philosopher Aristotle (384–322 BCE) argued that Earth's shadow on the Moon during an eclipse is round, and that some stars seen from Egypt cannot be seen farther north. Sailors noticed that a ship sailing away disappears hull first, then its masts, as if it were going down behind a hill, and that hill is the curve of the Earth. Later, Eratosthenes estimated its size: on 21 June, the noon Sun was straight overhead at Aswan but at an angle of 7.2 degrees in Alexandria, which is 1/50 of a circle, and from this he calculated the Earth's circumference. In Baghdad, the caliph al-Ma'mun (ruled 813–833 CE) sent two teams of surveyors who measured a line from north to south, and they calculated a radius for the Earth close to the one known today.",
+   "ar": {
+    "t": "كيف عرف الناس قديمًا أن الأرض كروية؟",
+    "a": "منذ القدم. احتج الفيلسوف اليوناني أرسطو (384–322 ق.م) بأن ظل الأرض على القمر أثناء الخسوف دائري، وبأن نجومًا تُرى من مصر لا تُرى في الشمال. ولاحظ البحارة أن السفينة المبتعدة يختفي هيكلها أولًا ثم صواريها، كأنها تنزل خلف تل هو انحناء الأرض. ثم قدّر إراتوستينس حجمها: كانت شمس الظهر في 21 يونيو عمودية فوق أسوان، وتميل في الإسكندرية بزاوية 7.2 درجة، أي 1/50 من الدائرة، فحسب منها محيط الأرض. وفي بغداد أرسل الخليفة المأمون (حكم 813–833م) فريقين من المسّاحين قاسوا خطًا من الشمال إلى الجنوب، فحسبوا نصف قطر الأرض بقيمة قريبة من المعروفة اليوم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K312",
+   "t": "How do scientists know how far away the stars are?",
+   "a": "With a method called “parallax”: scientists observe a star twice, about half a year apart, when Earth is on opposite sides of its orbit around the Sun. The star seems to shift slightly against the stars farther away, and from the size of this small shift they calculate its distance. With this method, the European Space Agency's Hipparcos satellite measured the positions of 118,218 stars with the highest precision, between November 1989 and March 1993, including the distance of each star. Then the Gaia mission came after it and made the measurements even more precise.",
+   "ar": {
+    "t": "كيف يعرف العلماء بُعد النجوم؟",
+    "a": "بطريقة تُسمى «اختلاف المنظر»: يرصد العلماء النجم مرتين بينهما نحو نصف سنة، حين تكون الأرض في جهتين متقابلتين من مدارها حول الشمس، فيبدو النجم كأنه تحرك قليلًا أمام النجوم الأبعد منه، ومن مقدار هذه الحركة الصغيرة يحسبون بُعده. وبهذه الطريقة قاس القمر الصناعي «هيباركوس» التابع لوكالة الفضاء الأوروبية، بين نوفمبر 1989 ومارس 1993، مواقع 118,218 نجمًا بأعلى دقة، ومنها بُعد كل نجم، ثم جاءت بعده مهمة «غايا» فزادت قياساته دقة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K313",
+   "t": "Do we see the stars as they are now?",
+   "a": "No. We see each star as it was when its light left it, because light needs time to reach us. We see the Sun as it was about eight minutes ago, and Betelgeuse, which is about 700 light-years away, as it was about 700 years ago: if it exploded today, we would not see the explosion for centuries. When Chinese astronomers recorded a bright new star in 1054, visible even in daytime, they were seeing the explosion of a star that had happened about 6,500 years earlier. Its remains today are the Crab Nebula.",
+   "ar": {
+    "t": "هل نرى النجوم كما هي الآن؟",
+    "a": "لا، نرى كل نجم كما كان حين خرج منه ضوؤه، لأن الضوء يحتاج وقتًا ليصل إلينا. فنرى الشمس كما كانت قبل نحو ثماني دقائق، ونرى منكب الجوزاء، الذي يبعد نحو 700 سنة ضوئية، كما كان قبل نحو 700 سنة، فلو انفجر اليوم لما رأينا انفجاره إلا بعد قرون. وحين سجّل فلكيون صينيون عام 1054 نجمًا جديدًا ساطعًا يُرى حتى في النهار، كانوا يرون انفجار نجم حدث قبل ذلك بنحو 6,500 عام، وبقاياه اليوم «سديم السرطان».",
+    "tag": ""
+   }
+  }
+ ],
+ "sources": {
+  "Sci.News": "Sci.News",
+  "Sky & Telescope": "Sky & Telescope",
+  "Space.com": "Space.com",
+  "SpacePolicyOnline": "SpacePolicyOnline",
+  "SpaceX": "SpaceX",
+  "Spaceflight Now": "Spaceflight Now",
+  "collectSPACE": "collectSPACE",
+  "أرشيف MacTutor لتاريخ الرياضيات - جامعة سانت أندروز": "MacTutor History of Mathematics Archive, University of St Andrews",
+  "الأكاديمية الصينية للعلوم": "Chinese Academy of Sciences",
+  "الاتحاد الفلكي الدولي": "International Astronomical Union",
+  "الجمعية الأمريكية للشهب": "American Meteor Society",
+  "الجمعية الفلكية الأمريكية": "American Astronomical Society",
+  "العربية": "Al Arabiya",
+  "القاموس الكامل للسيرة العلمية (Dictionary of Scientific Biography)": "Complete Dictionary of Scientific Biography",
+  "المرصد الأوروبي الجنوبي": "European Southern Observatory",
+  "المرصد الملكي في غرينتش": "Royal Observatory Greenwich",
+  "المرصد الوطني لعلم الفلك الراديوي (NRAO)": "National Radio Astronomy Observatory (NRAO)",
+  "المكتب الإعلامي لحكومة دبي": "Government of Dubai Media Office",
+  "بريتانيكا": "Britannica",
+  "تعاون ليغو العلمي": "LIGO Scientific Collaboration",
+  "جامعة دورهام": "Durham University",
+  "جامعة نورث وسترن": "Northwestern University",
+  "جامعة ولاية أوهايو": "Ohio State University",
+  "ساينتفك أمريكان": "Scientific American",
+  "ساينتفك أمريكان (جيفري وين ويوجين شوميكر، 1998)": "Scientific American (Jeffrey Wynn and Eugene Shoemaker, 1998)",
+  "سعوديبيديا": "Saudipedia",
+  "صحيفة الشرق الأوسط": "Asharq Al-Awsat",
+  "صحيفة خليج تايمز": "Khaleej Times",
+  "صحيفة عرب نيوز": "Arab News",
+  "غلف نيوز (عن وكالة الفضاء السعودية)": "Gulf News (on the Saudi Space Agency)",
+  "قاموس علم الفلك الاشتقاقي - مرصد باريس": "Etymological Dictionary of Astronomy, Paris Observatory",
+  "مؤسسة سيمونز": "Simons Foundation",
+  "مؤسسة نوبل": "Nobel Foundation",
+  "مبادرات Breakthrough": "Breakthrough Initiatives",
+  "متحف المتروبوليتان": "The Metropolitan Museum of Art",
+  "مجلة Astronomy": "Astronomy magazine",
+  "مجلة Astronomy & Astrophysics": "Astronomy & Astrophysics",
+  "مجلة BBC Sky at Night": "BBC Sky at Night Magazine",
+  "مجلة Classical and Quantum Gravity (نسخة arXiv)": "Classical and Quantum Gravity (arXiv version)",
+  "مجلة Nature الشرق الأوسط": "Nature Middle East",
+  "مجلة Sky & Telescope": "Sky & Telescope magazine",
+  "مجلة العلوم والفلسفة العربية (Arabic Sciences and Philosophy) - جامعة كامبريدج": "Arabic Sciences and Philosophy (Cambridge University Press)",
+  "مختبر الدفع النفاث (ناسا)": "NASA Jet Propulsion Laboratory",
+  "مختبر الدفع النفاث التابع لناسا": "NASA Jet Propulsion Laboratory",
+  "مختبر بروكهافن الوطني (بيان مرصد فيرا روبين)": "Brookhaven National Laboratory (Vera C. Rubin Observatory release)",
+  "مرصد LIGO (معهد كالتك)": "LIGO (Caltech)",
+  "مرصد غرين بانك": "Green Bank Observatory",
+  "مرصد فيرا روبين": "Vera C. Rubin Observatory",
+  "مرصد ليغو": "LIGO",
+  "مركز الفضاء الألماني": "German Aerospace Center (DLR)",
+  "مركز محمد بن راشد للفضاء": "Mohammed Bin Rashid Space Centre",
+  "مركز هارفارد-سميثسونيان للفيزياء الفلكية": "Harvard-Smithsonian Center for Astrophysics",
+  "معهد الدراسات المتقدمة (IAS)": "Institute for Advanced Study (IAS)",
+  "معهد الفيزياء النظرية بمدريد (اتحاد إقليدس)": "Institute for Theoretical Physics, Madrid (Euclid Consortium)",
+  "معهد كافلي للفلك والفيزياء الفلكية - جامعة بكين": "Kavli Institute for Astronomy and Astrophysics, Peking University",
+  "منظمة DarkSky الدولية": "DarkSky International",
+  "موقع التراث الإسلامي (مؤسسة العلوم والتكنولوجيا والحضارة FSTC)": "Muslim Heritage (Foundation for Science, Technology and Civilisation)",
+  "ناسا": "NASA",
+  "ناسا (جداول الخسوف 2021–2030)": "NASA (eclipse tables 2021–2030)",
+  "ناسا (صورة اليوم الفلكية)": "NASA (Astronomy Picture of the Day)",
+  "ناسا (مرصد تشاندرا)": "NASA (Chandra X-ray Observatory)",
+  "ناسا (مركز غودارد، د. ديفيد ستيرن)": "NASA (Goddard Space Flight Center, Dr. David Stern)",
+  "ناسا ومعهد علوم تلسكوب الفضاء": "NASA and the Space Telescope Science Institute",
+  "هيئة المسح الجيولوجي الأمريكية USGS (مجلة Journal of Geophysical Research، 2004)": "U.S. Geological Survey (Journal of Geophysical Research, 2004)",
+  "وكالة أنباء الإمارات": "Emirates News Agency",
+  "وكالة الفضاء الأوروبية": "European Space Agency",
+  "وكالة الفضاء الأوروبية (تلسكوب هابل)": "European Space Agency (Hubble Space Telescope)",
+  "وكالة الفضاء الأوروبية (هابل)": "European Space Agency (Hubble)",
+  "يورونيوز": "Euronews"
+ }
 }
