@@ -212,8 +212,8 @@ await t('teachers print only the sheet',async()=>{await p.evaluate(()=>{window._
   await p.evaluate(()=>dispatchEvent(new Event('afterprint')));const off=!(await p.evaluate(()=>document.documentElement.classList.contains('print-on')));return r.join()==='1,true,5'&&off||[r,off]});
 await t('teachers 15 questions',async()=>{await p.selectOption('#tc-topic','all');await p.locator('#tc-make').locator('xpath=ancestor::section').locator('.seg').first().locator('button',{hasText:'15'}).click();await p.click('#tc-make');await p.waitForTimeout(150);return await p.locator('#tc-quiz .pr-q').count()===15});
 await t('teachers cards',async()=>{await p.click('#tc-cmake');await p.waitForTimeout(150);const n=await p.locator('#tc-cards .pr-card').count(),s=await p.locator('#tc-cards .pr-src').count();return n===6&&s===6||[n,s]});
-// رسومات بيانية داخل المعلومات (1.11): سبعة رسوم تحت جواب معلومتها، بجدول أرقام، ولا تخرج عن عرض الجوال
-await t('seven charts on existing facts',async()=>await p.evaluate(()=>Object.keys(CHARTS).length===7&&Object.keys(CHARTS).every(id=>KB_BY_ID[id]&&KB_BY_ID[id].c!=='glossary')));
+// رسومات بيانية داخل المعلومات (1.11، وثلاثة في 1.12): عشرة رسوم تحت جواب معلومتها، بجدول أرقام، ولا تخرج عن عرض الجوال
+await t('ten charts on existing facts',async()=>await p.evaluate(()=>Object.keys(CHARTS).length===10&&Object.keys(CHARTS).every(id=>KB_BY_ID[id]&&KB_BY_ID[id].c!=='glossary')));
 await t('chart inside its fact with a table',async()=>{await p.goto(base+'#k-K97');await p.waitForTimeout(400);
   const d=p.locator('details.q[data-id="K97"]'),open=await d.evaluate(x=>x.open),c=await d.locator('figure.chart svg circle').count(),rows=await d.locator('.ch-tbl tbody tr').count();
   await d.locator('.ch-tbl summary').click();const tbl=await d.locator('.ch-tbl table').isVisible(),still=await d.evaluate(x=>x.open);return open&&c===8&&rows===8&&tbl&&still||[open,c,rows,tbl,still]});
@@ -227,6 +227,23 @@ await t('chart colors follow the theme',async()=>{const f=()=>p.evaluate(()=>get
 await t('chart in search results',async()=>{await p.goto(base);await p.waitForTimeout(300);await p.fill('#q','مم يتكون الكون');await p.waitForTimeout(150);
   const r=p.locator('.res',{has:p.locator('summary b',{hasText:'مم يتكون الكون؟'})}).first();await r.locator(':scope>summary').click();await p.waitForTimeout(80);
   const n=await r.locator('figure.chart svg rect.ch-m').count();await p.fill('#q','');return n===3||n});
+// نشرة أفق (1.12): بطاقة في آخر الرئيسية ورابط في أسفل كل صفحة، والضغطة حدث بلا بيانات شخصية
+await t('newsletter card on home',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view .nl a[data-nl="home"]');
+  const r=await a.evaluate(x=>[x.href,x.target,x.rel,x.closest('.nl').getBoundingClientRect().right<=innerWidth,document.documentElement.scrollWidth<=innerWidth,x.closest('.nl').querySelector('h3').textContent]);
+  return r[0]==='https://ufuqai.substack.com/'&&r[1]==='_blank'&&/noopener/.test(r[2])&&r[3]&&r[4]&&r[5]==='قبل الشروق بقليل...'||r});
+await t('newsletter link at the bottom of other pages',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);const a=p.locator('footer a[data-nl="foot"]');
+  return await a.count()===1&&await a.getAttribute('href')==='https://ufuqai.substack.com/'&&await a.getAttribute('target')==='_blank'&&await p.locator('#view .nl').count()===0});
+await t('newsletter clicks count without personal data',async()=>{await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};window.__nlStop=e=>{if(e.target.closest('a[data-nl]'))e.preventDefault();};addEventListener('click',window.__nlStop,true);});
+  await p.click('footer a[data-nl="foot"]');await p.goto(base+'#home');await p.waitForTimeout(250);await p.click('#view .nl a[data-nl="home"]');
+  const ev=await p.evaluate(()=>{removeEventListener('click',window.__nlStop,true);return window.__gc;}),keys=ev.map(e=>Object.keys(e).sort().join('+'));
+  return ev.map(e=>e.path).join(',')==='newsletter-foot,newsletter-home'&&ev.every(e=>e.event===true)&&keys.every(k=>k==='event+path+title')||ev});
+// مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
+await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
+  for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
+  const fx=await p.locator('.egg-fx-glitch .fx-gl').textContent().catch(()=>null),bars=await p.locator('.egg-fx-glitch i').count();await p.waitForTimeout(1500);
+  const d=await p.getAttribute('#egg-pop','data-egg').catch(()=>null),k=await p.locator('#egg-pop').textContent().catch(()=>''),left=await p.locator('.egg-fx').count(),jit=await p.evaluate(()=>document.body.classList.contains('egg-glitching'));
+  await p.click('#egg-pop .btn-accent').catch(()=>{});await p.waitForTimeout(100);
+  return fx==='خلل'&&bars===7&&d==='glitch'&&/استوديو قليتش/.test(k)&&/فوييجر/.test(k)&&left===0&&!jit||[fx,bars,d,k.slice(0,90),left,jit]});
 // «لا تحسب زياراتي» (1.10.3، لخالد فقط): الرابط السري يوقف العدّ، والوصف لا يظهر للزوار إلا بعد الإيقاف
 await t('no-count row hidden for visitors',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);await p.click('#set-open');await p.waitForTimeout(80);
   const h=await p.locator('#set-nc-row').isHidden();await p.click('#set-x');return h});
