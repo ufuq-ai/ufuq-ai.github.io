@@ -143,7 +143,7 @@ await t('glossary deep link',async()=>{await page('#k-G9');await p.waitForTimeou
 await page('#home');
 await t('settings: no Arabic except the Arabic button',async()=>{await p.click('#set-open');await p.waitForTimeout(150);return await clean()});
 await t('settings: only the rows that work in English',async()=>{const v=await p.$$eval('#settings .set-row',r=>r.filter(x=>!x.hidden).map(x=>x.querySelector('b,label').textContent));
-  return v.join('|')==='Site language|Appearance|Text size|Explanation level|Red night mode|Clear my data'||v});
+  return v.join('|')==='Site language|Appearance|Text size|Explanation level|AI Horizon talks to you 💬|Red night mode|Clear my data'||v});
 await t('settings: language row of this edition (English pressed, no «English» button of the Arabic page)',async()=>{const r=await p.evaluate(()=>[...document.querySelectorAll('#set-lang button')].map(x=>x.textContent+':'+x.getAttribute('aria-pressed')).join(','));
   return r==='English:true,العربية:false'&&await p.locator('#set-lang-en').count()===0||r});
 await t('settings: theme dark',async()=>{await p.click('#set-theme button:has-text("Dark")');return await p.evaluate(()=>document.documentElement.dataset.theme==='dark')});
@@ -154,5 +154,17 @@ await t('settings: Arabic button goes to the Arabic page',async()=>{await p.clic
 await page('#home');
 await t('dark home: no Arabic, fits',async()=>{const a=await clean();return a===true?await fits():a});
 await t('eggs quiet: brand tapped 5 times',async()=>{for(let i=0;i<5;i++)await p.click('.brand');await p.waitForTimeout(300);return await p.locator('.egg,.egg-fx').count()===0&&await clean()});
+
+// «AI Horizon talks to you» (1.14): the lines, the tab title and the privacy line are English too
+await t('talk: every line is in English',async()=>p.evaluate(()=>{const a=JSON.stringify(FW_T);return !/[؀-ۿ]/.test(a)&&FW_T.who==='AI Horizon'||a.slice(0,200);}));
+await t('talk: the tenth visit, said in English, and the tab title when you leave',async()=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
+  await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
+  await q.addInitScript(()=>{if(!sessionStorage.getItem('fw-init')){sessionStorage.setItem('fw-init','1');localStorage.setItem('ufuq-visits','9');}});
+  await q.clock.install({time:new Date('2026-12-07T12:00:00+03:00')});await q.goto(base);await q.waitForTimeout(300);await q.clock.runFor(3000);await q.waitForTimeout(60);
+  const x=await q.evaluate(()=>(document.querySelector('.fw')||{}).textContent||'');
+  await q.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+  const tt=await q.title();await c.close();return x==='AI Horizon: Your tenth visit! We’re starting to think you love space more than we do.'&&tt==='🌙 AI Horizon is waiting…'||{x,tt};});
+await page('#about');
+await t('talk: in the English privacy paragraph',async()=>(await p.textContent('#view')).includes('“AI Horizon talks to you” uses only your device’s clock'));
 
 console.log(log.join('\n'));const f=log.filter(l=>!l.startsWith('ok')).length;console.log(f?`\n${f} problem(s)`:`\nall ${log.length} passed`);await b.close();})();
