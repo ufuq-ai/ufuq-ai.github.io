@@ -23,6 +23,12 @@ await page('');
 await t('home: lang en, ltr',async()=>await p.evaluate(()=>document.documentElement.lang==='en'&&document.documentElement.dir==='ltr'&&getComputedStyle(document.body).direction==='ltr'));
 await t('home: search engines may show it, with its Arabic sister page',async()=>await p.evaluate(()=>!document.querySelector('meta[name=robots]')&&document.querySelector('link[rel=canonical]').href==='https://ufuq-ai.github.io/en/'&&
   [...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l=>l.hreflang+'='+l.href).join(' ')==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'));
+await t('home: link preview in English, with its own picture (og-en.jpg, 1200x630)',async()=>{const m=await p.evaluate(()=>{const g=n=>(document.querySelector('meta[property="og:'+n+'"]')||{}).content||'';
+  return {ok:g('url')==='https://ufuq-ai.github.io/en/'&&g('locale')==='en_US'&&g('image')==='https://ufuq-ai.github.io/og-en.jpg'&&g('image:width')==='1200'&&g('image:height')==='630'&&!!document.querySelector('meta[name="twitter:card"]'),
+  txt:['title','description','image:alt','site_name'].map(g)};});
+  const fs=require('fs'),path=require('path'),f=path.join(__dirname,'..','..','og-en.jpg');if(!fs.existsSync(f))return 'og-en.jpg missing';
+  const b=fs.readFileSync(f);let i=2,w=0,h=0;while(i<b.length&&b[i]===0xFF){const k=b[i+1],L=b.readUInt16BE(i+2);if(k>=0xC0&&k<=0xC3){h=b.readUInt16BE(i+5);w=b.readUInt16BE(i+7);break;}i+=2+L;}
+  return (m.ok&&m.txt.every(x=>x&&!/[؀-ۿ]/.test(x))&&b[0]===0xFF&&b[1]===0xD8&&w===1200&&h===630)||JSON.stringify({m,w,h});});
 await t('home: title',async()=>(await p.title())==='AI Horizon'||await p.title());
 await t('home: no Arabic on screen',clean);
 await t('home: fits the phone',fits);
