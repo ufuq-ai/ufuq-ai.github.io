@@ -291,6 +291,16 @@ button{cursor:pointer}
 /* secrets */
 .toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#ffd796;color:#2a1a00;font-weight:600;border-radius:999px;padding:10px 22px;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:pop 3.2s ease forwards;max-width:calc(100% - 32px);text-align:center}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,12px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
+/* «أفق يكلمك» (1.14) */
+.fw{position:fixed;z-index:41;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));max-width:min(340px,calc(100vw - 110px));pointer-events:none}
+.fw-bub{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,#ffe0a3,#ffc061);color:#24124f;border-radius:18px 18px 6px 18px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.4);font-weight:600;line-height:1.6;animation:fw-in .35s cubic-bezier(.2,.9,.3,1.25) both}
+.fw-bub.out{animation:fw-out .3s ease forwards}
+.fw-bub p{margin:0;font-size:.95rem}
+.fw-ic{flex:none;width:26px;height:26px;margin-top:1px;border-radius:7px;box-shadow:0 0 0 1px rgba(36,18,79,.25)}
+@keyframes fw-in{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes fw-out{to{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.fw-bub,.fw-bub.out{animation:none}}
+@media print{.fw{display:none!important}}
 
 
 /* assistant */
@@ -1579,7 +1589,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.13.2 · آخر تحديث 5 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.14 · آخر تحديث 6 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -1627,6 +1637,7 @@ html.fun-on .fun-offx{display:none!important}
       <div class="set-row"><div><b id="set-fs-l">حجم الخط</b></div><div class="seg" id="set-fs" role="group" aria-labelledby="set-fs-l"></div></div>
       <div class="set-row"><div><b id="set-lv-l">مستوى الشرح</b><small>في صفحات المواضيع.</small></div><div class="seg" id="set-lv" role="group" aria-labelledby="set-lv-l"><button type="button" data-v="easy">مبسّط</button><button type="button" data-v="deep">متعمق</button></div></div>
       <div class="set-row"><div><b id="set-fun-l">وضع المزح 😄</b><small>تعليقات خفيفة على المعلومات، ولا تمس دقتها.</small></div><button class="sw" id="set-fun" type="button" role="switch" aria-checked="false" aria-labelledby="set-fun-l"></button></div>
+      <div class="set-row"><div><b id="set-talk-l">أفق يكلمك 💬</b><small>جمل قصيرة يقولها لك أفق في مواقف معيّنة، ولا تمس المعلومات.</small></div><button class="sw" id="set-talk" type="button" role="switch" aria-checked="true" aria-labelledby="set-talk-l"></button></div>
     </section>
     <section class="set-sec" aria-labelledby="set-h-sky">
       <h3 id="set-h-sky">الرصد</h3>
@@ -2347,7 +2358,7 @@ function toast(t){const d=el("div","toast",t);document.body.append(d);setTimeout
 let KN = KQ.length;
 const rk = e => e.custom ? "c:"+e.docId : e.id;
 let readSet = new Set(store.get("ufuq-read",[]));
-function markRead(id){ if(readSet.has(id)) return; readSet.add(id); store.set("ufuq-read",[...readSet]); }
+function markRead(id){ if(readSet.has(id)) return; readSet.add(id); store.set("ufuq-read",[...readSet]); try{fwRead(readSet.size);}catch(_){} }
 const readIn = c => KQ.filter(e=>e.c===c && readSet.has(rk(e))).length;
 
 const ICONS={
@@ -3790,6 +3801,9 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"1.14",date:"2026-12-06",title:"كسر الجدار الرابع",items:[
+  "أفق صار يكلمك أحيانًا من وراء الشاشة: جملة قصيرة في فقاعة ذهبية في زاوية الشاشة، في مواقف معيّنة لن نخبرك بها، فاكتشفها بنفسك.",
+  "الفقاعة لا تغطي شيئًا وتختفي وحدها، وتطفئها من الإعدادات ← «أفق يكلمك». وتعتمد على ساعة جهازك وما في متصفحك فقط، ولا يُرسل منها شيء."]},
  {v:"1.13",date:"2026-12-05",title:"النسخة الإنجليزية",fixes:[{v:"1.13.2",date:"2026-12-05",text:"رسمة بطاقة «نشرة أفق» في الرئيسية صارت شعار أفق نفسه."},{v:"1.13.1",date:"2026-12-05",text:"النسخة الإنجليزية AI Horizon صارت تظهر في محركات البحث، ليجدها من يبحث بالإنجليزية."}],items:[
   "نسخة إنجليزية من «أفق الذكاء» باسم AI Horizon، فيها المواضيع الثمانية بمستوييها، والقاموس بأدواته، والمعلومات الـ322 بمصادرها. افتحها من الإعدادات ← لغة الموقع ← English.",
   "«جرّب» والمختبر والاختبار و«اسأل أفق» ما زالت بالعربية فقط، وزر «العربية» في إعدادات النسخة الإنجليزية يعيدك إلى هنا."]},
@@ -3979,7 +3993,7 @@ function renderAbout(){
           <li><b>مسموح:</b> تصفّح الموقع، ومشاركة رابطه، والاقتباس منه مع ذكر «أفق الذكاء» مصدرًا.</li>
           <li><b>غير مسموح دون إذن من الفريق:</b> نسخ النصوص أو التصميم أو الكود، أو إعادة نشرها، أو تقديمها مشروعًا باسم شخص آخر.</li>
           <li>المعلومات العلمية مأخوذة من المصادر المذكورة مع كل معلومة، وحقوق تلك المصادر لأصحابها.</li>
-          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال.</li>
+          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال. أما «أفق يكلمك» فيعتمد على ساعة جهازك وعدد زياراتك وما قرأته، وكل ذلك يبقى في متصفحك ولا يُرسل إلى أحد.</li>
         </ul>
       </div>
     </div>
@@ -7400,7 +7414,7 @@ function setSync(){const fs=setFsNow(),th=themeNow();
   [...$("#set-theme").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===th)));
   [...setFs.children].forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===fs)));
   [...setLv.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===topicLevel)));
-  setRed.setAttribute("aria-checked",String(!!setGet().red));$("#set-fun").setAttribute("aria-checked",String(!!setGet().fun));
+  setRed.setAttribute("aria-checked",String(!!setGet().red));$("#set-fun").setAttribute("aria-checked",String(!!setGet().fun));$("#set-talk").setAttribute("aria-checked",String(fwOn()));
   $("#set-nc").setAttribute("aria-checked",String(!!setGet().nocount));$("#set-nc-row").hidden=!setGet().nocount;$("#set-red-tip").hidden=!setGet().red;
   const ci=+store.get("ufuq-sky-city",0);setCity.value=SK_CITIES[ci]?ci:0;}
 function setPut(p){store.set(SET_K,Object.assign(setGet(),p));applySet();setSync();}
@@ -7449,6 +7463,98 @@ function appSync(){
     note.textContent=ios?"في سفاري: افتح زر المشاركة (قد يكون داخل زر «…»)، ثم اختر «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».";
   };
 }
+/* ===== «أفق يكلمك» (1.14 «كسر الجدار الرابع»، فكرة خالد، 6 ديسمبر 2026) =====
+   أفق يكلم الزائر من وراء الشاشة: جملة قصيرة في فقاعة ذهبية في الزاوية (.fw)، في مواقف معيّنة (FW_T). الفقاعة لا تلتقط
+   الضغط فلا تغطي زرًا، وتختفي وحدها، ولا تظهر فوق نافذة مفتوحة أو رسالة («toast»)، فتنتظر حتى 20 ثانية ثم تُترك.
+   ثلاث فقاعات بالكثير في الزيارة (sessionStorage ufuq-fw-s)، وكل موقف مرة في الزيارة، ومعالم الزيارات والقراءة وعيد الميلاد
+   مرة واحدة أبدًا (ufuq-fw). كل شيء من ساعة الجهاز وما في متصفحه فقط، ولا يُرسل منه شيء.
+   زر «أفق يكلمك» (ufuq-set.talk=false) يطفئ كل شيء، حتى عدّ الزيارات (ufuq-visits)، و«لا تحسب زياراتي» يوقف عدّها هنا أيضًا */
+const FW_T={
+ night:"الساعة {t} بعد منتصف الليل؟ النجوم ساهرة، ويبدو أنك معها.",
+ away:"🌙 أفق ينتظرك…",back:"🚀 رجعت!",
+ v5:"زيارتك الخامسة! يبدو أن الفضاء أعجبك.",
+ v10:"زيارتك العاشرة! بدأنا نشك أنك تحب الفضاء أكثر منا.",
+ v25:"25 زيارة! لو كانت كل زيارة نجمًا، لصار عندك كوكبة كاملة.",
+ v50:"50 زيارة! رسميًا صرت من سكان أفق.",
+ v100:"زيارتك رقم 100! فكّرنا أن نسمّي نجمًا باسمك… لكن الاتحاد الفلكي الدولي لن يوافق.",
+ vN:"زيارتك رقم {n}! أنت أوفى من القمر، فهو يبتعد عنا 3.8 سم كل عام.",
+ r25:"قرأت 25 معلومة! الكون يتمدد، وعقلك كذلك.",
+ r50:"قرأت 50 معلومة. غالبًا صرت أكثر من يعرف عن الفضاء في بيتكم.",
+ r100:"قرأت 100 معلومة! لو كان للمعرفة جاذبية، لصار لك قمر يدور حولك.",
+ r200:"قرأت 200 معلومة! قريبًا نعلن أنك موسوعة تمشي على قدمين.",
+ rAll:"قرأت كل معلومات أفق! لم يبقَ إلا أن تؤلّف موسوعتك الخاصة.",
+ end:"وصلت إلى آخر الصفحة. لا شيء هنا… سوى هذه الجملة التي تقرؤها الآن.",
+ fast:"على مهلك! المعلومات لن تهرب، فهي ليست مذنّبات.",
+ idle:"ما زلت هنا؟ إن كنت تحدّق في السماء من النافذة، فنحن نتفهّم.",
+ half:"لك نصف ساعة معنا، دارت فيها محطة الفضاء الدولية حول الأرض ثلث دورة تقريبًا.",
+ copy:"نسخت فقرة؟ أضفنا تحتها المصدر تلقائيًا، فالمعلومة بلا مصدر مجرد كلام.",
+ turn:"قلبت جوالك؟ لا بأس، فالأرض أيضًا تدور طوال الوقت.",
+ bday:"اليوم عيد ميلاد أفق 🎂 منذ إطلاقه في 27 نوفمبر 2026 دار مع الأرض حول الشمس {n}.",
+ orbits:["دورة كاملة","دورتين","{n} دورات","{n} دورة"],
+ con:["تفتّش في الكود؟ أنت من النوع الذي نحبه 🔭","تفرّج وتعلّم، لكن لا تنسخ 😉"],
+ who:"أفق"
+};
+const FW_IC='<svg class="fw-ic" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="fw-bg" cx="30%" cy="18%" r="100%"><stop offset="0" stop-color="#3d1f96"/><stop offset=".55" stop-color="#1a1245"/><stop offset="1" stop-color="#0b0822"/></radialGradient><linearGradient id="fw-pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset=".6" stop-color="#3b2296"/><stop offset="1" stop-color="#1b1150"/></linearGradient><clipPath id="fw-cl"><rect width="64" height="64" rx="15"/></clipPath></defs><rect width="64" height="64" rx="15" fill="url(#fw-bg)"/><g clip-path="url(#fw-cl)"><circle cx="41" cy="22" r="6" fill="#ffcd7a"/><path d="M-2 47Q32 31 66 47V66H-2z" fill="url(#fw-pl)"/><path d="M-2 47Q32 31 66 47" fill="none" stroke="#e6dbff" stroke-width="3"/></g></svg>';
+const fwBox=el("div","fw");fwBox.setAttribute("role","status");fwBox.setAttribute("aria-live","polite");document.body.append(fwBox);
+function fwOn(){return setGet().talk!==false;}
+function fwSess(){try{const v=JSON.parse(sessionStorage.getItem("ufuq-fw-s"));if(v&&typeof v==="object"&&v.k)return v;}catch(_){}return {n:0,k:{}};}
+let fwS=fwSess(),fwBusy=0,fwNext=null,fwVisit=0;
+function fwSessPut(){try{sessionStorage.setItem("ufuq-fw-s",JSON.stringify(fwS));}catch(_){}}
+function fwSeen(k){const v=store.get("ufuq-fw",{});return !!(v&&v.seen&&v.seen[k]);}
+function fwSay(key,text,ever,t0){
+  if(!fwOn()||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
+  if(fwBusy||document.visibilityState==="hidden"||document.querySelector(".toast,dialog[open],.egg-pop")){fwNext={key,text,ever,t:t0||Date.now()};return;}
+  fwS.n++;fwS.k[key]=1;fwSessPut();
+  if(ever){const v=store.get("ufuq-fw",{})||{};v.seen=Object.assign({},v.seen,{[key]:1});store.set("ufuq-fw",v);}
+  const b=el("div","fw-bub");b.innerHTML=FW_IC;b.append(el("span","sr-only",FW_T.who+": "),el("p",null,text));
+  fwBox.replaceChildren(b);fwBusy=1;
+  setTimeout(()=>{b.classList.add("out");setTimeout(()=>{b.remove();fwBusy=0;},eggStill()?0:300);},Math.min(11000,4500+text.length*60));}
+setInterval(()=>{const q=fwNext;if(!q||fwBusy)return;fwNext=null;if(Date.now()-q.t<20000)fwSay(q.key,q.text,q.ever,q.t);},2000);
+/* زيارة جديدة: أول صفحة في هذا التبويب */
+if(!fwS.v){fwS.v=1;fwS.t0=Date.now();fwSessPut();if(fwOn()&&!setGet().nocount){fwVisit=(+store.get("ufuq-visits",0)||0)+1;store.set("ufuq-visits",fwVisit);}}
+const fwNum=n=>n.toLocaleString("en-US");
+function fwNight(){const d=new Date(),h=d.getHours();if(h<4)fwSay("night",FW_T.night.replace("{t}",(h||12)+":"+String(d.getMinutes()).padStart(2,"0")));}
+function fwYmd(){try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return [g("year"),g("month"),g("day")];}
+  catch(_){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()];}}
+/* بعد فتح الموقع بثانيتين ونصف: جملة واحدة بالكثير، عيد ميلاد أفق أولًا، ثم معلم الزيارات، ثم السهر */
+setTimeout(()=>{const [y,m,d]=fwYmd(),n=y-2026;
+  if(m===11&&d===27&&n>0&&!fwSeen("bday"+y)){fwSay("bday"+y,FW_T.bday.replace("{n}",FW_T.orbits[n===1?0:n===2?1:n<=10?2:3].replace("{n}",fwNum(n))),1);return;}
+  const v=fwVisit,k=[5,10,25,50,100].includes(v)?"v"+v:v>100&&v%100===0?"vN":"";
+  if(k){fwSay("v"+v,FW_T[k].replace("{n}",fwNum(v)),1);return;}
+  fwNight();},2500);
+addEventListener("hashchange",()=>setTimeout(fwNight,1200));
+/* معالم القراءة (من markRead، والقاموس لا يُحسب فيها): إن قُرئت معلومات كثيرة دفعة واحدة تظهر أعلاها فقط */
+let fwRk="",fwRt=0;
+let fwAll=0;
+function fwRead(n){fwAll=fwAll||KB.filter(e=>e.c!=="glossary").length;const k=n>=fwAll?"rAll":[25,50,100,200].includes(n)?"r"+n:"";if(!k)return;
+  const r=x=>x==="rAll"?1e9:+x.slice(1);if(!fwRk||r(k)>r(fwRk))fwRk=k;
+  clearTimeout(fwRt);fwRt=setTimeout(()=>{const x=fwRk;fwRk="";fwSay(x,FW_T[x],1);},700);}
+/* السكون ثلاث دقائق، وآخر صفحة طويلة، والنزول السريع (خمس شاشات في ثانية). كلها من الزائر نفسه: بعد لمس أو عجلة أو زر
+   بثانية ونصف بالكثير، فلا يحسب انتقال الموقع إلى أعلى الصفحة عند فتح صفحة جديدة، ولا تُحسب القفزة الواحدة الطويلة نزولًا سريعًا */
+let fwIt=0,fwIn=0,fwY=scrollY,fwRun=[];
+function fwIdle(){clearTimeout(fwIt);fwIt=setTimeout(()=>{if(document.visibilityState==="visible")fwSay("idle",FW_T.idle);},180000);}
+["pointerdown","keydown","wheel","touchstart","touchmove"].forEach(e=>addEventListener(e,()=>{fwIn=performance.now();fwIdle();},{passive:true}));fwIdle();
+addEventListener("scroll",()=>{const y=scrollY,t=performance.now(),H=innerHeight,dy=Math.abs(y-fwY);fwY=y;
+  if(t-fwIn>1500)return;
+  const D=document.documentElement.scrollHeight;if(D>H*3&&y+H>=D-40)fwSay("end",FW_T.end);
+  if(dy>H*1.5)return;
+  fwRun.push([t,dy]);fwRun=fwRun.filter(r=>t-r[0]<1000);
+  if(fwRun.length>=8&&fwRun.reduce((a,r)=>a+r[1],0)>H*5)fwSay("fast",FW_T.fast);},{passive:true});
+/* نصف ساعة في الموقع */
+setInterval(()=>{if(fwS.t0&&Date.now()-fwS.t0>=1800000&&document.visibilityState==="visible")fwSay("half",FW_T.half);},60000);
+/* نسخ فقرة يضاف تحتها المصدر (ختم المصدر في build_public.py: 40 حرفًا فأكثر، لا في خانات الكتابة) */
+document.addEventListener("copy",e=>{try{const t=e.target,x=t&&(t.nodeType===1?t:t.parentElement);if(x&&x.closest&&x.closest("input,textarea,[contenteditable]"))return;
+  const sel=getSelection();if(!sel||sel.isCollapsed||sel.toString().replace(/[\s\u200b\u2060-\u2064]/g,"").length<40)return;setTimeout(()=>fwSay("copy",FW_T.copy),400);}catch(_){}});
+/* قلب الجوال */
+{const f=()=>{if(matchMedia("(pointer: coarse)").matches)fwSay("turn",FW_T.turn);},so=screen.orientation;if(so&&so.addEventListener)so.addEventListener("change",f);else addEventListener("orientationchange",f);}
+/* اسم التبويب حين يتركه الزائر، ثم «رجعت!» لثانيتين ونصف */
+let fwTi="",fwTr="";
+document.addEventListener("visibilitychange",()=>{if(!fwOn())return;
+  if(document.visibilityState==="hidden"){if(document.title!==FW_T.away){fwTi=document.title===FW_T.back?fwTr:document.title;document.title=FW_T.away;}}
+  else if(fwTi){const t=fwTi;fwTi="";if(document.title!==FW_T.away)return;fwTr=t;document.title=FW_T.back;setTimeout(()=>{if(document.title===FW_T.back)document.title=t;},2500);}});
+/* لمن يفتح أدوات المطورين */
+if(fwOn())try{console.log("%c"+FW_T.con[0]+"%c\n"+FW_T.con[1],"font:700 15px sans-serif;color:#8b5cff","font:13px sans-serif;color:#b08a3c");}catch(_){}
+$("#set-talk").onclick=()=>{const on=!fwOn();setPut({talk:on});if(!on){fwNext=null;fwBox.replaceChildren();fwBusy=0;}};
 /* إذا انقطع الإنترنت والموقع محفوظ في الجهاز */
 const swOn=()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 addEventListener("offline",()=>{if(swOn())toast("انقطع الإنترنت، و«أفق» يعمل من النسخة المحفوظة في جهازك.");});

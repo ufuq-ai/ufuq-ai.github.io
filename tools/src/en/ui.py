@@ -20,6 +20,10 @@ AR_LANG_SECTION = ('<section class="set-sec" aria-labelledby="set-h-lang">\n'
                    '<button type="button" id="set-lang-en" aria-pressed="false" lang="en" dir="ltr">English</button></div></div>\n'
                    '    </section>\n    ')
 
+# «أفق يكلمك» (1.14): its lines, exactly as tools/patches/patch102.py wrote them in the source, and their English
+AR_FW = 'const FW_T={\n night:"الساعة {t} بعد منتصف الليل؟ النجوم ساهرة، ويبدو أنك معها.",\n away:"🌙 أفق ينتظرك…",back:"🚀 رجعت!",\n v5:"زيارتك الخامسة! يبدو أن الفضاء أعجبك.",\n v10:"زيارتك العاشرة! بدأنا نشك أنك تحب الفضاء أكثر منا.",\n v25:"25 زيارة! لو كانت كل زيارة نجمًا، لصار عندك كوكبة كاملة.",\n v50:"50 زيارة! رسميًا صرت من سكان أفق.",\n v100:"زيارتك رقم 100! فكّرنا أن نسمّي نجمًا باسمك… لكن الاتحاد الفلكي الدولي لن يوافق.",\n vN:"زيارتك رقم {n}! أنت أوفى من القمر، فهو يبتعد عنا 3.8 سم كل عام.",\n r25:"قرأت 25 معلومة! الكون يتمدد، وعقلك كذلك.",\n r50:"قرأت 50 معلومة. غالبًا صرت أكثر من يعرف عن الفضاء في بيتكم.",\n r100:"قرأت 100 معلومة! لو كان للمعرفة جاذبية، لصار لك قمر يدور حولك.",\n r200:"قرأت 200 معلومة! قريبًا نعلن أنك موسوعة تمشي على قدمين.",\n rAll:"قرأت كل معلومات أفق! لم يبقَ إلا أن تؤلّف موسوعتك الخاصة.",\n end:"وصلت إلى آخر الصفحة. لا شيء هنا… سوى هذه الجملة التي تقرؤها الآن.",\n fast:"على مهلك! المعلومات لن تهرب، فهي ليست مذنّبات.",\n idle:"ما زلت هنا؟ إن كنت تحدّق في السماء من النافذة، فنحن نتفهّم.",\n half:"لك نصف ساعة معنا، دارت فيها محطة الفضاء الدولية حول الأرض ثلث دورة تقريبًا.",\n copy:"نسخت فقرة؟ أضفنا تحتها المصدر تلقائيًا، فالمعلومة بلا مصدر مجرد كلام.",\n turn:"قلبت جوالك؟ لا بأس، فالأرض أيضًا تدور طوال الوقت.",\n bday:"اليوم عيد ميلاد أفق 🎂 منذ إطلاقه في 27 نوفمبر 2026 دار مع الأرض حول الشمس {n}.",\n orbits:["دورة كاملة","دورتين","{n} دورات","{n} دورة"],\n con:["تفتّش في الكود؟ أنت من النوع الذي نحبه 🔭","تفرّج وتعلّم، لكن لا تنسخ 😉"],\n who:"أفق"\n};\n'
+EN_FW = 'const FW_T={\n night:"It’s {t} in the morning? The stars are still up, and so, it seems, are you.",\n away:"🌙 AI Horizon is waiting…",back:"🚀 You’re back!",\n v5:"Your fifth visit! Looks like space has won you over.",\n v10:"Your tenth visit! We’re starting to think you love space more than we do.",\n v25:"25 visits! If every visit were a star, you’d have a whole constellation by now.",\n v50:"50 visits! You’re officially an AI Horizon local.",\n v100:"Visit number 100! We thought of naming a star after you… but the International Astronomical Union would say no.",\n vN:"Visit number {n}! You’re more loyal than the Moon: it moves 3.8 cm farther away from us every year.",\n r25:"25 facts read! The universe is expanding, and so is your mind.",\n r50:"50 facts read. You may now know more about space than anyone else in your home.",\n r100:"100 facts read! If knowledge had gravity, you’d have a moon going around you.",\n r200:"200 facts read! Soon we’ll have to call you a walking encyclopedia.",\n rAll:"You’ve read every fact on AI Horizon! All that’s left is to write your own encyclopedia.",\n end:"You’ve reached the end of the page. Nothing here… except this sentence you’re reading right now.",\n fast:"Slow down! The facts won’t run away. They’re not comets.",\n idle:"Still there? If you’re staring at the sky out of the window, we understand.",\n half:"You’ve been with us for half an hour. In that time the International Space Station went about a third of the way around the Earth.",\n copy:"Copied a paragraph? We added its source under it for you. A fact without a source is just talk.",\n turn:"Turned your phone? No problem. The Earth turns all the time too.",\n bday:"Today is AI Horizon’s birthday 🎂 Since its launch on 27 November 2026 it has gone around the Sun with the Earth {n}.",\n orbits:["once","twice","{n} times","{n} times"],\n con:["Looking at the code? You’re our kind of person 🔭","Look and learn, but don’t copy 😉"],\n who:"AI Horizon"\n};\n'
+
 PAIRS = [
     # ---------- page head and header ----------
     ('<title>أفق الذكاء</title>', '<title>AI Horizon</title>'),
@@ -67,6 +71,9 @@ PAIRS = [
     ('<div class="set-row"><div><b id="set-fun-l">', '<div class="set-row" hidden><div><b id="set-fun-l">'),
     ('<div class="set-row"><div><label for="set-city">', '<div class="set-row" hidden><div><label for="set-city">'),
     ('<div class="set-row"><div><b>جولة «ابدأ من هنا»</b>', '<div class="set-row" hidden><div><b>جولة «ابدأ من هنا»</b>'),
+    # «AI Horizon talks to you» (1.14): on in English too
+    ('<b id="set-talk-l">أفق يكلمك 💬</b><small>جمل قصيرة يقولها لك أفق في مواقف معيّنة، ولا تمس المعلومات.</small>',
+     '<b id="set-talk-l">AI Horizon talks to you 💬</b><small>Short lines AI Horizon says to you at certain moments. They never touch the facts.</small>'),
     ('<h3 id="set-h-sky">الرصد</h3>', '<h3 id="set-h-sky">Stargazing</h3>'),
     ('<b id="set-red-l">وضع الرصد الأحمر</b><small>أحمر خافت يحافظ على رؤية عينيك للنجوم في الظلام.</small>'
      '<small class="set-tip" id="set-red-tip" hidden>خفّف سطوع شاشتك أيضًا لترى النجوم أوضح.</small>',
@@ -232,4 +239,6 @@ PAIRS = [
         el("p",null,`Your score: ${score.toFixed(1)} seconds${isBest?", your best at this level!":"."}`));'''),
     ('const again=el("button","btn btn-accent","جولة جديدة");', 'const again=el("button","btn btn-accent","New round");'),
     ('const up=el("button","btn btn-line","المستوى التالي");', 'const up=el("button","btn btn-line","Next level");'),
+    # ---------- «AI Horizon talks to you» (1.14): every line, swapped as one block ----------
+    (AR_FW, EN_FW),
 ]

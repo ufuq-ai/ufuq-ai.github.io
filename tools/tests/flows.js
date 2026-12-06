@@ -283,4 +283,55 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const r=[await go('https://ufuq-ai.github.io/#topic-ai','https://ufuq-ai.github.io/en/#topic-ai'),await go('https://ufuq-ai.github.io/#lab','https://ufuq-ai.github.io/en/'),
      await go('https://ufuq-ai.github.io/#k-G9','https://ufuq-ai.github.io/en/#glossary'),await go('https://copy.example/x/#about','https://ufuq-ai.github.io/en/#about')];
    await c.close();return r.every(x=>x===true)||r;});}
+// «أفق يكلمك» (1.14): every moment in its own fresh visit, on Saudi time, with a fake clock where time matters
+{const fwCtx=async(o={})=>{const c=await b.newContext({viewport:o.viewport||{width:400,height:860},colorScheme:'light',timezoneId:'Asia/Riyadh',...(o.mobile?{isMobile:true,hasTouch:true}:{})});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
+   if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('fw-init')){sessionStorage.setItem('fw-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
+   await q.clock.install({time:new Date(o.time||'2026-12-07T12:00:00+03:00')});
+   await q.goto(base+(o.hash||''));await q.waitForTimeout(300);return [c,q];};
+ const bub=q=>q.evaluate(()=>{const e=document.querySelector('.fw-bub p');return e?e.textContent:'';});
+ const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
+ await t('talk: on by default, and its switch turns it off and on',async()=>{const [c,q]=await fwCtx();await q.click('#set-open');await q.waitForTimeout(100);
+   const a=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const s1=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').talk);
+   const b2=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const c2=await q.getAttribute('#set-talk','aria-checked');await c.close();
+   return a==='true'&&s1===false&&b2==='false'&&c2==='true'||{a,s1,b2,c2};});
+ await t('talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});
+   await later(q,3000);const x=await bub(q);
+   const thru=await q.evaluate(()=>{const r=document.querySelector('.fw-bub').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+     return getComputedStyle(document.querySelector('.fw')).pointerEvents==='none'&&!(e&&e.closest('.fw'))&&r.right<=innerWidth&&r.left>=0;});
+   await later(q,12000);const gone=await q.locator('.fw-bub').count();await c.close();
+   return x.includes('الساعة 2:14 بعد منتصف الليل')&&thru&&gone===0||{x,thru,gone};});
+ await t('talk: the tenth visit is counted once, and said once',async()=>{const [c,q]=await fwCtx({store:{'ufuq-visits':9}});await later(q,3000);const x=await bub(q);
+   await q.reload();await q.waitForTimeout(300);await later(q,3000);const y=await bub(q);
+   const st=await q.evaluate(()=>[localStorage.getItem('ufuq-visits'),JSON.parse(localStorage.getItem('ufuq-fw')).seen.v10]);await c.close();
+   return x.includes('زيارتك العاشرة')&&y===''&&st[0]==='10'&&st[1]===1||{x,y,st};});
+ await t('talk: the 25th fact read',async()=>{const ids=Array.from({length:24},(_,i)=>'X'+i);const [c,q]=await fwCtx({store:{'ufuq-read':ids},hash:'#topic-planets'});
+   await q.locator('#view details.q summary').first().click();await q.waitForTimeout(150);await later(q,1000);const x=await bub(q);await c.close();return x.includes('قرأت 25 معلومة')||x;});
+ await t('talk: the end of a long page',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await q.keyboard.press('End');await q.waitForTimeout(200);await later(q,200);
+   const x=await bub(q);await c.close();return x.includes('وصلت إلى آخر الصفحة')||x;});
+ await t('talk: scrolling down fast by hand',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});await q.mouse.move(200,400);
+   for(let i=0;i<12;i++){await q.mouse.wheel(0,700);await q.waitForTimeout(25);}await later(q,200);const x=await bub(q);await c.close();return x.includes('على مهلك')||x;});
+ await t('talk: still there after three quiet minutes, and half an hour later',async()=>{const [c,q]=await fwCtx();await q.clock.fastForward(181000);await later(q,100);const x=await bub(q);await later(q,12000);
+   await q.clock.fastForward(1800000-193100+1000);await later(q,100);const y=await bub(q);await c.close();return x.includes('ما زلت هنا')&&y.includes('نصف ساعة')||{x,y};});
+ await t('talk: copying a paragraph',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});
+   await q.evaluate(()=>{const p=[...document.querySelectorAll('#view p')].find(e=>e.textContent.length>80),r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);});
+   await q.keyboard.press('Control+C');await later(q,600);const x=await bub(q);await c.close();return x.includes('نسخت فقرة')||x;});
+ await t('talk: turning the phone',async()=>{const [c,q]=await fwCtx({mobile:true,viewport:{width:390,height:844}});await q.setViewportSize({width:844,height:390});
+   await q.waitForTimeout(300);await later(q,200);const x=await bub(q);await c.close();return x.includes('قلبت جوالك')||x;});
+ await t('talk: the tab title when you leave, and when you come back',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});const t0=await q.title();
+   const vis=v=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
+   await vis('hidden');const a=await q.title();await vis('visible');const r=await q.title();await later(q,2600);const e=await q.title();await c.close();
+   return a==='🌙 أفق ينتظرك…'&&r==='🚀 رجعت!'&&e===t0||{t0,a,r,e};});
+ await t('talk: AI Horizon’s birthday, 27 November 2027 on Saudi time',async()=>{const [c,q]=await fwCtx({time:'2027-11-26T22:30:00+00:00'});await later(q,3000);const x=await bub(q);await c.close();
+   return x.includes('عيد ميلاد أفق')&&x.includes('دورة كاملة')||x;});
+ await t('talk: a greeting in the console for developers',async()=>{const c=await b.newContext();const q=await c.newPage();const m=[];q.on('console',x=>m.push(x.text()));
+   await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.goto(base);await q.waitForTimeout(300);await c.close();return m.some(x=>x.includes('تفتّش في الكود؟'))||m;});
+ await t('talk: three bubbles at most in one visit',async()=>{const [c,q]=await fwCtx();const n=[];
+   for(let i=0;i<5;i++){await q.evaluate(i=>fwSay('t'+i,'جملة '+i),i);await q.waitForTimeout(60);n.push(await bub(q));await later(q,12000);}await c.close();
+   return n.join('|')==='جملة 0|جملة 1|جملة 2||'||n;});
+ await t('talk: switched off, it says nothing and counts nothing',async()=>{const m=[];const [c,q]=await fwCtx({store:{'ufuq-visits':9,'ufuq-set':{talk:false}},time:'2026-12-07T02:14:00+03:00'});
+   await later(q,3000);const x=await bub(q);await q.keyboard.press('End');await later(q,500);const y=await bub(q);
+   await q.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+   const tt=await q.title();const v=await q.evaluate(()=>localStorage.getItem('ufuq-visits'));await c.close();return x===''&&y===''&&!tt.includes('🌙')&&v==='9'||{x,y,tt,v};});
+ await t('talk: in the privacy paragraph',async()=>{await p.goto(base+'#about');await p.waitForTimeout(150);return (await p.textContent('#view')).includes('أما «أفق يكلمك» فيعتمد على ساعة جهازك');});}
 console.log(log.join('\n'));await b.close();})();
