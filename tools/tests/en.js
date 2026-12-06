@@ -118,8 +118,11 @@ await t('glossary: flashcards',async()=>{await p.click('.g-tools .seg button:nth
 await t('glossary: flashcards round to the end',async()=>{for(let i=0;i<60;i++){const y=p.locator('.g-fc-row .btn-accent').first();if(!(await y.count()))break;const tx=await y.textContent();if(/Review|New/.test(tx))break;await y.click();await p.waitForTimeout(20);}
   return /Round complete/.test(await p.textContent('.g-fc'))&&await clean()});
 await t('glossary: matching game in English',async()=>{await p.click('.g-tools .seg button:nth-child(3)');await p.waitForTimeout(100);return await clean()});
-await t('glossary: matching hints hide the term',async()=>p.evaluate(()=>{const terms=[...document.querySelectorAll('.g-mt')].map(b=>b.textContent.toLowerCase());
-  const hints=[...document.querySelectorAll('.g-md')].map(b=>b.textContent.toLowerCase());return terms.every(t=>hints.every(h=>!h.includes(t.replace(/\s*\(.*\)$/,''))))||{terms,hints};}));
+// each hint must hide its own term. Another term of the round may appear in it (like “orbits” in the hint of “satellite”
+// when “orbit” is in the same round): that is a fair distractor, not the answer, and the game does not hide it
+await t('glossary: each matching hint hides its own term',async()=>p.evaluate(()=>{const bad=[...document.querySelectorAll('.g-mt')].map(b=>{
+  const term=b.textContent.toLowerCase().replace(/\s*\(.*\)$/,''),h=document.querySelector('.g-md[data-k="'+b.dataset.k+'"]');
+  return !h?term+': no hint':h.textContent.toLowerCase().includes(term)?term+' <- '+h.textContent:'';}).filter(Boolean);return bad.length===0||bad;}));
 await t('glossary: matching game solved',async()=>{const k=await p.locator('.g-mt').count();for(let i=0;i<k;i++){await p.click('.g-mt[data-k="'+i+'"]');await p.click('.g-md[data-k="'+i+'"]');}
   await p.waitForTimeout(100);return /Well done!/.test(await p.textContent('.g-mdone'))&&await clean()});
 await t('glossary: fits after the games',fits);
