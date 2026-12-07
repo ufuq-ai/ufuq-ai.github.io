@@ -333,5 +333,38 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await later(q,3000);const x=await bub(q);await q.keyboard.press('End');await later(q,500);const y=await bub(q);
    await q.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
    const tt=await q.title();const v=await q.evaluate(()=>localStorage.getItem('ufuq-visits'));await c.close();return x===''&&y===''&&!tt.includes('🌙')&&v==='9'||{x,y,tt,v};});
- await t('talk: in the privacy paragraph',async()=>{await p.goto(base+'#about');await p.waitForTimeout(150);return (await p.textContent('#view')).includes('أما «أفق يكلمك» فيعتمد على ساعة جهازك');});}
+ await t('talk: in the privacy paragraph',async()=>{await p.goto(base+'#about');await p.waitForTimeout(150);return (await p.textContent('#view')).includes('أما «أفق يكلمك» فيعتمد على ساعة جهازك');});
+ // 1.15 «أفق يتذكرك»: a line for each topic, back after a long time, on this day, the biggest text, red night mode, lines that take turns
+ const tab=async(c,hash)=>{const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
+   await q.goto(base+(hash||''));await q.waitForTimeout(300);return q;};
+ const T0=Date.parse('2026-12-07T12:00:00+03:00');
+ await t('talk: a line for each topic, after three seconds there, said once ever',async()=>{const [c,q]=await fwCtx({hash:'#topic-blackholes'});await later(q,1500);const a=await bub(q);
+   await later(q,1700);const x=await bub(q);const q2=await tab(c,'#topic-blackholes');await later(q2,4000);const y=await bub(q2);
+   await q2.evaluate(()=>{location.hash='#topic-ai';});await later(q2,3500);const z=await bub(q2);await c.close();
+   return a===''&&x.includes('ادخل بهدوء… فهنا حتى الضوء لا يستطيع الهرب')&&y===''&&z==='هذا القسم عن أقاربي.'||{a,x,y,z};});
+ await t('talk: leaving a topic within three seconds, nothing is said about it',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await later(q,1000);
+   await q.evaluate(()=>{location.hash='#glossary';});await later(q,4000);const x=await bub(q);
+   const s=await q.evaluate(()=>(JSON.parse(localStorage.getItem('ufuq-fw')||'{}').seen||{})['t-planets']);await c.close();return x===''&&!s||{x,s};});
+ await t('talk: back after 40 days (the Earth went about 103 million km), and the tenth visit waits its turn',async()=>{
+   const [c,q]=await fwCtx({store:{'ufuq-visits':9,'ufuq-fw':{last:T0-40*864e5}}});await later(q,3000);const x=await bub(q);await later(q,10000);const y=await bub(q);
+   const last=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-fw')).last);await c.close();
+   const [c2,q2]=await fwCtx({store:{'ufuq-fw':{last:T0-400*864e5}}});await later(q2,3000);const z=await bub(q2);await c2.close();
+   return x==='غبت عنا 40 يومًا! وفي غيابك قطعت الأرض نحو 103 ملايين كيلومتر حول الشمس.'&&y.includes('زيارتك العاشرة')&&last>=T0&&z.includes('دارت الأرض حول الشمس دورة كاملة')||{x,y,last,z};});
+ await t('talk: on this day (17 June) away from the home page, and not after the home page showed it',async()=>{
+   const [c,q]=await fwCtx({time:'2027-06-17T12:00:00+03:00',hash:'#glossary'});await later(q,3000);const x=await bub(q);await c.close();
+   const [c2,q2]=await fwCtx({time:'2027-06-17T12:00:00+03:00'});await later(q2,3000);const y=await bub(q2);
+   await q2.evaluate(()=>{location.hash='#glossary';});await later(q2,3000);const z=await bub(q2);await c2.close();
+   return x==='في مثل هذا اليوم قبل 42 عامًا، انطلق سلطان بن سلمان، أول رائد فضاء عربي ومسلم.'&&y===''&&z===''||{x,y,z};});
+ await t('talk: the biggest text size, said once Settings is closed',async()=>{const [c,q]=await fwCtx();await q.click('#set-open');await q.waitForTimeout(100);
+   await q.click('#set-fs button[data-v="1.3"]');await later(q,2500);const a=await bub(q);await q.click('#set-x');await later(q,2500);const x=await bub(q);await c.close();
+   return a===''&&x.includes('أشعر الآن أنني أصرخ')||{a,x};});
+ await t('talk: silent in red night mode, and turning it on hides the bubble at once',async()=>{
+   const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-set':{red:true}}});await later(q,3000);const x=await bub(q);
+   const v=await q.evaluate(()=>localStorage.getItem('ufuq-visits'));await c.close();
+   const [c2,q2]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q2,3000);const y=await bub(q2);
+   await q2.click('#set-open');await q2.waitForTimeout(100);await q2.click('#set-red');const n=await q2.locator('.fw-bub').count();await c2.close();
+   return x===''&&v==='1'&&y.includes('الساعة 2:14')&&n===0||{x,v,y,n};});
+ await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
+   for(let i=0;i<4;i++){const p2=i?await tab(c,'#topic-planets'):q;await p2.keyboard.press('End');await p2.waitForTimeout(200);await later(p2,200);r.push(await bub(p2));}
+   await c.close();return r[0].startsWith('وصلت إلى آخر الصفحة')&&r[1].startsWith('هذه نهاية الصفحة، لا نهاية الكون')&&r[2].startsWith('آخر الصفحة!')&&r[3]===r[0]||r;});}
 console.log(log.join('\n'));await b.close();})();
