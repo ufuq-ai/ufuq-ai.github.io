@@ -173,6 +173,15 @@ await t('talk: the tenth visit, said in English, and the tab title when you leav
   const x=await q.evaluate(()=>(document.querySelector('.fw')||{}).textContent||'');
   await q.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
   const tt=await q.title();await c.close();return x==='AI Horizon: Your tenth visit! We’re starting to think you love space more than we do.'&&tt==='🌙 AI Horizon is waiting…'||{x,tt};});
+// 1.15: a topic line and the long-absence line in English; no «on this day» line in English (its events are Arabic only), even on 17 June
+await t('talk: a topic line and the long-absence line in English, and no «on this day» line',async()=>{const fw=async(time,hash,last)=>{
+    const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
+    await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
+    if(last)await q.addInitScript(l=>{if(!sessionStorage.getItem('fw-init')){sessionStorage.setItem('fw-init','1');localStorage.setItem('ufuq-fw',JSON.stringify({last:l}));}},last);
+    await q.clock.install({time:new Date(time)});await q.goto(base+hash);await q.waitForTimeout(300);await q.clock.runFor(3500);await q.waitForTimeout(60);
+    const x=await q.evaluate(()=>(document.querySelector('.fw')||{}).textContent||'');await c.close();return x;};
+  const x=await fw('2027-06-17T12:00:00+03:00','#topic-blackholes'),y=await fw('2026-12-07T12:00:00+03:00','#glossary',Date.parse('2026-12-07T12:00:00+03:00')-40*864e5);
+  return x==='AI Horizon: Step in quietly… here, not even light can escape.'&&y==='AI Horizon: You’ve been away for 40 days! While you were gone, the Earth traveled about 103 million km around the Sun.'||{x,y};});
 await page('#about');
 await t('talk: in the English privacy paragraph',async()=>(await p.textContent('#view')).includes('“AI Horizon talks to you” uses only your device’s clock'));
 

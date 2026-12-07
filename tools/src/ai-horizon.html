@@ -1589,7 +1589,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.14.1 · آخر تحديث 6 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.15 · آخر تحديث 7 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3801,6 +3801,11 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"1.15",date:"2026-12-07",title:"أفق يتذكرك",items:[
+  "صار لأفق ما يقوله لك أول مرة تدخل كل قسم، وحين ترجع بعد غياب طويل، وفي أيام من تاريخ الفضاء وأنت تتصفح. والباقي اكتشفه بنفسك.",
+  "المواقف التي تتكرر صار لها أكثر من جملة، فلا تسمع الكلام نفسه كل مرة.",
+  "وفي «وضع الرصد الأحمر» يسكت أفق تمامًا، حتى لا يضيء شيء فجأة وأنت ترصد النجوم.",
+  "ولتعمل جملة الغياب يحفظ متصفحك تاريخ آخر زيارة لك، ولا يُرسل إلى أحد."]},
  {v:"1.14",date:"2026-12-06",title:"كسر الجدار الرابع",fixes:[{v:"1.14.1",date:"2026-12-06",text:"صورة رابط أفق حين تشاركه صارت «أكثر من 300 معلومة موثقة» بدل عدد قديم، ورابط النسخة الإنجليزية صارت له صورة بالإنجليزية."}],items:[
   "أفق صار يكلمك أحيانًا من وراء الشاشة: جملة قصيرة في فقاعة ذهبية في زاوية الشاشة، في مواقف معيّنة لن نخبرك بها، فاكتشفها بنفسك.",
   "الفقاعة لا تغطي شيئًا وتختفي وحدها، وتطفئها من الإعدادات ← «أفق يكلمك». وتعتمد على ساعة جهازك وما في متصفحك فقط، ولا يُرسل منها شيء."]},
@@ -3993,7 +3998,7 @@ function renderAbout(){
           <li><b>مسموح:</b> تصفّح الموقع، ومشاركة رابطه، والاقتباس منه مع ذكر «أفق الذكاء» مصدرًا.</li>
           <li><b>غير مسموح دون إذن من الفريق:</b> نسخ النصوص أو التصميم أو الكود، أو إعادة نشرها، أو تقديمها مشروعًا باسم شخص آخر.</li>
           <li>المعلومات العلمية مأخوذة من المصادر المذكورة مع كل معلومة، وحقوق تلك المصادر لأصحابها.</li>
-          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال. أما «أفق يكلمك» فيعتمد على ساعة جهازك وعدد زياراتك وما قرأته، وكل ذلك يبقى في متصفحك ولا يُرسل إلى أحد.</li>
+          <li><b>الخصوصية:</b> نعدّ زيارات الموقع وأكثر صفحاته زيارة بأداة GoatCounter، دون ملفات تعريف الارتباط (الكوكيز)، ودون أن تُحفظ أي بيانات شخصية عن الزائر. ونعدّ كذلك كم مرة فُتح «اسأل أفق» وكم مرة وجد جوابًا أو اعتذر، وكم مرة وُجدت المفاجآت المخفية في الموقع، وكم مرة شُغّل «وضع المزح» وضُغط زر 😂 على تعليقاته، وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال. أما «أفق يكلمك» فيعتمد على ساعة جهازك، وعدد زياراتك وتاريخ آخرها، وما قرأته، وكل ذلك يبقى في متصفحك ولا يُرسل إلى أحد.</li>
         </ul>
       </div>
     </div>
@@ -7468,7 +7473,9 @@ function appSync(){
    الضغط فلا تغطي زرًا، وتختفي وحدها، ولا تظهر فوق نافذة مفتوحة أو رسالة («toast»)، فتنتظر حتى 20 ثانية ثم تُترك.
    ثلاث فقاعات بالكثير في الزيارة (sessionStorage ufuq-fw-s)، وكل موقف مرة في الزيارة، ومعالم الزيارات والقراءة وعيد الميلاد
    مرة واحدة أبدًا (ufuq-fw). كل شيء من ساعة الجهاز وما في متصفحه فقط، ولا يُرسل منه شيء.
-   زر «أفق يكلمك» (ufuq-set.talk=false) يطفئ كل شيء، حتى عدّ الزيارات (ufuq-visits)، و«لا تحسب زياراتي» يوقف عدّها هنا أيضًا */
+   زر «أفق يكلمك» (ufuq-set.talk=false) يطفئ كل شيء، حتى عدّ الزيارات (ufuq-visits)، و«لا تحسب زياراتي» يوقف عدّها هنا أيضًا.
+   1.15 «أفق يتذكرك» (7 ديسمبر 2026): جملة لكل قسم (tp)، والغياب شهرًا فأكثر (gone، من ufuq-fw.last)، و«في مثل هذا اليوم» من
+   SPACE_DAYS خارج الرئيسية (day)، وأكبر خط (fs)، وثلاث جمل بالتناوب لبعض المواقف (ufuq-fw.rot)، ويسكت في الوضع الأحمر */
 const FW_T={
  night:"الساعة {t} بعد منتصف الليل؟ النجوم ساهرة، ويبدو أنك معها.",
  away:"🌙 أفق ينتظرك…",back:"🚀 رجعت!",
@@ -7483,12 +7490,25 @@ const FW_T={
  r100:"قرأت 100 معلومة! لو كان للمعرفة جاذبية، لصار لك قمر يدور حولك.",
  r200:"قرأت 200 معلومة! قريبًا نعلن أنك موسوعة تمشي على قدمين.",
  rAll:"قرأت كل معلومات أفق! لم يبقَ إلا أن تؤلّف موسوعتك الخاصة.",
- end:"وصلت إلى آخر الصفحة. لا شيء هنا… سوى هذه الجملة التي تقرؤها الآن.",
- fast:"على مهلك! المعلومات لن تهرب، فهي ليست مذنّبات.",
- idle:"ما زلت هنا؟ إن كنت تحدّق في السماء من النافذة، فنحن نتفهّم.",
+ end:["وصلت إلى آخر الصفحة. لا شيء هنا… سوى هذه الجملة التي تقرؤها الآن.","هذه نهاية الصفحة، لا نهاية الكون. فالكون ما زال يتمدد.","آخر الصفحة! إن أردت المزيد، فالسماء فوقك مفتوحة كل ليلة."],
+ fast:["على مهلك! المعلومات لن تهرب، فهي ليست مذنّبات.","بهذه السرعة؟ حتى مسبار باركر الشمسي، أسرع ما صنعه الإنسان، سيطلب منك أن تبطئ.","تقرأ بسرعة الضوء؟ حتى الضوء يحتاج أكثر من 8 دقائق ليصلنا من الشمس، فخذ وقتك."],
+ idle:["ما زلت هنا؟ إن كنت تحدّق في السماء من النافذة، فنحن نتفهّم.","هدوء تام… مثل الفضاء، فلا هواء فيه ينقل الصوت.","استراحة قصيرة؟ خذ وقتك، فالنجوم لن تذهب إلى أي مكان الليلة."],
  half:"لك نصف ساعة معنا، دارت فيها محطة الفضاء الدولية حول الأرض ثلث دورة تقريبًا.",
- copy:"نسخت فقرة؟ أضفنا تحتها المصدر تلقائيًا، فالمعلومة بلا مصدر مجرد كلام.",
+ copy:["نسخت فقرة؟ أضفنا تحتها المصدر تلقائيًا، فالمعلومة بلا مصدر مجرد كلام.","نسختها؟ أرفقنا مصدرها تحتها، فإن سألك أحد «متأكد؟» فالجواب جاهز.","المعلومة تنتقل، ومصدرها ينتقل معها. هكذا تنتشر المعرفة الموثقة."],
  turn:"قلبت جوالك؟ لا بأس، فالأرض أيضًا تدور طوال الوقت.",
+ tp:{astronomy:"علم الفلك من أقدم العلوم. أجدادنا رصدوا هذه السماء نفسها، لكن بلا إنترنت.",
+  galaxies:"في مجرتنا وحدها ما بين 100 و400 مليار نجم. لا تقلق، لن نطلب منك عدّها.",
+  planets:"تعرّف على جيراننا في المجموعة الشمسية. الزيارة هنا مجانية، وبلا بدلة فضاء.",
+  blackholes:"ادخل بهدوء… فهنا حتى الضوء لا يستطيع الهرب.",
+  astrophysics:"هنا لا نسأل «أين النجم؟» فقط، بل «لماذا يلمع؟» أيضًا.",
+  exploration:"اربط حزامك، فهذا القسم عن رحلات غادرت الأرض فعلًا.",
+  phenomena:"كسوف وشهب وشفق… عروض السماء مجانية، وكل المقاعد في الصف الأول.",
+  ai:"هذا القسم عن أقاربي."},
+ gone:"غبت عنا {d}! وفي غيابك قطعت الأرض نحو {m} كيلومتر حول الشمس.",
+ goneY:"غبت عنا طويلًا! وفي غيابك دارت الأرض حول الشمس {n}.",
+ days:["يوم واحد","يومين","أيام","يومًا","يوم"],mln:["مليون","مليونين","ملايين","مليون"],
+ day:"في مثل هذا اليوم قبل {n}، {x}",yrs:["عام","عامين","أعوام","عامًا"],
+ fs:"كبّرت الخط إلى آخره؟ أشعر الآن أنني أصرخ.",
  bday:"اليوم عيد ميلاد أفق 🎂 منذ إطلاقه في 27 نوفمبر 2026 دار مع الأرض حول الشمس {n}.",
  orbits:["دورة كاملة","دورتين","{n} دورات","{n} دورة"],
  con:["تفتّش في الكود؟ أنت من النوع الذي نحبه 🔭","تفرّج وتعلّم، لكن لا تنسخ 😉"],
@@ -7498,31 +7518,48 @@ const FW_IC='<svg class="fw-ic" viewBox="0 0 64 64" aria-hidden="true"><defs><ra
 const fwBox=el("div","fw");fwBox.setAttribute("role","status");fwBox.setAttribute("aria-live","polite");document.body.append(fwBox);
 function fwOn(){return setGet().talk!==false;}
 function fwSess(){try{const v=JSON.parse(sessionStorage.getItem("ufuq-fw-s"));if(v&&typeof v==="object"&&v.k)return v;}catch(_){}return {n:0,k:{}};}
-let fwS=fwSess(),fwBusy=0,fwNext=null,fwVisit=0;
+let fwS=fwSess(),fwBusy=0,fwNext=null,fwVisit=0,fwGone=0;
 function fwSessPut(){try{sessionStorage.setItem("ufuq-fw-s",JSON.stringify(fwS));}catch(_){}}
 function fwSeen(k){const v=store.get("ufuq-fw",{});return !!(v&&v.seen&&v.seen[k]);}
 function fwSay(key,text,ever,t0){
-  if(!fwOn()||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
+  if(!fwOn()||setGet().red||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
   if(fwBusy||document.visibilityState==="hidden"||document.querySelector(".toast,dialog[open],.egg-pop")){fwNext={key,text,ever,t:t0||Date.now()};return;}
   fwS.n++;fwS.k[key]=1;fwSessPut();
-  if(ever){const v=store.get("ufuq-fw",{})||{};v.seen=Object.assign({},v.seen,{[key]:1});store.set("ufuq-fw",v);}
+  if(ever||Array.isArray(text)){const v=store.get("ufuq-fw",{})||{};
+    if(Array.isArray(text)){const r=Object.assign({},v.rot),i=(+r[key]||0)%text.length;text=text[i];r[key]=i+1;v.rot=r;}
+    if(ever)v.seen=Object.assign({},v.seen,{[key]:1});store.set("ufuq-fw",v);}
   const b=el("div","fw-bub");b.innerHTML=FW_IC;b.append(el("span","sr-only",FW_T.who+": "),el("p",null,text));
   fwBox.replaceChildren(b);fwBusy=1;
   setTimeout(()=>{b.classList.add("out");setTimeout(()=>{b.remove();fwBusy=0;},eggStill()?0:300);},Math.min(11000,4500+text.length*60));}
 setInterval(()=>{const q=fwNext;if(!q||fwBusy)return;fwNext=null;if(Date.now()-q.t<20000)fwSay(q.key,q.text,q.ever,q.t);},2000);
 /* زيارة جديدة: أول صفحة في هذا التبويب */
-if(!fwS.v){fwS.v=1;fwS.t0=Date.now();fwSessPut();if(fwOn()&&!setGet().nocount){fwVisit=(+store.get("ufuq-visits",0)||0)+1;store.set("ufuq-visits",fwVisit);}}
+if(!fwS.v){fwS.v=1;fwS.t0=Date.now();fwSessPut();if(fwOn()&&!setGet().nocount){fwVisit=(+store.get("ufuq-visits",0)||0)+1;store.set("ufuq-visits",fwVisit);}
+  if(fwOn()){const v=store.get("ufuq-fw",{})||{},d=v.last>0?Math.floor((Date.now()-v.last)/864e5):0;if(d>=30)fwGone=d;v.last=Date.now();store.set("ufuq-fw",v);}}
 const fwNum=n=>n.toLocaleString("en-US");
 function fwNight(){const d=new Date(),h=d.getHours();if(h<4)fwSay("night",FW_T.night.replace("{t}",(h||12)+":"+String(d.getMinutes()).padStart(2,"0")));}
 function fwYmd(){try{const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return [g("year"),g("month"),g("day")];}
   catch(_){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()];}}
-/* بعد فتح الموقع بثانيتين ونصف: جملة واحدة بالكثير، عيد ميلاد أفق أولًا، ثم معلم الزيارات، ثم السهر */
+/* عدد بصيغته: يوم واحد، يومين، 5 أيام، 40 يومًا، 200 يوم (والمليون مثله: 77 مليون، 103 ملايين) */
+const fwPl=(n,f)=>n>=100&&n%100<=2&&f[4]?fwNum(n)+" "+f[4]:arN(n,f);
+const fwOrb=n=>FW_T.orbits[n===1?0:n===2?1:n<=10?2:3].replace("{n}",fwNum(n));
+/* الغياب (1.15): الأرض تقطع في مدارها نحو 2.5735 مليون كيلومتر في اليوم (محيط مدار نصف قطره وحدة فلكية في 365.25 يومًا) */
+function fwGoneT(d){if(d>=365)return FW_T.goneY.replace("{n}",fwOrb(Math.max(1,Math.floor(d/365.25))));
+  return FW_T.gone.replace("{d}",fwPl(d,FW_T.days)).replace("{m}",fwPl(Math.round(d*2.5735),FW_T.mln));}
+/* «في مثل هذا اليوم» (1.15): أقدم حدث من SPACE_DAYS في يومه بتوقيت السعودية، مرة في ذلك اليوم. لا يقال في الرئيسية لأن بطاقتها
+   تعرضه، ومن مرّ بها ذلك اليوم لا يقال له. FW_T.day فارغ في النسخة الإنجليزية (أحداث البطاقة لم تُترجم) */
+function fwDay(){if(!FW_T.day||!fwOn())return;const [y,m,d]=fwYmd(),k="d"+y+"-"+m+"-"+d;
+  const e=SPACE_DAYS.filter(x=>x[0]===m&&x[1]===d&&x[2]<y).sort((a,b)=>a[2]-b[2])[0];if(!e||fwSeen(k))return;
+  if(!location.hash||location.hash==="#home"){const v=store.get("ufuq-fw",{})||{};v.seen=Object.assign({},v.seen,{[k]:1});store.set("ufuq-fw",v);return;}
+  fwSay(k,FW_T.day.replace("{n}",arN(y-e[2],FW_T.yrs)).replace("{x}",e[3]),1);}
+/* بعد فتح الموقع بثانيتين ونصف: عيد ميلاد أفق أولًا، ثم الغياب الطويل ومعلم الزيارات (الثاني ينتظر دوره)، ثم السهر و«في مثل هذا اليوم» */
 setTimeout(()=>{const [y,m,d]=fwYmd(),n=y-2026;
   if(m===11&&d===27&&n>0&&!fwSeen("bday"+y)){fwSay("bday"+y,FW_T.bday.replace("{n}",FW_T.orbits[n===1?0:n===2?1:n<=10?2:3].replace("{n}",fwNum(n))),1);return;}
   const v=fwVisit,k=[5,10,25,50,100].includes(v)?"v"+v:v>100&&v%100===0?"vN":"";
+  if(fwGone)fwSay("gone",fwGoneT(fwGone));
   if(k){fwSay("v"+v,FW_T[k].replace("{n}",fwNum(v)),1);return;}
-  fwNight();},2500);
-addEventListener("hashchange",()=>setTimeout(fwNight,1200));
+  if(fwGone)return;
+  fwNight();fwDay();},2500);
+addEventListener("hashchange",()=>setTimeout(()=>{fwNight();fwDay();},1200));
 /* معالم القراءة (من markRead، والقاموس لا يُحسب فيها): إن قُرئت معلومات كثيرة دفعة واحدة تظهر أعلاها فقط */
 let fwRk="",fwRt=0;
 let fwAll=0;
@@ -7547,6 +7584,15 @@ document.addEventListener("copy",e=>{try{const t=e.target,x=t&&(t.nodeType===1?t
   const sel=getSelection();if(!sel||sel.isCollapsed||sel.toString().replace(/[\s\u200b\u2060-\u2064]/g,"").length<40)return;setTimeout(()=>fwSay("copy",FW_T.copy),400);}catch(_){}});
 /* قلب الجوال */
 {const f=()=>{if(matchMedia("(pointer: coarse)").matches)fwSay("turn",FW_T.turn);},so=screen.orientation;if(so&&so.addEventListener)so.addEventListener("change",f);else addEventListener("orientationchange",f);}
+/* جملة لكل قسم (1.15): أول مرة يبقى فيها الزائر في القسم ثلاث ثوانٍ. لا تنتظر دورها إن كان أفق يتكلم أو نافذة مفتوحة،
+   فتأتي في مرة قادمة */
+let fwTt=0;
+function fwTopic(){clearTimeout(fwTt);const m=/^#topic-([a-z]+)$/.exec(location.hash),x=m&&FW_T.tp[m[1]];if(!x)return;
+  fwTt=setTimeout(()=>{if(fwBusy||fwNext||document.visibilityState==="hidden"||document.querySelector(".toast,dialog[open],.egg-pop"))return;fwSay("t-"+m[1],x,1);},3000);}
+addEventListener("hashchange",fwTopic);fwTopic();
+/* أكبر حجم خط (1.15)، ويسكت أفق في الوضع الأحمر حتى لا يضيء شيء فجأة على من يرصد (والفقاعة الظاهرة تختفي فورًا) */
+setFs.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&+b.dataset.v===FS[FS.length-1][0])fwSay("fs",FW_T.fs,1);});
+setRed.addEventListener("click",()=>{if(setGet().red){fwNext=null;fwBox.replaceChildren();fwBusy=0;}});
 /* اسم التبويب حين يتركه الزائر، ثم «رجعت!» لثانيتين ونصف */
 let fwTi="",fwTr="";
 document.addEventListener("visibilitychange",()=>{if(!fwOn())return;
