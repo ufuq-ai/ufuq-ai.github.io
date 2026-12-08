@@ -6,7 +6,7 @@ python3 tools/linkcheck.py --batch 3  دفعة محددة (تبدأ من 1)
 python3 tools/linkcheck.py --all      كل الروابط
 
 يقرأ خريطة SRC من tools/src/ai-horizon.html كما تقرؤها الصفحة: آخر Object.assign يغلب ما قبله،
-ومصادر «اليوم في تاريخ الفضاء» من HSRC (تظهر بأرقام مثل HSRC:n).
+ومصادر «اليوم في تاريخ الفضاء» من HSRC (تظهر بأرقام مثل HSRC:n)، ومصادر «إشارة أفق» من SGSRC (مثل SGSRC:hz).
 الروابط المشتركة بين أكثر من معلومة تظهر مرة واحدة مع كل أرقامها.
 """
 import datetime
@@ -32,6 +32,12 @@ if h:
     for key, u, nm in re.findall(r'"([a-z]+)":\s*\["(https?://[^"]+)",\s*"([^"]*)"\]', h.group(1)):
         src['HSRC:' + key] = (u, nm)
 
+# «إشارة أفق» (2.0) sources: const SGSRC={"hz":["url","name"],...}
+g = re.search(r'const SGSRC=\{(.*?)\};', s, re.S)
+if g:
+    for key, u, nm in re.findall(r'"([a-z]+)":\s*\["(https?://[^"]+)",\s*"([^"]*)"\]', g.group(1)):
+        src['SGSRC:' + key] = (u, nm)
+
 questions = {}
 for m in re.finditer(r'\[\s*"(K\d+)"\s*,\s*"([a-z_]+)"\s*,\s*"((?:[^"\\]|\\.)*)"', s):
     questions.setdefault(m.group(1), m.group(3))
@@ -43,7 +49,7 @@ num = lambda i: int(i[1:]) if i.startswith('K') else 100000
 items = sorted(by_url.values(), key=lambda x: min(num(i) for i in x['ids']))
 for it in items:
     it['ids'].sort(key=num)
-    it['questions'] = [questions.get(i, 'مصدر لأحداث «اليوم في تاريخ الفضاء» (HSRC)') for i in it['ids']][:3]
+    it['questions'] = [questions.get(i, 'مصدر في صفحة «إشارة أفق» (SGSRC)' if i.startswith('SGSRC:') else 'مصدر لأحداث «اليوم في تاريخ الفضاء» (HSRC)') for i in it['ids']][:3]
 
 batches = max(1, math.ceil(len(items) / SIZE))
 args = sys.argv[1:]
