@@ -256,7 +256,7 @@ await t('farewell card at the end of home opens the letter (1.16)',async()=>{awa
       txt:b?b.textContent:'',ppl:b?b.querySelectorAll('.bye-ppl p').length:0,ch:b&&b.querySelector('a[href="#changelog"]')?1:0,ov:document.documentElement.scrollWidth<=innerWidth};});
   return last&&r.h==='#bye'&&r.t==='شكرًا لكم… رسالة وداع · أفق الذكاء'&&r.n===22&&r.first==='ما كنت أبي أكتب هذي الرسالة. بصراحة كنت أتمنى إنها ما تنكتب أبد.'
     &&r.sky==='نشوفكم تحت نفس السماء 💜💛'&&r.sign==='خالد'&&r.ppl===5&&r.ch&&r.ov
-    &&['مؤيد | رحال الفلك','بيبو (BEBO)','أبو الندى','«إنترستلر»','«خالد | MD»'].every(x=>r.txt.includes(x))&&!/مَوَدَّة|مودة|دِيم|(?<![\u0600-\u06FF])ديم/.test(r.txt)||r});
+    &&['مؤيد | رحال الفلك','بيبو… والله إنه عظيم','أبو الندى','«إنترستلر»','«خالد | MD»'].every(x=>r.txt.includes(x))&&!r.txt.includes('BEBO')&&!/مَوَدَّة|مودة|دِيم|(?<![\u0600-\u06FF])ديم/.test(r.txt)||r});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
