@@ -375,9 +375,33 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
    for(let i=0;i<4;i++){const p2=i?await tab(c,'#topic-planets'):q;await p2.keyboard.press('End');await p2.waitForTimeout(200);await later(p2,200);r.push(await bub(p2));}
    await c.close();return r[0].startsWith('وصلت إلى آخر الصفحة')&&r[1].startsWith('هذه نهاية الصفحة، لا نهاية الكون')&&r[2].startsWith('آخر الصفحة!')&&r[3]===r[0]||r;});
- await t('talk: quiet on the farewell page, and a bubble already showing goes away there (1.16)',async()=>{const [c,q]=await fwCtx({hash:'#home'});
+ // صفحة الوداع (1.16، وجملها الهادئة 1.16.2): الفقاعة الظاهرة تختفي، ولا مزاح فيها، وجملة البداية بعد ثلاث ثوانٍ مرة واحدة أبدًا،
+ // وجملة آخر الرسالة تنتظر دورها (مؤقّت الفقاعة التي اختفت لا يقطع ما بعدها)، وجمل bye- لا تقال خارجها
+ await t('talk: on the farewell page only its own quiet lines, and a bubble already showing goes away there (1.16.2)',async()=>{const [c,q]=await fwCtx({hash:'#home'});
    await q.evaluate(()=>fwSay('t-a','أ'));const a=await bub(q);await q.evaluate(()=>{location.hash='#bye';});await later(q,300);const x=await bub(q);
-   await q.evaluate(()=>fwSay('t-b','ب'));const y=await bub(q);await q.keyboard.press('End');await later(q,400);const e=await bub(q);
-   await q.evaluate(()=>{location.hash='#about';});await later(q,300);await q.evaluate(()=>fwSay('t-c','ج'));const z=await bub(q);await c.close();
-   return a==='أ'&&x===''&&y===''&&e===''&&z==='ج'||{a,x,y,e,z};});}
+   await q.evaluate(()=>fwSay('t-b','ب'));const y=await bub(q);await later(q,3000);const i=await bub(q);
+   await later(q,2000);await q.keyboard.press('End');// زر End ينزل بتمرير ناعم بالوقت الحقيقي، فننتظره قبل تقديم الساعة المزيفة
+   for(let k=0;k<40&&!await q.evaluate(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-2);k++)await q.waitForTimeout(50);
+   await later(q,400);const e1=await bub(q);await later(q,9000);const e2=await bub(q);
+   const q2=await tab(c,'#about');await q2.evaluate(()=>fwSay('bye-z','د'));const z1=await bub(q2);await q2.evaluate(()=>fwSay('t-c','ج'));const z2=await bub(q2);
+   await later(q2,12000);await q2.evaluate(()=>{location.hash='#bye';});await later(q2,3500);const i2=await bub(q2);await c.close();
+   return a==='أ'&&x===''&&y===''&&i==='عادةً أمزح في كل صفحة… إلا هذه. اقرأها على مهلك.'&&e1===i
+     &&e2==='في «إنترستلر» قالت الدكتورة براند إن الحب هو الشيء الوحيد الذي يعبر الزمان والمكان. فالرسالة وصلت، أينما كنتم.'&&z1===''&&z2==='ج'&&i2===''||{a,x,y,i,e1,e2,z1,z2,i2};});
+ await t('talk: on the farewell page, reading too fast, the end of the letter and three quiet minutes have their own lines (1.16.2)',async()=>{
+   const [c,q]=await fwCtx({hash:'#bye',store:{'ufuq-fw':{seen:{'bye-in':1}}}});await later(q,3500);const i=await bub(q);
+   await q.mouse.move(200,400);for(let k=0;k<12;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(25);}await later(q,200);const f=await bub(q);
+   await later(q,10000);const e=await bub(q);await later(q,12000);await q.clock.fastForward(181000);await later(q,100);const s=await bub(q);await c.close();
+   return i===''&&f==='على مهلك… هذه رسالة تُقرأ بالقلب، لا بالسرعة.'&&e.startsWith('في «إنترستلر»')&&s==='خذ وقتك. بعض الرسائل تحتاج لحظة صمت.'||{i,f,e,s};});
+ await t('talk: reading the farewell letter slowly to its end gets the end line, and going back up fast says nothing (1.16.2)',async()=>{
+   const [c,q]=await fwCtx({hash:'#bye',store:{'ufuq-fw':{seen:{'bye-in':1}}}});await q.mouse.move(200,400);const r=[];
+   for(let k=0;k<14;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(300);r.push(await bub(q));}const e=await bub(q);await later(q,12000);
+   for(let k=0;k<14;k++){await q.mouse.wheel(0,-200);await q.waitForTimeout(25);}await later(q,300);const u=await bub(q);
+   for(let k=0;k<12;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(25);}await later(q,300);const f=await bub(q);await c.close();
+   return e.startsWith('في «إنترستلر»')&&!r.some(x=>x.startsWith('على مهلك'))&&u===''&&f==='على مهلك… هذه رسالة تُقرأ بالقلب، لا بالسرعة.'||{r,e,u,f};});
+ await t('talk: the end of the farewell letter is said even after three bubbles in the visit (1.16.2)',async()=>{
+   const [c,q]=await fwCtx({hash:'#home',store:{'ufuq-fw':{seen:{'bye-in':1}}}});
+   for(let k=0;k<3;k++){await q.evaluate(k=>fwSay('t'+k,'جملة '+k),k);await later(q,12000);}
+   await q.evaluate(()=>{location.hash='#bye';});await later(q,300);await q.evaluate(()=>fwSay('bye-x','س'));const x=await bub(q);
+   await q.mouse.move(200,400);for(let k=0;k<14;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(300);}const e=await bub(q);await c.close();
+   return x===''&&e.startsWith('في «إنترستلر»')||{x,e};});}
 console.log(log.join('\n'));await b.close();})();

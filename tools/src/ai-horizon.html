@@ -1598,7 +1598,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.16.1 · آخر تحديث 8 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.16.2 · آخر تحديث 8 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3811,7 +3811,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"1.16",date:"2026-12-08",title:"رسالة وداع",fixes:[{v:"1.16.1",date:"2026-12-08",text:"تحديث روابط مصادر: مسبار الأمل الإماراتي."}],items:[
+ {v:"1.16",date:"2026-12-08",title:"رسالة وداع",fixes:[{v:"1.16.2",date:"2026-12-08",text:"في صفحة «رسالة وداع» صار أفق يقول كلمات قليلة هادئة تناسبها، ولا يمزح فيها."},{v:"1.16.1",date:"2026-12-08",text:"تحديث روابط مصادر: مسبار الأمل الإماراتي."}],items:[
   "صفحة «رسالة وداع»: رسالة من خالد إلى أصدقائه ومتابعيه في سبستاك، تفتحها من بطاقة في آخر الرئيسية. وهي صفحة مؤقتة."]},
  {v:"1.15",date:"2026-12-07",title:"أفق يتذكرك",fixes:[{v:"1.15.2",date:"2026-12-08",text:"شلنا بطاقة «نشرة أفق» ورابطها، لأن النشرة في سبستاك توقفت. وكل جديد أفق تجده هنا في الموقع، في «سجل التحديثات»."},{v:"1.15.1",date:"2026-12-07",text:"«اليوم في تاريخ الفضاء» صار أدق في يومين بتوقيت السعودية: أول مشي على القمر في 21 يوليو 1969 (والهبوط في 20 يوليو)، ووصول ريانة برناوي وعلي القرني إلى محطة الفضاء الدولية في 22 مايو 2023."}],items:[
   "صار لأفق ما يقوله لك أول مرة تدخل كل قسم، وحين ترجع بعد غياب طويل، وفي أيام من تاريخ الفضاء وأنت تتصفح. والباقي اكتشفه بنفسك.",
@@ -3916,7 +3916,7 @@ const BUILD_LOG=[
  ["2026-11-18","«ورشة الصواريخ» لتركيب صاروخك وإطلاقه، ومراجعة شاملة لكل الصفحات، وانتقال الموقع إلى عنوانه ufuq-ai.github.io."],
  ["2026-11-19","الإصدار 0.1."]
 ];
-/* رسالة وداع (1.16، بطلب خالد): رسالته إلى أصدقائه ومتابعيه في سبستاك. صفحة مؤقتة تُشال حين يطلب، و«أفق يكلمك» يسكت فيها */
+/* رسالة وداع (1.16، بطلب خالد): رسالته إلى أصدقائه ومتابعيه في سبستاك. صفحة مؤقتة تُشال حين يطلب، و«أفق يكلمك» لا يمزح فيها */
 const BYE_P=[
  "ما كنت أبي أكتب هذي الرسالة. بصراحة كنت أتمنى إنها ما تنكتب أبد.",
  "عمري ما تخيلت إني بيجي يوم وأودعكم. كنت أشوف ناس يعتزلون وأقول في نفسي: وين يصير معي ذا الشي؟… وصار.",
@@ -3940,9 +3940,16 @@ const BYE_END=[
  "والله في قلبي كثير لكم، وما أعرف أوصفه لكم.",
  "ودي أشكر كل واحد فيكم واحد واحد، بس الكلام ما يكفي…",
  "بشتاق لكم والله، وكل ما أرفع راسي للسماء بتذكركم. شكرًا إنكم كنتم جزء من الحكاية."];
+/* كلام أفق في هذه الصفحة (1.16.2، اختاره خالد): هادئ بلا مزاح. خارج FW_T لأن الصفحة عربية فقط */
+const BYE_FW={in:"عادةً أمزح في كل صفحة… إلا هذه. اقرأها على مهلك.",
+ fast:"على مهلك… هذه رسالة تُقرأ بالقلب، لا بالسرعة.",
+ idle:"خذ وقتك. بعض الرسائل تحتاج لحظة صمت.",
+ end:"في «إنترستلر» قالت الدكتورة براند إن الحب هو الشيء الوحيد الذي يعبر الزمان والمكان. فالرسالة وصلت، أينما كنتم."};
+let byeT=0;
 function renderBye(){
   setNav("");
   fwNext=null;fwBox.replaceChildren();fwBusy=0;
+  clearTimeout(byeT);byeT=setTimeout(()=>fwSay("bye-in",BYE_FW.in,1),3000);
   const ps=a=>a.map(x=>`<p>${x}</p>`).join("");
   view.innerHTML=`
   <section class="page-head"><div class="wrap"><h1>شكرًا لكم… رسالة وداع</h1><p class="muted">من خالد، إلى أصدقائه ومتابعيه في سبستاك.</p></div></section>
@@ -7563,7 +7570,7 @@ let fwS=fwSess(),fwBusy=0,fwNext=null,fwVisit=0,fwGone=0;
 function fwSessPut(){try{sessionStorage.setItem("ufuq-fw-s",JSON.stringify(fwS));}catch(_){}}
 function fwSeen(k){const v=store.get("ufuq-fw",{});return !!(v&&v.seen&&v.seen[k]);}
 function fwSay(key,text,ever,t0){
-  if(!fwOn()||setGet().red||location.hash==="#bye"||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
+  if(!fwOn()||setGet().red||(location.hash==="#bye")!==key.startsWith("bye-")||fwS.k[key]||(fwS.n>=3&&key!=="bye-end")||(ever&&fwSeen(key)))return;
   if(fwBusy||document.visibilityState==="hidden"||document.querySelector(".toast,dialog[open],.egg-pop")){fwNext={key,text,ever,t:t0||Date.now()};return;}
   fwS.n++;fwS.k[key]=1;fwSessPut();
   if(ever||Array.isArray(text)){const v=store.get("ufuq-fw",{})||{};
@@ -7571,7 +7578,7 @@ function fwSay(key,text,ever,t0){
     if(ever)v.seen=Object.assign({},v.seen,{[key]:1});store.set("ufuq-fw",v);}
   const b=el("div","fw-bub");b.innerHTML=FW_IC;b.append(el("span","sr-only",FW_T.who+": "),el("p",null,text));
   fwBox.replaceChildren(b);fwBusy=1;
-  setTimeout(()=>{b.classList.add("out");setTimeout(()=>{b.remove();fwBusy=0;},eggStill()?0:300);},Math.min(11000,4500+text.length*60));}
+  setTimeout(()=>{if(!b.isConnected)return;b.classList.add("out");setTimeout(()=>{b.remove();fwBusy=0;},eggStill()?0:300);},Math.min(11000,4500+text.length*60));}
 setInterval(()=>{const q=fwNext;if(!q||fwBusy)return;fwNext=null;if(Date.now()-q.t<20000)fwSay(q.key,q.text,q.ever,q.t);},2000);
 /* زيارة جديدة: أول صفحة في هذا التبويب */
 if(!fwS.v){fwS.v=1;fwS.t0=Date.now();fwSessPut();if(fwOn()&&!setGet().nocount){fwVisit=(+store.get("ufuq-visits",0)||0)+1;store.set("ufuq-visits",fwVisit);}
@@ -7607,17 +7614,21 @@ let fwAll=0;
 function fwRead(n){fwAll=fwAll||KB.filter(e=>e.c!=="glossary").length;const k=n>=fwAll?"rAll":[25,50,100,200].includes(n)?"r"+n:"";if(!k)return;
   const r=x=>x==="rAll"?1e9:+x.slice(1);if(!fwRk||r(k)>r(fwRk))fwRk=k;
   clearTimeout(fwRt);fwRt=setTimeout(()=>{const x=fwRk;fwRk="";fwSay(x,FW_T[x],1);},700);}
-/* السكون ثلاث دقائق، وآخر صفحة طويلة، والنزول السريع (خمس شاشات في ثانية). كلها من الزائر نفسه: بعد لمس أو عجلة أو زر
+/* السكون ثلاث دقائق، وآخر صفحة طويلة، والنزول السريع (خمس شاشات في ثانية). وفي «رسالة وداع» (1.16.2) لها جملها،
+   وآخر الرسالة حين يصعد التوقيع إلى أعلى 60% من الشاشة (ولها الأولوية، فلا تأخذ جملة السرعة مكانها في الانتظار)،
+   والسريع نزولًا فقط، شاشتان في ثانية أو 60% من طول الصفحة، أيهما أقل. كلها من الزائر نفسه: بعد لمس أو عجلة أو زر
    بثانية ونصف بالكثير، فلا يحسب انتقال الموقع إلى أعلى الصفحة عند فتح صفحة جديدة، ولا تُحسب القفزة الواحدة الطويلة نزولًا سريعًا */
 let fwIt=0,fwIn=0,fwY=scrollY,fwRun=[];
-function fwIdle(){clearTimeout(fwIt);fwIt=setTimeout(()=>{if(document.visibilityState==="visible")fwSay("idle",FW_T.idle);},180000);}
+function fwIdle(){clearTimeout(fwIt);fwIt=setTimeout(()=>{if(document.visibilityState!=="visible")return;if(location.hash==="#bye")fwSay("bye-idle",BYE_FW.idle);else fwSay("idle",FW_T.idle);},180000);}
 ["pointerdown","keydown","wheel","touchstart","touchmove"].forEach(e=>addEventListener(e,()=>{fwIn=performance.now();fwIdle();},{passive:true}));fwIdle();
-addEventListener("scroll",()=>{const y=scrollY,t=performance.now(),H=innerHeight,dy=Math.abs(y-fwY);fwY=y;
+addEventListener("scroll",()=>{const y=scrollY,t=performance.now(),H=innerHeight,up=y<fwY,dy=Math.abs(y-fwY),bye=location.hash==="#bye";fwY=y;
   if(t-fwIn>1500)return;
-  const D=document.documentElement.scrollHeight;if(D>H*3&&y+H>=D-40)fwSay("end",FW_T.end);
+  const D=document.documentElement.scrollHeight;
+  if(bye){const g=document.querySelector(".bye-sign");if(g&&g.getBoundingClientRect().bottom<=H*.6){fwSay("bye-end",BYE_FW.end);return;}if(up)return;}
+  else if(D>H*3&&y+H>=D-40)fwSay("end",FW_T.end);
   if(dy>H*1.5)return;
   fwRun.push([t,dy]);fwRun=fwRun.filter(r=>t-r[0]<1000);
-  if(fwRun.length>=8&&fwRun.reduce((a,r)=>a+r[1],0)>H*5)fwSay("fast",FW_T.fast);},{passive:true});
+  if(fwRun.length>=8&&fwRun.reduce((a,r)=>a+r[1],0)>(bye?Math.min(H*2,(D-H)*.6):H*5)){if(bye)fwSay("bye-fast",BYE_FW.fast);else fwSay("fast",FW_T.fast);}},{passive:true});
 /* نصف ساعة في الموقع */
 setInterval(()=>{if(fwS.t0&&Date.now()-fwS.t0>=1800000&&document.visibilityState==="visible")fwSay("half",FW_T.half);},60000);
 /* نسخ فقرة يضاف تحتها المصدر (ختم المصدر في build_public.py: 40 حرفًا فأكثر، لا في خانات الكتابة) */
