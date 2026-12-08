@@ -404,4 +404,74 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.evaluate(()=>{location.hash='#bye';});await later(q,300);await q.evaluate(()=>fwSay('bye-x','س'));const x=await bub(q);
    await q.mouse.move(200,400);for(let k=0;k<14;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(300);}const e=await bub(q);await c.close();
    return x===''&&e.startsWith('في «إنترستلر»')||{x,e};});}
+// إشارة أفق (2.0): رسالة رمزية تنطلق في أول لحظة من 2027 بتوقيت السعودية. الساعة مزيفة: الوقت يجري، وrunFor يقفز
+{const sgCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh'});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (signal): '+e.message));
+   if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('sg-init')){sessionStorage.setItem('sg-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
+   await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
+ const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
+ const bub=q=>q.evaluate(()=>{const e=document.querySelector('.fw-bub p');return e?e.textContent:'';});
+ const items=q=>q.evaluate(()=>Object.fromEntries([...document.querySelectorAll('.sg-m')].map(li=>[li.dataset.k,{c:li.className.replace('sg-m','').trim(),w:li.querySelector('.sg-w').textContent,st:li.querySelector('.sg-st').textContent}])));
+ await t('signal: before launch, a countdown to the first moment of 2027 and every stop with its time, Saudi time (2.0)',async()=>{
+   const [c,q]=await sgCtx('2026-12-08T23:00:00+03:00','#signal');
+   const r=await q.evaluate(()=>({t:document.title,cd:['#sg-d','#sg-h','#sg-mi','#sg-se'].map(s=>document.querySelector(s).textContent),
+     note:document.querySelector('.sg-note').textContent,msg:[...document.querySelectorAll('.sg-msg blockquote p')].map(p=>p.textContent.replace(/\u00a0/g,' ')),sig:document.querySelector('.sg-msg figcaption').textContent,
+     n:document.querySelectorAll('.sg-m').length,ov:document.documentElement.scrollWidth-innerWidth,srcs:document.querySelectorAll('.sg-m .src-link').length}));
+   const m=await items(q);await c.close();
+   const ok=r.t==='إشارة أفق · أفق الذكاء'&&r.cd.join()==='23,01,00,00'&&r.note.startsWith('هذه رسالة رمزية: الموقع لا يرسل إشارة حقيقية إلى الفضاء.')
+     &&r.msg.join('|')==='مرحبًا من أفق! إن كنت تقرأ هذا، فأنت أبعد قارئ عندنا.|نحن موسوعة صغيرة على كوكب اسمه الأرض، وردّك سيصلنا بعد سنين، فلا تستعجل.|وإن نقلت عنّا شيئًا… فلا تنسَ أن تذكر المصدر 😉'
+     &&r.sig==='من أفق الذكاء، ومن كل من زاره'&&r.n===30&&r.ov<=0&&r.srcs>=30
+     &&m.go.c==='next'&&m.moon.w==='12:00:01 ص'&&m.moon.st==='بعد 1.3 ثانية من الانطلاق'&&m.sun.w==='12:08:10 ص'&&m.sun.st==='بعد 8 دقائق و10 ثوانٍ من الانطلاق'
+     &&m.mars.w==='12:07:36 ص'&&m.mercury.w==='12:11:58 ص'&&m.v1.w==='2 يناير، 12:03:29 ص'&&m.v1.st==='بعد 24 ساعة و3 دقائق من الانطلاق'
+     &&m.ly.w==='1 يناير 2028، 6:00 ص'&&m.proxima.w==='31 مارس 2031'&&m.proxima.st==='بعد 4 سنوات وشهرين من الانطلاق'&&m.barnard.w==='15 ديسمبر 2032'
+     &&m.acen.w==='نحو مايو 2031'&&m.sirius.w==='نحو أغسطس 2035'&&m.aldebaran.w==='نحو 2093'&&m.aldebaran.st==='بعد نحو 66 سنة من الانطلاق'&&m.m31.w==='بعد نحو 2.5 مليون سنة';
+   return ok||{r,go:m.go,moon:m.moon,sun:m.sun,v1:m.v1,ly:m.ly,px:m.proxima,ad:m.aldebaran};});
+ await t('signal: after launch, the distance live, where it is now, and the stops passed (2.0)',async()=>{
+   const [c,q]=await sgCtx('2027-01-01T00:08:12+03:00','#signal');
+   const r=await q.evaluate(()=>({km:+document.querySelector('#sg-km').textContent.replace(/,/g,''),age:document.querySelector('#sg-age').textContent,
+     a:document.querySelector('#sg-a').textContent,b:document.querySelector('#sg-b').textContent,nx:document.querySelector('#sg-nx').textContent,w:document.querySelector('#sg-bar').style.width,ov:document.documentElement.scrollWidth-innerWidth}));
+   await q.waitForTimeout(400);const km2=await q.evaluate(()=>+document.querySelector('#sg-km').textContent.replace(/,/g,''));const m=await items(q);await c.close();
+   return r.km>147.4e6&&r.km<148.6e6&&km2>r.km&&/^انطلقت قبل 8 دقائق و1[23] ثانية$/.test(r.age)&&r.a==='بين الشمس'&&r.b==='وعطارد'&&/^تصل إلى عطارد بعد 3 دقائق و4[4-6] ثانية$/.test(r.nx)&&parseFloat(r.w)>0&&parseFloat(r.w)<10
+     &&m.sun.c==='past'&&m.mercury.c==='next'&&m.mars.st==='✓ وصلتها الآن'&&m.moon.st==='✓ وصلتها قبل 8 دقائق'&&m.go.st==='✓ انطلقت قبل 8 دقائق'&&/^تصلها بعد 3 دقائق و4[4-6] ثانية$/.test(m.mercury.st)
+     &&m.ly.st==='تصلها بعد سنة'&&m.sirius.st==='تصلها بعد نحو 8 سنوات و7 أشهر'&&m.gc.st===''&&r.ov<=0||{r,km2,sun:m.sun,me:m.mercury,mars:m.mars,ly:m.ly,si:m.sirius};});
+ await t('signal: watching, the moment it leaves Earth and the moment it reaches the Sun are said out loud (2.0)',async()=>{
+   const [c,q]=await sgCtx('2026-12-31T23:59:55+03:00','#signal');await q.clock.pauseAt(new Date('2026-12-31T23:59:58+03:00'));const cd=await q.evaluate(()=>['#sg-d','#sg-h','#sg-mi','#sg-se'].map(s=>document.querySelector(s).textContent).join());
+   await later(q,2500);const go=await q.evaluate(()=>({now:document.querySelector('#sg-now').textContent,role:document.querySelector('#sg-now').getAttribute('role'),km:!!document.querySelector('#sg-km'),past:document.querySelector('.sg-m[data-k=go]').className}));
+   await q.clock.setSystemTime(new Date('2027-01-01T00:08:08+03:00'));await later(q,3500);
+   const sun=await q.evaluate(()=>({now:document.querySelector('#sg-now').textContent,c:document.querySelector('.sg-m[data-k=sun]').className}));await later(q,9000);
+   const gone=await q.evaluate(()=>document.querySelector('#sg-now').textContent);await c.close();
+   return cd==='0,00,00,02'&&go.now==='انطلقت الإشارة الآن! 📡'&&go.role==='status'&&go.km&&go.past.includes('past')&&sun.now==='وصلت الإشارة الآن إلى الشمس ✨'&&sun.c.includes('past')&&gone===''||{cd,go,sun,gone};});
+ await t('signal: Voyager 1 a day and three minutes later, then the nearest star on 31 March 2031 (2.0)',async()=>{
+   const [c,q]=await sgCtx('2027-01-02T00:04:00+03:00','#signal');const a=await items(q);const nx=await q.evaluate(()=>document.querySelector('#sg-nx').textContent);
+   await q.clock.setSystemTime(new Date('2031-03-31T16:00:00+03:00'));await later(q,1200);const b2=await items(q);const age=await q.evaluate(()=>document.querySelector('#sg-age').textContent);await c.close();
+   return a.v1.c==='past'&&a.v1.st==='✓ وصلتها الآن'&&a.ly.c==='next'&&nx==='تصل إلى مسافة سنة ضوئية بعد 11 شهرًا و30 يومًا'
+     &&b2.proxima.c==='past'&&/^✓ وصلتها قبل 4[0-4] دقيقة$/.test(b2.proxima.st)&&b2.acen.c==='next'&&b2.acen.st==='تصلها بعد نحو شهرين'&&age==='انطلقت قبل 4 سنوات وشهرين، أي 4.25 سنة ضوئية'||{a:[a.v1,a.ly,nx],b:[b2.proxima,b2.acen,age]};});
+ await t('signal: the home card counts down, then follows the signal live, and opens its page (2.0)',async()=>{
+   const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
+   const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
+     after:!!x.closest('section').nextElementSibling.matches('#start-sec,.sec'),hero:x.closest('section').previousElementSibling.classList.contains('hero')};});
+   await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
+   const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
+   await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
+   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.hero&&a.after
+     &&/^قطعت إشارتنا 14[78],\d{3},\d{3} كم$/.test(b2.h)&&/^تجاوزت الشمس، وتصل إلى عطارد بعد 3 دقائق و4[2-6] ثانية\.$/.test(b2.p)&&b2.go==='تابع رحلتها ←'&&h==='#signal'||{a,b2,h};});
+ await t('signal: Ufuq tells it once: the evening before, the launch and the big stops, never on home or its page, never a week late (2.0)',async()=>{
+   let [c,q]=await sgCtx('2026-12-31T20:00:00+03:00','#about');await later(q,3000);const eve=await bub(q);await c.close();
+   [c,q]=await sgCtx('2026-12-31T20:00:00+03:00','#about',{store:{'ufuq-fw':{seen:{'sg-eve':1}}}});await later(q,3000);const eve2=await bub(q);await c.close();
+   [c,q]=await sgCtx('2027-01-01T00:05:00+03:00','#about');await later(q,3000);const go=await bub(q);await c.close();
+   [c,q]=await sgCtx('2027-01-01T00:05:00+03:00','#home');await later(q,3000);const home=await bub(q);await q.evaluate(()=>{location.hash='#about';});await later(q,1500);const home2=await bub(q);
+   const seen=await q.evaluate(()=>!!JSON.parse(localStorage.getItem('ufuq-fw')).seen['sg-go']);await c.close();
+   [c,q]=await sgCtx('2027-01-01T00:20:00+03:00','#signal');await later(q,3000);const pg=await bub(q);await c.close();
+   [c,q]=await sgCtx('2027-01-01T00:20:00+03:00','#quiz');await later(q,3000);const sun=await bub(q);await c.close();
+   [c,q]=await sgCtx('2027-01-03T12:00:00+03:00','#about');await later(q,3000);const v1=await bub(q);await c.close();
+   [c,q]=await sgCtx('2027-01-09T12:00:00+03:00','#about');await later(q,3000);const late=await bub(q);await c.close();
+   [c,q]=await sgCtx('2031-04-03T12:00:00+03:00','#about');await later(q,3000);const px=await bub(q);await c.close();
+   const no=x=>!x.includes('إشارة');
+   return eve==='الليلة، في أول لحظة من 2027، تنطلق «إشارة أفق» برسالتنا إلى الكون 📡 تجدها في الرئيسية.'&&no(eve2)&&go==='انطلقت «إشارة أفق» قبل 5 دقائق 📡 تابع رحلتها من الرئيسية.'
+     &&no(home)&&no(home2)&&seen&&no(pg)&&sun==='وصلت «إشارة أفق» إلى الشمس قبل 11 دقيقة ☀️ تابع رحلتها من الرئيسية.'&&v1==='وصلت «إشارة أفق» إلى فوييجر 1، أبعد ما صنعه الإنسان، قبل يوم 📡'
+     &&no(late)&&px==='وصلت «إشارة أفق» إلى بروكسيما قنطورس، أقرب نجم إلى الشمس، قبل يومين ✨'||{eve,eve2,go,home,home2,seen,pg,sun,v1,late,px};});
+ await t('signal: the English edition has no signal page, card or bubble (2.0)',async()=>{
+   const [c,q]=await sgCtx('2027-01-01T00:05:00+03:00','#signal',{base:'file://'+process.cwd()+'/en.html'});await later(q,3000);
+   const r=await q.evaluate(()=>({h:location.hash,card:document.querySelectorAll('.sg-card,.sg-live').length,b:(document.querySelector('.fw-bub p')||{}).textContent||''}));await c.close();
+   return r.h==='#home'&&r.card===0&&!/إشارة|signal/i.test(r.b)||r;});}
 console.log(log.join('\n'));await b.close();})();
