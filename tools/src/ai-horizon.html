@@ -674,6 +674,23 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 .wk-when small{display:block;font-size:.76rem;color:var(--sky-muted)}
 @media (max-width:560px){.wk-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic k w" "t t t" "n n n" "g g g";column-gap:10px;row-gap:0;align-items:center;padding:12px 14px}.wk-ic{grid-area:ic;width:34px;height:34px}.wk-ic svg{width:32px;height:32px}.wk-tx{display:contents}.wk-k{grid-area:k}.wk-tx b{grid-area:t;margin-top:8px}.wk-tx small{grid-area:n}.wk-go{grid-area:g}.wk-when{grid-area:w;flex-direction:row;align-items:baseline;gap:6px;align-self:center;min-width:0;border:0;padding:3px 12px;border-radius:999px;background:rgba(255,215,150,.15)}.wk-when b{font-size:1rem}.wk-when small{font-size:.74rem}}
 
+/* رسالة وداع (1.16): بطاقة في آخر الرئيسية وصفحة #bye، بألوان سماء أفق مثل «اليوم في تاريخ الفضاء» */
+.bye-card,.bye{color:var(--sky-fg);border:1px solid var(--sky-line);border-radius:18px;background:radial-gradient(80% 120% at 100% 0%,rgba(255,215,150,.16),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(140,80,255,.42),transparent 62%),var(--sky-2)}
+.bye-card{display:block;padding:22px 24px;text-decoration:none}
+.bye-card:hover,.bye-card:focus-visible{border-color:var(--sky-accent)}
+.bye-card .kick{color:#ffd796;font-size:.85rem}
+.bye-card h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;line-height:1.6;color:var(--sky-fg);margin-top:2px}
+.bye-card p{color:var(--sky-muted);font-size:.95rem;line-height:1.8;margin-top:4px}
+.bye-go{display:inline-block;margin-top:10px;font-weight:700;color:#ffd796}
+.bye{padding:26px 24px}
+.bye p{font-size:1.06rem;line-height:2.05;margin:0 0 14px}
+.bye b{color:#ffd796;font-weight:700}
+.bye a{color:var(--sky-accent);text-underline-offset:3px}
+.bye-ppl{border-inline-start:3px solid rgba(255,215,150,.5);padding-inline-start:16px;margin:0 0 18px}
+.bye .bye-sky{font-family:var(--f-display);font-size:1.3rem;font-weight:700;text-align:center;margin:26px 0 6px}
+.bye .bye-sign{text-align:end;font-family:var(--f-display);font-size:1.25rem;font-weight:700;color:#ffd796;margin:0}
+.bye-back{text-align:center;margin-top:18px}
+@media (max-width:480px){.bye{padding:20px 16px}.bye p{font-size:1.02rem}}
 /* home: this day in space history */
 .hist{border-radius:18px;padding:22px 24px;color:var(--sky-fg);border:1px solid var(--sky-line);background:radial-gradient(80% 120% at 100% 0%,rgba(255,215,150,.16),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(140,80,255,.42),transparent 62%),var(--sky-2)}
 .hist-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1581,7 +1598,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.15.2 · آخر تحديث 8 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 1.16 · آخر تحديث 8 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2822,7 +2839,8 @@ function renderHome(){
     </div>
   </div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="card fun-day fun-x" id="fun-day"></div><div class="fun-teaser fun-offx" id="fun-teaser"></div></div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap"><div class="hist" id="hist"></div></div></section>`;
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="hist" id="hist"></div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><a class="bye-card" href="#bye"><span class="kick">رسالة من خالد 💜💛</span><h3>شكرًا لكم… رسالة وداع</h3><p>إلى أصدقائه ومتابعيه في سبستاك.</p><span class="bye-go">اقرأ الرسالة ←</span></a></div></section>`;
   stopStars=stars(view.querySelector(".hero canvas"));
 
   const quick=$("#quick");
@@ -3793,6 +3811,8 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"1.16",date:"2026-12-08",title:"رسالة وداع",items:[
+  "صفحة «رسالة وداع»: رسالة من خالد إلى أصدقائه ومتابعيه في سبستاك، تفتحها من بطاقة في آخر الرئيسية. وهي صفحة مؤقتة."]},
  {v:"1.15",date:"2026-12-07",title:"أفق يتذكرك",fixes:[{v:"1.15.2",date:"2026-12-08",text:"شلنا بطاقة «نشرة أفق» ورابطها، لأن النشرة في سبستاك توقفت. وكل جديد أفق تجده هنا في الموقع، في «سجل التحديثات»."},{v:"1.15.1",date:"2026-12-07",text:"«اليوم في تاريخ الفضاء» صار أدق في يومين بتوقيت السعودية: أول مشي على القمر في 21 يوليو 1969 (والهبوط في 20 يوليو)، ووصول ريانة برناوي وعلي القرني إلى محطة الفضاء الدولية في 22 مايو 2023."}],items:[
   "صار لأفق ما يقوله لك أول مرة تدخل كل قسم، وحين ترجع بعد غياب طويل، وفي أيام من تاريخ الفضاء وأنت تتصفح. والباقي اكتشفه بنفسك.",
   "المواقف التي تتكرر صار لها أكثر من جملة، فلا تسمع الكلام نفسه كل مرة.",
@@ -3896,6 +3916,39 @@ const BUILD_LOG=[
  ["2026-11-18","«ورشة الصواريخ» لتركيب صاروخك وإطلاقه، ومراجعة شاملة لكل الصفحات، وانتقال الموقع إلى عنوانه ufuq-ai.github.io."],
  ["2026-11-19","الإصدار 0.1."]
 ];
+/* رسالة وداع (1.16، بطلب خالد): رسالته إلى أصدقائه ومتابعيه في سبستاك. صفحة مؤقتة تُشال حين يطلب، و«أفق يكلمك» يسكت فيها */
+const BYE_P=[
+ "ما كنت أبي أكتب هذي الرسالة. بصراحة كنت أتمنى إنها ما تنكتب أبد.",
+ "عمري ما تخيلت إني بيجي يوم وأودعكم. كنت أشوف ناس يعتزلون وأقول في نفسي: وين يصير معي ذا الشي؟… وصار.",
+ "حساباتي في سبستاك انقفلت، وراحت معها «خالد | MD» ونشرة أفق والشات، وكل الردود اللي كانت تخليني أفتح الجوال وأنا أبتسم.",
+ "«خالد | MD» بالذات كانت أقرب شي على قلبي. ثلاثة أشهر كنت أكتب فيها اللي في بالي، وكنتم تقرونه وتردون كأنكم أصحابي من زمان.",
+ "أربعة أشهر في سبستاك كلها… يمكن قصيرة بالحساب، بس بالقلب كانت عمر كامل، ومن أحلى أيام حياتي.",
+ "وفيه ناس لازم أوقف عندهم:"];
+const BYE_PPL=[
+ "<b>مؤيد | رحال الفلك</b>… والله ما أدري وش أقول. أول شخص تفاعلت معه هناك. سوّى الشي اللي كنت أبيه بالضبط: مكان يتجمع فيه كل اللي يحبون الفلك. صارت معه مواقف كثير، وأقسم بالله إنه نعم الرجل. وعندي له كلام في قلبي ما تكفيه هالسطور.",
+ "<b>بيبو</b>… والله إنه عظيم، وفنان، ودايم يحب المزح. وكل اللي في شات بيبو أدق لهم التحية، أساطير والله. عمر ما أحد منهم زعلني.",
+ "وتحية من القلب <b>للعتيبي</b> و<b>أبو الندى</b>، ونعم الرجال.",
+ "وفيه ناس هناك دمهم خفيف بشكل ما يتوصف، والله العظيم كل ما أدخل أضحك من قلبي.",
+ "وفيه ناس وقفوا معي وساعدوني، ما بذكر أسماءهم، بس أكيد بيعرفون نفسهم. شكرًا لكم من كل قلبي."];
+const BYE_END=[
+ "أكثر شي بشتاق له أنتم. عمر ما أحد منكم سوّى لي شي يزعلني، وإذا أحد حس إني ممكن أزعل، اعتذر على طول. وين ألقى ناس كذا؟",
+ "وأفق نفسه كبر بسببكم. أكثر من 200 واحد تابعونا في أسبوع، وأنا اللي كنت أحسب إن ما أحد بيقرأ غير أهلي 😅",
+ "ما أقدر أرد عليكم ولا أكلمكم مثل قبل، وهذا أصعب شي. بس اعرفوا إني بظل أتابعكم من بعيد، وكل خبر حلو عنكم بيفرحني كأني معكم.",
+ "والله شعور مؤلم إني أشوفكم وما أقدر أتفاعل معكم… مثل كوبر ورا رف الكتب في نهاية «إنترستلر».",
+ "وبحاول ألاقي طريقة أرجع لكم فيها، وإن شاء الله يجي يوم ونلتقي هناك من جديد.",
+ "وإلى ذاك اليوم، أفق باقي. الموقع هنا، وكل جديدنا بيكون في <a href=\"#changelog\">«سجل التحديثات»</a>. ووعد البث باقي: لما نوصل الألف زيارة، بنعلن عنه هنا.",
+ "والله في قلبي كثير لكم، وما أعرف أوصفه لكم.",
+ "ودي أشكر كل واحد فيكم واحد واحد، بس الكلام ما يكفي…",
+ "بشتاق لكم والله، وكل ما أرفع راسي للسماء بتذكركم. شكرًا إنكم كنتم جزء من الحكاية."];
+function renderBye(){
+  setNav("");
+  fwNext=null;fwBox.replaceChildren();fwBusy=0;
+  const ps=a=>a.map(x=>`<p>${x}</p>`).join("");
+  view.innerHTML=`
+  <section class="page-head"><div class="wrap"><h1>شكرًا لكم… رسالة وداع</h1><p class="muted">من خالد، إلى أصدقائه ومتابعيه في سبستاك.</p></div></section>
+  <section class="sec"><div class="wrap narrow"><article class="bye">${ps(BYE_P)}<div class="bye-ppl">${ps(BYE_PPL)}</div>${ps(BYE_END)}<p class="bye-sky">نشوفكم تحت نفس السماء 💜💛</p><p class="bye-sign">خالد</p></article>
+  <p class="bye-back"><a class="btn btn-line" href="#home">إلى الرئيسية</a></p></div></section>`;
+}
 function renderChangelog(){
   setNav("");
   const day=v=>{const [y,m,d]=v.split("-").map(Number);return dateText(new Date(y,m-1,d));};
@@ -6709,6 +6762,7 @@ function route(){
   else if(h==="saudi") renderSaudi();
   else if(h==="panel") renderPanel();
   else if(h==="changelog") renderChangelog();
+  else if(h==="bye") renderBye();
   else if(h==="myths") renderMyths();
   else if(h==="path") renderPath();
   else if(h==="birthstar") renderBirth();
@@ -7509,7 +7563,7 @@ let fwS=fwSess(),fwBusy=0,fwNext=null,fwVisit=0,fwGone=0;
 function fwSessPut(){try{sessionStorage.setItem("ufuq-fw-s",JSON.stringify(fwS));}catch(_){}}
 function fwSeen(k){const v=store.get("ufuq-fw",{});return !!(v&&v.seen&&v.seen[k]);}
 function fwSay(key,text,ever,t0){
-  if(!fwOn()||setGet().red||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
+  if(!fwOn()||setGet().red||location.hash==="#bye"||fwS.k[key]||fwS.n>=3||(ever&&fwSeen(key)))return;
   if(fwBusy||document.visibilityState==="hidden"||document.querySelector(".toast,dialog[open],.egg-pop")){fwNext={key,text,ever,t:t0||Date.now()};return;}
   fwS.n++;fwS.k[key]=1;fwSessPut();
   if(ever||Array.isArray(text)){const v=store.get("ufuq-fw",{})||{};
