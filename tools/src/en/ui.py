@@ -51,8 +51,8 @@ PAIRS = [
      '<p class="copy">© 2026 ' + NAMES + '. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>'),
     ('<p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>',
      '<p class="copy">Built with Claude by Anthropic; the idea and the planning are the team’s. <a href="#about" id="built-link">How was the site built?</a></p>'),
-    ('<p class="copy">تابع جديدنا في <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">نشرة أفق على سبستاك</a>.</p>',
-     '<p class="copy">Follow our news in the <a href="https://ufuqai.substack.com/" target="_blank" rel="noopener" data-nl="foot">AI Horizon newsletter on Substack</a> (in Arabic).</p>'),
+    ('<p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>',
+     '<p class="copy">Everything new on AI Horizon is right here on this site.</p>'),
     ('<small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>',
      '<small>The information is simplified for learning, and every fact links to its source.</small>'),
 

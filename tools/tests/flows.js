@@ -236,19 +236,16 @@ await t('chart colors follow the theme',async()=>{const f=()=>p.evaluate(()=>get
 await t('chart in search results',async()=>{await p.goto(base);await p.waitForTimeout(300);await p.fill('#q','مم يتكون الكون');await p.waitForTimeout(150);
   const r=p.locator('.res',{has:p.locator('summary b',{hasText:'مم يتكون الكون؟'})}).first();await r.locator(':scope>summary').click();await p.waitForTimeout(80);
   const n=await r.locator('figure.chart svg rect.ch-m').count();await p.fill('#q','');return n===3||n});
-// نشرة أفق (1.12): بطاقة في آخر الرئيسية ورابط في أسفل كل صفحة، والضغطة حدث بلا بيانات شخصية
-await t('newsletter card on home',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view .nl a[data-nl="home"]');
-  const r=await a.evaluate(x=>[x.href,x.target,x.rel,x.closest('.nl').getBoundingClientRect().right<=innerWidth,document.documentElement.scrollWidth<=innerWidth,x.closest('.nl').querySelector('h3').textContent]);
-  return r[0]==='https://ufuqai.substack.com/'&&r[1]==='_blank'&&/noopener/.test(r[2])&&r[3]&&r[4]&&r[5]==='قبل الشروق بقليل...'||r});
-await t('newsletter link at the bottom of other pages',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);const a=p.locator('footer a[data-nl="foot"]');
-  return await a.count()===1&&await a.getAttribute('href')==='https://ufuqai.substack.com/'&&await a.getAttribute('target')==='_blank'&&await p.locator('#view .nl').count()===0});
-await t('newsletter clicks count without personal data',async()=>{await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};window.__nlStop=e=>{if(e.target.closest('a[data-nl]'))e.preventDefault();};addEventListener('click',window.__nlStop,true);});
-  await p.click('footer a[data-nl="foot"]');await p.goto(base+'#home');await p.waitForTimeout(250);await p.click('#view .nl a[data-nl="home"]');
-  const ev=await p.evaluate(()=>{removeEventListener('click',window.__nlStop,true);return window.__gc;}),keys=ev.map(e=>Object.keys(e).sort().join('+'));
-  return ev.map(e=>e.path).join(',')==='newsletter-foot,newsletter-home'&&ev.every(e=>e.event===true)&&keys.every(k=>k==='event+path+title')||ev});
-await t('privacy line names the newsletter count (1.12.1)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
+// نشرة أفق توقفت (1.15.2): لا بطاقة ولا رابط سبستاك، وأسفل كل صفحة يدل على سجل التحديثات، وسطر الخصوصية بلا النشرة
+await t('newsletter removed: no card on home, no Substack link anywhere',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);
+  return await p.locator('#view .nl').count()===0&&await p.locator('a[href*="substack"],a[data-nl]').count()===0&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)});
+await t('footer line points to the changelog (1.15.2)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);const a=p.locator('footer #news-link');
+  if(await a.count()!==1||await a.getAttribute('href')!=='#changelog'||await a.getAttribute('target')!==null)return 'link';
+  const txt=await p.textContent('footer p.copy:has(#news-link)');await a.click();await p.waitForTimeout(300);
+  return txt==='كل جديد أفق تجده هنا في الموقع، في سجل التحديثات.'&&await p.evaluate(()=>location.hash)==='#changelog'||txt});
+await t('privacy line no longer names the newsletter (1.15.2)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
   const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
-  return s.includes('وكم مرة فُتح رابط «نشرة أفق»، دون أن نحفظ نص أي سؤال.')||s});
+  return !s.includes('نشرة')&&s.includes('على تعليقاته، دون أن نحفظ نص أي سؤال.')||s});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
