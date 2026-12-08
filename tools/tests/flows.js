@@ -246,6 +246,17 @@ await t('footer line points to the changelog (1.15.2)',async()=>{await p.goto(ba
 await t('privacy line no longer names the newsletter (1.15.2)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
   const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
   return !s.includes('نشرة')&&s.includes('على تعليقاته، دون أن نحفظ نص أي سؤال.')||s});
+// رسالة وداع (1.16): بطاقة في آخر الرئيسية تفتح صفحة #bye، والرسالة كاملة، ولا أسماء بنات فيها (طلب خالد)
+await t('farewell card at the end of home opens the letter (1.16)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view a.bye-card');
+  if(await a.count()!==1||await a.getAttribute('href')!=='#bye')return 'card';
+  const last=await p.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return !!s[s.length-1].querySelector('.bye-card');});
+  await a.click();await p.waitForTimeout(400);
+  const r=await p.evaluate(()=>{const b=document.querySelector('#view article.bye');const ps=b?[...b.querySelectorAll('p')].map(x=>x.textContent):[];
+    return {h:location.hash,t:document.title,n:ps.length,first:ps[0],sky:b&&b.querySelector('.bye-sky').textContent,sign:b&&b.querySelector('.bye-sign').textContent,
+      txt:b?b.textContent:'',ppl:b?b.querySelectorAll('.bye-ppl p').length:0,ch:b&&b.querySelector('a[href="#changelog"]')?1:0,ov:document.documentElement.scrollWidth<=innerWidth};});
+  return last&&r.h==='#bye'&&r.t==='شكرًا لكم… رسالة وداع · أفق الذكاء'&&r.n===22&&r.first==='ما كنت أبي أكتب هذي الرسالة. بصراحة كنت أتمنى إنها ما تنكتب أبد.'
+    &&r.sky==='نشوفكم تحت نفس السماء 💜💛'&&r.sign==='خالد'&&r.ppl===5&&r.ch&&r.ov
+    &&['مؤيد | رحال الفلك','بيبو (BEBO)','أبو الندى','«إنترستلر»','«خالد | MD»'].every(x=>r.txt.includes(x))&&!/مَوَدَّة|مودة|دِيم|(?<![\u0600-\u06FF])ديم/.test(r.txt)||r});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
@@ -363,5 +374,10 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return x===''&&v==='1'&&y.includes('الساعة 2:14')&&n===0||{x,v,y,n};});
  await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
    for(let i=0;i<4;i++){const p2=i?await tab(c,'#topic-planets'):q;await p2.keyboard.press('End');await p2.waitForTimeout(200);await later(p2,200);r.push(await bub(p2));}
-   await c.close();return r[0].startsWith('وصلت إلى آخر الصفحة')&&r[1].startsWith('هذه نهاية الصفحة، لا نهاية الكون')&&r[2].startsWith('آخر الصفحة!')&&r[3]===r[0]||r;});}
+   await c.close();return r[0].startsWith('وصلت إلى آخر الصفحة')&&r[1].startsWith('هذه نهاية الصفحة، لا نهاية الكون')&&r[2].startsWith('آخر الصفحة!')&&r[3]===r[0]||r;});
+ await t('talk: quiet on the farewell page, and a bubble already showing goes away there (1.16)',async()=>{const [c,q]=await fwCtx({hash:'#home'});
+   await q.evaluate(()=>fwSay('t-a','أ'));const a=await bub(q);await q.evaluate(()=>{location.hash='#bye';});await later(q,300);const x=await bub(q);
+   await q.evaluate(()=>fwSay('t-b','ب'));const y=await bub(q);await q.keyboard.press('End');await later(q,400);const e=await bub(q);
+   await q.evaluate(()=>{location.hash='#about';});await later(q,300);await q.evaluate(()=>fwSay('t-c','ج'));const z=await bub(q);await c.close();
+   return a==='أ'&&x===''&&y===''&&e===''&&z==='ج'||{a,x,y,e,z};});}
 console.log(log.join('\n'));await b.close();})();
