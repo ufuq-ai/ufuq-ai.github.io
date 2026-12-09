@@ -514,16 +514,16 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const st=q=>q.evaluate(()=>{if(typeof setSync==='function')setSync();const H=document.documentElement,card=document.querySelector('#view .sea-card'),secs=[...document.querySelectorAll('#view section')];
    return {on:H.classList.contains('sea-on'),acc:getComputedStyle(H).getPropertyValue('--accent').trim(),card:!!card,h:card?card.querySelector('h3').textContent:'',btn:card?card.querySelector('button').textContent:'',
      srcs:card?card.querySelectorAll('a.src-link').length:0,art:card?!!card.querySelector('.sea-art svg[role="img"]'):false,first:secs.length>1&&secs[1].classList.contains('sea-sec'),
-     row:!document.querySelector('#set-sea-row').hidden,sw:document.querySelector('#set-sea').getAttribute('aria-checked'),ov:document.documentElement.scrollWidth-innerWidth};});
+     row:!document.querySelector('#set-sea-row').hidden,sw:document.querySelector('#set-sea').getAttribute('aria-checked'),swc:getComputedStyle(document.querySelector('#set-sea')).backgroundColor,ov:document.documentElement.scrollWidth-innerWidth};});
  await t('sea week: nothing before Thursday 11 December, Saudi time (2.2)',async()=>{const [c,q]=await seCtx('2026-12-10T23:59:00+03:00','#home');const r=await st(q);await c.close();
    return !r.on&&!r.card&&!r.row&&r.acc==='#6a2ff5'||r;});
- await t('sea week: on from the first visit, sea colors and the celebration card with Suhail after the hero (2.2)',async()=>{
+ await t('sea week: on from the first visit, sea colors (teal switches since 2.2.1) and the celebration card with Suhail after the hero (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-11T00:00:01+03:00','#home');const r=await st(q);const txt=await q.evaluate(()=>document.querySelector('#view .sea-card').textContent);
    await q.goto(base+'#quiz');await q.waitForTimeout(200);const quiz=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-14T12:00:00+03:00','#home',{dark:true});const d=await st(q2);await c2.close();
-   return r.on&&r.acc==='#0e6b78'&&r.card&&r.first&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.ov<=0
+   return r.on&&r.acc==='#0e6b78'&&r.card&&r.first&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.swc==='rgb(14, 107, 120)'&&r.ov<=0
      &&txt.includes('حتى آخر يوم الخميس 17 ديسمبر')&&txt.includes('ولا علاقة رسمية له بشركة «تيم شيري»')&&txt.includes('«سهيل» شخصية من رسم أفق')
-     &&quiz.on&&!quiz.card&&d.on&&d.acc==='#6fd0dc'||{r,txt:txt.slice(0,80),quiz,d};});
+     &&quiz.on&&!quiz.card&&d.on&&d.acc==='#6fd0dc'&&d.swc==='rgb(14, 107, 120)'||{r,txt:txt.slice(0,80),quiz,d};});
  await t('sea week: the card button and the Settings switch bring the usual look back, and it stays on the next visit (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home');await q.click('#view .sea-card button');await q.waitForTimeout(150);const off=await st(q);
    const saved=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')).sea);
@@ -534,7 +534,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('sea week: red observing mode keeps its red, and the week ends at the start of Friday 18 December (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-13T21:00:00+03:00','#home',{set:{red:true}});const r=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-18T00:00:00+03:00','#home');const e=await st(q2);await c2.close();
-   return r.acc==='#a888ff'&&!e.on&&!e.card&&!e.row||{r,e};});
+   return r.acc==='#a888ff'&&r.swc==='rgb(211, 47, 47)'&&!e.on&&!e.card&&!e.row||{r,e};});
  await t('sea week: the English edition stays as it is (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({on:document.documentElement.classList.contains('sea-on'),card:document.querySelectorAll('.sea-card').length}));await c.close();return !r.on&&r.card===0||r;});}

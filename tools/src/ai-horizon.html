@@ -797,6 +797,7 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 :root.sea-on:not(.red-mode) .search input{border-color:rgba(150,215,225,.5)}
 :root.sea-on:not(.red-mode) .quick button{border-color:rgba(150,215,225,.4)}
 :root.sea-on:not(.red-mode) .quick button:hover{background:rgba(111,208,220,.25)}
+:root.sea-on:not(.red-mode) .sw[aria-checked="true"]{background:#0e6b78;border-color:#6fd0dc}
 .sea-card{display:flex;align-items:center;gap:18px;padding:18px 20px;color:var(--sky-fg);border:1px solid var(--sky-line);border-radius:18px;
   background:radial-gradient(80% 120% at 100% 0%,rgba(255,215,150,.14),transparent 60%),radial-gradient(90% 120% at 0% 100%,rgba(40,140,170,.38),transparent 62%),var(--sky-2)}
 .sea-art{flex:none;width:132px;border-radius:12px;overflow:hidden;border:1px solid var(--sky-line);line-height:0}
@@ -1717,7 +1718,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.2 · آخر تحديث 9 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.2.1 · آخر تحديث 9 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3940,7 +3941,7 @@ const CHANGELOG=[
  {v:"2.2",date:"2026-12-09",title:"أسبوع «بحر الأحزان»",items:[
    "احتفال «بحر الأحزان» 🌊: أول توسعة للعبة «هولو نايت: سلكسونغ» موعدها 11 ديسمبر، فيلبس أفق ثوب البحر أسبوعًا كاملًا، من الخميس 11 ديسمبر حتى آخر يوم الخميس 17 ديسمبر بتوقيت السعودية، ثم يعود إلى شكله المعتاد.",
    "وفي الرئيسية بطاقة الاحتفال، ومعها «سهيل»: رحّال يحمل فانوسًا على صخرة في البحر، شخصية بكسل من رسم أفق.",
-   "لا يعجبك؟ زر في البطاقة ومفتاح في الإعدادات يرجّعان شكل أفق المعتاد في أي وقت."]},
+   "لا يعجبك؟ زر في البطاقة ومفتاح في الإعدادات يرجّعان شكل أفق المعتاد في أي وقت."],fixes:[{v:"2.2.1",date:"2026-12-09",text:"مفاتيح الإعدادات المفعّلة تصير فيروزية مع ثيم البحر بدل الأحمر."}]},
  {v:"2.1",date:"2026-12-09",title:"استطلاع التحديث الجاي",items:[
    "استطلاع «تحديث أفق الجاي»: اختر من أربع أفكار ما تريد أن نضيفه أولًا: التقويم الكوني، أو اصنع كوكبك، أو نجوم سمّاها العرب، أو خريطة القمر. تجده في الرئيسية وفي أعلى هذه الصفحة.",
    "صوت واحد لكل جهاز، والتصويت مفتوح ثلاثة أيام، حتى آخر يوم السبت 12 ديسمبر بتوقيت السعودية. ثم نعلن النتيجة هنا، ونبدأ العمل على الفكرة الفائزة.",
