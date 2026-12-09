@@ -20,6 +20,7 @@ SP=[
 "DPPPPPPPPPPPPPDO..",
 ]
 HEM_A=[".DPPPPDPPPDPPPD",".DDPPDDPPDDPPDD","...DD.......DD."]
+HEM_M=[".DPPPPDPPPDPPPD","DDPPDDPPDDPPDD.","..DD.......DD.."]   # إطار وسط: الطرف السفلي وحده مع الريح
 HEM_B=["DPPPPDPPPDPPPD.","DDPPDDPPDDPPDD.","..DD.......DD.."]   # العباءة مع الريح: بكسل لليسار
 FEET="......BB..BB..."
 C={'P':'#5b3fa8','L':'#8466d8','D':'#2f1f5e','F':'#15102a','Y':'#ffd796','A':'#9a8458','O':'#7a5532','h':'#2f1f5e','B':'#1c1530'}
@@ -51,7 +52,7 @@ for y in range(29,35):
   for x in range(24-w//2,24+w//2):put('sa-rock',x,y,'#241d2f' if (x+y)%5 else '#322840')
 ox,oy=15,11
 lx,ly=ox+15,oy+3
-for n,R in enumerate([4.2,4.8,5.4]):                     # ثلاث إطارات لتوهج الفانوس، بدرجات قليلة
+for n,R in enumerate([4.2,4.5,4.8,5.1,5.4]):             # خمسة إطارات لتوهج الفانوس، بدرجات قليلة
   for y in range(ly-6,ly+7):
     for x in range(lx-6,lx+7):
       d=math.hypot(x-lx,y-ly)
@@ -68,6 +69,7 @@ def draw(L,rows,j0):
       else:put(L,x,y,C[ch])
 draw('sa-body',SP,0)
 draw('sa-hem sa-ha',HEM_A,14)
+draw('sa-hem sa-hm',HEM_M,14)
 draw('sa-hem sa-hb',HEM_B,14)
 draw('sa-feet',[FEET],17)
 for y in range(oy+14,oy+18):put('sa-lamp',ox+15,y,C['O'])   # بقية العصا
@@ -90,7 +92,7 @@ svg=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" shape-renderin
  '<rect width="48" height="44" fill="url(#sea-sky)"/>'+many('sa-st ')+many('sa-spk ')+G('sa-met')+g('sa-moon')
  +G('sa-w sa-w1')+G('sa-w sa-w2')+g('sa-deep')+many('sa-ref ')+g('sa-rock')
  +many('sa-glow ')+g('sa-lamp')+many('sa-fl ')+g('sa-feet')
- +'<g class="sa-bob">'+G('sa-body')+G('sa-hem sa-ha')+G('sa-hem sa-hb')+G('sa-eye')+'</g></svg>')
+ +'<g class="sa-bob">'+G('sa-body')+G('sa-hem sa-ha')+G('sa-hem sa-hm')+G('sa-hem sa-hb')+G('sa-eye')+'</g></svg>')
 assert "'" not in svg and '\n' not in svg
 open(sys.argv[1],'w',encoding='utf-8').write(svg)
 print(len(svg))

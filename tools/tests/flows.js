@@ -542,8 +542,8 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const wx=()=>q.evaluate(()=>{const m=getComputedStyle(document.querySelector('#view .sa-w2')).transform;return m==='none'?0:+m.split(',')[4];});
    const xs=[];for(let i=0;i<6;i++){xs.push(await wx());await q.waitForTimeout(130);}await c.close();
    const [c2,q2]=await seCtx('2026-12-10T21:00:00+03:00','#home',{rm:true});const r=await an(q2);await c2.close();
-   const want={'sa-w sa-w1':'sa-wave','sa-w sa-w2':'sa-wave','sa-st sa-s0':'sa-tw','sa-spk sa-p0':'sa-spk','sa-met':'sa-met','sa-ref sa-r0':'sa-jit','sa-glow sa-g1':'sa-k1','sa-glow sa-g2':'sa-k24','sa-glow sa-g3':'sa-k3',
-     'sa-fl sa-fa':'sa-k13','sa-fl sa-fb':'sa-k24','sa-bob':'sa-bob','sa-hem sa-ha':'sa-ha','sa-hem sa-hb':'sa-hb','sa-eye':'sa-blink'};
+   const want={'sa-w sa-w1':'sa-wave','sa-w sa-w2':'sa-wave','sa-st sa-s0':'sa-tw','sa-spk sa-p0':'sa-spk','sa-met':'sa-met','sa-ref sa-r0':'sa-jit','sa-glow sa-g1':'sa-gk1','sa-glow sa-g3':'sa-gk3','sa-glow sa-g5':'sa-gk5',
+     'sa-fl sa-fa':'sa-fka','sa-fl sa-fb':'sa-fkb','sa-bob':'sa-bob','sa-hem sa-ha':'sa-hka','sa-hem sa-hm':'sa-hkm','sa-hem sa-hb':'sa-hkb','sa-eye':'sa-blink'};
    return Object.entries(want).every(([k,v])=>a.m[k]===v)&&a.ratio===1.09&&new Set(xs).size>1&&xs.every(x=>Number.isInteger(x))&&Object.values(r.m).every(v=>v==='none')||{a,xs,r};});
  await t('sea week: the English edition stays as it is (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
