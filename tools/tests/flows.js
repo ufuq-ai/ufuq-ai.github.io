@@ -515,10 +515,10 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return {on:H.classList.contains('sea-on'),acc:getComputedStyle(H).getPropertyValue('--accent').trim(),card:!!card,h:card?card.querySelector('h3').textContent:'',btn:card?card.querySelector('button').textContent:'',
      srcs:card?card.querySelectorAll('a.src-link').length:0,art:card?!!card.querySelector('.sea-art svg[role="img"]'):false,first:secs.length>1&&secs[1].classList.contains('sea-sec'),
      row:!document.querySelector('#set-sea-row').hidden,sw:document.querySelector('#set-sea').getAttribute('aria-checked'),swc:getComputedStyle(document.querySelector('#set-sea')).backgroundColor,ov:document.documentElement.scrollWidth-innerWidth};});
- await t('sea week: nothing before Thursday 11 December, Saudi time (2.2)',async()=>{const [c,q]=await seCtx('2026-12-10T23:59:00+03:00','#home');const r=await st(q);await c.close();
+ await t('sea week: nothing before Wednesday 9 December, Saudi time (2.2.2)',async()=>{const [c,q]=await seCtx('2026-12-08T23:59:00+03:00','#home');const r=await st(q);await c.close();
    return !r.on&&!r.card&&!r.row&&r.acc==='#6a2ff5'||r;});
  await t('sea week: on from the first visit, sea colors (teal switches since 2.2.1) and the celebration card with Suhail after the hero (2.2)',async()=>{
-   const [c,q]=await seCtx('2026-12-11T00:00:01+03:00','#home');const r=await st(q);const txt=await q.evaluate(()=>document.querySelector('#view .sea-card').textContent);
+   const [c,q]=await seCtx('2026-12-09T00:00:01+03:00','#home');const r=await st(q);const txt=await q.evaluate(()=>document.querySelector('#view .sea-card').textContent);
    await q.goto(base+'#quiz');await q.waitForTimeout(200);const quiz=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-14T12:00:00+03:00','#home',{dark:true});const d=await st(q2);await c2.close();
    return r.on&&r.acc==='#0e6b78'&&r.card&&r.first&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.swc==='rgb(14, 107, 120)'&&r.ov<=0
