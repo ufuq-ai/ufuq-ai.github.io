@@ -507,7 +507,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('poll: the English edition has no poll (2.1)',async()=>{
    const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});const r=await q.evaluate(()=>document.querySelectorAll('.poll').length);await c.close();return r===0||r;});}
 // أسبوع «بحر الأحزان» (2.2): ألوان البحر من الخميس 11 ديسمبر حتى آخر الخميس 17 ديسمبر بتوقيت السعودية، وزر يرجّع الشكل المعتاد
-{const seCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:o.dark?'dark':'light',timezoneId:'Asia/Riyadh'});
+{const seCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:o.dark?'dark':'light',reducedMotion:o.rm?'reduce':'no-preference',timezoneId:'Asia/Riyadh'});
    const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (sea): '+e.message));
    await q.addInitScript(v=>{if(!sessionStorage.getItem('se-init')){sessionStorage.setItem('se-init','1');try{localStorage.setItem('ufuq-set',JSON.stringify(Object.assign({talk:false},v||{})));}catch(_){}}},o.set||null);
    await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
@@ -535,6 +535,15 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const [c,q]=await seCtx('2026-12-13T21:00:00+03:00','#home',{set:{red:true}});const r=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-18T00:00:00+03:00','#home');const e=await st(q2);await c2.close();
    return r.acc==='#a888ff'&&r.swc==='rgb(211, 47, 47)'&&!e.on&&!e.card&&!e.row||{r,e};});
+ await t('sea week: Suhail moves (waves, stars, meteor, lantern, breath, blink) and stays still with reduced motion (2.2.3)',async()=>{
+   const an=q=>q.evaluate(()=>{const g=[...document.querySelectorAll('#view .sea-art svg.sa-art g[class]')];const m={};g.forEach(x=>m[x.getAttribute('class')]=getComputedStyle(x).animationName);
+     const svg=document.querySelector('#view .sea-art svg'),r=svg.getBoundingClientRect();return {m,ratio:Math.round(r.width/r.height*100)/100};});
+   const [c,q]=await seCtx('2026-12-10T21:00:00+03:00','#home');const a=await an(q);
+   const w0=await q.evaluate(()=>getComputedStyle(document.querySelector('#view .sa-w2')).transform);await q.waitForTimeout(700);
+   const w1=await q.evaluate(()=>getComputedStyle(document.querySelector('#view .sa-w2')).transform);await c.close();
+   const [c2,q2]=await seCtx('2026-12-10T21:00:00+03:00','#home',{rm:true});const r=await an(q2);await c2.close();
+   const want={'sa-w sa-w1':'sa-wave','sa-w sa-w2':'sa-wave','sa-st sa-s0':'sa-tw','sa-met':'sa-met','sa-glow':'sa-glow','sa-fl':'sa-fl','sa-breathe':'sa-br','sa-eye':'sa-blink','sa-ref sa-r0':'sa-sh'};
+   return Object.entries(want).every(([k,v])=>a.m[k]===v)&&a.ratio===1.09&&w0!==w1&&Object.values(r.m).every(v=>v==='none')||{a,w0,w1,r};});
  await t('sea week: the English edition stays as it is (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({on:document.documentElement.classList.contains('sea-on'),card:document.querySelectorAll('.sea-card').length}));await c.close();return !r.on&&r.card===0||r;});}
