@@ -535,15 +535,16 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const [c,q]=await seCtx('2026-12-13T21:00:00+03:00','#home',{set:{red:true}});const r=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-18T00:00:00+03:00','#home');const e=await st(q2);await c2.close();
    return r.acc==='#a888ff'&&r.swc==='rgb(211, 47, 47)'&&!e.on&&!e.card&&!e.row||{r,e};});
- await t('sea week: Suhail moves (waves, stars, meteor, lantern, breath, blink) and stays still with reduced motion (2.2.3)',async()=>{
+ await t('sea week: Suhail moves pixel by pixel (waves, stars, meteor, lantern frames, bob, cloak, blink) and stays still with reduced motion (2.2.3)',async()=>{
    const an=q=>q.evaluate(()=>{const g=[...document.querySelectorAll('#view .sea-art svg.sa-art g[class]')];const m={};g.forEach(x=>m[x.getAttribute('class')]=getComputedStyle(x).animationName);
      const svg=document.querySelector('#view .sea-art svg'),r=svg.getBoundingClientRect();return {m,ratio:Math.round(r.width/r.height*100)/100};});
    const [c,q]=await seCtx('2026-12-10T21:00:00+03:00','#home');const a=await an(q);
-   const w0=await q.evaluate(()=>getComputedStyle(document.querySelector('#view .sa-w2')).transform);await q.waitForTimeout(700);
-   const w1=await q.evaluate(()=>getComputedStyle(document.querySelector('#view .sa-w2')).transform);await c.close();
+   const wx=()=>q.evaluate(()=>{const m=getComputedStyle(document.querySelector('#view .sa-w2')).transform;return m==='none'?0:+m.split(',')[4];});
+   const xs=[];for(let i=0;i<6;i++){xs.push(await wx());await q.waitForTimeout(130);}await c.close();
    const [c2,q2]=await seCtx('2026-12-10T21:00:00+03:00','#home',{rm:true});const r=await an(q2);await c2.close();
-   const want={'sa-w sa-w1':'sa-wave','sa-w sa-w2':'sa-wave','sa-st sa-s0':'sa-tw','sa-met':'sa-met','sa-glow':'sa-glow','sa-fl':'sa-fl','sa-breathe':'sa-br','sa-eye':'sa-blink','sa-ref sa-r0':'sa-sh'};
-   return Object.entries(want).every(([k,v])=>a.m[k]===v)&&a.ratio===1.09&&w0!==w1&&Object.values(r.m).every(v=>v==='none')||{a,w0,w1,r};});
+   const want={'sa-w sa-w1':'sa-wave','sa-w sa-w2':'sa-wave','sa-st sa-s0':'sa-tw','sa-spk sa-p0':'sa-spk','sa-met':'sa-met','sa-ref sa-r0':'sa-jit','sa-glow sa-g1':'sa-k1','sa-glow sa-g2':'sa-k24','sa-glow sa-g3':'sa-k3',
+     'sa-fl sa-fa':'sa-k13','sa-fl sa-fb':'sa-k24','sa-bob':'sa-bob','sa-hem sa-ha':'sa-ha','sa-hem sa-hb':'sa-hb','sa-eye':'sa-blink'};
+   return Object.entries(want).every(([k,v])=>a.m[k]===v)&&a.ratio===1.09&&new Set(xs).size>1&&xs.every(x=>Number.isInteger(x))&&Object.values(r.m).every(v=>v==='none')||{a,xs,r};});
  await t('sea week: the English edition stays as it is (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({on:document.documentElement.classList.contains('sea-on'),card:document.querySelectorAll('.sea-card').length}));await c.close();return !r.on&&r.card===0||r;});}

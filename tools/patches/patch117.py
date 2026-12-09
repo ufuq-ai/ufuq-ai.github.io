@@ -1,6 +1,7 @@
 # 2.2.3 سهيل يتحرك (خالد، 9 ديسمبر 2026: «سو انميشن ل سهيل يكون حلو و سلس»):
-#  - نفس رسم 2.2 مقسوم طبقات (sa-*): موجتان بسرعتين، ونجوم تلمع، وشهاب كل 11 ثانية، وانعكاس القمر يلمع،
-#    وتوهج الفانوس ولهبه، وسهيل يتنفس ويرمش. كله CSS، ويتوقف مع «تقليل الحركة» في الجهاز.
+#  - ثم («لا قصدي انميشن بالبكسل»): حركة بكسل إطارًا بإطار: نفس رسم 2.2 مقسوم طبقات (sa-*)، البحر ينزلق بكسلًا بكسلًا،
+#    والنجوم تومض وتبرق، وشهاب يقفز بكسلين كل إطار، وللفانوس ثلاثة إطارات توهج ولهبه إطاران،
+#    وسهيل يرتفع بكسلًا وينزل، وعباءته ترفرف، ويرمش. كله CSS، ويتوقف مع «تقليل الحركة» في الجهاز.
 #  - SVG يُولَّد من tools/patches/patch117_suhail.svg (مولّده مذكور في README).
 import os,re
 D=os.path.dirname(os.path.abspath(__file__))
@@ -16,30 +17,41 @@ m=re.findall(r"const SEA_ART='[^']*';",s);assert len(m)==1
 rep(m[0],"const SEA_ART='"+ART+"';")
 rep('.sea-art svg{width:100%;height:auto;display:block}',
 '''.sea-art svg{width:100%;height:auto;display:block}
-/* حركة سهيل (2.2.3): كلها تحويلات وشفافية، وتتوقف مع prefers-reduced-motion (القاعدة العامة) */
-.sa-art g{transform-box:fill-box}
-.sa-w1{animation:sa-wave 9s linear infinite}
-.sa-w2{animation:sa-wave 5.5s linear infinite}
+/* حركة سهيل (2.2.3) بأسلوب البكسل: إطارات تتبدّل (step-end) وتحريك ببكسل كامل (steps)، وتتوقف مع prefers-reduced-motion (القاعدة العامة) */
+.sa-g1,.sa-g3,.sa-fb,.sa-hb,.sa-spk{opacity:0}
+.sa-w1{animation:sa-wave 3.3s steps(11) infinite}
+.sa-w2{animation:sa-wave 2.2s steps(11) infinite}
 @keyframes sa-wave{to{transform:translateX(-11px)}}
-.sa-st{animation:sa-tw 3.6s ease-in-out infinite alternate}
-.sa-s1{animation-duration:4.8s;animation-delay:-1.2s}
-.sa-s2{animation-duration:2.9s;animation-delay:-2s}
-@keyframes sa-tw{from{opacity:1}to{opacity:.2}}
-.sa-met{animation:sa-met 11s ease-in-out 2s infinite both}
-@keyframes sa-met{0%{opacity:0;transform:translate(7px,-3.5px)}3%{opacity:1}11%{opacity:0;transform:translate(-7px,3.5px)}100%{opacity:0;transform:translate(-7px,3.5px)}}
-.sa-ref{animation:sa-sh 1.8s ease-in-out infinite alternate}
-.sa-r1{animation-delay:-.9s}
-@keyframes sa-sh{from{opacity:1}to{opacity:.4}}
-.sa-glow{transform-origin:center;animation:sa-glow 3.2s ease-in-out infinite}
-@keyframes sa-glow{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.7;transform:scale(.94)}55%{opacity:.95;transform:scale(1.07)}75%{opacity:.8;transform:scale(.98)}}
-.sa-fl{animation:sa-fl 1.6s ease-in-out infinite}
-@keyframes sa-fl{0%,100%{opacity:1}40%{opacity:.7}70%{opacity:.92}}
-.sa-breathe{transform-origin:50% 100%;animation:sa-br 4.2s ease-in-out infinite}
-@keyframes sa-br{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
-.sa-eye{transform-origin:center;animation:sa-blink 5.5s ease-in-out infinite}
-@keyframes sa-blink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.12)}}''')
+.sa-st{animation:sa-tw 1.8s step-end infinite}
+.sa-s1{animation-duration:2.6s;animation-delay:-.7s}
+.sa-s2{animation-duration:3.4s;animation-delay:-1.9s}
+@keyframes sa-tw{0%{opacity:1}50%,100%{opacity:.25}}
+.sa-spk{animation:sa-spk 3s step-end infinite}
+.sa-p1{animation-delay:-1.5s}
+@keyframes sa-spk{0%{opacity:0}80%{opacity:1}90%,100%{opacity:0}}
+.sa-met{animation:sa-met 11s infinite}
+@keyframes sa-met{0%{opacity:0;transform:translate(8px,-4px);animation-timing-function:step-end}94%{opacity:1;transform:translate(8px,-4px);animation-timing-function:steps(8,end)}100%{opacity:1;transform:translate(-8px,4px)}}
+.sa-ref{animation:sa-jit 1s step-end infinite}
+.sa-r1{animation-delay:-.5s}
+@keyframes sa-jit{0%{transform:translateX(0)}50%,100%{transform:translateX(1px)}}
+.sa-g1{animation:sa-k1 1.2s step-end infinite}
+.sa-g2,.sa-fb{animation:sa-k24 1.2s step-end infinite}
+.sa-g3{animation:sa-k3 1.2s step-end infinite}
+.sa-fa{animation:sa-k13 1.2s step-end infinite}
+@keyframes sa-k1{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes sa-k24{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%,100%{opacity:1}}
+@keyframes sa-k3{0%,25%{opacity:0}50%{opacity:1}75%,100%{opacity:0}}
+@keyframes sa-k13{0%{opacity:1}25%{opacity:0}50%{opacity:1}75%,100%{opacity:0}}
+.sa-bob{animation:sa-bob 1.6s step-end infinite}
+@keyframes sa-bob{0%{transform:translateY(0)}50%,100%{transform:translateY(-1px)}}
+.sa-ha{animation:sa-ha .8s step-end infinite}
+.sa-hb{animation:sa-hb .8s step-end infinite}
+@keyframes sa-ha{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes sa-hb{0%{opacity:0}50%,100%{opacity:1}}
+.sa-eye{animation:sa-blink 4.5s step-end infinite}
+@keyframes sa-blink{0%{opacity:1}92%{opacity:0}96%,100%{opacity:1}}''')
 rep('fixes:[{v:"2.2.2",date:"2026-12-09",',
-    'fixes:[{v:"2.2.3",date:"2026-12-09",text:"«سهيل» صار يتحرك: البحر يموج، والفانوس يتوهج، والنجوم تلمع، وشهاب يعبر بين حين وآخر. وتتوقف الحركة إن اخترت «تقليل الحركة» في جهازك."},{v:"2.2.2",date:"2026-12-09",')
+    'fixes:[{v:"2.2.3",date:"2026-12-09",text:"«سهيل» صار يتحرك بأسلوب البكسل: البحر يموج، والفانوس يومض، والنجوم تبرق، وعباءته ترفرف مع الريح، وشهاب يعبر بين حين وآخر. وتتوقف الحركة إن اخترت «تقليل الحركة» في جهازك."},{v:"2.2.2",date:"2026-12-09",')
 rep('الإصدار 2.2.2 · آخر تحديث 9 ديسمبر 2026','الإصدار 2.2.3 · آخر تحديث 9 ديسمبر 2026')
 open(P,'w',encoding='utf-8').write(s)
 print('ok')
