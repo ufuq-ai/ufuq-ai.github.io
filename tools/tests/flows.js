@@ -247,14 +247,14 @@ await t('privacy line no longer names the newsletter (1.15.2)',async()=>{await p
   const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
   return !s.includes('نشرة')&&s.includes('على تعليقاته، دون أن نحفظ نص أي سؤال.')||s});
 // رسالة وداع (1.16): بطاقة في آخر الرئيسية تفتح صفحة #bye، والرسالة كاملة، ولا أسماء بنات فيها (طلب خالد)
-await t('farewell card at the end of home opens the letter, no names but Muayyad (1.16, 2.0.1)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view a.bye-card');
+await t('farewell card at the end of home opens the letter, no names but Muayyad (1.16, 2.0.1, 2.0.2)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view a.bye-card');
   if(await a.count()!==1||await a.getAttribute('href')!=='#bye')return 'card';
   const last=await p.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return !!s[s.length-1].querySelector('.bye-card');});
   await a.click();await p.waitForTimeout(400);
   const r=await p.evaluate(()=>{const b=document.querySelector('#view article.bye');const ps=b?[...b.querySelectorAll('p')].map(x=>x.textContent):[];
     return {h:location.hash,t:document.title,n:ps.length,first:ps[0],sky:b&&b.querySelector('.bye-sky').textContent,sign:b&&b.querySelector('.bye-sign').textContent,
       txt:b?b.textContent:'',ppl:b?b.querySelectorAll('.bye-ppl p').length:0,ch:b&&b.querySelector('a[href="#changelog"]')?1:0,ov:document.documentElement.scrollWidth<=innerWidth};});
-  return last&&r.h==='#bye'&&r.t==='شكرًا لكم… رسالة وداع · أفق الذكاء'&&r.n===22&&r.first==='ما كنت أبي أكتب هذي الرسالة. بصراحة كنت أتمنى إنها ما تنكتب أبد.'
+  return last&&r.h==='#bye'&&r.t==='شكرًا لكم… رسالة وداع · أفق الذكاء'&&r.n===20&&r.first==='ما كنت أبي أكتب هذي الرسالة. وبصراحة، كنت أتمنى إنها ما تنكتب أبد.'
     &&r.sky==='نشوفكم تحت نفس السماء 💜💛'&&r.sign==='خالد'&&r.ppl===5&&r.ch&&r.ov
     &&['مؤيد | رحال الفلك','أساطير والله','لكل واحد عرفته هناك، ونعم الناس','«إنترستلر»','«خالد | MD»'].every(x=>r.txt.includes(x))&&!/BEBO|بيبو|العتيبي|الندى/.test(r.txt)&&!/مَوَدَّة|مودة|دِيم|(?<![\u0600-\u06FF])ديم/.test(r.txt)||r});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
