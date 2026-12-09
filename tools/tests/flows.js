@@ -243,9 +243,9 @@ await t('footer line points to the changelog (1.15.2)',async()=>{await p.goto(ba
   if(await a.count()!==1||await a.getAttribute('href')!=='#changelog'||await a.getAttribute('target')!==null)return 'link';
   const txt=await p.textContent('footer p.copy:has(#news-link)');await a.click();await p.waitForTimeout(300);
   return txt==='كل جديد أفق تجده هنا في الموقع، في سجل التحديثات.'&&await p.evaluate(()=>location.hash)==='#changelog'||txt});
-await t('privacy line no longer names the newsletter (1.15.2)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
+await t('privacy line no longer names the newsletter, and names the poll (1.15.2, 2.1)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
   const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
-  return !s.includes('نشرة')&&s.includes('على تعليقاته، دون أن نحفظ نص أي سؤال.')||s});
+  return !s.includes('نشرة')&&s.includes('على تعليقاته، وكم صوتًا نال كل خيار في استطلاع «تحديث أفق الجاي»، دون أن نحفظ نص أي سؤال.')&&s.includes('وما اخترته في الاستطلاع يُحفظ في متصفحك فقط')||s});
 // رسالة وداع (1.16): بطاقة في آخر الرئيسية تفتح صفحة #bye، والرسالة كاملة، ولا أسماء بنات فيها (طلب خالد)
 await t('farewell card at the end of home opens the letter, no names but Muayyad (1.16, 2.0.1, 2.0.2)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view a.bye-card');
   if(await a.count()!==1||await a.getAttribute('href')!=='#bye')return 'card';
@@ -474,4 +474,36 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const [c,q]=await sgCtx('2027-01-01T00:05:00+03:00','#signal',{base:'file://'+process.cwd()+'/en.html'});await later(q,3000);
    const r=await q.evaluate(()=>({h:location.hash,card:document.querySelectorAll('.sg-card,.sg-live').length,b:(document.querySelector('.fw-bub p')||{}).textContent||''}));await c.close();
    return r.h==='#home'&&r.card===0&&!/إشارة|signal/i.test(r.b)||r;});}
+// استطلاع «تحديث أفق الجاي» (2.1): صوت واحد لكل جهاز، والصوت حدث في العدّاد (نلتقطه هنا بعدّاد مزيف)
+{const plCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh'});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (poll): '+e.message));
+   await q.addInitScript(v=>{window.__gc=[];window.goatcounter={count:x=>window.__gc.push(x)};try{localStorage.setItem('ufuq-set',JSON.stringify({talk:false}));if(v)localStorage.setItem('ufuq-poll',JSON.stringify(v));}catch(_){}},o.vote||null);
+   await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
+ const look=q=>q.evaluate(()=>{const p=document.querySelector('#view .poll');return p?{h:p.querySelector('h3').textContent,opts:[...p.querySelectorAll('.poll-o')].map(l=>l.dataset.k).sort().join(),
+   titles:[...p.querySelectorAll('.poll-o b')].map(b=>b.textContent).sort().join('|'),dis:(p.querySelector('.poll-go button')||{}).disabled,left:(p.querySelector('.poll-go .muted')||{}).textContent,
+   done:(p.querySelector('.poll-done')||{}).textContent||'',gc:window.__gc,ov:document.documentElement.scrollWidth-innerWidth}:null;});
+ await t('poll: home shows four ideas after the signal card, one vote per device counted as an event (2.1)',async()=>{
+   const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home');
+   const a=await look(q),order=await q.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return s.findIndex(x=>x.classList.contains('poll-sec'))-s.findIndex(x=>x.classList.contains('sg-sec'));});
+   await q.click('#view .poll-o[data-k="stars"]');const en=await q.evaluate(()=>!document.querySelector('#view .poll-go button').disabled&&document.querySelector('#view .poll-o[data-k="stars"]').classList.contains('on'));
+   await q.click('#view .poll-go button');await q.waitForTimeout(100);const v=await look(q),ls=await q.evaluate(()=>localStorage.getItem('ufuq-poll'));
+   await q.waitForTimeout(600);await q.reload();await q.waitForTimeout(300);const r2=await look(q);await q.goto(base+'#changelog');await q.waitForTimeout(300);const cl=await look(q);await c.close();
+   return a&&a.h==='اختر تحديث أفق الجاي'&&a.opts==='cosmic,moon,planet,stars'&&a.titles==='اصنع كوكبك|التقويم الكوني|خريطة القمر|نجوم سمّاها العرب'&&a.dis===true
+     &&a.left==='ينتهي بعد 3 أيام و11 ساعة'&&a.ov<=0&&order===1&&en
+     &&v.done==='✓ صوّتَّ لـ«نجوم سمّاها العرب». شكرًا! نعلن النتيجة في «سجل التحديثات» بعد انتهاء التصويت، آخر يوم السبت 12 ديسمبر بتوقيت السعودية.'
+     &&v.gc.length===1&&v.gc[0].path==='poll-p1-stars'&&v.gc[0].event===true&&v.gc[0].title==='استطلاع التحديث الجاي: نجوم سمّاها العرب'&&ls==='{"p1":"stars"}'
+     &&r2.done===v.done&&r2.opts===''&&r2.gc.length===0&&cl&&cl.done===v.done||{a,order,en,v,ls,r2,cl};});
+ await t('poll: also at the top of the changelog, and voting there counts once (2.1)',async()=>{
+   const [c,q]=await plCtx('2026-12-12T23:30:00+03:00','#changelog');
+   const a=await look(q),top=await q.evaluate(()=>{const p=document.querySelector('#view .poll'),s=document.querySelector('#view .cl-sum');return !!p&&!!(p.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING);});
+   await q.click('#view .poll-o[data-k="moon"]');await q.click('#view .poll-go button');await q.waitForTimeout(100);const v=await look(q);await c.close();
+   return a&&a.opts==='cosmic,moon,planet,stars'&&a.left==='ينتهي بعد 30 دقيقة'&&top&&v.gc.length===1&&v.gc[0].path==='poll-p1-moon'&&v.done.startsWith('✓ صوّتَّ لـ«خريطة القمر»')||{a,top,v};});
+ await t('poll: closes at the end of Saturday 12 December, says so for a week, then leaves (2.1)',async()=>{
+   const [c,q]=await plCtx('2026-12-13T00:00:01+03:00','#home',{vote:{p1:'planet'}});const a=await look(q);await c.close();
+   const [c2,q2]=await plCtx('2026-12-13T09:00:00+03:00','#changelog');const b2=await look(q2);await c2.close();
+   const [c3,q3]=await plCtx('2026-12-20T00:00:01+03:00','#home');const h3=await look(q3);await q3.goto(base+'#changelog');await q3.waitForTimeout(300);const cl3=await look(q3);await c3.close();
+   return a&&a.opts===''&&a.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات». واخترتَ «اصنع كوكبك».'
+     &&b2&&b2.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات».'&&h3===null&&cl3===null||{a,b2,h3,cl3};});
+ await t('poll: the English edition has no poll (2.1)',async()=>{
+   const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});const r=await q.evaluate(()=>document.querySelectorAll('.poll').length);await c.close();return r===0||r;});}
 console.log(log.join('\n'));await b.close();})();
