@@ -487,12 +487,12 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const a=await look(q),order=await q.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return s.findIndex(x=>x.classList.contains('poll-sec'))-s.findIndex(x=>x.classList.contains('sg-sec'));});
    await q.click('#view .poll-o[data-k="stars"]');const en=await q.evaluate(()=>!document.querySelector('#view .poll-go button').disabled&&document.querySelector('#view .poll-o[data-k="stars"]').classList.contains('on'));
    await q.click('#view .poll-go button');await q.waitForTimeout(100);const v=await look(q),ls=await q.evaluate(()=>localStorage.getItem('ufuq-poll'));
-   await q.waitForTimeout(600);await q.reload();await q.waitForTimeout(300);const r2=await look(q);await q.goto(base+'#changelog');await q.waitForTimeout(300);const cl=await look(q);await c.close();
+   await q.goto(base+'#about');await q.waitForTimeout(150);await q.goto(base+'#home');await q.waitForTimeout(300);const r2=await look(q);await q.goto(base+'#changelog');await q.waitForTimeout(300);const cl=await look(q);await c.close();
    return a&&a.h==='اختر تحديث أفق الجاي'&&a.opts==='cosmic,moon,planet,stars'&&a.titles==='اصنع كوكبك|التقويم الكوني|خريطة القمر|نجوم سمّاها العرب'&&a.dis===true
      &&a.left==='ينتهي بعد 3 أيام و11 ساعة'&&a.ov<=0&&order===1&&en
      &&v.done==='✓ صوّتَّ لـ«نجوم سمّاها العرب». شكرًا! نعلن النتيجة في «سجل التحديثات» بعد انتهاء التصويت، آخر يوم السبت 12 ديسمبر بتوقيت السعودية.'
      &&v.gc.length===1&&v.gc[0].path==='poll-p1-stars'&&v.gc[0].event===true&&v.gc[0].title==='استطلاع التحديث الجاي: نجوم سمّاها العرب'&&ls==='{"p1":"stars"}'
-     &&r2.done===v.done&&r2.opts===''&&r2.gc.length===0&&cl&&cl.done===v.done||{a,order,en,v,ls,r2,cl};});
+     &&r2.done===v.done&&r2.opts===''&&r2.gc.length===1&&cl&&cl.done===v.done&&cl.gc.length===1||{a,order,en,v,ls,r2,cl};});
  await t('poll: also at the top of the changelog, and voting there counts once (2.1)',async()=>{
    const [c,q]=await plCtx('2026-12-12T23:30:00+03:00','#changelog');
    const a=await look(q),top=await q.evaluate(()=>{const p=document.querySelector('#view .poll'),s=document.querySelector('#view .cl-sum');return !!p&&!!(p.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING);});
@@ -506,4 +506,36 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
      &&b2&&b2.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات».'&&h3===null&&cl3===null||{a,b2,h3,cl3};});
  await t('poll: the English edition has no poll (2.1)',async()=>{
    const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});const r=await q.evaluate(()=>document.querySelectorAll('.poll').length);await c.close();return r===0||r;});}
+// أسبوع «بحر الأحزان» (2.2): ألوان البحر من الخميس 11 ديسمبر حتى آخر الخميس 17 ديسمبر بتوقيت السعودية، وزر يرجّع الشكل المعتاد
+{const seCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:o.dark?'dark':'light',timezoneId:'Asia/Riyadh'});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (sea): '+e.message));
+   await q.addInitScript(v=>{if(!sessionStorage.getItem('se-init')){sessionStorage.setItem('se-init','1');try{localStorage.setItem('ufuq-set',JSON.stringify(Object.assign({talk:false},v||{})));}catch(_){}}},o.set||null);
+   await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
+ const st=q=>q.evaluate(()=>{if(typeof setSync==='function')setSync();const H=document.documentElement,card=document.querySelector('#view .sea-card'),secs=[...document.querySelectorAll('#view section')];
+   return {on:H.classList.contains('sea-on'),acc:getComputedStyle(H).getPropertyValue('--accent').trim(),card:!!card,h:card?card.querySelector('h3').textContent:'',btn:card?card.querySelector('button').textContent:'',
+     srcs:card?card.querySelectorAll('a.src-link').length:0,art:card?!!card.querySelector('.sea-art svg[role="img"]'):false,first:secs.length>1&&secs[1].classList.contains('sea-sec'),
+     row:!document.querySelector('#set-sea-row').hidden,sw:document.querySelector('#set-sea').getAttribute('aria-checked'),ov:document.documentElement.scrollWidth-innerWidth};});
+ await t('sea week: nothing before Thursday 11 December, Saudi time (2.2)',async()=>{const [c,q]=await seCtx('2026-12-10T23:59:00+03:00','#home');const r=await st(q);await c.close();
+   return !r.on&&!r.card&&!r.row&&r.acc==='#6a2ff5'||r;});
+ await t('sea week: on from the first visit, sea colors and the celebration card with Suhail after the hero (2.2)',async()=>{
+   const [c,q]=await seCtx('2026-12-11T00:00:01+03:00','#home');const r=await st(q);const txt=await q.evaluate(()=>document.querySelector('#view .sea-card').textContent);
+   await q.goto(base+'#quiz');await q.waitForTimeout(200);const quiz=await st(q);await c.close();
+   const [c2,q2]=await seCtx('2026-12-14T12:00:00+03:00','#home',{dark:true});const d=await st(q2);await c2.close();
+   return r.on&&r.acc==='#0e6b78'&&r.card&&r.first&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.ov<=0
+     &&txt.includes('حتى آخر يوم الخميس 17 ديسمبر')&&txt.includes('ولا علاقة رسمية له بشركة «تيم شيري»')&&txt.includes('«سهيل» شخصية من رسم أفق')
+     &&quiz.on&&!quiz.card&&d.on&&d.acc==='#6fd0dc'||{r,txt:txt.slice(0,80),quiz,d};});
+ await t('sea week: the card button and the Settings switch bring the usual look back, and it stays on the next visit (2.2)',async()=>{
+   const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home');await q.click('#view .sea-card button');await q.waitForTimeout(150);const off=await st(q);
+   const saved=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')).sea);
+   await q.click('#view .sea-card button');await q.waitForTimeout(150);const back=await st(q);
+   const [c2,q2]=await seCtx('2026-12-12T10:05:00+03:00','#quiz',{set:{sea:false}});const re=await st(q2);await c2.close();
+   await q.evaluate(()=>document.querySelector('#set-sea').click());await q.waitForTimeout(150);const sw=await st(q);await c.close();
+   return !off.on&&off.acc==='#6a2ff5'&&off.btn==='شغّل ثيم البحر 🌊'&&saved===false&&!re.on&&re.acc==='#6a2ff5'&&back.on&&back.btn==='رجّع شكل أفق المعتاد'&&!sw.on&&sw.sw==='false'&&sw.btn==='شغّل ثيم البحر 🌊'||{off,saved,re,back,sw};});
+ await t('sea week: red observing mode keeps its red, and the week ends at the start of Friday 18 December (2.2)',async()=>{
+   const [c,q]=await seCtx('2026-12-13T21:00:00+03:00','#home',{set:{red:true}});const r=await st(q);await c.close();
+   const [c2,q2]=await seCtx('2026-12-18T00:00:00+03:00','#home');const e=await st(q2);await c2.close();
+   return r.acc==='#a888ff'&&!e.on&&!e.card&&!e.row||{r,e};});
+ await t('sea week: the English edition stays as it is (2.2)',async()=>{
+   const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
+   const r=await q.evaluate(()=>({on:document.documentElement.classList.contains('sea-on'),card:document.querySelectorAll('.sea-card').length}));await c.close();return !r.on&&r.card===0||r;});}
 console.log(log.join('\n'));await b.close();})();
