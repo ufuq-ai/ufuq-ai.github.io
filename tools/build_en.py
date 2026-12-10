@@ -29,6 +29,7 @@ import runpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fingerprint as fp
+import fonts
 
 EN = os.path.join(HERE, 'src', 'en')
 src = open(os.path.join(HERE, 'src', 'ai-horizon.html'), encoding='utf-8').read()
@@ -240,6 +241,8 @@ src = rep(src, '\nroute();\n</script>', '\n/* ===== English edition (tools/src/e
 i = src.index('</style>') + len('</style>')
 head, body = src[:i], src[i:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+# 2.2.5: the same self-hosted fonts as the Arabic site (tools/fonts.py), from ../fonts/; English text uses the latin files
+head = fonts.swap(head, '../fonts/', ['plex-sans-latin.woff2', 'cairo-latin.woff2'])
 bid = fp.build_id(src, 'en' + version)
 body, marked_kb = fp.mark_kb(body)  # the facts' answers, as in the Arabic site
 body, marked = fp.mark_more(body)
