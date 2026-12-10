@@ -609,10 +609,10 @@ await t('speed: search works the moment the page opens, before the index is warm
    return a&&a.h==='يبدأ بعد 7 أشهر و22 يومًا'&&a.href==='#eclipse'&&a.go==='احسبه لمدينتك ←'&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&d==='يبدأ في جدة بعد 3 ساعات'||{a,h,d};});
  await t('eclipse: the «كسوف 2027» chip on home opens the eclipse page, and Jeddah\'s totality is «قرابة 6 دقائق» everywhere, never 5:55 (2.3.1)',async()=>{
    const [c,q]=await ecCtx('2026-12-11T02:00:00+03:00','#home');const chip=q.locator('.quick button',{hasText:'كسوف 2027'});const n=await chip.count();await chip.click();await q.waitForTimeout(300);
-   const h=await q.evaluate(()=>[location.hash,document.querySelector('#view h1').textContent,document.querySelector('#q').value]);
+   const h=await q.evaluate(()=>[location.hash,document.querySelector('#view h1').textContent,!document.querySelector('#view .res')]);
    const src=await q.evaluate(()=>document.documentElement.outerHTML);await c.close();
    const six=(src.match(/في جدة قرابة 6 دقائق/g)||[]).length;
-   return n===1&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&h[2]===''&&!src.includes('5 دقائق و55')&&six===2&&src.includes('ويستمر قرابة 6 دقائق. جهّز نظارة')||{n,h,six};});
+   return n===1&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&h[2]&&!src.includes('5 دقائق و55')&&six===2&&src.includes('ويستمر قرابة 6 دقائق. جهّز نظارة')||{n,h,six};});
  await t('eclipse: «add to calendar» uses the city times; on iPhone it opens the city file the build wrote, and every city file matches the page word for word (2.3)',async()=>{
    const fs=require('fs'),path=require('path'),dir=path.join(process.cwd(),'..','..','cal');
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{ua:IPH});const urls=[];
