@@ -1805,7 +1805,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.3.1 · آخر تحديث 11 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.3.2 · آخر تحديث 11 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4044,7 +4044,7 @@ const CHANGELOG=[
    "صفحة جديدة: كسوف الشمس الكلي يوم الاثنين 2 أغسطس 2027. اختر مدينتك، أو اضغط «موقعي»، لتعرف هل تراه كليًا أو جزئيًا، ومتى يبدأ وينتهي بالثانية بتوقيت السعودية، وكم يختفي من الشمس عندك.",
    "وفيها سماء ترسم الكسوف كما سيبدو من مكانك، تحرّك وقتها بإصبعك، وإرشادات ناسا لحماية العين، وما سترى في دقائق الكسوف الكلي.",
    "وزر «أضف إلى تقويمك» بموعد مدينتك نفسها، حتى في الآيفون. وفي الرئيسية بطاقة تعدّ الأيام إليه.",
-   "الأوقات محسوبة من بيانات ناسا لهذا الكسوف، وطابقناها مع جدول مساره الرسمي."],fixes:[{v:"2.3.1",date:"2026-12-11",text:"زر «كسوف 2027» في الرئيسية صار يفتح صفحة الكسوف مباشرة. ووحّدنا مدة الكسوف الكلي في جدة في كل الموقع على «قرابة 6 دقائق»، فهي تختلف بثوانٍ من حي إلى حي، وصفحة الكسوف تحسبها بالثانية لمكانك."}]},
+   "الأوقات محسوبة من بيانات ناسا لهذا الكسوف، وطابقناها مع جدول مساره الرسمي."],fixes:[{v:"2.3.2",date:"2026-12-11",text:"أوقات صفحة الكسوف صارت بالساعة والدقيقة مثل «1:22 م»، بلا ثوانٍ. العدّاد التنازلي ومدة الكسوف الكلي ما زالا بالثانية."},{v:"2.3.1",date:"2026-12-11",text:"زر «كسوف 2027» في الرئيسية صار يفتح صفحة الكسوف مباشرة. ووحّدنا مدة الكسوف الكلي في جدة في كل الموقع على «قرابة 6 دقائق»، فهي تختلف بثوانٍ من حي إلى حي، وصفحة الكسوف تحسبها بالثانية لمكانك."}]},
  {v:"2.2",date:"2026-12-09",title:"أسبوع «بحر الأحزان»",items:[
    "احتفال «بحر الأحزان» 🌊: أول توسعة للعبة «هولو نايت: سلكسونغ» موعدها 11 ديسمبر، فيلبس أفق ثوب البحر من الأربعاء 9 ديسمبر حتى آخر يوم الخميس 17 ديسمبر بتوقيت السعودية، ثم يعود إلى شكله المعتاد.",
    "وفي الرئيسية بطاقة الاحتفال، ومعها «سهيل»: رحّال يحمل فانوسًا على صخرة في البحر، شخصية بكسل من رسم أفق.",
@@ -4420,8 +4420,10 @@ const ecKey=(lat,lon)=>"ecl-"+Math.round(lat*100)+"-"+Math.round(lon*100);
 const ecIn=s=>s.me?"في موقعك":"في "+s.n;
 const ecOk=r=>!!r.type&&Math.max(r.max.alt,r.alt1,r.alt4)>0;
 const ecIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+/* أوقات الكسوف بالساعة والدقيقة فقط، مثل «1:22 م» (2.3.2). الثواني تُسقط ولا تقرّب. العدّاد ومدة الكلي تبقى بالثواني */
+const ecClock=t=>sgClock(t,1);
 /* حدث التقويم للمكان المختار. tools/eclipse.py يكتب الكلمات نفسها في ملفات الآيفون (cal/ecl-…)، وflows.js يقارن بينهما */
-function ecEvent(s,r){const C=t=>sgClock(eMs(t)),inS=ecIn(s);
+function ecEvent(s,r){const C=t=>ecClock(eMs(t)),inS=ecIn(s);
   return {t:"كسوف الشمس "+inS,d:new Date(eMs(r.t1)),mins:Math.ceil((r.t4-r.t1)*60),hash:"#eclipse",key:s.me?"":ecKey(s.lat,s.lon),
     note:(r.type===3?`كسوف كلي ${inS} لمدة ${sgDur(Math.round((r.t3-r.t2)*3600))}، من ${C(r.t2)} إلى ${C(r.t3)}.`
       :`كسوف جزئي ${inS}: يختفي ${ecPct(r)}% من الشمس في الذروة ${C(r.tMax)}.`)+` يبدأ ${C(r.t1)} وينتهي ${C(r.t4)} بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`};}
@@ -4542,12 +4544,12 @@ function ecSet(s){ecSel=s;ecR=eLocal(s.lat,s.lon);ecPlay=false;ecFollow=false;ec
   const r=ecR,ok=ecOk(r);$("#ec-sim").hidden=!ok;
   if(ok){const bar=$("#ec-bar"),L=r.t4-r.t1;bar.hidden=r.type!==3;
     if(r.type===3){bar.style.setProperty("--a",((r.t2-r.t1)/L*100).toFixed(2)+"%");bar.style.setProperty("--w",((r.t3-r.t2)/L*100).toFixed(2)+"%");}
-    $("#ec-e1").textContent="البداية "+sgClock(eMs(r.t1));$("#ec-e4").textContent="النهاية "+sgClock(eMs(r.t4));
+    $("#ec-e1").textContent="البداية "+ecClock(eMs(r.t1));$("#ec-e4").textContent="النهاية "+ecClock(eMs(r.t4));
     ecDraw((r.tMax-r.t1)/L);}
   ecTick(true);ecTimer(1000);ecBtns();}
 function ecRes(){const box=$("#ec-res"),r=ecR,s=ecSel,inS=ecIn(s),nm=s.me?"موقعك":s.n;
   if(!ecOk(r)){box.innerHTML=`<div class="ec-card"><span class="ec-badge ec-no">لا يُرى</span><p class="ec-lead">${r.type?"يحدث الكسوف والشمس تحت الأفق "+inS+"، فلا يُرى من هناك.":"لا يصل ظل القمر إلى هذا المكان، فلا يُرى منه هذا الكسوف."}</p></div>`;return;}
-  const tot=r.type===3,pc=ecPct(r),C=t=>sgClock(eMs(t));
+  const tot=r.type===3,pc=ecPct(r),C=t=>ecClock(eMs(t));
   const T=(t,b,n,cls)=>`<li${cls?` class="${cls}"`:""}><time>${C(t)}</time><div><b>${b}</b><small>${n}</small></div></li>`;
   const tl=[T(r.t1,"بداية الكسوف","يلمس القمر حافة الشمس.")];
   if(tot)tl.push(T(r.t2,"بداية الكسوف الكلي","تختفي الشمس كلها وتظهر هالتها. الآن فقط يمكنك النظر بلا نظارة.","tot"));
@@ -4573,7 +4575,7 @@ function ecRes(){const box=$("#ec-res"),r=ecR,s=ecSel,inS=ecIn(s),nm=s.me?"مو�
   const row=$("#ec-row"),sh=el("button","btn btn-accent","شارك النتيجة");sh.type="button";sh.onclick=ecShare;row.append(sh);
   if(eMs(r.t1)>Date.now()){if(s.me&&ecIOS())row.after(el("p","ec-p","لتضيفه إلى تقويم الآيفون، اختر مدينتك من القائمة."));else row.append(calBtn(ecEvent(s,r)));}
 }
-async function ecShare(){const r=ecR,s=ecSel,url=SITE+"#eclipse",inS=s.me?"في موقعي":"في "+s.n,C=t=>sgClock(eMs(t)),past=ecOk(r)&&Date.now()>eMs(r.t4);
+async function ecShare(){const r=ecR,s=ecSel,url=SITE+"#eclipse",inS=s.me?"في موقعي":"في "+s.n,C=t=>ecClock(eMs(t)),past=ecOk(r)&&Date.now()>eMs(r.t4);
   const text=(!ecOk(r)?`كسوف الشمس الكلي يوم ${EC_DAY} فوق جدة ومكة والطائف والباحة وأبها وجازان ونجران.`
     :r.type===3?`${inS} ${past?"كان":"يُرى"} كسوف الشمس يوم ${EC_DAY} كليًا لمدة ${sgDur(Math.round((r.t3-r.t2)*3600))}، من الساعة ${C(r.t2)} بتوقيت السعودية.`
     :`${inS} ${past?"اختفى":"يختفي"} ${ecPct(r)}% من الشمس في كسوف ${EC_DAY}، وذروته الساعة ${C(r.tMax)} بتوقيت السعودية.`)+" احسبه لمدينتك في «أفق الذكاء»:";
@@ -4591,9 +4593,9 @@ function ecTick(force){const box=$("#ec-live");if(!box){clearInterval(toolTimer)
     if(nx>=1){ecPlay=false;ecDraw(1);ecTimer(1000);ecBtns();}else ecDraw(nx);}
   if(mode!==ecMode){ecMode=mode;force=true;
     box.innerHTML=mode==="wait"
-      ?`<span class="kick">يبدأ الكسوف ${inS} بعد</span><div class="sg-cd"><div><b id="ec-d"></b><span>يوم</span></div><div><b id="ec-h"></b><span>ساعة</span></div><div><b id="ec-mi"></b><span>دقيقة</span></div><div><b id="ec-se"></b><span>ثانية</span></div></div><p class="sg-sub">يوم ${EC_DAY}، الساعة <b>${sgClock(a)}</b> بتوقيت السعودية</p>`
+      ?`<span class="kick">يبدأ الكسوف ${inS} بعد</span><div class="sg-cd"><div><b id="ec-d"></b><span>يوم</span></div><div><b id="ec-h"></b><span>ساعة</span></div><div><b id="ec-mi"></b><span>دقيقة</span></div><div><b id="ec-se"></b><span>ثانية</span></div></div><p class="sg-sub">يوم ${EC_DAY}، الساعة <b>${ecClock(a)}</b> بتوقيت السعودية</p>`
       :mode==="now"?`<span class="kick">الكسوف يحدث الآن ${inS}</span><p class="ec-now" id="ec-nt"></p><p class="sg-sub" id="ec-ns"></p>`
-      :`<span class="kick">كسوف ${EC_DAY}</span><p class="ec-now">مرّ هذا الكسوف</p><p class="sg-sub">بدأ ${inS} الساعة <b>${sgClock(a)}</b>، وانتهى الساعة <b>${sgClock(b)}</b> بتوقيت السعودية.${ok?" وما زال الرسم أدناه يريك كيف بدا من هناك.":""}</p>`;
+      :`<span class="kick">كسوف ${EC_DAY}</span><p class="ec-now">مرّ هذا الكسوف</p><p class="sg-sub">بدأ ${inS} الساعة <b>${ecClock(a)}</b>، وانتهى الساعة <b>${ecClock(b)}</b> بتوقيت السعودية.${ok?" وما زال الرسم أدناه يريك كيف بدا من هناك.":""}</p>`;
     if(mode==="now"&&ok&&!ecPlay)ecFollow=true;
     ecBtns();}
   if(ecFollow&&mode==="now"&&ok&&!ecPlay)ecDraw((now-a)/(b-a));
@@ -4604,8 +4606,8 @@ function ecTick(force){const box=$("#ec-live");if(!box){clearInterval(toolTimer)
     $("#ec-nt").textContent=tot?"الكسوف الكلي الآن!":st.obsc>0?"يختفي الآن "+pct(Math.floor(st.obsc*1000)/10)+" من الشمس":"يبدأ الآن";
     /* في دقائق الكلي وحدها يتغير السطر: متى ينتهي الكلي، وقاعدة «احمِ عينيك» نفسها. وفي غيرها: النظارة دائمًا */
     if(ns.dataset.t!==String(tot)){ns.dataset.t=tot;ns.innerHTML=tot
-      ?`ينتهي الكلي الساعة <b>${sgClock(eMs(J.t3))}</b> بتوقيت السعودية. حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها، وأعدها فورًا مع أول ضوء يعود.`
-      :`ينتهي الساعة <b>${sgClock(b)}</b> بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`;}}
+      ?`ينتهي الكلي الساعة <b>${ecClock(eMs(J.t3))}</b> بتوقيت السعودية. حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها، وأعدها فورًا مع أول ضوء يعود.`
+      :`ينتهي الساعة <b>${ecClock(b)}</b> بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`;}}
 }
 /* الرسم: p من 0 (بداية الكسوف) إلى 1 (نهايته). ضوء السماء يخفت مع لوغاريتم ما بقي من ضوء الشمس، كما تراه العين تقريبًا.
    القمر بلون السماء خلفه فلا يبين إلا حيث يغطي الشمس، ومعه خط باهت يدل عليه */
@@ -4622,7 +4624,7 @@ function ecDraw(p){const r=ecR;if(!r||!r.type||!$("#ec-mn"))return;ecPos=Math.mi
   dr.setAttribute("opacity",ring?"1":"0");if(ring)dr.setAttribute("transform",`translate(${(180+R*Math.sin(st.V)).toFixed(2)} ${(115+R*Math.cos(st.V)).toFixed(2)})`);
   $("#ec-gw").setAttribute("opacity",(0.6*lit).toFixed(3));$("#ec-co").setAttribute("opacity",st.tot?"1":ring?".35":"0");
   $("#ec-st").setAttribute("opacity",st.tot?"1":"0");$("#ec-hzr").setAttribute("opacity",(st.tot?1:Math.max(0,1-lit/0.45)*0.7).toFixed(3));
-  const pc=Math.floor(st.obsc*1000)/10,txt=sgClock(eMs(t))+" · "+(st.tot?"كسوف كلي":pc>0?"يختفي "+pct(pc)+" من الشمس":ecPos<.5?"بداية الكسوف":"نهاية الكسوف");
+  const pc=Math.floor(st.obsc*1000)/10,txt=ecClock(eMs(t))+" · "+(st.tot?"كسوف كلي":pc>0?"يختفي "+pct(pc)+" من الشمس":ecPos<.5?"بداية الكسوف":"نهاية الكسوف");
   $("#ec-cap").textContent=txt;const rng=$("#ec-t");rng.value=String(Math.round(ecPos*1000));rng.setAttribute("aria-valuetext",txt);}
 /* بطاقة الرئيسية: تعدّ إلى بداية الكسوف في جدة، وتختفي بعد يومه */
 function ecHome(){const ph=$("#ecl-home");if(!ph)return;const now=Date.now();
