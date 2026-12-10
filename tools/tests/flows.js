@@ -515,4 +515,30 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('sea week: the English edition stays as it is (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-12T10:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({on:document.documentElement.classList.contains('sea-on'),card:document.querySelectorAll('.sea-card').length}));await c.close();return !r.on&&r.card===0||r;});}
+/* 2.2.5: أفق يفتح أسرع. أعلى الرئيسية مكتوب في الصفحة (build_public.py) ويطابق ما يرسمه الكود، ويزول حين تُرسم أي صفحة؛
+   وقبل أن يعمل الكود يبقى التذييل تحت الشاشة (#view:empty و.pre-home)، والصفحات الأخرى لا تُظهر أعلى الرئيسية (pre-off).
+   «قبل أن يعمل الكود»: نمنع سكربت الموقع الكبير من العمل بحجز اسم route قبله، فتعمل السكربتات الصغيرة التي قبله فقط
+   (ران الكود = امتلأ #view بصفحة مرسومة، لا بأعلى الرئيسية المكتوب) */
+await t('speed: the top of the home page is written in the page, the same as the drawn one, and gone once any page is drawn (2.2.5)',async()=>{
+  const hero=q=>q.evaluate(()=>[...document.querySelectorAll('#view .hero .hero-badge,#view .hero h1,#view .hero .lede')].map(x=>x.outerHTML).join('|'));
+  const c0=await b.newContext({javaScriptEnabled:false});const q0=await c0.newPage();await q0.goto(base);
+  const pre=await hero(q0),n0=await q0.evaluate(()=>document.querySelectorAll('#view>.pre-home .hero').length);await c0.close();
+  const c1=await b.newContext();const q1=await c1.newPage();await q1.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await q1.goto(base);await q1.waitForTimeout(300);const drawn=await hero(q1);
+  const st=()=>q1.evaluate(()=>({pre:document.querySelectorAll('.pre-home').length,hero:document.querySelectorAll('.hero').length,off:document.documentElement.classList.contains('pre-off'),q:!!document.querySelector('#view .hero #q'),h1:(document.querySelector('#view h1')||{}).textContent}));
+  const home=await st();await q1.goto(base+'#about');await q1.waitForTimeout(100);await q1.reload();await q1.waitForTimeout(300);const about=await st();await c1.close();
+  return n0===1&&pre.length>100&&pre===drawn&&home.pre===0&&home.hero===1&&!home.off&&home.q&&about.pre===0&&about.hero===0&&about.off&&!!about.h1||{n0,pre,drawn,home,about};});
+await t('speed: before the code runs, the home top shows (hidden on other pages) and the footer waits below the screen, in English too (2.2.5)',async()=>{
+  const before=async url=>{const c=await b.newContext({viewport:{width:390,height:844}});const q=await c.newPage();
+    await q.addInitScript(()=>Object.defineProperty(window,'route',{value:0,writable:false,enumerable:false,configurable:false}));
+    await q.goto(url);await q.waitForTimeout(100);
+    const r=await q.evaluate(()=>{const h=document.querySelector('#view .hero'),f=document.querySelector('footer.foot');
+      const v=document.querySelector('#view');return {ran:v.children.length>0&&!v.querySelector(':scope>.pre-home'),hero:h?getComputedStyle(h).visibility:'none',foot:Math.round(f.getBoundingClientRect().top),off:document.documentElement.classList.contains('pre-off')};});
+    await c.close();return r;};
+  const home=await before(base),about=await before(base+'#about'),en=await before('file://'+process.cwd()+'/en.html');
+  return !home.ran&&home.hero==='visible'&&!home.off&&home.foot>=844&&!about.ran&&about.hero==='hidden'&&about.off&&about.foot>=844&&!en.ran&&en.hero==='none'&&en.foot>=844||{home,about,en};});
+await t('speed: search works the moment the page opens, before the index is warmed up (2.2.5)',async()=>{
+  const c=await b.newContext();const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.goto(base,{waitUntil:'domcontentloaded'});
+  const r=await q.evaluate(()=>{const cold=!kOK;const id=(kbPick(searchKB('ليش المريخ احمر'))||{e:{}}).e.id;return {cold,id,ok:kOK,n:KB_INDEX.length===KB.length};});
+  await q.waitForTimeout(100);await c.close();return r.cold&&r.id==='K20'&&r.ok&&r.n||r;});
 console.log(log.join('\n'));await b.close();})();

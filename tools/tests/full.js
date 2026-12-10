@@ -5,7 +5,7 @@ const secs=await p0.evaluate(()=>SECTIONS.map(s=>s.id));await p0.close();
 const routes=['','#tools','#lab','#rocket','#build','#sky','#solar','#saudi','#quiz','#glossary','#about','#changelog','#panel','#nonsense',...secs.map(s=>'#topic-'+s)];
 for(const [w,scheme] of [[390,'light'],[360,'dark'],[1280,'light'],[1280,'dark']]){
  const ctx=await b.newContext({viewport:{width:w,height:860},colorScheme:scheme});const p=await ctx.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
- const tag=w+'/'+scheme;let cur='';p.on('pageerror',e=>issues.push(tag+cur+' JS: '+e.message));p.on('console',m=>{if((m.type()==='error'||m.type()==='warning')&&!m.text().includes('ERR_FAILED'))issues.push(tag+cur+' CONSOLE: '+m.text().slice(0,150));});
+ const tag=w+'/'+scheme;let cur='';p.on('pageerror',e=>issues.push(tag+cur+' JS: '+e.message));p.on('console',m=>{if((m.type()==='error'||m.type()==='warning')&&!m.text().includes('ERR_FAILED')&&!/\/fonts\/[\w.-]+\.woff2/.test(m.text()+' '+((m.location()||{}).url||'')))issues.push(tag+cur+' CONSOLE: '+m.text().slice(0,150));});
  for(const h of routes){cur=h||'#home';
   await p.goto(base+h);await p.waitForTimeout(450);
   const r=await p.evaluate(()=>{

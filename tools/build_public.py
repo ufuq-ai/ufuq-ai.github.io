@@ -4,10 +4,14 @@ import re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import fingerprint as fp
 import calfiles
+import fonts
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'src','ai-horizon.html'),encoding='utf-8').read()
 i=src.index('</style>')+len('</style>')
 head,body=src[:i],src[i:]
 head=head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n','')
+# 2.2.5: the fonts come from this repository (fonts/), not from Google Fonts: the page draws without waiting for another site.
+# The Claude copy (the source) keeps its Google Fonts link. Details in tools/fonts.py
+head=fonts.swap(head,'fonts/',['plex-arabic-400-arabic.woff2','cairo-arabic.woff2'])
 body=body.replace('أفق يجيب الآن من معلومات الموسوعة المحفوظة. للحوار الكامل افتح الموقع داخل Claude.','أفق يجيب هنا من معلومات الموسوعة المحفوظة.')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
@@ -61,6 +65,14 @@ GC=('<script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-co
 HC='addEventListener("hashchange",route);'  # الحارس الثاني يُزرع داخل كود الموقع نفسه
 assert body.count(HC)==1
 body=body.replace(HC,HC+GUARD2)
+# 2.2.5: أعلى الرئيسية (الشارة والعنوان والسطر الأول) مكتوب في الصفحة نفسها داخل <main id="view">، فيظهر على الجوال قبل أن
+# يُحمَّل الكود ويعمل (كان ينتظره كله). يُنسخ من قالب renderHome نفسه، ثم يزيله route() ويرسم الرئيسية مكانه بالنص والمكان نفسيهما.
+# وإن فُتحت صفحة أخرى (#about وغيرها) أخفاه سطر قبله (pre-off) حتى تُرسم، فلا تظهر الرئيسية لحظة. ألوانه في المصدر (#view:empty,.pre-home).
+# النسخة الإنجليزية ونسخة Claude بلا هذا: مكان الصفحة فيهما فارغ بطول الشاشة حتى تُرسم.
+m=re.search(r'view\.innerHTML=`\n  (<section class="hero">\n.*?)\n      <div id="wk-ev"></div>',body,re.S)
+assert m and '${' not in m.group(1) and body.count('<main id="view"></main>')==1,'build_public: hero of renderHome changed; update the 2.2.5 part'
+body=body.replace('<main id="view"></main>','<script>if(location.hash&&!/^#(home)?$/.test(location.hash))document.documentElement.classList.add("pre-off")</script>\n'
+ '<main id="view"><div class="pre-home">'+m.group(1)+'\n    </div>\n  </section></div></main>')
 out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
  '<meta name="author" content="خالد يزيد العنزي، تركي عبدالكريم الدغيمان"><meta name="copyright" content="© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.">'
  '<meta name="description" content="أفق الذكاء: موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، ببحث فوري ومواضيع وأدوات ومختبر واختبارات.">'

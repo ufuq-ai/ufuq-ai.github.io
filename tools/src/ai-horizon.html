@@ -37,6 +37,9 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+/* 2.2.5: قبل أن يرسم الكود الصفحة يبقى مكانها بطول الشاشة، فلا يظهر التذييل أعلاها ثم يقفز إلى أسفل. ويزول وحده حين تمتلئ.
+   وفي الموقع العام يكون فيها أعلى الرئيسية مكتوبًا (.pre-home من build_public.py)، ويُخفى إن فُتحت صفحة أخرى (pre-off) */
+#view:empty,.pre-home{min-height:100vh}html.pre-off .pre-home>*{visibility:hidden}
 .narrow{max-width:760px}
 .en{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
 .muted{color:var(--muted)}
@@ -1743,7 +1746,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.2.4 · آخر تحديث 10 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.2.5 · آخر تحديث 10 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2373,9 +2376,22 @@ const KB_WORDS=new Set(["فالكون"]);
 /* كل كلمات الموسوعة بعد توحيد الحروف، ومعها الكلمة بلا «ال» وأخواتها: به يعرف kstem هل الحرف الأول زائد */
 const KPRE=["وال","بال","كال","فال","لل","ال"];
 const KB_VOCAB=new Set();
-KB.forEach(e=>[e.k,e.t,e.a].forEach(x=>knorm(ktn(x)).split(/[^\p{L}\p{N}]+/u).forEach(w=>{if(!w)return;KB_VOCAB.add(w);
-  for(const p of KPRE) if(w.startsWith(p)&&w.length-p.length>=2){KB_VOCAB.add(w.slice(p.length));break;}})));
+/* 2.2.5: هذه الكلمات وفهرس البحث (KB_INDEX) وأخوات الكلمات (KSYN) وكلمات الصياغة (KFILL) لا تُبنى قبل ظهور الصفحة:
+   kStep يبني n معلومة في كل مرة، وkWarm يشغّله في أوقات فراغ الجهاز بعد أن تظهر، وkReady يكمل الباقي فورًا إن سبقه بحث.
+   الترتيب نفسه: كلمات الموسوعة كلها أولًا ثم الفهرس، فالنتائج نفسها */
+const KB0=KB.length,kIdx=[];let kV=0,kI=0,kOK=false,kIn=false;
+function kStep(n){kIn=true;try{
+  for(;n>0&&kV<KB0;n--,kV++)[KB[kV].k,KB[kV].t,KB[kV].a].forEach(x=>knorm(ktn(x)).split(/[^\p{L}\p{N}]+/u).forEach(w=>{if(!w)return;KB_VOCAB.add(w);
+    for(const p of KPRE) if(w.startsWith(p)&&w.length-p.length>=2){KB_VOCAB.add(w.slice(p.length));break;}}));
+  for(;n>0&&kI<KB0;n--,kI++){const e=KB[kI];kIdx.push({e,f:[[new Set(ktoks(e.k)),3],[new Set(ktoks(e.t)),2],[new Set(ktoks(e.a)),1]]});}
+  if(kI>=KB0&&!kOK){ktoks(KFILL_W).forEach(w=>KFILL.add(w));kSyn();KB_INDEX=kIdx;kOK=true;}
+}finally{kIn=false;}}
+function kReady(){if(!kOK&&!kIn)kStep(Infinity);}
+function kWarm(){if(kOK)return;const go=d=>{do kStep(20);while(!kOK&&d&&d.timeRemaining&&d.timeRemaining()>8);kWarm();};
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:1500});else setTimeout(go,30);}
+addEventListener("load",()=>setTimeout(kWarm,300));
 function kstem(t){
+  kReady();
   if(/^[a-z0-9.]+$/.test(t)) return t.replace(/s$/,"");
   if(KB_WORDS.has(t)) return t;
   let cut=false;
@@ -2393,10 +2409,10 @@ function ktoks(s){return knorm(ktn(s)).split(/[^\p{L}\p{N}.]+/u).map(w=>w.replac
 /* أدوات السؤال بعد توحيد الحروف: إن وُجدت فالزائر لا يطلب تعريف كلمة من القاموس */
 const KASK=new Set(["لماذا","ليش","ليه","كيف","شلون","وشلون","متي","كم","اين","وين","هل","مين","منين"]);
 /* كلمات تصوغ السؤال ولا تحدد موضوعه (أغلبها عامية). تبقى في الدرجة كما هي، لكن وزنها صفر في «التغطية» */
-const KFILL=new Set(ktoks("ماهو ماهي مااهو وشلون شلون وين مين ليه عشان علشان ياخذ يصير صار وقت الجاي الجايه عندنا عندي حقي حقنا اللي الي بالضبط طيب بس شي شيء اسباب سبب حدوث تعرف تؤيد وجود تفسير صحيح نقدر اقدر يقدر نشوف اشوف يشوف سالفه قصه مصطلح مثال تجي يجي يوصل يوصلنا قولي ودي كذا مو"));
-let KB_INDEX = KB.map(e=>({e,f:[[new Set(ktoks(e.k)),3],[new Set(ktoks(e.t)),2],[new Set(ktoks(e.a)),1]]}));
+const KFILL=new Set(),KFILL_W=("ماهو ماهي مااهو وشلون شلون وين مين ليه عشان علشان ياخذ يصير صار وقت الجاي الجايه عندنا عندي حقي حقنا اللي الي بالضبط طيب بس شي شيء اسباب سبب حدوث تعرف تؤيد وجود تفسير صحيح نقدر اقدر يقدر نشوف اشوف يشوف سالفه قصه مصطلح مثال تجي يجي يوصل يوصلنا قولي ودي كذا مو");
+let KB_INDEX = [];
 function searchKB(q){
-  const qt=[...new Set(ktoks(q))]; if(!qt.length) return [];
+  kReady();const qt=[...new Set(ktoks(q))]; if(!qt.length) return [];
   const out=[],df=qt.map(()=>0),qa=qt.map(w=>{const a=kalts(w),fx=kfix(w,a);return fx.length?[...a,...fx]:a;});
   for(const {e,f} of KB_INDEX){
     let score=0;const mt=[];
@@ -2465,11 +2481,11 @@ const KSYN_G=[
  "حار حارة ساخن أسخن سخونة","بارد أبرد برد برودة",
  "أحمر حمراء","أزرق زرقاء","أسود سوداء","أبيض بيضاء","أصفر صفراء"];
 const KSYN=new Map();
-KSYN_G.forEach(g=>{const ws=[...new Set(ktoks(g))];ws.forEach(w=>KSYN.set(w,[...new Set([...(KSYN.get(w)||[w]),...ws])]));});
+const kSyn=()=>KSYN_G.forEach(g=>{const ws=[...new Set(ktoks(g))];ws.forEach(w=>KSYN.set(w,[...new Set([...(KSYN.get(w)||[w]),...ws])]));});
 /* أخوات الكلمة في المعنى (ومعها هي). وإن لم تكن في القاموس جُرّبت بلا و/ب/ف في أولها: «ويجزر»، و«بتنفجر» (عامية المستقبل) */
 /* أخت الكلمة في المعنى تأخذ نسبة من وزن الكلمة نفسها: ما كتبه الزائر أدق من بديله */
 const KSYNW=.7;
-function kalts(w){return KSYN.get(w)||(w.length>=4&&/^[وبف]/.test(w)&&KSYN.get(w.slice(1)))||[w];}
+function kalts(w){kReady();return KSYN.get(w)||(w.length>=4&&/^[وبف]/.test(w)&&KSYN.get(w.slice(1)))||[w];}
 /* تصحيح الإملاء: كلمة من 5 حروف فأكثر لا توجد في الموسوعة (لا هي ولا أخواتها) تُجرّب بأقرب كلماتها إليها بفرق حرف واحد.
    والحروف التي يخلط الناس بينها فرقها صفر */
 const KCONF=["سص","ضظ","ذز","تط","جغق"];
@@ -2483,7 +2499,7 @@ function kd1(a,b){ /* هل الفرق بين الكلمتين حرف واحد ع
 }
 let KB_TOKS=null,KB_TOKS_OF=null;
 function kbToks(){ /* كل كلمات الموسوعة بعد التقطيع، ومع كل كلمة عدد المعلومات التي وردت فيها */
-  if(KB_TOKS_OF!==KB_INDEX){KB_TOKS=new Map();
+  kReady();if(KB_TOKS_OF!==KB_INDEX){KB_TOKS=new Map();
     KB_INDEX.forEach(({f})=>{const seen=new Set();f.forEach(([set])=>set.forEach(x=>seen.add(x)));seen.forEach(x=>KB_TOKS.set(x,(KB_TOKS.get(x)||0)+1));});
     KB_TOKS_OF=KB_INDEX;}
   return KB_TOKS;}
@@ -2652,7 +2668,8 @@ function stars(cv){
     list=Array.from({length:Math.round(w*h/2800)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()<.08?1.5:Math.random()+.3,a:Math.random()*.6+.25,p:Math.random()*6.28,s:Math.random()*.9+.2,c:Math.random()<.12?"255,214,150":Math.random()<.2?"200,180,255":"255,255,255"}));draw(0);}
   function draw(t){ctx.clearRect(0,0,w,h);for(const s of list){const a=still?s.a:s.a*(.65+.35*Math.sin(s.p+t*.0012*s.s));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle=`rgba(${s.c},${a})`;ctx.fill();}}
   function loop(t){if(!alive)return;draw(t);raf=requestAnimationFrame(loop);}
-  build();const ro=new ResizeObserver(build);ro.observe(cv);
+  /* 2.2.5: أول رسم من ResizeObserver، بعد أن يحسب المتصفح الصفحة ومقاس اللوحة، فلا يُجبر على حسابها قبل وقتها */
+  const ro=new ResizeObserver(build);ro.observe(cv);
   if(!still)raf=requestAnimationFrame(loop);
   return()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();};
 }
@@ -3965,7 +3982,7 @@ const CHANGELOG=[
  {v:"2.2",date:"2026-12-09",title:"أسبوع «بحر الأحزان»",items:[
    "احتفال «بحر الأحزان» 🌊: أول توسعة للعبة «هولو نايت: سلكسونغ» موعدها 11 ديسمبر، فيلبس أفق ثوب البحر من الأربعاء 9 ديسمبر حتى آخر يوم الخميس 17 ديسمبر بتوقيت السعودية، ثم يعود إلى شكله المعتاد.",
    "وفي الرئيسية بطاقة الاحتفال، ومعها «سهيل»: رحّال يحمل فانوسًا على صخرة في البحر، شخصية بكسل من رسم أفق.",
-   "لا يعجبك؟ زر في البطاقة ومفتاح في الإعدادات يرجّعان شكل أفق المعتاد في أي وقت."],fixes:[{v:"2.2.4",date:"2026-12-10",text:"حُذفت صفحة «رسالة وداع» وبطاقتها من الرئيسية."},{v:"2.2.3",date:"2026-12-09",text:"«سهيل» صار يتحرك بأسلوب البكسل: البحر يموج، والفانوس يومض، والنجوم تبرق، وعباءته ترفرف مع الريح، وشهاب يعبر بين حين وآخر. وتتوقف الحركة إن اخترت «تقليل الحركة» في جهازك."},{v:"2.2.2",date:"2026-12-09",text:"بدأ احتفال «بحر الأحزان» من اليوم بدل الخميس، استعدادًا لنزول التوسعة."},{v:"2.2.1",date:"2026-12-09",text:"مفاتيح الإعدادات المفعّلة تصير فيروزية مع ثيم البحر بدل الأحمر."}]},
+   "لا يعجبك؟ زر في البطاقة ومفتاح في الإعدادات يرجّعان شكل أفق المعتاد في أي وقت."],fixes:[{v:"2.2.5",date:"2026-12-10",text:"صار أفق يفتح أسرع على الجوال: يظهر أعلى الرئيسية فورًا، وخطوطه تأتي من الموقع نفسه بدل موقع آخر، ويتجهز البحث بعد ظهور الصفحة لا قبله، ولم تعد الصفحة تقفز وهي تفتح."},{v:"2.2.4",date:"2026-12-10",text:"حُذفت صفحة «رسالة وداع» وبطاقتها من الرئيسية."},{v:"2.2.3",date:"2026-12-09",text:"«سهيل» صار يتحرك بأسلوب البكسل: البحر يموج، والفانوس يومض، والنجوم تبرق، وعباءته ترفرف مع الريح، وشهاب يعبر بين حين وآخر. وتتوقف الحركة إن اخترت «تقليل الحركة» في جهازك."},{v:"2.2.2",date:"2026-12-09",text:"بدأ احتفال «بحر الأحزان» من اليوم بدل الخميس، استعدادًا لنزول التوسعة."},{v:"2.2.1",date:"2026-12-09",text:"مفاتيح الإعدادات المفعّلة تصير فيروزية مع ثيم البحر بدل الأحمر."}]},
  {v:"2.1",date:"2026-12-09",title:"استطلاع التحديث الجاي",items:[
    "استطلاع «تحديث أفق الجاي»: اختر من أربع أفكار ما تريد أن نضيفه أولًا: التقويم الكوني، أو اصنع كوكبك، أو نجوم سمّاها العرب، أو خريطة القمر. تجده في الرئيسية وفي أعلى هذه الصفحة.",
    "صوت واحد لكل جهاز، والتصويت مفتوح ثلاثة أيام، حتى آخر يوم السبت 12 ديسمبر بتوقيت السعودية. ثم نعلن النتيجة هنا، ونبدأ العمل على الفكرة الفائزة.",
@@ -7094,6 +7111,7 @@ function paintPanelList(){
 }
 
 function route(){
+  const pre=$("#view>.pre-home");if(pre)pre.remove(); /* 2.2.5: أعلى الرئيسية المكتوب في الصفحة (build_public.py) */
   if(/^#(no-count|count-me)$/.test(location.hash)){ncSet(location.hash==="#no-count");history.replaceState(null,"","#home");}
   const dk=/^#k-([KG]\d+)$/.exec(location.hash),de=dk&&KB_BY_ID[dk[1]];
   if(de){if(de.c==="glossary")glossPending=de.t;else pendingOpen=de.id;history.replaceState(null,"",de.c==="glossary"?"#glossary":"#topic-"+de.c);}

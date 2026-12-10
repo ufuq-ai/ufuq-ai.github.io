@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.type()+': '+m.text().slice(0,160))});await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const fontMsg=m=>/\/fonts\/[\w.-]+\.woff2/.test(m.text()+' '+((m.location()||{}).url||''));p.on('console',m=>{if((m.type()==='error'||m.type()==='warning')&&!fontMsg(m))errs.push(m.type()+': '+m.text().slice(0,160))});await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+process.cwd()+'/site.html');await p.waitForTimeout(500);
 const r=await p.evaluate(()=>{
  const out={};
