@@ -555,18 +555,18 @@ await t('speed: search works the moment the page opens, before the index is warm
      sim:!!document.querySelector('#ec-sim')&&!document.querySelector('#ec-sim').hidden,cal:document.querySelectorAll('#ec-res .cal-btn').length,sel:(document.querySelector('#ec-city')||{}).value};});
  const setT=(q,v)=>q.evaluate(v=>{const i=document.querySelector('#ec-t');i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}));},v);
  const sky=q=>q.evaluate(()=>{const a=(s,n)=>document.querySelector(s).getAttribute(n);return {co:a('#ec-co','opacity'),st:a('#ec-st','opacity'),dr:a('#ec-dr','opacity'),cx:+a('#ec-mn','cx'),cy:+a('#ec-mn','cy'),r:+a('#ec-mn','r'),v:+document.querySelector('#ec-t').value};});
- await t('eclipse: Jeddah by default: total for 5 minutes 59 seconds, every time in Saudi time, and a countdown to its start (2.3)',async()=>{
-   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const r=await res(q);
+ await t('eclipse: Jeddah by default: total for 5 minutes 59 seconds, every time in Saudi time as hours and minutes (2.3.2), and a countdown to its start (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const r=await res(q);r.secs=await q.evaluate(()=>(document.querySelector('#view').textContent.match(/\d:\d\d:\d\d/)||[''])[0]);
    const cd=await q.evaluate(()=>['#ec-d','#ec-h','#ec-mi','#ec-se'].map(s=>document.querySelector(s).textContent));const h=await q.evaluate(()=>[document.querySelector('#view h1').textContent,document.title,[...document.querySelectorAll('#ec-city optgroup')].map(g=>g.label+':'+g.children.length).join('|')]);await c.close();
    return r.badge==='كسوف كلي'&&r.k==='مدة الكسوف الكلي في جدة'&&r.big==='5 دقائق و59 ثانية'&&r.sel==='0'
-     &&r.tl.join('|')==='12:00:24 م بداية الكسوف|1:22:18 م بداية الكسوف الكلي|1:25:18 م الذروة|1:28:17 م نهاية الكسوف الكلي|2:43:44 م نهاية الكسوف'
-     &&cd[0]==='234'&&cd[1]==='14'&&cd[2]==='00'&&/^2[3-5]$/.test(cd[3])&&r.live.includes('يبدأ الكسوف في جدة بعد')&&r.live.includes('الساعة 12:00:24 م بتوقيت السعودية')
+     &&r.tl.join('|')==='12:00 م بداية الكسوف|1:22 م بداية الكسوف الكلي|1:25 م الذروة|1:28 م نهاية الكسوف الكلي|2:43 م نهاية الكسوف'
+     &&cd[0]==='234'&&cd[1]==='14'&&cd[2]==='00'&&/^2[3-5]$/.test(cd[3])&&r.live.includes('يبدأ الكسوف في جدة بعد')&&r.live.includes('الساعة 12:00 م بتوقيت السعودية')&&!r.secs
      &&/جدة داخل مسار الكسوف الكلي، على بعد نحو \d+ كم من أقرب حافة له\./.test(r.notes[1])&&r.sim&&r.cal===1&&r.cap.includes('كسوف كلي')
      &&h[0]==='كسوف الشمس الكلي 2027'&&h[1]==='كسوف الشمس الكلي 2027 · أفق الذكاء'&&h[2]==='يُرى فيها كليًا:29|يُرى فيها جزئيًا:39'||{r,cd,h};});
- await t('eclipse: Riyadh is partial, 75.8% at 1:32:28 pm, how far the path is and the nearest total city; the choice is remembered (2.3)',async()=>{
+ await t('eclipse: Riyadh is partial, 75.8% at 1:32 pm, how far the path is and the nearest total city; the choice is remembered (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');await q.selectOption('#ec-city','29');await q.waitForTimeout(100);const r=await res(q);
    const saved=await q.evaluate(()=>localStorage.getItem('ufuq-ecl'));await q.reload();await q.waitForTimeout(300);const r2=await res(q);await c.close();
-   return r.badge==='كسوف جزئي'&&r.k==='يختفي من قرص الشمس في الرياض'&&r.big==='75.8%'&&r.tl.join('|')==='12:13:36 م بداية الكسوف|1:32:28 م الذروة|2:44:50 م نهاية الكسوف'
+   return r.badge==='كسوف جزئي'&&r.k==='يختفي من قرص الشمس في الرياض'&&r.big==='75.8%'&&r.tl.join('|')==='12:13 م بداية الكسوف|1:32 م الذروة|2:44 م نهاية الكسوف'
      &&r.notes[1].startsWith('الرياض خارج مسار الكسوف الكلي، وأقرب نقطة منه على بعد نحو 690 كم جهة الجنوب الغربي.')&&/وأقرب مدينة في القائمة يُرى فيها كليًا: .+، على بعد نحو \d+ كم\.$/.test(r.notes[1])
      &&r.live.includes('يبدأ الكسوف في الرياض بعد')&&saved==='"الرياض"'&&r2.sel==='29'&&r2.big==='75.8%'||{r,saved,r2};});
  await t('eclipse: every city has a result with no NaN, and Taif and Jazan are total but near the edge (2.3)',async()=>{
@@ -590,17 +590,17 @@ await t('speed: search works the moment the page opens, before the index is warm
    await q.click('#ec-play');const lbl=await q.textContent('#ec-play');await later(q,2000);const s2=await sky(q);
    const ring=await q.evaluate(()=>{const r=ecR;ecDraw((r.t2-6/3600-r.t1)/(r.t4-r.t1));return document.querySelector('#ec-dr').getAttribute('opacity');});await c.close();
    const [c2,q2]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{rm:true});const hid=await q2.evaluate(()=>document.querySelector('#ec-play').hidden);await c2.close();
-   return mx.co==='1'&&mx.st==='1'&&Math.abs(mx.cx-180)<3&&cap0.startsWith('1:25:18 م · كسوف كلي')&&s0.co==='0'&&s0.st==='0'&&Math.hypot(s0.cx-180,s0.cy-115)>95
-     &&cap1==='12:00:24 م · بداية الكسوف'&&/^12:4\d:\d\d م · يختفي \d+(\.\d)?% من الشمس$/.test(cap2)&&lbl==='أوقف'&&s2.v>250&&ring==='1'&&hid||{mx,cap0,s0,cap1,cap2,lbl,s2,ring,hid};});
+   return mx.co==='1'&&mx.st==='1'&&Math.abs(mx.cx-180)<3&&cap0.startsWith('1:25 م · كسوف كلي')&&s0.co==='0'&&s0.st==='0'&&Math.hypot(s0.cx-180,s0.cy-115)>95
+     &&cap1==='12:00 م · بداية الكسوف'&&/^12:4\d م · يختفي \d+(\.\d)?% من الشمس$/.test(cap2)&&lbl==='أوقف'&&s2.v>250&&ring==='1'&&hid||{mx,cap0,s0,cap1,cap2,lbl,s2,ring,hid};});
  await t('eclipse: on the day the drawing follows the real time, totality says when it ends and when glasses may come off, then the page says it passed without claiming what people saw (2.3)',async()=>{
    const [c,q]=await ecCtx('2027-08-02T13:25:00+03:00','#eclipse');const r=await res(q);const nt=await q.textContent('#ec-nt');
    await setT(q,100);const nw=await q.evaluate(()=>!document.querySelector('#ec-nw').hidden);await q.click('#ec-nw');await later(q,1100);const back=(await res(q)).cap;await later(q,230000);const aft=(await res(q)).live,nt3=await q.textContent('#ec-nt');await c.close();
    const [c2,q2]=await ecCtx('2027-08-02T12:30:00+03:00','#eclipse');const nt2=(await q2.textContent('#ec-nt')).replace(/[\u2066-\u2069]/g,''),l2=(await res(q2)).live;await c2.close();
    const [c3,q3]=await ecCtx('2027-08-03T10:00:00+03:00','#eclipse');const r3=await res(q3);const head=await q3.textContent('.page-head p');await q3.goto(base+'#home');await q3.waitForTimeout(200);const card=await q3.locator('.ec-hcard').count();await c3.close();
-   const glass=x=>x.includes('ينتهي الساعة 2:43:44 م')&&x.includes('لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.')&&!x.includes('تنزعها');
-   return r.live.includes('الكسوف يحدث الآن في جدة')&&r.live.includes('ينتهي الكلي الساعة 1:28:17 م')&&r.live.includes('حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها')&&!r.live.includes('إلا بنظارة')&&nt==='الكسوف الكلي الآن!'
-     &&glass(aft)&&/^يختفي الآن /.test(nt3)&&glass(l2)&&r.cap.startsWith('1:25:0')&&r.cal===0&&nw&&back.startsWith('1:25:0')
-     &&/^يختفي الآن \d+(\.\d)?% من الشمس$/.test(nt2)&&r3.live.includes('مرّ هذا الكسوف')&&r3.live.includes('بدأ في جدة الساعة 12:00:24 م، وانتهى الساعة 2:43:44 م')&&r3.cal===0
+   const glass=x=>x.includes('ينتهي الساعة 2:43 م')&&x.includes('لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.')&&!x.includes('تنزعها');
+   return r.live.includes('الكسوف يحدث الآن في جدة')&&r.live.includes('ينتهي الكلي الساعة 1:28 م')&&r.live.includes('حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها')&&!r.live.includes('إلا بنظارة')&&nt==='الكسوف الكلي الآن!'
+     &&glass(aft)&&/^يختفي الآن /.test(nt3)&&glass(l2)&&r.cap.startsWith('1:25 م')&&r.cal===0&&nw&&back.startsWith('1:25 م')
+     &&/^يختفي الآن \d+(\.\d)?% من الشمس$/.test(nt2)&&r3.live.includes('مرّ هذا الكسوف')&&r3.live.includes('بدأ في جدة الساعة 12:00 م، وانتهى الساعة 2:43 م')&&r3.cal===0
      &&head.startsWith('يوم الاثنين 2 أغسطس 2027 مرّ ظل القمر')&&card===0||{r,nt,nw,back,aft,nt3,nt2,l2,r3,head,card};});
  await t('eclipse: the home card counts down to it and opens the page (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#home');const a=await q.evaluate(()=>{const e=document.querySelector('a.ec-hcard');return e&&{h:e.querySelector('h3').textContent,href:e.getAttribute('href'),go:e.querySelector('.sg-go').textContent,after:!!e.closest('section').previousElementSibling};});
