@@ -246,17 +246,12 @@ await t('footer line points to the changelog (1.15.2)',async()=>{await p.goto(ba
 await t('privacy line no longer names the newsletter, and names the poll (1.15.2, 2.1)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(250);
   const s=await p.evaluate(()=>([...document.querySelectorAll('#rights li')].find(li=>li.textContent.startsWith('الخصوصية'))||{}).textContent||'');
   return !s.includes('نشرة')&&s.includes('على تعليقاته، وكم صوتًا نال كل خيار في استطلاع «تحديث أفق الجاي»، دون أن نحفظ نص أي سؤال.')&&s.includes('وما اخترته في الاستطلاع يُحفظ في متصفحك فقط')||s});
-// رسالة وداع (1.16): بطاقة في آخر الرئيسية تفتح صفحة #bye، والرسالة كاملة، ولا أسماء بنات فيها (طلب خالد)
-await t('farewell card at the end of home opens the letter, no names but Muayyad (1.16, 2.0.1, 2.0.2)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);const a=p.locator('#view a.bye-card');
-  if(await a.count()!==1||await a.getAttribute('href')!=='#bye')return 'card';
-  const last=await p.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return !!s[s.length-1].querySelector('.bye-card');});
-  await a.click();await p.waitForTimeout(400);
-  const r=await p.evaluate(()=>{const b=document.querySelector('#view article.bye');const ps=b?[...b.querySelectorAll('p')].map(x=>x.textContent):[];
-    return {h:location.hash,t:document.title,n:ps.length,first:ps[0],sky:b&&b.querySelector('.bye-sky').textContent,sign:b&&b.querySelector('.bye-sign').textContent,
-      txt:b?b.textContent:'',ppl:b?b.querySelectorAll('.bye-ppl p').length:0,ch:b&&b.querySelector('a[href="#changelog"]')?1:0,ov:document.documentElement.scrollWidth<=innerWidth};});
-  return last&&r.h==='#bye'&&r.t==='شكرًا لكم… رسالة وداع · أفق الذكاء'&&r.n===20&&r.first==='ما كنت أبي أكتب هذي الرسالة. وبصراحة، كنت أتمنى إنها ما تنكتب أبد.'
-    &&r.sky==='نشوفكم تحت نفس السماء 💜💛'&&r.sign==='خالد'&&r.ppl===5&&r.ch&&r.ov
-    &&['مؤيد | رحال الفلك','أساطير والله','لكل واحد عرفته هناك، ونعم الناس','«إنترستلر»','«خالد | MD»'].every(x=>r.txt.includes(x))&&!/BEBO|بيبو|العتيبي|الندى/.test(r.txt)&&!/مَوَدَّة|مودة|دِيم|(?<![\u0600-\u06FF])ديم/.test(r.txt)||r});
+// رسالة وداع حُذفت في 2.2.4 (طلب خالد): لا بطاقة في الرئيسية، و#bye يفتح الرئيسية، ولا شيء من نصها في الموقع
+await t('farewell letter removed: no card on home, #bye opens home, none of its text anywhere (2.2.4)',async()=>{await p.goto(base+'#home');await p.waitForTimeout(300);
+  const card=await p.locator('#view .bye-card,a[href="#bye"]').count();await p.goto(base+'#bye');await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>({hero:!!document.querySelector('#view .hero'),bye:!!document.querySelector('#view .bye'),t:document.title,
+    src:document.documentElement.outerHTML.includes('رحال الفلك')||document.documentElement.outerHTML.includes('رسالة وداع</h1>')}));
+  return card===0&&r.hero&&!r.bye&&!r.t.includes('وداع')&&!r.src||{card,r};});
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
@@ -375,35 +370,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
    for(let i=0;i<4;i++){const p2=i?await tab(c,'#topic-planets'):q;await p2.keyboard.press('End');await p2.waitForTimeout(200);await later(p2,200);r.push(await bub(p2));}
    await c.close();return r[0].startsWith('وصلت إلى آخر الصفحة')&&r[1].startsWith('هذه نهاية الصفحة، لا نهاية الكون')&&r[2].startsWith('آخر الصفحة!')&&r[3]===r[0]||r;});
- // صفحة الوداع (1.16، وجملها الهادئة 1.16.2): الفقاعة الظاهرة تختفي، ولا مزاح فيها، وجملة البداية بعد ثلاث ثوانٍ مرة واحدة أبدًا،
- // وجملة آخر الرسالة تنتظر دورها (مؤقّت الفقاعة التي اختفت لا يقطع ما بعدها)، وجمل bye- لا تقال خارجها
- await t('talk: on the farewell page only its own quiet lines, and a bubble already showing goes away there (1.16.2)',async()=>{const [c,q]=await fwCtx({hash:'#home'});
-   await q.evaluate(()=>fwSay('t-a','أ'));const a=await bub(q);await q.evaluate(()=>{location.hash='#bye';});await later(q,300);const x=await bub(q);
-   await q.evaluate(()=>fwSay('t-b','ب'));const y=await bub(q);await later(q,3000);const i=await bub(q);
-   await later(q,2000);await q.keyboard.press('End');// زر End ينزل بتمرير ناعم بالوقت الحقيقي، فننتظره قبل تقديم الساعة المزيفة
-   for(let k=0;k<40&&!await q.evaluate(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-2);k++)await q.waitForTimeout(50);
-   await later(q,400);const e1=await bub(q);await later(q,9000);const e2=await bub(q);
-   const q2=await tab(c,'#about');await q2.evaluate(()=>fwSay('bye-z','د'));const z1=await bub(q2);await q2.evaluate(()=>fwSay('t-c','ج'));const z2=await bub(q2);
-   await later(q2,12000);await q2.evaluate(()=>{location.hash='#bye';});await later(q2,3500);const i2=await bub(q2);await c.close();
-   return a==='أ'&&x===''&&y===''&&i==='عادةً أمزح في كل صفحة… إلا هذه. اقرأها على مهلك.'&&e1===i
-     &&e2==='في «إنترستلر» قالت الدكتورة براند إن الحب هو الشيء الوحيد الذي يعبر الزمان والمكان. فالرسالة وصلت، أينما كنتم.'&&z1===''&&z2==='ج'&&i2===''||{a,x,y,i,e1,e2,z1,z2,i2};});
- await t('talk: on the farewell page, reading too fast, the end of the letter and three quiet minutes have their own lines (1.16.2)',async()=>{
-   const [c,q]=await fwCtx({hash:'#bye',store:{'ufuq-fw':{seen:{'bye-in':1}}}});await later(q,3500);const i=await bub(q);
-   await q.mouse.move(200,400);for(let k=0;k<12;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(25);}await later(q,200);const f=await bub(q);
-   await later(q,10000);const e=await bub(q);await later(q,12000);await q.clock.fastForward(181000);await later(q,100);const s=await bub(q);await c.close();
-   return i===''&&f==='على مهلك… هذه رسالة تُقرأ بالقلب، لا بالسرعة.'&&e.startsWith('في «إنترستلر»')&&s==='خذ وقتك. بعض الرسائل تحتاج لحظة صمت.'||{i,f,e,s};});
- await t('talk: reading the farewell letter slowly to its end gets the end line, and going back up fast says nothing (1.16.2)',async()=>{
-   const [c,q]=await fwCtx({hash:'#bye',store:{'ufuq-fw':{seen:{'bye-in':1}}}});await q.mouse.move(200,400);const r=[];
-   for(let k=0;k<14;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(300);r.push(await bub(q));}const e=await bub(q);await later(q,12000);
-   for(let k=0;k<14;k++){await q.mouse.wheel(0,-200);await q.waitForTimeout(25);}await later(q,300);const u=await bub(q);
-   for(let k=0;k<12;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(25);}await later(q,300);const f=await bub(q);await c.close();
-   return e.startsWith('في «إنترستلر»')&&!r.some(x=>x.startsWith('على مهلك'))&&u===''&&f==='على مهلك… هذه رسالة تُقرأ بالقلب، لا بالسرعة.'||{r,e,u,f};});
- await t('talk: the end of the farewell letter is said even after three bubbles in the visit (1.16.2)',async()=>{
-   const [c,q]=await fwCtx({hash:'#home',store:{'ufuq-fw':{seen:{'bye-in':1}}}});
-   for(let k=0;k<3;k++){await q.evaluate(k=>fwSay('t'+k,'جملة '+k),k);await later(q,12000);}
-   await q.evaluate(()=>{location.hash='#bye';});await later(q,300);await q.evaluate(()=>fwSay('bye-x','س'));const x=await bub(q);
-   await q.mouse.move(200,400);for(let k=0;k<14;k++){await q.mouse.wheel(0,200);await q.waitForTimeout(300);}const e=await bub(q);await c.close();
-   return x===''&&e.startsWith('في «إنترستلر»')||{x,e};});}
+}
 // إشارة أفق (2.0): رسالة رمزية تنطلق في أول لحظة من 2027 بتوقيت السعودية. الساعة مزيفة: الوقت يجري، وrunFor يقفز
 {const sgCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh'});
    const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (signal): '+e.message));
