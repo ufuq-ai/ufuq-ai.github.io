@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f7621ef009de-20270802T085400Z@ufuq-ai.github.io
+DTSTAMP:20270802T085400Z
+DTSTART:20270802T085400Z
+DTEND:20270802T112600Z
+SUMMARY:كسوف الشمس في عرعر
+DESCRIPTION:كسوف جزئي في عرعر: يختفي 70.2% من الشم
+ س في الذروة 1:12:21 م. يبدأ 11:54:17 ص وينتهي 2:26:00
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عرعر
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1ee7590aec35-20270802T091000Z@ufuq-ai.github.io
+DTSTAMP:20270802T091000Z
+DTSTART:20270802T091000Z
+DTEND:20270802T115100Z
+SUMMARY:كسوف الشمس في النماص
+DESCRIPTION:كسوف كلي في النماص لمدة 5 دقائق و45 ث
+ انية، من 1:31:59 م إلى 1:37:44 م. يبدأ 12:10:42 م وين
+ تهي 2:51:38 م بتوقيت السعودية. لا تنظر إلى ال
+ شمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذ
+ كاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في النماص
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

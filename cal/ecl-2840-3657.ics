@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1c502a317cb3-20270802T084600Z@ufuq-ai.github.io
+DTSTAMP:20270802T084600Z
+DTSTART:20270802T084600Z
+DTEND:20270802T112700Z
+SUMMARY:كسوف الشمس في تبوك
+DESCRIPTION:كسوف جزئي في تبوك: يختفي 89% من الشمس
+  في الذروة 1:08:33 م. يبدأ 11:46:03 ص وينتهي 2:26:48 
+ م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في تبوك
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

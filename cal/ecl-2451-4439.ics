@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:88295c82a87e-20270802T090800Z@ufuq-ai.github.io
+DTSTAMP:20270802T090800Z
+DTSTART:20270802T090800Z
+DTEND:20270802T114400Z
+SUMMARY:كسوف الشمس في الدوادمي
+DESCRIPTION:كسوف جزئي في الدوادمي: يختفي 82.3% من 
+ الشمس في الذروة 1:29:02 م. يبدأ 12:08:17 م وينتهي
+  2:43:20 م بتوقيت السعودية. لا تنظر إلى الشمس
+  إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء
+ »: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الدوادمي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

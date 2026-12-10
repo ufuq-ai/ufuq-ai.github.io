@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9bfbb6d5b1ee-20270802T090100Z@ufuq-ai.github.io
+DTSTAMP:20270802T090100Z
+DTSTART:20270802T090100Z
+DTEND:20270802T114400Z
+SUMMARY:كسوف الشمس في مكة المكرمة
+DESCRIPTION:كسوف كلي في مكة المكرمة لمدة 5 دقائ
+ ق و6 ثوانٍ، من 1:24:02 م إلى 1:29:08 م. يبدأ 12:01:56 
+ م وينتهي 2:44:40 م بتوقيت السعودية. لا تنظر إ
+ لى الشمس إلا بنظارة كسوف معتمدة.\n\nمن «أف
+ ق الذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في مكة المكرمة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

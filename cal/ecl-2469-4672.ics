@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9ac776db0f52-20270802T091300Z@ufuq-ai.github.io
+DTSTAMP:20270802T091300Z
+DTSTART:20270802T091300Z
+DTEND:20270802T114500Z
+SUMMARY:كسوف الشمس في الرياض
+DESCRIPTION:كسوف جزئي في الرياض: يختفي 75.8% من ال
+ شمس في الذروة 1:32:28 م. يبدأ 12:13:36 م وينتهي 2:4
+ 4:50 م بتوقيت السعودية. لا تنظر إلى الشمس إ
+ لا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: 
+ https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الرياض
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

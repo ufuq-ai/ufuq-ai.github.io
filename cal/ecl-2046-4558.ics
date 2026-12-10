@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3f2524a8e741-20270802T091600Z@ufuq-ai.github.io
+DTSTAMP:20270802T091600Z
+DTSTART:20270802T091600Z
+DTEND:20270802T115300Z
+SUMMARY:كسوف الشمس في السليل
+DESCRIPTION:كسوف جزئي في السليل: يختفي 91.6% من ال
+ شمس في الذروة 1:38:17 م. يبدأ 12:16:27 م وينتهي 2:5
+ 2:40 م بتوقيت السعودية. لا تنظر إلى الشمس إ
+ لا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: 
+ https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في السليل
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

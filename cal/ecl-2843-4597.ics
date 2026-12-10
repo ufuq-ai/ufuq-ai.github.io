@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:d543d14e95cb-20270802T090800Z@ufuq-ai.github.io
+DTSTAMP:20270802T090800Z
+DTSTART:20270802T090800Z
+DTEND:20270802T113600Z
+SUMMARY:كسوف الشمس في حفر الباطن
+DESCRIPTION:كسوف جزئي في حفر الباطن: يختفي 66.4% م
+ ن الشمس في الذروة 1:24:42 م. يبدأ 12:08:00 م وينت
+ هي 2:35:51 م بتوقيت السعودية. لا تنظر إلى الش
+ مس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذك
+ اء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في حفر الباطن
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

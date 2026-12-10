@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8475e33e0625-20270802T085100Z@ufuq-ai.github.io
+DTSTAMP:20270802T085100Z
+DTSTART:20270802T085100Z
+DTEND:20270802T113100Z
+SUMMARY:كسوف الشمس في تيماء
+DESCRIPTION:كسوف جزئي في تيماء: يختفي 86.9% من الش
+ مس في الذروة 1:13:27 م. يبدأ 11:51:15 ص وينتهي 2:30:
+ 47 م بتوقيت السعودية. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في تيماء
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:efee7b4f2089-20270802T091600Z@ufuq-ai.github.io
+DTSTAMP:20270802T091600Z
+DTSTART:20270802T091600Z
+DTEND:20270802T115700Z
+SUMMARY:كسوف الشمس في فيفاء
+DESCRIPTION:كسوف كلي في فيفاء لمدة 5 دقائق و45 ثا
+ نية، من 1:37:09 م إلى 1:42:54 م. يبدأ 12:16:07 م وينت
+ هي 2:56:07 م بتوقيت السعودية. لا تنظر إلى الش
+ مس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذك
+ اء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في فيفاء
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:b7fd59b1b83f-20270802T090800Z@ufuq-ai.github.io
+DTSTAMP:20270802T090800Z
+DTSTART:20270802T090800Z
+DTEND:20270802T114100Z
+SUMMARY:كسوف الشمس في المجمعة
+DESCRIPTION:كسوف جزئي في المجمعة: يختفي 75.5% من ا
+ لشمس في الذروة 1:28:07 م. يبدأ 12:08:59 م وينتهي 2
+ :41:06 م بتوقيت السعودية. لا تنظر إلى الشمس 
+ إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المجمعة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

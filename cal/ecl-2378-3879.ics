@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0a32cb9e9db4-20270802T085600Z@ufuq-ai.github.io
+DTSTAMP:20270802T085600Z
+DTSTART:20270802T085600Z
+DTEND:20270802T113900Z
+SUMMARY:كسوف الشمس في بدر
+DESCRIPTION:كسوف جزئي في بدر: يختفي 98.3% من الشمس
+  في الذروة 1:20:29 م. يبدأ 11:56:15 ص وينتهي 2:38:52 
+ م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بدر
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

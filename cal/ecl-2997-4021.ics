@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8c26b59c68ab-20270802T085300Z@ufuq-ai.github.io
+DTSTAMP:20270802T085300Z
+DTSTART:20270802T085300Z
+DTEND:20270802T112800Z
+SUMMARY:كسوف الشمس في سكاكا
+DESCRIPTION:كسوف جزئي في سكاكا: يختفي 75.3% من الش
+ مس في الذروة 1:12:33 م. يبدأ 11:53:03 ص وينتهي 2:27:
+ 29 م بتوقيت السعودية. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سكاكا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6ba0ab1e7e8d-20270802T090700Z@ufuq-ai.github.io
+DTSTAMP:20270802T090700Z
+DTSTART:20270802T090700Z
+DTEND:20270802T114900Z
+SUMMARY:كسوف الشمس في الباحة
+DESCRIPTION:كسوف كلي في الباحة لمدة 5 دقائق و11 ث
+ انية، من 1:29:32 م إلى 1:34:43 م. يبدأ 12:07:50 م وين
+ تهي 2:49:17 م بتوقيت السعودية. لا تنظر إلى ال
+ شمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذ
+ كاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الباحة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

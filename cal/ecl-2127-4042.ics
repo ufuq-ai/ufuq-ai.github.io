@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:249b53ed3d24-20270802T090300Z@ufuq-ai.github.io
+DTSTAMP:20270802T090300Z
+DTSTART:20270802T090300Z
+DTEND:20270802T114600Z
+SUMMARY:كسوف الشمس في الطائف
+DESCRIPTION:كسوف كلي في الطائف لمدة 3 دقائق و53 ث
+ انية، من 1:26:00 م إلى 1:29:54 م. يبدأ 12:03:30 م وين
+ تهي 2:45:41 م بتوقيت السعودية. لا تنظر إلى ال
+ شمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذ
+ كاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الطائف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

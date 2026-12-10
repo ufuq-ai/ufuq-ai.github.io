@@ -541,4 +541,85 @@ await t('speed: search works the moment the page opens, before the index is warm
   const c=await b.newContext();const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.goto(base,{waitUntil:'domcontentloaded'});
   const r=await q.evaluate(()=>{const cold=!kOK;const id=(kbPick(searchKB('ليش المريخ احمر'))||{e:{}}).e.id;return {cold,id,ok:kOK,n:KB_INDEX.length===KB.length};});
   await q.waitForTimeout(100);await c.close();return r.cold&&r.id==='K20'&&r.ok&&r.n||r;});
+// كسوف 2 أغسطس 2027 (2.3): الحساب في الصفحة نفسها، وملف تقويم لكل مدينة للآيفون. الساعة مزيفة: الوقت يجري، وrunFor يقفز
+{const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ const ecCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh',
+     ...(o.geo?{geolocation:o.geo,permissions:['geolocation']}:{}),...(o.ua?{userAgent:o.ua}:{}),...(o.rm?{reducedMotion:'reduce'}:{})});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (eclipse): '+e.message));
+   if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('ec-init')){sessionStorage.setItem('ec-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
+   await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
+ const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
+ const res=q=>q.evaluate(()=>{const tx=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/[\u2066-\u2069]/g,''):null;};
+   return {badge:tx('.ec-badge'),k:tx('.ec-k'),big:tx('.ec-big'),tl:[...document.querySelectorAll('.ec-tl li')].map(li=>li.querySelector('time').textContent+' '+li.querySelector('b').textContent),
+     notes:[...document.querySelectorAll('#ec-res .ec-p')].map(p=>p.textContent.replace(/[\u2066-\u2069]/g,'')),cap:tx('#ec-cap'),live:tx('#ec-live'),
+     sim:!!document.querySelector('#ec-sim')&&!document.querySelector('#ec-sim').hidden,cal:document.querySelectorAll('#ec-res .cal-btn').length,sel:(document.querySelector('#ec-city')||{}).value};});
+ const setT=(q,v)=>q.evaluate(v=>{const i=document.querySelector('#ec-t');i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ const sky=q=>q.evaluate(()=>{const a=(s,n)=>document.querySelector(s).getAttribute(n);return {co:a('#ec-co','opacity'),st:a('#ec-st','opacity'),dr:a('#ec-dr','opacity'),cx:+a('#ec-mn','cx'),cy:+a('#ec-mn','cy'),r:+a('#ec-mn','r'),v:+document.querySelector('#ec-t').value};});
+ await t('eclipse: Jeddah by default: total for 5 minutes 59 seconds, every time in Saudi time, and a countdown to its start (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const r=await res(q);
+   const cd=await q.evaluate(()=>['#ec-d','#ec-h','#ec-mi','#ec-se'].map(s=>document.querySelector(s).textContent));const h=await q.evaluate(()=>[document.querySelector('#view h1').textContent,document.title,[...document.querySelectorAll('#ec-city optgroup')].map(g=>g.label+':'+g.children.length).join('|')]);await c.close();
+   return r.badge==='كسوف كلي'&&r.k==='مدة الكسوف الكلي في جدة'&&r.big==='5 دقائق و59 ثانية'&&r.sel==='0'
+     &&r.tl.join('|')==='12:00:24 م بداية الكسوف|1:22:18 م بداية الكسوف الكلي|1:25:18 م الذروة|1:28:17 م نهاية الكسوف الكلي|2:43:44 م نهاية الكسوف'
+     &&cd[0]==='234'&&cd[1]==='14'&&cd[2]==='00'&&/^2[3-5]$/.test(cd[3])&&r.live.includes('يبدأ الكسوف في جدة بعد')&&r.live.includes('الساعة 12:00:24 م بتوقيت السعودية')
+     &&/جدة داخل مسار الكسوف الكلي، على بعد نحو \d+ كم من أقرب حافة له\./.test(r.notes[1])&&r.sim&&r.cal===1&&r.cap.includes('كسوف كلي')
+     &&h[0]==='كسوف الشمس الكلي 2027'&&h[1]==='كسوف الشمس الكلي 2027 · أفق الذكاء'&&h[2]==='يُرى فيها كليًا:29|يُرى فيها جزئيًا:39'||{r,cd,h};});
+ await t('eclipse: Riyadh is partial, 75.8% at 1:32:28 pm, how far the path is and the nearest total city; the choice is remembered (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');await q.selectOption('#ec-city','29');await q.waitForTimeout(100);const r=await res(q);
+   const saved=await q.evaluate(()=>localStorage.getItem('ufuq-ecl'));await q.reload();await q.waitForTimeout(300);const r2=await res(q);await c.close();
+   return r.badge==='كسوف جزئي'&&r.k==='يختفي من قرص الشمس في الرياض'&&r.big==='75.8%'&&r.tl.join('|')==='12:13:36 م بداية الكسوف|1:32:28 م الذروة|2:44:50 م نهاية الكسوف'
+     &&r.notes[1].startsWith('الرياض خارج مسار الكسوف الكلي، وأقرب نقطة منه على بعد نحو 690 كم جهة الجنوب الغربي.')&&/وأقرب مدينة في القائمة يُرى فيها كليًا: .+، على بعد نحو \d+ كم\.$/.test(r.notes[1])
+     &&r.live.includes('يبدأ الكسوف في الرياض بعد')&&saved==='"الرياض"'&&r2.sel==='29'&&r2.big==='75.8%'||{r,saved,r2};});
+ await t('eclipse: every city has a result with no NaN, and Taif and Jazan are total but near the edge (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const bad=[];let tf=null,jz=null;
+   const n=await q.evaluate(()=>ECITY.length);
+   for(let i=0;i<n;i++){await q.selectOption('#ec-city',String(i));const r=await res(q);const all=JSON.stringify(r);
+     if(/NaN|undefined|Infinity/.test(all)||!r.badge||r.tl.length<3)bad.push(i);if(i===2)tf=r;if(i===20)jz=r;}
+   await c.close();return bad.length===0&&tf.badge==='كسوف كلي'&&/^الطائف داخل مسار الكسوف الكلي، على بعد نحو 2\d كم/.test(tf.notes[1])
+     &&jz.badge==='كسوف كلي'&&/^جازان قرب حافة مسار الكسوف الكلي، على بعد نحو 1\d كم منها/.test(jz.notes[1])||{bad,tf,jz};});
+ await t('eclipse: «my location» works in the device, is never stored, and on iPhone says to pick a city for the calendar (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{geo:{latitude:20.9,longitude:40.1}});await q.click('#ec-me');await q.waitForTimeout(300);const r=await res(q);
+   const st=await q.evaluate(()=>JSON.stringify(Object.assign({},localStorage)));const opt=await q.evaluate(()=>document.querySelector('#ec-city option[value="me"]').textContent);await c.close();
+   const [c2,q2]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{geo:{latitude:20.9,longitude:40.1},ua:IPH});await q2.click('#ec-me');await q2.waitForTimeout(300);const r2=await res(q2);await c2.close();
+   const [c3,q3]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');await q3.click('#ec-me');await q3.waitForTimeout(500);const msg=await q3.textContent('#ec-msg');const r3=await res(q3);await c3.close();
+   return r.badge==='كسوف كلي'&&r.k==='مدة الكسوف الكلي في موقعك'&&r.sel==='me'&&opt==='موقعي'&&r.cal===1&&!/20\.9|40\.1/.test(st)&&r.notes[1].startsWith('موقعك ')
+     &&r2.cal===0&&r2.notes.some(x=>x==='لتضيفه إلى تقويم الآيفون، اختر مدينتك من القائمة.')
+     &&msg==='لم تسمح بتحديد موقعك. اختر أقرب مدينة من القائمة.'&&r3.sel==='0'&&r3.badge==='كسوف كلي'||{r,st,opt,r2,msg,r3};});
+ await t('eclipse: the sky drawing: totality at mid-eclipse with corona and stars, the slider moves the Moon, the timeline plays, and stays still with reduced motion (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const mx=await sky(q),cap0=(await res(q)).cap;
+   await setT(q,0);const s0=await sky(q),cap1=(await res(q)).cap;await setT(q,250);const cap2=(await res(q)).cap;
+   await q.click('#ec-play');const lbl=await q.textContent('#ec-play');await later(q,2000);const s2=await sky(q);
+   const ring=await q.evaluate(()=>{const r=ecR;ecDraw((r.t2-6/3600-r.t1)/(r.t4-r.t1));return document.querySelector('#ec-dr').getAttribute('opacity');});await c.close();
+   const [c2,q2]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{rm:true});const hid=await q2.evaluate(()=>document.querySelector('#ec-play').hidden);await c2.close();
+   return mx.co==='1'&&mx.st==='1'&&Math.abs(mx.cx-180)<3&&cap0.startsWith('1:25:18 م · كسوف كلي')&&s0.co==='0'&&s0.st==='0'&&Math.hypot(s0.cx-180,s0.cy-115)>95
+     &&cap1==='12:00:24 م · بداية الكسوف'&&/^12:4\d:\d\d م · يختفي \d+(\.\d)?% من الشمس$/.test(cap2)&&lbl==='أوقف'&&s2.v>250&&ring==='1'&&hid||{mx,cap0,s0,cap1,cap2,lbl,s2,ring,hid};});
+ await t('eclipse: on the day the drawing follows the real time, totality says when it ends and when glasses may come off, then the page says it passed without claiming what people saw (2.3)',async()=>{
+   const [c,q]=await ecCtx('2027-08-02T13:25:00+03:00','#eclipse');const r=await res(q);const nt=await q.textContent('#ec-nt');
+   await setT(q,100);const nw=await q.evaluate(()=>!document.querySelector('#ec-nw').hidden);await q.click('#ec-nw');await later(q,1100);const back=(await res(q)).cap;await later(q,230000);const aft=(await res(q)).live,nt3=await q.textContent('#ec-nt');await c.close();
+   const [c2,q2]=await ecCtx('2027-08-02T12:30:00+03:00','#eclipse');const nt2=(await q2.textContent('#ec-nt')).replace(/[\u2066-\u2069]/g,''),l2=(await res(q2)).live;await c2.close();
+   const [c3,q3]=await ecCtx('2027-08-03T10:00:00+03:00','#eclipse');const r3=await res(q3);const head=await q3.textContent('.page-head p');await q3.goto(base+'#home');await q3.waitForTimeout(200);const card=await q3.locator('.ec-hcard').count();await c3.close();
+   const glass=x=>x.includes('ينتهي الساعة 2:43:44 م')&&x.includes('لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.')&&!x.includes('تنزعها');
+   return r.live.includes('الكسوف يحدث الآن في جدة')&&r.live.includes('ينتهي الكلي الساعة 1:28:17 م')&&r.live.includes('حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها')&&!r.live.includes('إلا بنظارة')&&nt==='الكسوف الكلي الآن!'
+     &&glass(aft)&&/^يختفي الآن /.test(nt3)&&glass(l2)&&r.cap.startsWith('1:25:0')&&r.cal===0&&nw&&back.startsWith('1:25:0')
+     &&/^يختفي الآن \d+(\.\d)?% من الشمس$/.test(nt2)&&r3.live.includes('مرّ هذا الكسوف')&&r3.live.includes('بدأ في جدة الساعة 12:00:24 م، وانتهى الساعة 2:43:44 م')&&r3.cal===0
+     &&head.startsWith('يوم الاثنين 2 أغسطس 2027 مرّ ظل القمر')&&card===0||{r,nt,nw,back,aft,nt3,nt2,l2,r3,head,card};});
+ await t('eclipse: the home card counts down to it and opens the page (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#home');const a=await q.evaluate(()=>{const e=document.querySelector('a.ec-hcard');return e&&{h:e.querySelector('h3').textContent,href:e.getAttribute('href'),go:e.querySelector('.sg-go').textContent,after:!!e.closest('section').previousElementSibling};});
+   await q.click('a.ec-hcard');await q.waitForTimeout(300);const h=await q.evaluate(()=>[location.hash,document.querySelector('#view h1').textContent]);await c.close();
+   const [c2,q2]=await ecCtx('2027-08-02T09:00:00+03:00','#home');const d=await q2.textContent('a.ec-hcard h3');await c2.close();
+   return a&&a.h==='يبدأ بعد 7 أشهر و22 يومًا'&&a.href==='#eclipse'&&a.go==='احسبه لمدينتك ←'&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&d==='يبدأ في جدة بعد 3 ساعات'||{a,h,d};});
+ await t('eclipse: «add to calendar» uses the city times; on iPhone it opens the city file the build wrote, and every city file matches the page word for word (2.3)',async()=>{
+   const fs=require('fs'),path=require('path'),dir=path.join(process.cwd(),'..','..','cal');
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{ua:IPH});const urls=[];
+   await q.route('https://ufuq-ai.github.io/cal/**',r=>{urls.push(r.request().url());r.fulfill({status:200,contentType:'text/calendar',body:'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'});});
+   const mine=await q.evaluate(()=>ECITY.map(([n,lat,lon])=>{const ev=ecEvent({n,lat,lon},eLocal(lat,lon));return {key:calKey(ev),ics:calICS(ev)};}));
+   await q.click('#ec-res .cal-btn');await q.waitForTimeout(400);await c.close();
+   const pick=(ics,k)=>{const u=ics.replace(/\r\n /g,'');const m=u.match(new RegExp('^'+k+'[:;][^\\r\\n]*','m'));return m?m[0]:null;};
+   const bad=[];for(const m of mine){const f=path.join(dir,m.key+'.ics');if(!fs.existsSync(f)){bad.push(m.key+' missing');continue;}const s=fs.readFileSync(f,'utf8');
+     for(const k of ['SUMMARY','DTSTART','DTEND','DESCRIPTION','URL'])if(pick(s,k)!==pick(m.ics,k))bad.push(m.key+' '+k+': '+pick(s,k)+' / '+pick(m.ics,k));}
+   const files=fs.readdirSync(dir).filter(f=>/^ecl-.*\.ics$/.test(f)).length;
+   return bad.length===0&&files===mine.length&&mine.length===68&&urls.length===1&&urls[0]==='https://ufuq-ai.github.io/cal/ecl-2149-3919.ics'
+     &&pick(mine[0].ics,'SUMMARY')==='SUMMARY:كسوف الشمس في جدة'&&pick(mine[0].ics,'DTSTART')==='DTSTART:20270802T090000Z'||{bad:bad.slice(0,5),files,n:mine.length,urls};});
+ await t('eclipse: the English edition has no eclipse page or card (2.3)',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{base:'file://'+process.cwd()+'/en.html'});
+   const r=await q.evaluate(()=>({h:location.hash,card:document.querySelectorAll('.ec-hcard,#ec-live').length}));await c.close();return r.h==='#home'&&r.card===0||r;});}
 console.log(log.join('\n'));await b.close();})();

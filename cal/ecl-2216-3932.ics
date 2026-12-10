@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:70b074d66f35-20270802T085900Z@ufuq-ai.github.io
+DTSTAMP:20270802T085900Z
+DTSTART:20270802T085900Z
+DTEND:20270802T114200Z
+SUMMARY:كسوف الشمس في خليص
+DESCRIPTION:كسوف كلي في خليص لمدة 3 دقائق و55 ثان
+ ية، من 1:22:23 م إلى 1:26:19 م. يبدأ 11:59:43 ص وينته
+ ي 2:42:39 م بتوقيت السعودية. لا تنظر إلى الشم
+ س إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكا
+ ء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في خليص
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

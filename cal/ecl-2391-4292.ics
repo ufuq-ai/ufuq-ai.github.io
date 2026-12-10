@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fee0a57dd26f-20270802T090500Z@ufuq-ai.github.io
+DTSTAMP:20270802T090500Z
+DTSTART:20270802T090500Z
+DTEND:20270802T114300Z
+SUMMARY:كسوف الشمس في عفيف
+DESCRIPTION:كسوف جزئي في عفيف: يختفي 87.9% من الشم
+ س في الذروة 1:27:38 م. يبدأ 12:05:35 م وينتهي 2:43:13
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عفيف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

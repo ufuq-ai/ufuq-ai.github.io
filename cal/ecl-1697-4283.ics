@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e5d36e7da06a-20270802T091600Z@ufuq-ai.github.io
+DTSTAMP:20270802T091600Z
+DTSTART:20270802T091600Z
+DTEND:20270802T115700Z
+SUMMARY:كسوف الشمس في أبو عريش
+DESCRIPTION:كسوف كلي في أبو عريش لمدة 4 دقائق و31
+  ثانية، من 1:37:49 م إلى 1:42:21 م. يبدأ 12:16:00 م وي
+ نتهي 2:56:19 م بتوقيت السعودية. لا تنظر إلى ا
+ لشمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق ال
+ ذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أبو عريش
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

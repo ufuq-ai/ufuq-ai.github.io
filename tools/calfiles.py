@@ -4,6 +4,7 @@
 يستعملها build_public.py: تقرأ قائمة allEvents() و WEEK_EVENT من الصفحة، وتكتب لكل حدث قادم ملف تقويم اسمه تاريخ الحدث
 بتوقيت السعودية. زر «أضف إلى تقويمك» في الآيفون يفتح هذا الملف، لأن سفاري لا يقبل ملفات التقويم المصنوعة داخل الصفحة.
 الأحداث السنوية (nextAnnual) تُكتب لسنتين حتى يبقى الملف موجودًا حين ينتقل الموقع إلى موعد السنة التالية.
+ومنذ 2.3 يكتب أيضًا ملفًا لكل مدينة في صفحة «كسوف 2027» (#eclipse): cal/ecl-<خط العرض>-<خط الطول>.ics، وأوقاتها من tools/eclipse.py.
 تجربة: python3 tools/calfiles.py   (يطبع الأحداث وأسماء ملفاتها دون أن يكتب شيئًا)
 """
 import datetime as dt
@@ -12,6 +13,8 @@ import json
 import os
 import re
 import sys
+
+import eclipse
 
 RIY = dt.timezone(dt.timedelta(hours=3))
 SITE = 'https://ufuq-ai.github.io/'
@@ -52,6 +55,7 @@ def events(src, now=None):
         d = dt.date.fromisoformat(day)
         if d >= now.astimezone(RIY).date():
             out.append({'t': _js(t), 'note': _js(note), 'day': d, 'hash': ('#k-' + entry) if entry else '', 'key': d.strftime('%Y%m%d')})
+    out += [e for e in eclipse.events(src) if e['start'] > now]  # 2.3: كسوف 2 أغسطس 2027 في كل مدينة، حتى يبدأ فيها
     return out
 
 

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f3cbc16a9c46-20270802T085900Z@ufuq-ai.github.io
+DTSTAMP:20270802T085900Z
+DTSTART:20270802T085900Z
+DTEND:20270802T114300Z
+SUMMARY:كسوف الشمس في ثول
+DESCRIPTION:كسوف كلي في ثول لمدة 4 دقائق و7 ثوان
+ ٍ، من 1:21:41 م إلى 1:25:47 م. يبدأ 11:59:04 ص وينتهي 
+ 2:42:09 م بتوقيت السعودية. لا تنظر إلى الشمس 
+ إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في ثول
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

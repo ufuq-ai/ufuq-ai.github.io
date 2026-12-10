@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:abed1ed8ec62-20270802T090700Z@ufuq-ai.github.io
+DTSTAMP:20270802T090700Z
+DTSTART:20270802T090700Z
+DTEND:20270802T114000Z
+SUMMARY:كسوف الشمس في الزلفي
+DESCRIPTION:كسوف جزئي في الزلفي: يختفي 75.7% من ال
+ شمس في الذروة 1:26:34 م. يبدأ 12:07:17 م وينتهي 2:3
+ 9:49 م بتوقيت السعودية. لا تنظر إلى الشمس إ
+ لا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: 
+ https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الزلفي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

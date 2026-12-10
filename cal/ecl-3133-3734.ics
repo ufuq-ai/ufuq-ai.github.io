@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8e7c1970930c-20270802T084500Z@ufuq-ai.github.io
+DTSTAMP:20270802T084500Z
+DTSTART:20270802T084500Z
+DTEND:20270802T112100Z
+SUMMARY:كسوف الشمس في القريات
+DESCRIPTION:كسوف جزئي في القريات: يختفي 77.4% من ا
+ لشمس في الذروة 1:05:22 م. يبدأ 11:45:33 ص وينتهي 2
+ :21:29 م بتوقيت السعودية. لا تنظر إلى الشمس 
+ إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القريات
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0924f150dad4-20270802T090900Z@ufuq-ai.github.io
+DTSTAMP:20270802T090900Z
+DTSTART:20270802T090900Z
+DTEND:20270802T115100Z
+SUMMARY:كسوف الشمس في سبت العلايا
+DESCRIPTION:كسوف كلي في سبت العلايا لمدة 5 دقائ
+ ق و12 ثانية، من 1:31:12 م إلى 1:36:24 م. يبدأ 12:09:38 
+ م وينتهي 2:50:40 م بتوقيت السعودية. لا تنظر إ
+ لى الشمس إلا بنظارة كسوف معتمدة.\n\nمن «أف
+ ق الذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سبت العلايا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

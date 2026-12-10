@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:d66b9137655a-20270802T091500Z@ufuq-ai.github.io
+DTSTAMP:20270802T091500Z
+DTSTART:20270802T091500Z
+DTEND:20270802T115600Z
+SUMMARY:كسوف الشمس في ضمد
+DESCRIPTION:كسوف كلي في ضمد لمدة 4 دقائق و49 ثاني
+ ة، من 1:37:20 م إلى 1:42:09 م. يبدأ 12:15:39 م وينتهي 
+ 2:56:01 م بتوقيت السعودية. لا تنظر إلى الشمس 
+ إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في ضمد
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

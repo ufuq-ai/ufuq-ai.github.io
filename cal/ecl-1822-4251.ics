@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:57beaa03289b-20270802T091300Z@ufuq-ai.github.io
+DTSTAMP:20270802T091300Z
+DTSTART:20270802T091300Z
+DTEND:20270802T115400Z
+SUMMARY:كسوف الشمس في أبها
+DESCRIPTION:كسوف كلي في أبها لمدة 6 دقائق و3 ثوا
+ نٍ، من 1:34:12 م إلى 1:40:15 م. يبدأ 12:13:07 م وينته
+ ي 2:53:45 م بتوقيت السعودية. لا تنظر إلى الشم
+ س إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكا
+ ء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أبها
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
