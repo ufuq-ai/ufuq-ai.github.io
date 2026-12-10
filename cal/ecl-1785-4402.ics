@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bfad11573977-20270802T091700Z@ufuq-ai.github.io
+DTSTAMP:20270802T091700Z
+DTSTART:20270802T091700Z
+DTEND:20270802T115600Z
+SUMMARY:كسوف الشمس في حبونا
+DESCRIPTION:كسوف كلي في حبونا لمدة 5 دقائق، من 1:
+ 37:59 م إلى 1:42:59 م. يبدأ 12:17:05 م وينتهي 2:56:05 م 
+ بتوقيت السعودية. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في حبونا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

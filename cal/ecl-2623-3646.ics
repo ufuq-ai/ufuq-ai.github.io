@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a06565748690-20270802T084800Z@ufuq-ai.github.io
+DTSTAMP:20270802T084800Z
+DTSTART:20270802T084800Z
+DTEND:20270802T113200Z
+SUMMARY:كسوف الشمس في الوجه
+DESCRIPTION:كسوف جزئي في الوجه: يختفي 96.2% من الش
+ مس في الذروة 1:11:54 م. يبدأ 11:48:00 ص وينتهي 2:31:
+ 03 م بتوقيت السعودية. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الوجه
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

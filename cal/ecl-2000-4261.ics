@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9170bf22241e-20270802T091000Z@ufuq-ai.github.io
+DTSTAMP:20270802T091000Z
+DTSTART:20270802T091000Z
+DTEND:20270802T115100Z
+SUMMARY:كسوف الشمس في بيشة
+DESCRIPTION:كسوف جزئي في بيشة: يختفي 99.7% من الشم
+ س في الذروة 1:34:09 م. يبدأ 12:10:24 م وينتهي 2:50:36
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بيشة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bae067097574-20270802T090000Z@ufuq-ai.github.io
+DTSTAMP:20270802T090000Z
+DTSTART:20270802T090000Z
+DTEND:20270802T114400Z
+SUMMARY:كسوف الشمس في جدة
+DESCRIPTION:كسوف كلي في جدة لمدة 5 دقائق و59 ثاني
+ ة، من 1:22:18 م إلى 1:28:17 م. يبدأ 12:00:24 م وينتهي 
+ 2:43:44 م بتوقيت السعودية. لا تنظر إلى الشمس 
+ إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في جدة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20ccd171a060-20270802T091900Z@ufuq-ai.github.io
+DTSTAMP:20270802T091900Z
+DTSTART:20270802T091900Z
+DTEND:20270802T114500Z
+SUMMARY:كسوف الشمس في الأحساء (الهفوف)
+DESCRIPTION:كسوف جزئي في الأحساء (الهفوف): يختف
+ ي 66.5% من الشمس في الذروة 1:35:38 م. يبدأ 12:19:43 
+ م وينتهي 2:45:12 م بتوقيت السعودية. لا تنظر إ
+ لى الشمس إلا بنظارة كسوف معتمدة.\n\nمن «أف
+ ق الذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الأحساء (الهفوف)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

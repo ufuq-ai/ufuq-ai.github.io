@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fc749194f873-20270802T091500Z@ufuq-ai.github.io
+DTSTAMP:20270802T091500Z
+DTSTART:20270802T091500Z
+DTEND:20270802T115600Z
+SUMMARY:كسوف الشمس في جازان
+DESCRIPTION:كسوف كلي في جازان لمدة 3 دقائق، من 1:
+ 38:15 م إلى 1:41:15 م. يبدأ 12:15:32 م وينتهي 2:56:07 م 
+ بتوقيت السعودية. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في جازان
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

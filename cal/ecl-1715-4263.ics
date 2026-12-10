@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f11f53cb1453-20270802T091500Z@ufuq-ai.github.io
+DTSTAMP:20270802T091500Z
+DTSTART:20270802T091500Z
+DTEND:20270802T115600Z
+SUMMARY:كسوف الشمس في صبيا
+DESCRIPTION:كسوف كلي في صبيا لمدة 4 دقائق و32 ثان
+ ية، من 1:37:08 م إلى 1:41:40 م. يبدأ 12:15:14 م وينته
+ ي 2:55:45 م بتوقيت السعودية. لا تنظر إلى الشم
+ س إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكا
+ ء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في صبيا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

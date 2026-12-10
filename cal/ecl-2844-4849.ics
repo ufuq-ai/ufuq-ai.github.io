@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a1b995f5b51f-20270802T091400Z@ufuq-ai.github.io
+DTSTAMP:20270802T091400Z
+DTSTART:20270802T091400Z
+DTEND:20270802T113800Z
+SUMMARY:كسوف الشمس في الخفجي
+DESCRIPTION:كسوف جزئي في الخفجي: يختفي 60.4% من ال
+ شمس في الذروة 1:28:34 م. يبدأ 12:14:07 م وينتهي 2:3
+ 7:26 م بتوقيت السعودية. لا تنظر إلى الشمس إ
+ لا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: 
+ https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الخفجي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

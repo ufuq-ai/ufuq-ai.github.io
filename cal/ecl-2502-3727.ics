@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7d7c89e5ddf3-20270802T085100Z@ufuq-ai.github.io
+DTSTAMP:20270802T085100Z
+DTSTART:20270802T085100Z
+DTEND:20270802T113500Z
+SUMMARY:كسوف الشمس في أملج
+DESCRIPTION:كسوف جزئي في أملج: يختفي 98% من الشمس
+  في الذروة 1:15:28 م. يبدأ 11:51:13 ص وينتهي 2:34:30 
+ م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أملج
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

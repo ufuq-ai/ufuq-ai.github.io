@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0972419a744e-20270802T090100Z@ufuq-ai.github.io
+DTSTAMP:20270802T090100Z
+DTSTART:20270802T090100Z
+DTEND:20270802T114400Z
+SUMMARY:كسوف الشمس في الجموم
+DESCRIPTION:كسوف كلي في الجموم لمدة 4 دقائق و51 ث
+ انية، من 1:23:35 م إلى 1:28:26 م. يبدأ 12:01:21 م وين
+ تهي 2:44:08 م بتوقيت السعودية. لا تنظر إلى ال
+ شمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذ
+ كاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الجموم
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:febe7b69e2d7-20270802T091000Z@ufuq-ai.github.io
+DTSTAMP:20270802T091000Z
+DTSTART:20270802T091000Z
+DTEND:20270802T115200Z
+SUMMARY:كسوف الشمس في المجاردة
+DESCRIPTION:كسوف كلي في المجاردة لمدة 5 دقائق و5
+ 7 ثانية، من 1:31:34 م إلى 1:37:31 م. يبدأ 12:10:17 م و
+ ينتهي 2:51:26 م بتوقيت السعودية. لا تنظر إلى 
+ الشمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق ا
+ لذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المجاردة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

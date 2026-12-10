@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9fb9132e80ea-20270802T084800Z@ufuq-ai.github.io
+DTSTAMP:20270802T084800Z
+DTSTART:20270802T084800Z
+DTEND:20270802T112200Z
+SUMMARY:كسوف الشمس في طريف
+DESCRIPTION:كسوف جزئي في طريف: يختفي 73.3% من الشم
+ س في الذروة 1:07:10 م. يبدأ 11:48:21 ص وينتهي 2:22:08
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في طريف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

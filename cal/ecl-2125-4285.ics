@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4e359c8316a7-20270802T090900Z@ufuq-ai.github.io
+DTSTAMP:20270802T090900Z
+DTSTART:20270802T090900Z
+DTEND:20270802T114900Z
+SUMMARY:كسوف الشمس في رنية
+DESCRIPTION:كسوف جزئي في رنية: يختفي 96.2% من الشم
+ س في الذروة 1:32:17 م. يبدأ 12:09:03 م وينتهي 2:48:28
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في رنية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

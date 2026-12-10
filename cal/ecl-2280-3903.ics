@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:23adead6a835-20270802T085800Z@ufuq-ai.github.io
+DTSTAMP:20270802T085800Z
+DTSTART:20270802T085800Z
+DTEND:20270802T114100Z
+SUMMARY:كسوف الشمس في رابغ
+DESCRIPTION:كسوف جزئي في رابغ: يختفي 99.9% من الشم
+ س في الذروة 1:22:41 م. يبدأ 11:58:09 ص وينتهي 2:41:04
+  م بتوقيت السعودية. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في رابغ
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

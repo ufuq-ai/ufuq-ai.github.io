@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:afc1ba43ed93-20270802T090300Z@ufuq-ai.github.io
+DTSTAMP:20270802T090300Z
+DTSTART:20270802T090300Z
+DTEND:20270802T114600Z
+SUMMARY:كسوف الشمس في الهدا
+DESCRIPTION:كسوف كلي في الهدا لمدة 4 دقائق، من 1:
+ 25:33 م إلى 1:29:33 م. يبدأ 12:03:04 م وينتهي 2:45:21 م 
+ بتوقيت السعودية. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الهدا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

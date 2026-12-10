@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:64080e310eda-20270802T085000Z@ufuq-ai.github.io
+DTSTAMP:20270802T085000Z
+DTSTART:20270802T085000Z
+DTEND:20270802T113200Z
+SUMMARY:كسوف الشمس في العلا
+DESCRIPTION:كسوف جزئي في العلا: يختفي 91.7% من الش
+ مس في الذروة 1:14:00 م. يبدأ 11:50:53 ص وينتهي 2:32:
+ 09 م بتوقيت السعودية. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في العلا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dc5f22282db8-20270802T085700Z@ufuq-ai.github.io
+DTSTAMP:20270802T085700Z
+DTSTART:20270802T085700Z
+DTEND:20270802T113900Z
+SUMMARY:كسوف الشمس في المدينة المنورة
+DESCRIPTION:كسوف جزئي في المدينة المنورة: يختف
+ ي 94.4% من الشمس في الذروة 1:20:48 م. يبدأ 11:57:14 
+ ص وينتهي 2:38:31 م بتوقيت السعودية. لا تنظر إ
+ لى الشمس إلا بنظارة كسوف معتمدة.\n\nمن «أف
+ ق الذكاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المدينة المنورة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

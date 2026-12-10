@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e7e3689c3b6b-20270802T091300Z@ufuq-ai.github.io
+DTSTAMP:20270802T091300Z
+DTSTART:20270802T091300Z
+DTEND:20270802T115400Z
+SUMMARY:كسوف الشمس في خميس مشيط
+DESCRIPTION:كسوف كلي في خميس مشيط لمدة 6 دقائق، 
+ من 1:34:28 م إلى 1:40:28 م. يبدأ 12:13:28 م وينتهي 2:53:
+ 51 م بتوقيت السعودية. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في خميس مشيط
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

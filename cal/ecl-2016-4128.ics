@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8dc06fe2b299-20270802T090700Z@ufuq-ai.github.io
+DTSTAMP:20270802T090700Z
+DTSTART:20270802T090700Z
+DTEND:20270802T114900Z
+SUMMARY:كسوف الشمس في المندق
+DESCRIPTION:كسوف كلي في المندق لمدة 5 دقائق و13 ث
+ انية، من 1:28:55 م إلى 1:34:08 م. يبدأ 12:07:11 م وين
+ تهي 2:48:48 م بتوقيت السعودية. لا تنظر إلى ال
+ شمس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذ
+ كاء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المندق
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

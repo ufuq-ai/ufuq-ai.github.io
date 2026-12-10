@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:03ca1840d081-20270802T091300Z@ufuq-ai.github.io
+DTSTAMP:20270802T091300Z
+DTSTART:20270802T091300Z
+DTEND:20270802T115400Z
+SUMMARY:كسوف الشمس في الدرب
+DESCRIPTION:كسوف كلي في الدرب لمدة 5 دقائق و15 ثا
+ نية، من 1:35:04 م إلى 1:40:19 م. يبدأ 12:13:25 م وينت
+ هي 2:54:19 م بتوقيت السعودية. لا تنظر إلى الش
+ مس إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذك
+ اء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الدرب
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
