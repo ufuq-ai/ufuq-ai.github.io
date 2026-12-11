@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1be4018173b6-20270802T073800Z@ufuq-ai.github.io
+DTSTAMP:20270802T073800Z
+DTSTART:20270802T073800Z
+DTEND:20270802T093200Z
+SUMMARY:كسوف الشمس في نواكشوط
+DESCRIPTION:كسوف جزئي في نواكشوط: يختفي 37.1% من ا
+ لشمس في الذروة 8:31 ص. يبدأ 7:38 ص وينتهي 9:32 ص 
+ بتوقيت موريتانيا. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في نواكشوط
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

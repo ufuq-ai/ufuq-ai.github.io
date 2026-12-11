@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:991e12dfb009-20270802T075000Z@ufuq-ai.github.io
+DTSTAMP:20270802T075000Z
+DTSTART:20270802T075000Z
+DTEND:20270802T101900Z
+SUMMARY:كسوف الشمس في بجاية
+DESCRIPTION:كسوف جزئي في بجاية: يختفي 99.4% من الش
+ مس في الذروة 10:01 ص. يبدأ 8:50 ص وينتهي 11:19 ص ب
+ توقيت الجزائر. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بجاية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

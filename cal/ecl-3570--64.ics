@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:472c96fc038d-20270802T074400Z@ufuq-ai.github.io
+DTSTAMP:20270802T074400Z
+DTSTART:20270802T074400Z
+DTEND:20270802T100900Z
+SUMMARY:كسوف الشمس في وهران
+DESCRIPTION:كسوف كلي في وهران لمدة 5 دقائق و8 ثو
+ انٍ، من 9:51 ص إلى 9:56 ص. يبدأ 8:44 ص وينتهي 11:09 
+ ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في وهران
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

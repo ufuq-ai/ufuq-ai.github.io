@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e5c562af4436-20270802T083500Z@ufuq-ai.github.io
+DTSTAMP:20270802T083500Z
+DTSTART:20270802T083500Z
+DTEND:20270802T111800Z
+SUMMARY:كسوف الشمس في السويس
+DESCRIPTION:كسوف جزئي في السويس: يختفي 92.4% من ال
+ شمس في الذروة 12:58 م. يبدأ 11:35 ص وينتهي 2:18 م 
+ بتوقيت مصر. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في السويس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

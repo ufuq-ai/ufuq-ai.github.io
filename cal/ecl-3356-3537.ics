@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e0f70fa3d1b4-20270802T084000Z@ufuq-ai.github.io
+DTSTAMP:20270802T084000Z
+DTSTART:20270802T084000Z
+DTEND:20270802T111500Z
+SUMMARY:كسوف الشمس في صيدا
+DESCRIPTION:كسوف جزئي في صيدا: يختفي 74% من الشمس
+  في الذروة 12:58 م. يبدأ 11:40 ص وينتهي 2:14 م بتو
+ قيت لبنان. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في صيدا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

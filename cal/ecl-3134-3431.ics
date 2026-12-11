@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2306b921e8d4-20270802T083800Z@ufuq-ai.github.io
+DTSTAMP:20270802T083800Z
+DTSTART:20270802T083800Z
+DTEND:20270802T111800Z
+SUMMARY:كسوف الشمس في خان يونس
+DESCRIPTION:كسوف جزئي في خان يونس: يختفي 83.9% من 
+ الشمس في الذروة 12:59 م. يبدأ 11:38 ص وينتهي 2:17
+  م بتوقيت فلسطين. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في خان يونس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:80b23c69f0c3-20270802T083900Z@ufuq-ai.github.io
+DTSTAMP:20270802T083900Z
+DTSTART:20270802T083900Z
+DTEND:20270802T112500Z
+SUMMARY:كسوف الشمس في قنا
+DESCRIPTION:كسوف كلي في قنا لمدة 6 دقائق و10 ثوان
+ ٍ، من 1:01 م إلى 1:07 م. يبدأ 11:39 ص وينتهي 2:25 م 
+ بتوقيت مصر. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في قنا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

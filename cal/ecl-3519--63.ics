@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:c82492b169d1-20270802T074400Z@ufuq-ai.github.io
+DTSTAMP:20270802T074400Z
+DTSTART:20270802T074400Z
+DTEND:20270802T101000Z
+SUMMARY:كسوف الشمس في سيدي بلعباس
+DESCRIPTION:كسوف كلي في سيدي بلعباس لمدة 4 دقائ
+ ق و30 ثانية، من 9:51 ص إلى 9:55 ص. يبدأ 8:44 ص وين
+ تهي 11:09 ص بتوقيت الجزائر. لا تنظر إلى الشم
+ س إلا بنظارة كسوف معتمدة.\n\nمن «أفق الذكا
+ ء»: https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سيدي بلعباس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

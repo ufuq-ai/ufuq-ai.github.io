@@ -5,8 +5,9 @@
 cal/ecl-<خط العرض>-<خط الطول>.ics بالمئات من الدرجة (جدة: cal/ecl-2149-3919.ics)، وهو الاسم الذي تفتحه الصفحة (ecKey).
 يقرأ هذا الملف عناصر بيسل (const EC) والمدن (const ECITY) من الصفحة نفسها، ويحسب بالخطوات نفسها التي في الصفحة
 (eAt وeContact وeState وeLocal)، ويكتب نص الحدث بالكلمات نفسها (ecEvent)، فلا تتكرر الأرقام في مكانين.
+ومنذ 2.5 فيها مدن الدول العربية برمز دولتها، وتوقيت كل دولة يوم الكسوف في const ECC، فيكتب وقت كل مدينة بتوقيت بلدها.
 وtools/tests/flows.js يتأكد أن كل ملف يطابق ما تصنعه الصفحة للمدينة نفسها.
-تجربة: python3 tools/eclipse.py   (يطبع نوع الكسوف وأوقاته في كل مدينة بتوقيت السعودية)
+تجربة: python3 tools/eclipse.py   (يطبع نوع الكسوف وأوقاته في كل مدينة بتوقيت بلدها)
 """
 import calendar
 import datetime as dt
@@ -37,9 +38,16 @@ def elements(src):
 
 
 def cities(src):
-    """[(الاسم، خط العرض، خط الطول)] من const ECITY في الصفحة."""
+    """[(الاسم، خط العرض، خط الطول، رمز الدولة)] من const ECITY في الصفحة. المدن السعودية بلا رمز فيها، ورمزها هنا sa."""
     m = re.search(r'const ECITY=\[(.*?)\];', src, re.S)
-    return [(n, float(a), float(b)) for n, a, b in re.findall(r'\["([^"]+)",(-?[\d.]+),(-?[\d.]+)\]', m.group(1))] if m else []
+    return [(n, float(a), float(b), cc or 'sa')
+            for n, a, b, cc in re.findall(r'\["([^"]+)",(-?[\d.]+),(-?[\d.]+)(?:,"([a-z]{2})")?\]', m.group(1))] if m else []
+
+
+def countries(src):
+    """{رمز الدولة: (اسمها، فرق توقيتها عن التوقيت العالمي يوم الكسوف بالدقائق)} من const ECC في الصفحة (2.5)."""
+    m = re.search(r'const ECC=\{(.*?)\};', src, re.S)
+    return {k: (n, int(o)) for k, n, o in re.findall(r'([a-z]{2}):\["([^"]+)",(-?\d+)\]', m.group(1))} if m else {'sa': ('السعودية', 180)}
 
 
 def _round(x):  # Math.round في الصفحة
@@ -152,9 +160,10 @@ def ms(E, t):
     return E['day'] + (E['t0'] + t - E['dT'] / 3600) * 36e5
 
 
-def clock(x):
-    """الساعة بتوقيت السعودية مثل ecClock في الصفحة: «1:22 م» (بلا ثوانٍ منذ 2.3.2، تُسقط ولا تقرّب)."""
-    s = math.trunc(x + SG_OFF) // 1000 % 86400
+def clock(x, off=180):
+    """الساعة مثل ecAt في الصفحة: «1:22 م» (بلا ثوانٍ منذ 2.3.2، تُسقط ولا تقرّب)، بتوقيت فرقه عن التوقيت العالمي off دقيقة.
+    180 توقيت السعودية (ecClock). والحساب بالخطوات نفسها التي في الصفحة، فلا يختلف الكسر في آخر الملّي ثانية."""
+    s = math.trunc((x + (off - 180) * 6e4) + SG_OFF) // 1000 % 86400
     h = s // 3600
     return '%d:%02d %s' % (h % 12 or 12, s // 60 % 60, 'م' if h >= 12 else 'ص')
 
@@ -186,17 +195,19 @@ def _num(v):  # الرقم كما يكتبه String() في الصفحة: 89 لا
     return s[:-2] if s.endswith('.0') else s
 
 
-def event(E, name, lat, lon):
-    """حدث التقويم للمدينة، بالكلمات نفسها التي في ecEvent بالصفحة، أو None إن لم يُرَ الكسوف منها."""
+def event(E, name, lat, lon, cc='sa', C=None):
+    """حدث التقويم للمدينة بتوقيت بلدها، بالكلمات نفسها التي في ecEvent بالصفحة، أو None إن لم يُرَ الكسوف منها.
+    C قاموس الدول من countries()."""
+    cn, off = (C or {'sa': ('السعودية', 180)})[cc]
     r = local(E, lat, lon)
     if not r['type'] or max(r['max']['alt'], r['alt1'], r['alt4']) <= 0:
         return None
-    C, inS = (lambda t: clock(ms(E, t))), 'في ' + name
+    L, inS = (lambda t: clock(ms(E, t), off)), 'في ' + name
     if r['type'] == 3:
-        note = 'كسوف كلي %s لمدة %s، من %s إلى %s.' % (inS, dur(_round((r['t3'] - r['t2']) * 3600)), C(r['t2']), C(r['t3']))
+        note = 'كسوف كلي %s لمدة %s، من %s إلى %s.' % (inS, dur(_round((r['t3'] - r['t2']) * 3600)), L(r['t2']), L(r['t3']))
     else:
-        note = 'كسوف جزئي %s: يختفي %s%% من الشمس في الذروة %s.' % (inS, _num(math.floor(r['max']['obsc'] * 1000) / 10), C(r['tMax']))
-    note += ' يبدأ %s وينتهي %s بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.' % (C(r['t1']), C(r['t4']))
+        note = 'كسوف جزئي %s: يختفي %s%% من الشمس في الذروة %s.' % (inS, _num(math.floor(r['max']['obsc'] * 1000) / 10), L(r['tMax']))
+    note += ' يبدأ %s وينتهي %s بتوقيت %s. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.' % (L(r['t1']), L(r['t4']), cn)
     start = dt.datetime.fromtimestamp(math.trunc(ms(E, r['t1'])) / 1000, dt.timezone.utc)
     return {'t': 'كسوف الشمس ' + inS, 'note': note, 'start': start,
             'end': start + dt.timedelta(minutes=math.ceil((r['t4'] - r['t1']) * 60)), 'hash': '#eclipse', 'key': key(lat, lon)}
@@ -207,7 +218,8 @@ def events(src):
     E = elements(src)
     if not E:
         return []
-    out = [e for e in (event(E, *c) for c in cities(src)) if e]
+    C = countries(src)
+    out = [e for e in (event(E, *c, C=C) for c in cities(src)) if e]
     keys = [e['key'] for e in out]
     assert len(keys) == len(set(keys)), 'مدينتان لهما ملف التقويم نفسه في ECITY'
     return out
@@ -216,13 +228,14 @@ def events(src):
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
     src = open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, 'src', 'ai-horizon.html'), encoding='utf-8').read()
-    E = elements(src)
-    for n, lat, lon in cities(src):
+    E, CC = elements(src), countries(src)
+    for n, lat, lon, cc in cities(src):
         r = local(E, lat, lon)
-        C = lambda t: clock(ms(E, t))
+        C = lambda t: clock(ms(E, t), CC[cc][1])
+        n = '%s، %s' % (n, CC[cc][0])
         if r['type'] == 3:
-            print('%-28s كلي  %s  من %s إلى %s  (%s - %s)' % (n, dur(_round((r['t3'] - r['t2']) * 3600)), C(r['t2']), C(r['t3']), C(r['t1']), C(r['t4'])))
+            print('%-34s كلي  %s  من %s إلى %s  (%s - %s)' % (n, dur(_round((r['t3'] - r['t2']) * 3600)), C(r['t2']), C(r['t3']), C(r['t1']), C(r['t4'])))
         elif r['type']:
-            print('%-28s جزئي %s%%  الذروة %s  (%s - %s)' % (n, _num(math.floor(r['max']['obsc'] * 1000) / 10), C(r['tMax']), C(r['t1']), C(r['t4'])))
+            print('%-34s جزئي %s%%  الذروة %s  (%s - %s)' % (n, _num(math.floor(r['max']['obsc'] * 1000) / 10), C(r['tMax']), C(r['t1']), C(r['t4'])))
         else:
-            print('%-28s لا كسوف' % n)
+            print('%-34s لا كسوف' % n)

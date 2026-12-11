@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:17e20c242169-20270802T075400Z@ufuq-ai.github.io
+DTSTAMP:20270802T075400Z
+DTSTART:20270802T075400Z
+DTEND:20270802T102800Z
+SUMMARY:كسوف الشمس في القصرين
+DESCRIPTION:كسوف كلي في القصرين لمدة 5 دقائق و27 
+ ثانية، من 10:05 ص إلى 10:10 ص. يبدأ 8:54 ص وينتهي 
+ 11:27 ص بتوقيت تونس. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القصرين
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

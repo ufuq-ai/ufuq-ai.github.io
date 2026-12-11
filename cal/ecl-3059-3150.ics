@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:d4810dcfae84-20270802T083300Z@ufuq-ai.github.io
+DTSTAMP:20270802T083300Z
+DTSTART:20270802T083300Z
+DTEND:20270802T111600Z
+SUMMARY:كسوف الشمس في الزقازيق
+DESCRIPTION:كسوف جزئي في الزقازيق: يختفي 92.4% من 
+ الشمس في الذروة 12:55 م. يبدأ 11:33 ص وينتهي 2:15
+  م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الزقازيق
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

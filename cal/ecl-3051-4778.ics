@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7a9d22eae2f3-20270802T091000Z@ufuq-ai.github.io
+DTSTAMP:20270802T091000Z
+DTSTART:20270802T091000Z
+DTEND:20270802T113200Z
+SUMMARY:كسوف الشمس في البصرة
+DESCRIPTION:كسوف جزئي في البصرة: يختفي 56.2% من ال
+ شمس في الذروة 1:23 م. يبدأ 12:10 م وينتهي 2:32 م 
+ بتوقيت العراق. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في البصرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

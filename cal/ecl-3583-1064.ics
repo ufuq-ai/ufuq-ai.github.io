@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:23675f7b6a88-20270802T075600Z@ufuq-ai.github.io
+DTSTAMP:20270802T075600Z
+DTSTART:20270802T075600Z
+DTEND:20270802T103100Z
+SUMMARY:كسوف الشمس في سوسة
+DESCRIPTION:كسوف جزئي في سوسة: يختفي 99.8% من الشم
+ س في الذروة 10:11 ص. يبدأ 8:56 ص وينتهي 11:30 ص بت
+ وقيت تونس. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سوسة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

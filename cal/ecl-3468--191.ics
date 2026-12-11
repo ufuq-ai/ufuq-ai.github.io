@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2fc2dbb5cc77-20270802T074200Z@ufuq-ai.github.io
+DTSTAMP:20270802T074200Z
+DTSTART:20270802T074200Z
+DTEND:20270802T100700Z
+SUMMARY:كسوف الشمس في وجدة
+DESCRIPTION:كسوف كلي في وجدة لمدة 57 ثانية، من 8:5
+ 1 ص إلى 8:52 ص. يبدأ 7:42 ص وينتهي 10:07 ص بتوقيت 
+ المغرب. لا تنظر إلى الشمس إلا بنظارة كسوف
+  معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.github.io/
+ #eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في وجدة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e3efdeeef127-20270802T085500Z@ufuq-ai.github.io
+DTSTAMP:20270802T085500Z
+DTSTART:20270802T085500Z
+DTEND:20270802T114200Z
+SUMMARY:كسوف الشمس في عطبرة
+DESCRIPTION:كسوف جزئي في عطبرة: يختفي 82% من الشم
+ س في الذروة 12:21 م. يبدأ 10:55 ص وينتهي 1:42 م بت
+ وقيت السودان. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عطبرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

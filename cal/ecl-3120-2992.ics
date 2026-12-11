@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:eab008e1602d-20270802T082900Z@ufuq-ai.github.io
+DTSTAMP:20270802T082900Z
+DTSTART:20270802T082900Z
+DTEND:20270802T111200Z
+SUMMARY:كسوف الشمس في الإسكندرية
+DESCRIPTION:كسوف جزئي في الإسكندرية: يختفي 93.3% 
+ من الشمس في الذروة 12:51 م. يبدأ 11:29 ص وينتهي
+  2:11 م بتوقيت مصر. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الإسكندرية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

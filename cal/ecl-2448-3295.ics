@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5889d91a716c-20270802T084200Z@ufuq-ai.github.io
+DTSTAMP:20270802T084200Z
+DTSTART:20270802T084200Z
+DTEND:20270802T112900Z
+SUMMARY:كسوف الشمس في كوم أمبو
+DESCRIPTION:كسوف كلي في كوم أمبو لمدة 3 دقائق و39
+  ثانية، من 1:06 م إلى 1:09 م. يبدأ 11:42 ص وينتهي 
+ 2:29 م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في كوم أمبو
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

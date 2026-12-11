@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a0a8b523c07f-20270802T092000Z@ufuq-ai.github.io
+DTSTAMP:20270802T092000Z
+DTSTART:20270802T092000Z
+DTEND:20270802T120000Z
+SUMMARY:كسوف الشمس في الحديدة
+DESCRIPTION:كسوف جزئي في الحديدة: يختفي 96.5% من ا
+ لشمس في الذروة 1:44 م. يبدأ 12:20 م وينتهي 3:00 م
+  بتوقيت اليمن. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الحديدة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

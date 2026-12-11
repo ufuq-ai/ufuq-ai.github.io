@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:96694d30301e-20270802T075600Z@ufuq-ai.github.io
+DTSTAMP:20270802T075600Z
+DTSTART:20270802T075600Z
+DTEND:20270802T103000Z
+SUMMARY:كسوف الشمس في نابل
+DESCRIPTION:كسوف جزئي في نابل: يختفي 98% من الشمس
+  في الذروة 10:11 ص. يبدأ 8:56 ص وينتهي 11:30 ص بتو
+ قيت تونس. لا تنظر إلى الشمس إلا بنظارة كس
+ وف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.github
+ .io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في نابل
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

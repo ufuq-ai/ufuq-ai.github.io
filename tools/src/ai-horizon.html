@@ -754,6 +754,7 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 .ec-pr{display:flex;gap:10px;flex-wrap:wrap}
 .ec-pr select{flex:1 1 210px;min-width:0;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:1rem}
 .ec-pr select:focus-visible,.ec-sim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ec-cr{margin-bottom:12px}
 .ec-me{min-height:46px;cursor:pointer;color:var(--fg);font:inherit;font-weight:600}
 .ec-me svg{width:18px;height:18px;flex:none}
 .ec-priv,.ec-msg{font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.8}
@@ -774,6 +775,10 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 .ec-tl div{min-width:0}
 .ec-tl b{display:block}
 .ec-tl small{display:block;color:var(--muted);font-size:.88rem;line-height:1.8}
+/* 2.5: الوقت المحلي وتحته ما يقابله بتوقيت السعودية، وسطر يذكر توقيت المكان */
+.ec-tm{flex:none;min-width:6.4em}
+.ec-tl .ec-tm small{font-size:.78rem;line-height:1.6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ec-zn{margin-top:12px;font-size:.92rem;color:var(--muted);line-height:1.8}
 .ec-p{font-size:.93rem;color:var(--muted);line-height:1.9;margin-top:10px}
 .ec-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .ec-row .btn{min-height:44px;cursor:pointer;font:inherit;font-weight:600}
@@ -1814,7 +1819,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.4.1 · آخر تحديث 11 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.5 · آخر تحديث 12 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4061,6 +4066,11 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"2.5",date:"2026-12-12",title:"الكسوف في المدن العربية",items:[
+   "صفحة «كسوف 2027» صارت للعالم العربي كله: اختر دولتك ثم مدينتك، من 173 مدينة في 21 دولة عربية غير السعودية، من نواكشوط والرباط إلى بغداد ومسقط.",
+   "أوقات كل مدينة بتوقيت بلدها يوم الكسوف، وتحتها ما يقابلها بتوقيت السعودية. وإن ضغطت «موقعي» فالأوقات بتوقيت جهازك.",
+   "يمر ظل القمر قبل السعودية فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال. اعرف هل تراه كليًا في مدينتك، وكم يختفي فيها من الشمس.",
+   "ولكل مدينة ملف تقويم يفتحه الآيفون، كما في المدن السعودية."]},
  {v:"2.4",date:"2026-12-11",title:"سؤال اليوم",items:[
    "«سؤال اليوم» مكان «حقيقة اليوم»، وصار في أول الرئيسية: سؤال من الموسوعة، فكّر في جوابه ثم اكشفه بضغطة، ومعه مصدره ورابط لقسمه. وزر «سؤال آخر» إن أردت غيره.",
    "رتّبنا الرئيسية لتعرف من أول نظرة من أين تبدأ: بعد «سؤال اليوم» تأتي «ابدأ من هنا»، ثم الجديد في أفق: «إشارة أفق» والاستطلاع والكسوف وأسبوع البحر.",
@@ -4419,7 +4429,9 @@ function eCentre(p0){let p=p0.slice();const h=2;
     p=eMove(p,Math.min(800,f/gl),(Math.atan2(-ge,-gn)/ERD+360)%360);}
   return {p,km:eDist(p0,p),brg:eBear(p0,p)};}
 /* المدن: الاسم وإحداثيات وسطها من GeoNames. هل الكسوف فيها كلي أو جزئي تحسبه الصفحة. ويُكتب لكل مدينة ملف تقويم باسم
-   إحداثياتها (ecKey)، فلا تضع مدينتين بالإحداثيات نفسها حتى منزلتين بعد الفاصلة */
+   إحداثياتها (ecKey)، فلا تضع مدينتين بالإحداثيات نفسها حتى منزلتين بعد الفاصلة.
+   المدن السعودية أولًا بلا رمز دولة. ومنذ 2.5 بعدها مدن الدول العربية، ورابع ما في كل منها رمز دولتها في ECC.
+   وأول مدينة لكل دولة هي التي تظهر حين تُختار الدولة */
 const ECITY=[["جدة",21.49012,39.18624],["مكة المكرمة",21.42664,39.82563],["الطائف",21.27028,40.41583],["الهدا",21.35903,40.2803],["الشفا",21.07268,40.31842],
   ["الجموم",21.61951,39.69659],["خليص",22.15553,39.32015],["ثول",22.28272,39.11245],["مدينة الملك عبدالله الاقتصادية",22.44633,39.12455],["الليث",20.14804,40.27224],
   ["الباحة",20.01288,41.46767],["بلجرشي",19.85944,41.55722],["المندق",20.1588,41.28337],["أبها",18.21639,42.50528],["خميس مشيط",18.3,42.73333],
@@ -4433,7 +4445,65 @@ const ECITY=[["جدة",21.49012,39.18624],["مكة المكرمة",21.42664,39.8
   ["الوجه",26.23094,36.46492],["ضباء",27.35134,35.69014],["تيماء",27.62233,38.53882],["حائل",27.52188,41.69073],["بريدة",26.32599,43.97497],
   ["عنيزة",26.1,44.0],["الرس",25.86944,43.4973],["سكاكا",29.96974,40.20641],["القريات",31.33176,37.34282],["طريف",31.672,38.663],
   ["عرعر",30.97531,41.03808],["حفر الباطن",28.43279,45.97077],["الدمام",26.43442,50.10326],["الخبر",26.27944,50.20833],["الظهران",26.28864,50.11396],
-  ["القطيف",26.56542,50.0089],["الجبيل",27.0174,49.62251],["الأحساء (الهفوف)",25.36467,49.58764],["الخفجي",28.43905,48.49132]];
+  ["القطيف",26.56542,50.0089],["الجبيل",27.0174,49.62251],["الأحساء (الهفوف)",25.36467,49.58764],["الخفجي",28.43905,48.49132],
+  ["القاهرة",30.06263,31.24967,"eg"],["الجيزة",30.00944,31.20861,"eg"],["الإسكندرية",31.20176,29.91582,"eg"],["بورسعيد",31.26531,32.3019,"eg"],
+  ["السويس",29.97371,32.52627,"eg"],["الإسماعيلية",30.60427,32.27225,"eg"],["المنصورة",31.03637,31.38069,"eg"],["طنطا",30.78847,31.00192,"eg"],
+  ["الزقازيق",30.58768,31.502,"eg"],["الفيوم",29.30995,30.8418,"eg"],["بني سويف",29.07441,31.09785,"eg"],["المنيا",28.09193,30.75813,"eg"],
+  ["أسيوط",27.18096,31.18368,"eg"],["سوهاج",26.55695,31.69478,"eg"],["قنا",26.16418,32.72671,"eg"],["الأقصر",25.69893,32.6421,"eg"],
+  ["إدفو",24.97916,32.87722,"eg"],["كوم أمبو",24.47669,32.94626,"eg"],["أسوان",24.09082,32.89942,"eg"],["الغردقة",27.25738,33.81291,"eg"],
+  ["مرسى علم",25.06305,34.89005,"eg"],["شرم الشيخ",27.91582,34.32995,"eg"],["مرسى مطروح",31.3529,27.23725,"eg"],["العريش",31.13159,33.79844,"eg"],
+  ["سيوة",29.2032,25.51965,"eg"],
+  ["طرابلس",32.88743,13.18733,"ly"],["بنغازي",32.11486,20.06859,"ly"],["مصراتة",32.37535,15.09254,"ly"],["الزاوية",32.7571,12.72764,"ly"],
+  ["تاجوراء",32.88167,13.35056,"ly"],["سرت",31.20892,16.58866,"ly"],["البيضاء",32.76272,21.75506,"ly"],["المرج",32.49257,20.82909,"ly"],
+  ["درنة",32.76704,22.63669,"ly"],["طبرق",32.08963,23.95385,"ly"],["أجدابيا",30.75545,20.22625,"ly"],["سبها",27.03766,14.42832,"ly"],
+  ["تونس العاصمة",36.81897,10.16579,"tn"],["صفاقس",34.74056,10.76028,"tn"],["سوسة",35.82539,10.63699,"tn"],["القيروان",35.6781,10.09633,"tn"],
+  ["قابس",33.88146,10.0982,"tn"],["قفصة",34.425,8.78417,"tn"],["القصرين",35.16758,8.83651,"tn"],["سيدي بوزيد",35.03823,9.48494,"tn"],
+  ["المهدية",35.50472,11.06222,"tn"],["المنستير",35.77799,10.82617,"tn"],["نابل",36.45606,10.73763,"tn"],["بنزرت",37.27442,9.87391,"tn"],
+  ["جربة (حومة السوق)",33.87576,10.85745,"tn"],["توزر",33.91968,8.13352,"tn"],
+  ["الجزائر العاصمة",36.73225,3.08746,"dz"],["وهران",35.69906,-0.63588,"dz"],["قسنطينة",36.365,6.61472,"dz"],["عنابة",36.9,7.76667,"dz"],
+  ["البليدة",36.47004,2.8277,"dz"],["باتنة",35.55597,6.17414,"dz"],["سطيف",36.19112,5.41373,"dz"],["الجلفة",34.67279,3.263,"dz"],
+  ["بسكرة",34.85038,5.72805,"dz"],["تبسة",35.40417,8.12417,"dz"],["تلمسان",34.87833,-1.315,"dz"],["سيدي بلعباس",35.18994,-0.63085,"dz"],
+  ["مستغانم",35.93115,0.08918,"dz"],["الشلف",36.16525,1.33452,"dz"],["تيارت",35.37103,1.31699,"dz"],["المسيلة",35.70889,4.53722,"dz"],
+  ["بجاية",36.75587,5.08433,"dz"],["تيزي وزو",36.71182,4.04591,"dz"],["خنشلة",35.43583,7.14333,"dz"],["بوسعادة",35.20855,4.17402,"dz"],
+  ["الوادي",33.35608,6.86319,"dz"],["سكيكدة",36.87617,6.90921,"dz"],["الأغواط",33.8,2.86514,"dz"],["غرداية",32.49094,3.67347,"dz"],
+  ["ورقلة",31.94932,5.32502,"dz"],["بشار",31.61667,-2.21667,"dz"],
+  ["الرباط",34.01325,-6.83255,"ma"],["الدار البيضاء",33.58831,-7.61138,"ma"],["فاس",34.03313,-5.00028,"ma"],["مراكش",31.63416,-7.99994,"ma"],
+  ["طنجة",35.76727,-5.79975,"ma"],["تطوان",35.57845,-5.36837,"ma"],["الحسيمة",35.25165,-3.93723,"ma"],["الناظور",35.16813,-2.93352,"ma"],
+  ["وجدة",34.68139,-1.90858,"ma"],["شفشاون",35.16878,-5.2636,"ma"],["العرائش",35.19321,-6.15572,"ma"],["أصيلة",35.46522,-6.03415,"ma"],
+  ["مكناس",33.89352,-5.54727,"ma"],["القنيطرة",34.26101,-6.5802,"ma"],["أكادير",30.42018,-9.59815,"ma"],
+  ["الخرطوم",15.55177,32.53241,"sd"],["أم درمان",15.64453,32.47773,"sd"],["بورتسودان",19.61745,37.21644,"sd"],["كسلا",15.45099,36.39998,"sd"],
+  ["عطبرة",17.70217,33.98638,"sd"],["ود مدني",14.40118,33.51989,"sd"],["الأبيض",13.18421,30.21669,"sd"],
+  ["صنعاء",15.35452,44.20646,"ye"],["عدن",12.77957,45.03852,"ye"],["تعز",13.57952,44.02091,"ye"],["الحديدة",14.79781,42.95452,"ye"],
+  ["إب",13.96667,44.18333,"ye"],["المكلا",14.54248,49.12424,"ye"],["ذمار",14.54274,44.40514,"ye"],["صعدة",16.94021,43.76393,"ye"],
+  ["مأرب",15.46253,45.32581,"ye"],["عمران",15.6594,43.94385,"ye"],["عتق",14.53767,46.83187,"ye"],
+  ["مقديشو",2.03711,45.34375,"so"],["هرجيسا",9.56,44.065,"so"],["بربرة",10.43959,45.01432,"so"],["بوصاصو",11.28421,49.18158,"so"],
+  ["جيبوتي",11.58901,43.14503,"dj"],
+  ["موروني",-11.70216,43.25506,"km"],
+  ["نواكشوط",18.08581,-15.9785,"mr"],["نواذيبو",20.94188,-17.03842,"mr"],
+  ["القدس",31.78336,35.23388,"ps"],["غزة",31.50161,34.46672,"ps"],["خان يونس",31.34018,34.30627,"ps"],["رفح",31.29722,34.24357,"ps"],
+  ["الخليل",31.52935,35.0938,"ps"],["نابلس",32.22111,35.25444,"ps"],["رام الله",31.89964,35.20422,"ps"],["بيت لحم",31.70487,35.20376,"ps"],
+  ["جنين",32.45943,35.30086,"ps"],["أريحا",31.86667,35.45,"ps"],
+  ["عمّان",31.95522,35.94503,"jo"],["الزرقاء",32.07275,36.08796,"jo"],["إربد",32.55556,35.85,"jo"],["العقبة",29.52667,35.00778,"jo"],
+  ["معان",30.19624,35.73405,"jo"],["الكرك",31.16368,35.76204,"jo"],
+  ["بيروت",33.89332,35.50157,"lb"],["طرابلس",34.43352,35.84415,"lb"],["صيدا",33.55751,35.37148,"lb"],["صور",33.27333,35.19389,"lb"],
+  ["بعلبك",34.00583,36.21806,"lb"],
+  ["دمشق",33.5102,36.29128,"sy"],["حلب",36.20124,37.16117,"sy"],["حمص",34.72405,36.72559,"sy"],["اللاذقية",35.53125,35.79088,"sy"],
+  ["حماة",35.13179,36.75783,"sy"],["طرطوس",34.88902,35.88659,"sy"],["دير الزور",35.33588,40.14084,"sy"],["درعا",32.61889,36.10213,"sy"],
+  ["بغداد",33.34058,44.40088,"iq"],["البصرة",30.50852,47.7804,"iq"],["الموصل",36.335,43.11889,"iq"],["أربيل",36.19117,44.00943,"iq"],
+  ["كربلاء",32.61603,44.02488,"iq"],["النجف",32.02594,44.34625,"iq"],["كركوك",35.46806,44.39222,"iq"],["السليمانية",35.56496,45.4329,"iq"],
+  ["مدينة الكويت",29.367,47.97429,"kw"],["الأحمدي",29.07694,48.08389,"kw"],["الجهراء",29.3375,47.65806,"kw"],
+  ["المنامة",26.22787,50.58565,"bh"],["المحرق",26.25722,50.61194,"bh"],
+  ["الدوحة",25.28545,51.53096,"qa"],["الريان",25.29194,51.42444,"qa"],
+  ["أبوظبي",24.45118,54.39696,"ae"],["دبي",25.07725,55.30927,"ae"],["الشارقة",25.3342,55.41221,"ae"],["العين",24.19167,55.76056,"ae"],
+  ["رأس الخيمة",25.78953,55.9432,"ae"],["الفجيرة",25.11641,56.34141,"ae"],
+  ["مسقط",23.58413,58.40778,"om"],["صلالة",17.01505,54.09237,"om"],["صحار",24.34745,56.70937,"om"],["نزوى",22.93333,57.53333,"om"],
+  ["صور",22.56667,59.52889,"om"]];
+/* 2.5 الدول: اسمها، وفرق ساعتها عن التوقيت العالمي يوم الكسوف بالدقائق، من «قاعدة بيانات المناطق الزمنية» (IANA، الإصدار 2026e).
+   المغرب عاد إلى توقيت غرينتش بلا ساعة صيفية منذ 20 سبتمبر 2026، ومصر ولبنان وفلسطين في توقيتها الصيفي يوم الكسوف.
+   إن غيّرت دولة توقيتها قبل الكسوف فغيّر رقمها هنا وحده، وtools/eclipse.py يقرؤه من هنا */
+const ECC={sa:["السعودية",180],eg:["مصر",180],ly:["ليبيا",120],tn:["تونس",60],dz:["الجزائر",60],ma:["المغرب",0],sd:["السودان",120],
+  ye:["اليمن",180],so:["الصومال",180],dj:["جيبوتي",180],km:["جزر القمر",180],mr:["موريتانيا",0],ps:["فلسطين",180],jo:["الأردن",180],
+  lb:["لبنان",180],sy:["سوريا",180],iq:["العراق",180],kw:["الكويت",180],bh:["البحرين",180],qa:["قطر",180],ae:["الإمارات",240],om:["عُمان",240]};
 let ecTypes=null,ecJ0=null;
 const ecType=i=>(ecTypes||(ecTypes=ECITY.map(c=>eLocal(c[1],c[2]).type)))[i];
 const ecJed=()=>ecJ0||(ecJ0=eLocal(ECITY[0][1],ECITY[0][2]));
@@ -4447,11 +4517,17 @@ const ecOk=r=>!!r.type&&Math.max(r.max.alt,r.alt1,r.alt4)>0;
 const ecIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 /* أوقات الكسوف بالساعة والدقيقة فقط، مثل «1:22 م» (2.3.2). الثواني تُسقط ولا تقرّب. العدّاد ومدة الكلي تبقى بالثواني */
 const ecClock=t=>sgClock(t,1);
-/* حدث التقويم للمكان المختار. tools/eclipse.py يكتب الكلمات نفسها في ملفات الآيفون (cal/ecl-…)، وflows.js يقارن بينهما */
-function ecEvent(s,r){const C=t=>ecClock(eMs(t)),inS=ecIn(s);
+/* 2.5: كل مكان بتوقيته يوم الكسوف (ecZone): المدن السعودية بتوقيت السعودية، ومدن الدول الأخرى بتوقيت بلدها (ECC)،
+   و«موقعي» بتوقيت الجهاز. off بالدقائق بعد التوقيت العالمي، وecAt يكتب الوقت به كما يكتب ecClock توقيت السعودية */
+const ecCc=c=>c[3]||"sa",ecId=c=>c[3]?c[0]+"|"+c[3]:c[0],ecOf=i=>({n:ECITY[i][0],lat:ECITY[i][1],lon:ECITY[i][2],cc:ecCc(ECITY[i])});
+function ecZone(s){if(s.me){const off=-new Date(EC.day+9*36e5).getTimezoneOffset();return {off,lab:off===180?"بتوقيت السعودية":"بتوقيت جهازك"};}
+  const c=ECC[s.cc||"sa"];return {off:c[1],lab:"بتوقيت "+c[0]};}
+const ecAt=(t,z)=>sgClock(t+(z.off-180)*6e4,1);
+/* حدث التقويم للمكان المختار، بتوقيته (2.5). tools/eclipse.py يكتب الكلمات نفسها في ملفات الآيفون (cal/ecl-…)، وflows.js يقارن بينهما */
+function ecEvent(s,r){const z=ecZone(s),C=t=>ecAt(eMs(t),z),inS=ecIn(s);
   return {t:"كسوف الشمس "+inS,d:new Date(eMs(r.t1)),mins:Math.ceil((r.t4-r.t1)*60),hash:"#eclipse",key:s.me?"":ecKey(s.lat,s.lon),
     note:(r.type===3?`كسوف كلي ${inS} لمدة ${sgDur(Math.round((r.t3-r.t2)*3600))}، من ${C(r.t2)} إلى ${C(r.t3)}.`
-      :`كسوف جزئي ${inS}: يختفي ${ecPct(r)}% من الشمس في الذروة ${C(r.tMax)}.`)+` يبدأ ${C(r.t1)} وينتهي ${C(r.t4)} بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`};}
+      :`كسوف جزئي ${inS}: يختفي ${ecPct(r)}% من الشمس في الذروة ${C(r.tMax)}.`)+` يبدأ ${C(r.t1)} وينتهي ${C(r.t4)} ${z.lab}. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`};}
 const EC_ICON='<svg class="ec-ic" viewBox="0 0 66 66" aria-hidden="true"><defs><radialGradient id="ec-hg"><stop offset=".44" stop-color="#fff8e1"/><stop offset=".6" stop-color="#ffd796" stop-opacity=".5"/><stop offset="1" stop-color="#ffd796" stop-opacity="0"/></radialGradient></defs><circle cx="33" cy="33" r="33" fill="url(#ec-hg)"/><circle cx="33" cy="33" r="15" fill="#07050f"/></svg>';
 const EC_PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 /* مصادر الصفحة، ويقرؤها فحص الروابط الأسبوعي (tools/linkcheck.py) */
@@ -4460,7 +4536,8 @@ const ECSRC={"be":["https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Au
  "sa":["https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros136.html","ناسا: كسوفات عائلة ساروس 136"],
  "sf":["https://science.nasa.gov/eclipses/safety/","ناسا: سلامة مشاهدة الكسوف"],
  "wx":["https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/what-to-expect/","ناسا: ماذا ترى في الكسوف الكلي"],
- "gn":["https://www.geonames.org/","GeoNames: إحداثيات المدن"]};
+ "gn":["https://www.geonames.org/","GeoNames: إحداثيات المدن"],
+ "tz":["https://www.iana.org/time-zones","IANA: قاعدة بيانات المناطق الزمنية"]};
 const ecSrc=keys=>`<span class="sg-src">${keys.length>1?"المصادر":"المصدر"}: ${keys.map(k=>`<a class="src-link" href="${ECSRC[k][0]}" target="_blank" rel="noopener noreferrer">${ECSRC[k][1]}</a>`).join("، ")}</span>`;
 /* الحالة: المكان المختار ونتيجته، وموقع الزائر إن طلبه، وموضع الرسم (0..1)، والتشغيل، وهل يتبع الرسم الوقت الحقيقي يوم الكسوف */
 let ecSel=null,ecR=null,ecMeP=null,ecPos=0,ecPlay=false,ecFollow=false,ecMode="",ecSec=-1,ecLast=0;
@@ -4469,12 +4546,14 @@ function renderEclipse(){
   const past=Date.now()>EC_END;
   view.innerHTML=`
   <section class="page-head"><div class="wrap"><h1>كسوف الشمس الكلي 2027</h1><p class="muted">${past
-    ?`يوم ${EC_DAY} مرّ ظل القمر فوق غرب السعودية وجنوبها: كان الكسوف كليًا في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وجزئيًا في بقية المملكة. اختر مدينتك لترى كيف بدا في سمائها.`
-    :`يوم ${EC_DAY} يمر ظل القمر فوق غرب السعودية وجنوبها، فيصير النهار كالليل دقائق في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وترى بقية المملكة كسوفًا جزئيًا. اختر مدينتك لترى ما سيحدث في سمائها بالضبط.`}</p></div></section>
+    ?`يوم ${EC_DAY} مرّ ظل القمر فوق غرب السعودية وجنوبها: كان الكسوف كليًا في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وجزئيًا في بقية المملكة. ومرّ قبلها فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال. اختر دولتك ومدينتك لترى كيف بدا في سمائها.`
+    :`يوم ${EC_DAY} يمر ظل القمر فوق غرب السعودية وجنوبها، فيصير النهار كالليل دقائق في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وترى بقية المملكة كسوفًا جزئيًا. وقبل السعودية يمر ظله فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال، ويُرى جزئيًا في بقية الدول العربية. اختر دولتك ومدينتك لترى ما سيحدث في سمائها بالضبط.`}</p></div></section>
   <section class="sec"><div class="wrap narrow">
     <div class="sg-live ec-live" id="ec-live"></div>
     <div class="ec-pick">
-      <label for="ec-city">مدينتك</label>
+      <label for="ec-cc">الدولة</label>
+      <div class="ec-pr ec-cr"><select id="ec-cc"></select></div>
+      <label for="ec-city">المدينة</label>
       <div class="ec-pr"><select id="ec-city"></select><button class="btn btn-line ec-me" id="ec-me" type="button">${EC_PIN}<span>موقعي</span></button></div>
       <p class="ec-msg" id="ec-msg" role="status"></p>
       <p class="ec-priv">لم تجد مدينتك؟ اضغط «موقعي». كل شيء يُحسب في جهازك، ولا يُرسل موقعك إلى أحد.</p>
@@ -4534,25 +4613,33 @@ function renderEclipse(){
     <p class="ec-src">${ecSrc(["be","pa","sa"])}</p>
     <details class="sg-how"><summary>كيف حسبنا الأوقات؟</summary>
       <p>حسبنا كل شيء في جهازك من «عناصر بيسل» لهذا الكسوف، وهي معادلات نشرتها ناسا تصف حركة ظل القمر على الأرض ساعةً بساعة. وقبل نشر الصفحة طابقنا نتائجنا مع جدول مسار الكسوف الرسمي في موقع ناسا: مدة الكسوف الكلي على خط وسط المسار بفارق 0.2 ثانية أو أقل، وحدود المسار بدقة نحو كيلومتر.</p>
-      <p>الأوقات بتوقيت السعودية، لوسط كل مدينة عند مستوى سطح البحر. ولا تدخل في الحساب جبال القمر ووديانه على حافته، فقد تختلف الأوقات الحقيقية ثواني قليلة، وأكثر قليلًا قرب حافة المسار. وفي المدن الكبيرة تختلف المدة من حي إلى حي، فاضغط «موقعي» لدقة أكبر. أما رؤية الكسوف نفسه فتعتمد على صفاء الجو يومها.</p>
+      <p>الأوقات لوسط كل مدينة عند مستوى سطح البحر. ولا تدخل في الحساب جبال القمر ووديانه على حافته، فقد تختلف الأوقات الحقيقية ثواني قليلة، وأكثر قليلًا قرب حافة المسار. وفي المدن الكبيرة تختلف المدة من حي إلى حي، فاضغط «موقعي» لدقة أكبر. أما رؤية الكسوف نفسه فتعتمد على صفاء الجو يومها.</p>
+      <p>أوقات المدن السعودية بتوقيت السعودية، وأوقات مدن الدول الأخرى بتوقيت بلدها يوم الكسوف، وتحتها ما يقابلها بتوقيت السعودية إن اختلف. وتوقيت كل دولة من «قاعدة بيانات المناطق الزمنية» التي تضبط بها الجوالات والحواسيب ساعاتها، كما هو اليوم: فالمغرب مثلًا عاد إلى توقيت غرينتش في سبتمبر 2026. وإن غيّرت دولة توقيتها قبل الكسوف تغيّر وقتها المحلي، أما لحظة الكسوف نفسها فلا تتغير. وإن ضغطت «موقعي» فالأوقات بتوقيت جهازك.</p>
       <p>إحداثيات المدن من GeoNames. وحسابات الكسوف لفريد إسبيناك في ناسا: <span dir="ltr" lang="en">Eclipse Predictions by Fred Espenak, NASA's GSFC</span>.</p>
-      <p class="ec-src">${ecSrc(["be","pa","gn"])}</p>
+      <p class="ec-src">${ecSrc(["be","pa","gn","tz"])}</p>
     </details>
   </div></section>`;
-  const sel=$("#ec-city");
-  [["يُرى فيها كليًا",3],["يُرى فيها جزئيًا",1]].forEach(([lab,ty])=>{const g=el("optgroup");g.label=lab;
-    ECITY.map((c,i)=>[c[0],i]).filter(([,i])=>ecType(i)===ty).sort((a,b)=>a[0].localeCompare(b[0],"ar")).forEach(([n,i])=>{const o=el("option",null,n);o.value=String(i);g.append(o);});
-    if(g.children.length)sel.append(g);});
-  let i=ECITY.findIndex(c=>c[0]===store.get("ufuq-ecl",""));if(i<0)i=0;sel.value=String(i);
+  /* 2.5: الدولة ثم المدينة. السعودية أولًا ثم الدول بترتيب الحروف. والمدينة المختارة تُحفظ باسمها، ومعه رمز دولتها خارج السعودية
+     (ecId)، فلا تختلط طرابلس ليبيا بطرابلس لبنان */
+  const sel=$("#ec-city"),cs=$("#ec-cc");
+  Object.keys(ECC).sort((a,b)=>a==="sa"?-1:b==="sa"?1:ECC[a][0].localeCompare(ECC[b][0],"ar")).forEach(k=>{const o=el("option",null,ECC[k][0]);o.value=k;cs.append(o);});
+  ecMeP=null;let i=ECITY.findIndex(c=>ecId(c)===store.get("ufuq-ecl",""));if(i<0)i=0;cs.value=ecCc(ECITY[i]);ecFill(cs.value);sel.value=String(i);
+  cs.onchange=()=>{$("#ec-msg").textContent="";const j=ECITY.findIndex(c=>ecCc(c)===cs.value);ecFill(cs.value);sel.value=String(j);store.set("ufuq-ecl",ecId(ECITY[j]));ecSet(ecOf(j));};
   sel.onchange=()=>{$("#ec-msg").textContent="";if(sel.value==="me"){if(ecMeP)ecSet(ecMeP);return;}
-    const c=ECITY[+sel.value];store.set("ufuq-ecl",c[0]);ecSet({n:c[0],lat:c[1],lon:c[2]});};
+    const j=+sel.value;store.set("ufuq-ecl",ecId(ECITY[j]));ecSet(ecOf(j));};
   $("#ec-me").onclick=ecMe;
   const rng=$("#ec-t");rng.oninput=()=>{ecPlay=false;ecFollow=false;ecDraw(+rng.value/1000);ecTimer(1000);ecBtns();};
   $("#ec-play").onclick=()=>{if(ecPlay){ecPlay=false;ecTimer(1000);ecBtns();return;}ecFollow=false;if(ecPos>=0.999)ecPos=0;ecPlay=true;ecLast=performance.now();ecBtns();ecTimer(40);};
   $("#ec-mx").onclick=()=>{ecPlay=false;ecFollow=false;ecDraw((ecR.tMax-ecR.t1)/(ecR.t4-ecR.t1));ecTimer(1000);ecBtns();};
   $("#ec-nw").onclick=()=>{ecPlay=false;ecFollow=true;ecTimer(1000);ecTick(true);ecBtns();};
-  ecMeP=null;ecSet({n:ECITY[i][0],lat:ECITY[i][1],lon:ECITY[i][2]});
+  ecSet(ecOf(i));
 }
+/* قائمة مدن الدولة المختارة (2.5): ما يُرى فيها كليًا ثم جزئيًا، و«موقعي» أولها إن حدده الزائر */
+function ecFill(cc){const sel=$("#ec-city");sel.replaceChildren();
+  if(ecMeP){const o=el("option",null,"موقعي");o.value="me";sel.append(o);}
+  [["يُرى فيها كليًا",3],["يُرى فيها جزئيًا",1]].forEach(([lab,ty])=>{const g=el("optgroup");g.label=lab;
+    ECITY.map((c,i)=>[c[0],i]).filter(([,i])=>ecCc(ECITY[i])===cc&&ecType(i)===ty).sort((a,b)=>a[0].localeCompare(b[0],"ar")).forEach(([n,i])=>{const o=el("option",null,n);o.value=String(i);g.append(o);});
+    if(g.children.length)sel.append(g);});}
 function ecTimer(ms){clearInterval(toolTimer);toolTimer=setInterval(ecTick,ms);}
 /* «موقعي»: يُسأل الزائر مرة، ولا يُحفظ الموقع ولا يُرسل */
 function ecMe(){const b=$("#ec-me"),msg=$("#ec-msg"),sel=$("#ec-city");
@@ -4569,13 +4656,13 @@ function ecSet(s){ecSel=s;ecR=eLocal(s.lat,s.lon);ecPlay=false;ecFollow=false;ec
   const r=ecR,ok=ecOk(r);$("#ec-sim").hidden=!ok;
   if(ok){const bar=$("#ec-bar"),L=r.t4-r.t1;bar.hidden=r.type!==3;
     if(r.type===3){bar.style.setProperty("--a",((r.t2-r.t1)/L*100).toFixed(2)+"%");bar.style.setProperty("--w",((r.t3-r.t2)/L*100).toFixed(2)+"%");}
-    $("#ec-e1").textContent="البداية "+ecClock(eMs(r.t1));$("#ec-e4").textContent="النهاية "+ecClock(eMs(r.t4));
+    const z=ecZone(s);$("#ec-e1").textContent="البداية "+ecAt(eMs(r.t1),z);$("#ec-e4").textContent="النهاية "+ecAt(eMs(r.t4),z);
     ecDraw((r.tMax-r.t1)/L);}
   ecTick(true);ecTimer(1000);ecBtns();}
 function ecRes(){const box=$("#ec-res"),r=ecR,s=ecSel,inS=ecIn(s),nm=s.me?"موقعك":s.n;
   if(!ecOk(r)){box.innerHTML=`<div class="ec-card"><span class="ec-badge ec-no">لا يُرى</span><p class="ec-lead">${r.type?"يحدث الكسوف والشمس تحت الأفق "+inS+"، فلا يُرى من هناك.":"لا يصل ظل القمر إلى هذا المكان، فلا يُرى منه هذا الكسوف."}</p></div>`;return;}
-  const tot=r.type===3,pc=ecPct(r),C=t=>ecClock(eMs(t));
-  const T=(t,b,n,cls)=>`<li${cls?` class="${cls}"`:""}><time>${C(t)}</time><div><b>${b}</b><small>${n}</small></div></li>`;
+  const tot=r.type===3,pc=ecPct(r),z=ecZone(s),dz=z.off-180,C=t=>ecAt(eMs(t),z);
+  const T=(t,b,n,cls)=>`<li${cls?` class="${cls}"`:""}><span class="ec-tm"><time>${C(t)}</time>${dz?`<small>السعودية ${ecClock(eMs(t))}</small>`:""}</span><div><b>${b}</b><small>${n}</small></div></li>`;
   const tl=[T(r.t1,"بداية الكسوف","يلمس القمر حافة الشمس.")];
   if(tot)tl.push(T(r.t2,"بداية الكسوف الكلي","تختفي الشمس كلها وتظهر هالتها. الآن فقط يمكنك النظر بلا نظارة.","tot"));
   tl.push(T(r.tMax,"الذروة",tot?"منتصف الكسوف الكلي.":"يختفي أكبر جزء من الشمس: "+pct(pc)+"."));
@@ -4585,14 +4672,17 @@ function ecRes(){const box=$("#ec-res"),r=ecR,s=ecSel,inS=ecIn(s),nm=s.me?"مو�
   if(tot){notes.push(e.km<25?`${nm} قرب حافة مسار الكسوف الكلي، على بعد نحو ${ecKm(e.km)} كم منها، فالكلي هناك أقصر، والأوقات قرب الحافة أقل دقة.`:`${nm} داخل مسار الكسوف الكلي، على بعد نحو ${ecKm(e.km)} كم من أقرب حافة له.`);
     const c=eCentre(here);if(c.km>=5){const rc=eLocal(c.p[0],c.p[1]);if(rc.type===3)notes.push(`وعلى خط وسط المسار، على بعد نحو ${ecKm(c.km)} كم جهة ${ecDir(c.brg)}، يطول الكلي إلى ${sgDur(Math.round((rc.t3-rc.t2)*3600))}.`);}}
   else{notes.push(e.km<1?`${nm} على حافة مسار الكسوف الكلي تقريبًا.`:`${nm} خارج مسار الكسوف الكلي، وأقرب نقطة منه على بعد نحو ${ecKm(e.km)} كم جهة ${ecDir(e.brg)}.`);
-    let best=null;ECITY.forEach((c,i)=>{if(ecType(i)!==3)return;const d=eDist(here,[c[1],c[2]]);if(!best||d<best[1])best=[c[0],d];});
-    if(best&&best[1]<1500)notes.push(`وأقرب مدينة في القائمة يُرى فيها كليًا: ${best[0]}، على بعد نحو ${ecKm(best[1])} كم.`);}
+    /* أقرب مدينة يُرى فيها كليًا في الدولة نفسها، وإلا فأقربها من أي دولة ومعها اسم دولتها (2.5) */
+    const cc0=s.me?"":s.cc||"sa",near=same=>{let b=null;ECITY.forEach((c,i)=>{if(ecType(i)!==3||(same&&ecCc(c)!==cc0))return;const d=eDist(here,[c[1],c[2]]);
+      if(!b||d<b[1])b=[c[0]+(ecCc(c)!==(cc0||"sa")?" ("+ECC[ecCc(c)][0]+")":""),d];});return b&&b[1]<1500?b:null;},best=(cc0&&near(1))||near(0);
+    if(best)notes.push(`وأقرب مدينة في القائمة يُرى فيها كليًا: ${best[0]}، على بعد نحو ${ecKm(best[1])} كم.`);}
   const alt=Math.round(r.max.alt),sun=`في الذروة تكون الشمس على ارتفاع ${alt}° فوق الأفق، جهة ${ecDir(r.max.az)}${alt>=65?"، أي عالية قريبة من فوق رأسك":""}.`
     +(r.alt1<0?" ويبدأ الكسوف قبل شروق الشمس هناك.":"")+(r.alt4<0?" وتغرب الشمس هناك قبل أن ينتهي الكسوف.":"");
   box.innerHTML=`<div class="ec-card">
     <span class="ec-badge${tot?" ec-tot":""}">${tot?"كسوف كلي":"كسوف جزئي"}</span>
     ${tot?`<p class="ec-k">مدة الكسوف الكلي ${inS}</p><p class="ec-big">${sgDur(Math.round((r.t3-r.t2)*3600)).replace(/(\d+)/g,"<b>$1</b>")}</p>`
       :`<p class="ec-k">يختفي من قرص الشمس ${inS}</p><p class="ec-big"><b>${pct(pc)}</b></p>`}
+    ${z.lab==="بتوقيت السعودية"?"":`<p class="ec-zn">الأوقات هنا ${z.lab}، ${dz?`وهو ${dz<0?"متأخر عن":"متقدم على"} توقيت السعودية ${sgDur(Math.abs(dz)*60)}`:"وهو مثل توقيت السعودية يوم الكسوف"}.</p>`}
     <ol class="ec-tl">${tl.join("")}</ol>
     <p class="ec-p">يستمر الكسوف من بدايته إلى نهايته ${sgDur((r.t4-r.t1)*3600)}. ${sun}</p>
     <p class="ec-p">${notes.join(" ")}</p>
@@ -4600,10 +4690,10 @@ function ecRes(){const box=$("#ec-res"),r=ecR,s=ecSel,inS=ecIn(s),nm=s.me?"مو�
   const row=$("#ec-row"),sh=el("button","btn btn-accent","شارك النتيجة");sh.type="button";sh.onclick=ecShare;row.append(sh);
   if(eMs(r.t1)>Date.now()){if(s.me&&ecIOS())row.after(el("p","ec-p","لتضيفه إلى تقويم الآيفون، اختر مدينتك من القائمة."));else row.append(calBtn(ecEvent(s,r)));}
 }
-async function ecShare(){const r=ecR,s=ecSel,url=SITE+"#eclipse",inS=s.me?"في موقعي":"في "+s.n,C=t=>ecClock(eMs(t)),past=ecOk(r)&&Date.now()>eMs(r.t4);
+async function ecShare(){const r=ecR,s=ecSel,url=SITE+"#eclipse",inS=s.me?"في موقعي":"في "+s.n,z=ecZone(s),C=t=>ecAt(eMs(t),z),past=ecOk(r)&&Date.now()>eMs(r.t4);
   const text=(!ecOk(r)?`كسوف الشمس الكلي يوم ${EC_DAY} فوق جدة ومكة والطائف والباحة وأبها وجازان ونجران.`
-    :r.type===3?`${inS} ${past?"كان":"يُرى"} كسوف الشمس يوم ${EC_DAY} كليًا لمدة ${sgDur(Math.round((r.t3-r.t2)*3600))}، من الساعة ${C(r.t2)} بتوقيت السعودية.`
-    :`${inS} ${past?"اختفى":"يختفي"} ${ecPct(r)}% من الشمس في كسوف ${EC_DAY}، وذروته الساعة ${C(r.tMax)} بتوقيت السعودية.`)+" احسبه لمدينتك في «أفق الذكاء»:";
+    :r.type===3?`${inS} ${past?"كان":"يُرى"} كسوف الشمس يوم ${EC_DAY} كليًا لمدة ${sgDur(Math.round((r.t3-r.t2)*3600))}، من الساعة ${C(r.t2)} ${z.lab}.`
+    :`${inS} ${past?"اختفى":"يختفي"} ${ecPct(r)}% من الشمس في كسوف ${EC_DAY}، وذروته الساعة ${C(r.tMax)} ${z.lab}.`)+" احسبه لمدينتك في «أفق الذكاء»:";
   if(navigator.share){try{await navigator.share({title:"كسوف "+EC_DAY,text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
   try{await navigator.clipboard.writeText(text+" "+url);toast("نسخنا النتيجة، الصقها حيث تريد.");}catch(_){toast("تعذّر النسخ.");}}
 function ecBtns(){const p=$("#ec-play");if(!p)return;const r=ecR,now=Date.now(),live=ecOk(r)&&now>=eMs(r.t1)&&now<=eMs(r.t4);
@@ -4611,16 +4701,16 @@ function ecBtns(){const p=$("#ec-play");if(!p)return;const r=ecR,now=Date.now(),
 /* يتكرر كل ثانية، وكل 40 جزءًا من الألف منها في أثناء «شاهد الكسوف كاملًا»: العدّ إلى الكسوف، ويوم الكسوف يتبع الرسم الوقت الحقيقي.
    التشغيل 900 ضعف السرعة الحقيقية، و50 ضعفًا قرب الكلي (40 ثانية قبله وبعده) */
 function ecTick(force){const box=$("#ec-live");if(!box){clearInterval(toolTimer);return;}
-  const r=ecR,ok=ecOk(r),J=ok?r:ecJed(),inS=ok?ecIn(ecSel):"في جدة",now=Date.now(),a=eMs(J.t1),b=eMs(J.t4),
+  const r=ecR,ok=ecOk(r),J=ok?r:ecJed(),inS=ok?ecIn(ecSel):"في جدة",z=ecZone(ok?ecSel:{}),C=t=>ecAt(t,z),now=Date.now(),a=eMs(J.t1),b=eMs(J.t4),
     mode=now<a?"wait":now<=b?"now":"done",sec=Math.floor(now/1000);
   if(ecPlay&&ok){const pn=performance.now(),dt=Math.min(.25,Math.max(0,(pn-ecLast)/1000)),t=r.t1+ecPos*(r.t4-r.t1),
       near=r.type===3&&t>r.t2-40/3600&&t<r.t3+40/3600,nx=ecPos+dt*(near?50:900)/3600/(r.t4-r.t1);ecLast=pn;
     if(nx>=1){ecPlay=false;ecDraw(1);ecTimer(1000);ecBtns();}else ecDraw(nx);}
   if(mode!==ecMode){ecMode=mode;force=true;
     box.innerHTML=mode==="wait"
-      ?`<span class="kick">يبدأ الكسوف ${inS} بعد</span><div class="sg-cd"><div><b id="ec-d"></b><span>يوم</span></div><div><b id="ec-h"></b><span>ساعة</span></div><div><b id="ec-mi"></b><span>دقيقة</span></div><div><b id="ec-se"></b><span>ثانية</span></div></div><p class="sg-sub">يوم ${EC_DAY}، الساعة <b>${ecClock(a)}</b> بتوقيت السعودية</p>`
+      ?`<span class="kick">يبدأ الكسوف ${inS} بعد</span><div class="sg-cd"><div><b id="ec-d"></b><span>يوم</span></div><div><b id="ec-h"></b><span>ساعة</span></div><div><b id="ec-mi"></b><span>دقيقة</span></div><div><b id="ec-se"></b><span>ثانية</span></div></div><p class="sg-sub">يوم ${EC_DAY}، الساعة <b>${C(a)}</b> ${z.lab}${z.off===180?"":` (<b>${ecClock(a)}</b> بتوقيت السعودية)`}</p>`
       :mode==="now"?`<span class="kick">الكسوف يحدث الآن ${inS}</span><p class="ec-now" id="ec-nt"></p><p class="sg-sub" id="ec-ns"></p>`
-      :`<span class="kick">كسوف ${EC_DAY}</span><p class="ec-now">مرّ هذا الكسوف</p><p class="sg-sub">بدأ ${inS} الساعة <b>${ecClock(a)}</b>، وانتهى الساعة <b>${ecClock(b)}</b> بتوقيت السعودية.${ok?" وما زال الرسم أدناه يريك كيف بدا من هناك.":""}</p>`;
+      :`<span class="kick">كسوف ${EC_DAY}</span><p class="ec-now">مرّ هذا الكسوف</p><p class="sg-sub">بدأ ${inS} الساعة <b>${C(a)}</b>، وانتهى الساعة <b>${C(b)}</b> ${z.lab}.${ok?" وما زال الرسم أدناه يريك كيف بدا من هناك.":""}</p>`;
     if(mode==="now"&&ok&&!ecPlay)ecFollow=true;
     ecBtns();}
   if(ecFollow&&mode==="now"&&ok&&!ecPlay)ecDraw((now-a)/(b-a));
@@ -4631,8 +4721,8 @@ function ecTick(force){const box=$("#ec-live");if(!box){clearInterval(toolTimer)
     $("#ec-nt").textContent=tot?"الكسوف الكلي الآن!":st.obsc>0?"يختفي الآن "+pct(Math.floor(st.obsc*1000)/10)+" من الشمس":"يبدأ الآن";
     /* في دقائق الكلي وحدها يتغير السطر: متى ينتهي الكلي، وقاعدة «احمِ عينيك» نفسها. وفي غيرها: النظارة دائمًا */
     if(ns.dataset.t!==String(tot)){ns.dataset.t=tot;ns.innerHTML=tot
-      ?`ينتهي الكلي الساعة <b>${ecClock(eMs(J.t3))}</b> بتوقيت السعودية. حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها، وأعدها فورًا مع أول ضوء يعود.`
-      :`ينتهي الساعة <b>${ecClock(b)}</b> بتوقيت السعودية. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`;}}
+      ?`ينتهي الكلي الساعة <b>${C(eMs(J.t3))}</b> ${z.lab}. حين لا ترى أي جزء من الشمس عبر نظارة الكسوف يمكنك أن تنزعها، وأعدها فورًا مع أول ضوء يعود.`
+      :`ينتهي الساعة <b>${C(b)}</b> ${z.lab}. لا تنظر إلى الشمس إلا بنظارة كسوف معتمدة.`;}}
 }
 /* الرسم: p من 0 (بداية الكسوف) إلى 1 (نهايته). ضوء السماء يخفت مع لوغاريتم ما بقي من ضوء الشمس، كما تراه العين تقريبًا.
    القمر بلون السماء خلفه فلا يبين إلا حيث يغطي الشمس، ومعه خط باهت يدل عليه */
@@ -4649,7 +4739,7 @@ function ecDraw(p){const r=ecR;if(!r||!r.type||!$("#ec-mn"))return;ecPos=Math.mi
   dr.setAttribute("opacity",ring?"1":"0");if(ring)dr.setAttribute("transform",`translate(${(180+R*Math.sin(st.V)).toFixed(2)} ${(115+R*Math.cos(st.V)).toFixed(2)})`);
   $("#ec-gw").setAttribute("opacity",(0.6*lit).toFixed(3));$("#ec-co").setAttribute("opacity",st.tot?"1":ring?".35":"0");
   $("#ec-st").setAttribute("opacity",st.tot?"1":"0");$("#ec-hzr").setAttribute("opacity",(st.tot?1:Math.max(0,1-lit/0.45)*0.7).toFixed(3));
-  const pc=Math.floor(st.obsc*1000)/10,txt=ecClock(eMs(t))+" · "+(st.tot?"كسوف كلي":pc>0?"يختفي "+pct(pc)+" من الشمس":ecPos<.5?"بداية الكسوف":"نهاية الكسوف");
+  const pc=Math.floor(st.obsc*1000)/10,txt=ecAt(eMs(t),ecZone(ecSel))+" · "+(st.tot?"كسوف كلي":pc>0?"يختفي "+pct(pc)+" من الشمس":ecPos<.5?"بداية الكسوف":"نهاية الكسوف");
   $("#ec-cap").textContent=txt;const rng=$("#ec-t");rng.value=String(Math.round(ecPos*1000));rng.setAttribute("aria-valuetext",txt);}
 /* بطاقة الرئيسية: تعدّ إلى بداية الكسوف في جدة، وتختفي بعد يومه */
 function ecHome(){const ph=$("#ecl-home");if(!ph)return;const now=Date.now();

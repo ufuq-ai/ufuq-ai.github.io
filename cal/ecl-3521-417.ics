@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6614f42c0902-20270802T074800Z@ufuq-ai.github.io
+DTSTAMP:20270802T074800Z
+DTSTART:20270802T074800Z
+DTEND:20270802T101800Z
+SUMMARY:كسوف الشمس في بوسعادة
+DESCRIPTION:كسوف كلي في بوسعادة لمدة 5 دقائق و16 
+ ثانية، من 9:57 ص إلى 10:03 ص. يبدأ 8:48 ص وينتهي 1
+ 1:18 ص بتوقيت الجزائر. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بوسعادة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

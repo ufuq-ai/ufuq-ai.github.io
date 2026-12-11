@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0206758daa31-20270802T084000Z@ufuq-ai.github.io
+DTSTAMP:20270802T084000Z
+DTSTART:20270802T084000Z
+DTEND:20270802T111800Z
+SUMMARY:كسوف الشمس في القدس
+DESCRIPTION:كسوف جزئي في القدس: يختفي 80.4% من الش
+ مس في الذروة 1:00 م. يبدأ 11:40 ص وينتهي 2:18 م ب
+ توقيت فلسطين. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القدس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

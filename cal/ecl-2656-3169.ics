@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:373825997f62-20270802T083700Z@ufuq-ai.github.io
+DTSTAMP:20270802T083700Z
+DTSTART:20270802T083700Z
+DTEND:20270802T112400Z
+SUMMARY:كسوف الشمس في سوهاج
+DESCRIPTION:كسوف كلي في سوهاج لمدة 6 دقائق و22 ثا
+ نية، من 12:58 م إلى 1:05 م. يبدأ 11:37 ص وينتهي 2:23
+  م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سوهاج
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

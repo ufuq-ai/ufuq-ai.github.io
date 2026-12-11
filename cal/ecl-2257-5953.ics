@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:03b3982b8335-20270802T094600Z@ufuq-ai.github.io
+DTSTAMP:20270802T094600Z
+DTSTART:20270802T094600Z
+DTEND:20270802T115500Z
+SUMMARY:كسوف الشمس في صور
+DESCRIPTION:كسوف جزئي في صور: يختفي 50.3% من الشمس
+  في الذروة 2:53 م. يبدأ 1:46 م وينتهي 3:54 م بتوق
+ يت عُمان. لا تنظر إلى الشمس إلا بنظارة كس
+ وف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.github
+ .io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في صور
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

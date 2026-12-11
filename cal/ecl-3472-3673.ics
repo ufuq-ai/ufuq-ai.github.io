@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e53829230063-20270802T084200Z@ufuq-ai.github.io
+DTSTAMP:20270802T084200Z
+DTSTART:20270802T084200Z
+DTEND:20270802T111300Z
+SUMMARY:كسوف الشمس في حمص
+DESCRIPTION:كسوف جزئي في حمص: يختفي 67.3% من الشمس
+  في الذروة 12:59 م. يبدأ 11:42 ص وينتهي 2:13 م بتو
+ قيت سوريا. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في حمص
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

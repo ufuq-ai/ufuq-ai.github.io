@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bcd933130de9-20270802T075300Z@ufuq-ai.github.io
+DTSTAMP:20270802T075300Z
+DTSTART:20270802T075300Z
+DTEND:20270802T102400Z
+SUMMARY:كسوف الشمس في عنابة
+DESCRIPTION:كسوف جزئي في عنابة: يختفي 98% من الشم
+ س في الذروة 10:06 ص. يبدأ 8:53 ص وينتهي 11:24 ص بت
+ وقيت الجزائر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عنابة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:68368f1cbaf9-20270802T084000Z@ufuq-ai.github.io
+DTSTAMP:20270802T084000Z
+DTSTART:20270802T084000Z
+DTEND:20270802T111700Z
+SUMMARY:كسوف الشمس في جنين
+DESCRIPTION:كسوف جزئي في جنين: يختفي 78% من الشمس
+  في الذروة 1:00 م. يبدأ 11:40 ص وينتهي 2:16 م بتو
+ قيت فلسطين. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في جنين
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

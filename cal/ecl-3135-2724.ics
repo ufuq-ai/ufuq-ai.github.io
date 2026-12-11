@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8ced5fc7315b-20270802T082400Z@ufuq-ai.github.io
+DTSTAMP:20270802T082400Z
+DTSTART:20270802T082400Z
+DTEND:20270802T110800Z
+SUMMARY:كسوف الشمس في مرسى مطروح
+DESCRIPTION:كسوف جزئي في مرسى مطروح: يختفي 97.5% م
+ ن الشمس في الذروة 12:46 م. يبدأ 11:24 ص وينتهي 2
+ :07 م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في مرسى مطروح
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

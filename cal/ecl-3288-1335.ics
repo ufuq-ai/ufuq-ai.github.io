@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1c73065f71fd-20270802T075900Z@ufuq-ai.github.io
+DTSTAMP:20270802T075900Z
+DTSTART:20270802T075900Z
+DTEND:20270802T103800Z
+SUMMARY:كسوف الشمس في تاجوراء
+DESCRIPTION:كسوف كلي في تاجوراء لمدة 48 ثانية، م
+ ن 11:16 ص إلى 11:17 ص. يبدأ 9:59 ص وينتهي 12:38 م بتو
+ قيت ليبيا. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في تاجوراء
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

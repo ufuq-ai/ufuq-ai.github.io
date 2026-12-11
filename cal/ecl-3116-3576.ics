@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6ee7618dca9f-20270802T084200Z@ufuq-ai.github.io
+DTSTAMP:20270802T084200Z
+DTSTART:20270802T084200Z
+DTEND:20270802T112000Z
+SUMMARY:كسوف الشمس في الكرك
+DESCRIPTION:كسوف جزئي في الكرك: يختفي 81.4% من الش
+ مس في الذروة 1:02 م. يبدأ 11:42 ص وينتهي 2:20 م ب
+ توقيت الأردن. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الكرك
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

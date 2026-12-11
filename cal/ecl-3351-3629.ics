@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f4e3f1cab161-20270802T084200Z@ufuq-ai.github.io
+DTSTAMP:20270802T084200Z
+DTSTART:20270802T084200Z
+DTEND:20270802T111600Z
+SUMMARY:كسوف الشمس في دمشق
+DESCRIPTION:كسوف جزئي في دمشق: يختفي 72.3% من الشم
+ س في الذروة 1:00 م. يبدأ 11:42 ص وينتهي 2:15 م بت
+ وقيت سوريا. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في دمشق
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

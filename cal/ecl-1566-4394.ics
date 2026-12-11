@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3dedc6afeaf3-20270802T092000Z@ufuq-ai.github.io
+DTSTAMP:20270802T092000Z
+DTSTART:20270802T092000Z
+DTEND:20270802T120000Z
+SUMMARY:كسوف الشمس في عمران
+DESCRIPTION:كسوف كلي في عمران لمدة دقيقتين و52 ث
+ انية، من 1:42 م إلى 1:45 م. يبدأ 12:20 م وينتهي 2:5
+ 9 م بتوقيت اليمن. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عمران
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ee98d38b9c8b-20270802T074900Z@ufuq-ai.github.io
+DTSTAMP:20270802T074900Z
+DTSTART:20270802T074900Z
+DTEND:20270802T102200Z
+SUMMARY:كسوف الشمس في ورقلة
+DESCRIPTION:كسوف جزئي في ورقلة: يختفي 91.8% من الش
+ مس في الذروة 10:02 ص. يبدأ 8:49 ص وينتهي 11:22 ص ب
+ توقيت الجزائر. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في ورقلة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

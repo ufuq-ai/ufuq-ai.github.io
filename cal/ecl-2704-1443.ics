@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5eb7411531ab-20270802T080400Z@ufuq-ai.github.io
+DTSTAMP:20270802T080400Z
+DTSTART:20270802T080400Z
+DTEND:20270802T104700Z
+SUMMARY:كسوف الشمس في سبها
+DESCRIPTION:كسوف جزئي في سبها: يختفي 78.5% من الشم
+ س في الذروة 11:23 ص. يبدأ 10:04 ص وينتهي 12:46 م ب
+ توقيت ليبيا. لا تنظر إلى الشمس إلا بنظارة
+  كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.g
+ ithub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سبها
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

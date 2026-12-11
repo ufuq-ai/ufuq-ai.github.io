@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:59c553de34b2-20270802T074900Z@ufuq-ai.github.io
+DTSTAMP:20270802T074900Z
+DTSTART:20270802T074900Z
+DTEND:20270802T101800Z
+SUMMARY:كسوف الشمس في تيزي وزو
+DESCRIPTION:كسوف جزئي في تيزي وزو: يختفي 99.7% من 
+ الشمس في الذروة 10:00 ص. يبدأ 8:49 ص وينتهي 11:17
+  ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في تيزي وزو
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

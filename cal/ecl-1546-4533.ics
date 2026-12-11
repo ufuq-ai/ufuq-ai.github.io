@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:18692e9c356b-20270802T092400Z@ufuq-ai.github.io
+DTSTAMP:20270802T092400Z
+DTSTART:20270802T092400Z
+DTEND:20270802T120200Z
+SUMMARY:كسوف الشمس في مأرب
+DESCRIPTION:كسوف كلي في مأرب لمدة 5 دقائق و44 ثان
+ ية، من 1:44 م إلى 1:49 م. يبدأ 12:24 م وينتهي 3:01 م
+  بتوقيت اليمن. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في مأرب
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

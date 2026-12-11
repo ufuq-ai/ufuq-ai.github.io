@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:767fe4d357c7-20270802T084100Z@ufuq-ai.github.io
+DTSTAMP:20270802T084100Z
+DTSTART:20270802T084100Z
+DTEND:20270802T112800Z
+SUMMARY:كسوف الشمس في إدفو
+DESCRIPTION:كسوف كلي في إدفو لمدة 5 دقائق و31 ثان
+ ية، من 1:04 م إلى 1:09 م. يبدأ 11:41 ص وينتهي 2:28 م
+  بتوقيت مصر. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في إدفو
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

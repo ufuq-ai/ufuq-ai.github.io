@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:c4a03c214551-20270802T081100Z@ufuq-ai.github.io
+DTSTAMP:20270802T081100Z
+DTSTART:20270802T081100Z
+DTEND:20270802T105400Z
+SUMMARY:كسوف الشمس في المرج
+DESCRIPTION:كسوف كلي في المرج لمدة 5 دقائق و12 ثا
+ نية، من 11:29 ص إلى 11:34 ص. يبدأ 10:11 ص وينتهي 12:
+ 54 م بتوقيت ليبيا. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المرج
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

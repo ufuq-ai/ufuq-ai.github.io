@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a2bd5cfad6b2-20270802T083200Z@ufuq-ai.github.io
+DTSTAMP:20270802T083200Z
+DTSTART:20270802T083200Z
+DTEND:20270802T111400Z
+SUMMARY:كسوف الشمس في المنصورة
+DESCRIPTION:كسوف جزئي في المنصورة: يختفي 91% من ا
+ لشمس في الذروة 12:54 م. يبدأ 11:32 ص وينتهي 2:14 
+ م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المنصورة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

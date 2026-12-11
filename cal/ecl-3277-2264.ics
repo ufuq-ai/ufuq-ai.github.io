@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bd0b0cbe62cf-20270802T081400Z@ufuq-ai.github.io
+DTSTAMP:20270802T081400Z
+DTSTART:20270802T081400Z
+DTEND:20270802T105700Z
+SUMMARY:كسوف الشمس في درنة
+DESCRIPTION:كسوف جزئي في درنة: يختفي 99.3% من الشم
+ س في الذروة 11:35 ص. يبدأ 10:14 ص وينتهي 12:57 م ب
+ توقيت ليبيا. لا تنظر إلى الشمس إلا بنظارة
+  كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.g
+ ithub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في درنة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

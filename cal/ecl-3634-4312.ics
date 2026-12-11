@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9d499e55f0f7-20270802T085600Z@ufuq-ai.github.io
+DTSTAMP:20270802T085600Z
+DTSTART:20270802T085600Z
+DTEND:20270802T111400Z
+SUMMARY:كسوف الشمس في الموصل
+DESCRIPTION:كسوف جزئي في الموصل: يختفي 49.5% من ال
+ شمس في الذروة 1:07 م. يبدأ 11:56 ص وينتهي 2:14 م 
+ بتوقيت العراق. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الموصل
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

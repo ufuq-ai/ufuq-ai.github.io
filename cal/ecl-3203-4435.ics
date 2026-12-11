@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:431b17778539-20270802T090100Z@ufuq-ai.github.io
+DTSTAMP:20270802T090100Z
+DTSTART:20270802T090100Z
+DTEND:20270802T112600Z
+SUMMARY:كسوف الشمس في النجف
+DESCRIPTION:كسوف جزئي في النجف: يختفي 59.5% من الش
+ مس في الذروة 1:16 م. يبدأ 12:01 م وينتهي 2:26 م ب
+ توقيت العراق. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في النجف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

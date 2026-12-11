@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8f926fe6ba77-20270802T093300Z@ufuq-ai.github.io
+DTSTAMP:20270802T093300Z
+DTSTART:20270802T093300Z
+DTEND:20270802T120900Z
+SUMMARY:كسوف الشمس في بربرة
+DESCRIPTION:كسوف جزئي في بربرة: يختفي 88.9% من الش
+ مس في الذروة 1:55 م. يبدأ 12:33 م وينتهي 3:09 م ب
+ توقيت الصومال. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بربرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

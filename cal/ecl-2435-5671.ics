@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f66e64a00147-20270802T093700Z@ufuq-ai.github.io
+DTSTAMP:20270802T093700Z
+DTSTART:20270802T093700Z
+DTEND:20270802T115000Z
+SUMMARY:كسوف الشمس في صحار
+DESCRIPTION:كسوف جزئي في صحار: يختفي 52.1% من الشم
+ س في الذروة 2:47 م. يبدأ 1:37 م وينتهي 3:50 م بتو
+ قيت عُمان. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في صحار
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

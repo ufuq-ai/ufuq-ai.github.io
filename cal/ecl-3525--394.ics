@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e007720fff18-20270802T074100Z@ufuq-ai.github.io
+DTSTAMP:20270802T074100Z
+DTSTART:20270802T074100Z
+DTEND:20270802T100300Z
+SUMMARY:كسوف الشمس في الحسيمة
+DESCRIPTION:كسوف كلي في الحسيمة لمدة 4 دقائق و26 
+ ثانية، من 8:46 ص إلى 8:51 ص. يبدأ 7:41 ص وينتهي 10
+ :03 ص بتوقيت المغرب. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الحسيمة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

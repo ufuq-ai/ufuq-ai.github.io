@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:b5575dd07272-20270802T074200Z@ufuq-ai.github.io
+DTSTAMP:20270802T074200Z
+DTSTART:20270802T074200Z
+DTEND:20270802T100600Z
+SUMMARY:كسوف الشمس في الناظور
+DESCRIPTION:كسوف كلي في الناظور لمدة 4 دقائق و14 
+ ثانية، من 8:48 ص إلى 8:52 ص. يبدأ 7:42 ص وينتهي 10
+ :05 ص بتوقيت المغرب. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الناظور
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
