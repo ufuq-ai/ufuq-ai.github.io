@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:c4c1cc900096-20261213@ufuq-ai.github.io
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:ذروة شهب التوأميات
+DESCRIPTION:تبلغ زخة التوأميات ذروتها ليلة 13 إ
+ لى 14 ديسمبر، والقمر هلال يغيب مبكرًا فتك
+ ون السماء مظلمة، فارصدها بعد منتصف الليل
+  بعيدًا عن أضواء المدينة.\n\nمن «أفق الذكا
+ ء»: https://ufuq-ai.github.io/#k-K63
+URL:https://ufuq-ai.github.io/#k-K63
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ذروة شهب التوأميات
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

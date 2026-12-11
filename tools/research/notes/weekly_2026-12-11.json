@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-11",
+ "changed": [
+  {
+   "id": "K266",
+   "old": "ومن المقرر أن تنفصل المركبتان عن بعضهما في 9 و10 ديسمبر 2026 (المصدر: يورونيوز)",
+   "new": "وليلة 9 إلى 10 ديسمبر 2026 انفصلت المركبتان، وأكدت وكالة الفضاء الأوروبية نجاح الانفصال",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+   "evidence": [
+    "MPO and Mio should now have separated in orbit around Mercury. (22:47 GMT, 9 Dec)",
+    "Initial telemetry shows MPO recognised Mio separation and is in its expected state as stand-alone spacecraft.",
+    "BepiColombo officially has two spacecraft in orbit around Mercury! (09:10 GMT, 10 Dec)",
+    "confirms that the separation of ESA's MPO and JAXA's Mio orbiter was a success",
+    "The mission's science phase is set to begin in April 2027. (من تحديث سابق في الصفحة نفسها)"
+   ]
+  },
+  {
+   "id": "K273",
+   "old": "وصلت المركبة إليه في صيف 2026 … عرضه نحو 20 مترًا … تعيد الكبسولة إلى صحراء غوبي في نوفمبر 2027 … المذنب 311P عام 2035 (مجلة Astronomy)",
+   "new": "في 5 ديسمبر 2026 لمسته وجمعت أول عينة، وهو أصغر جرم جُمعت منه عينات، وتغادره عائدة في أبريل 2027 (شينخوا عن إدارة الفضاء الوطنية الصينية). حُذفت تفاصيل غوبي و311P والعرض 20 مترًا لأن المصدر الجديد لا يذكرها وليبقى النص بالطول نفسه أو أقصر",
+   "url": "https://www.news.cn/tech/20261205/1135a39b9142453389f28e5086a75c64/c.html",
+   "evidence": [
+    "记者从国家航天局获悉，天问二号探测器于2026年12月5日对小行星2016HO3实施首次采样，成功获取小行星样品。",
+    "是国际上开展采样的最小天体，难度和风险极大。",
+    "后续，天问二号任务将在2027年4月启程返回地球前，在确保探测器安全前提下，继续实施采样和科学探测。"
+   ]
+  },
+  {
+   "id": "WEEK_EVENT",
+   "old": "انفصال مركبتي بيبي كولومبو (9 و10 ديسمبر)",
+   "new": "ذروة شهب التوأميات ليلة 13 إلى 14 ديسمبر",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
+   "evidence": [
+    "Night of Dec. 13 into the morning of Dec. 14",
+    "A waxing crescent Moon sinks below the horizon around 9 p.m. Sunday.",
+    "has been active since Dec. 4 and continues through Dec. 17."
+   ]
+  }
+ ],
+ "checked_no_change": {
+  "K17": "Live Science (حُدّث 29 يناير 2026): MoM-z14 بانزياح 14.44 ما زالت الأبعد",
+  "K254": "الجزء الأخير من جولة الرصد الرابعة لم يُنشر بعد (لا إعلان على ligo.org أو ligo.caltech.edu)",
+  "K265/K51/K155": "ناسا تجهّز «المكدس القصير» لأرتميس 3 للخروج إلى منصة الإطلاق في 28 ديسمبر على الأقرب؛ النص (رحلة اختبار في مدار أرضي 2027) ما زال صحيحًا",
+  "K271": "هيرا نفّذت أول مناورة ذاتية في 9 ديسمبر (خبر عن ESA)؛ النص الحالي ما زال صحيحًا ولا يحتاج تغييرًا",
+  "K25/K99/K231, K54/K264, K316, K258, K263, K269, K270, K275, K296, K314, K230, K232, K76, K144, K69, K284": "لا جديد من المصادر الرسمية"
+ },
+ "sky_events": "لا أحداث جديدة: في نافذة 35 يومًا البدر العملاق (24 ديسمبر) والقمر مع المشتري والمريخ (27 ديسمبر) والتوأميات والربعيات السنوية. شهب الدبيات (22 ديسمبر) يغطيها ضوء القمر شبه البدر؛ واحتجاب الثريا 21 ديسمبر يختلف حسب الموقع؛ وأبعد استطالة غربية للزهرة في 3 يناير 2027 (المرصد الفلكي الوطني الياباني) لم تُضف لأن الوقت الدقيق غير واضح المنطقة الزمنية ولا يُرى إلا قبيل الفجر؛ والقمر قرب الزهرة 4 يناير على بعد نحو 12 درجة فقط (ليس اقترانًا قريبًا)."
+}

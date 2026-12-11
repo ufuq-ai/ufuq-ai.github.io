@@ -3777,10 +3777,10 @@
   {
    "id": "K266",
    "t": "Has the BepiColombo spacecraft reached Mercury?",
-   "a": "BepiColombo is a mission led by the European Space Agency together with the Japan Aerospace Exploration Agency, and it carries two orbiters: the European orbiter MPO and the Japanese orbiter Mio. After about eight years in space, the transfer module separated from them on 3 September 2026, then the spacecraft entered orbit around Mercury on 21 November 2026, and the European Space Agency confirmed that it had entered orbit successfully. The two orbiters are planned to separate from each other on 9 and 10 December 2026, and science work is to begin in April 2027.",
+   "a": "BepiColombo is a mission led by the European Space Agency together with the Japan Aerospace Exploration Agency, and it carries two orbiters: the European orbiter MPO and the Japanese orbiter Mio. After about eight years in space, the transfer module separated from them on 3 September 2026, then the spacecraft entered orbit around Mercury on 21 November 2026. On the night of 9 to 10 December 2026 the two orbiters separated, and the European Space Agency confirmed that the separation was a success. Science work is planned to begin in April 2027.",
    "ar": {
     "t": "هل وصلت المركبة بيبي كولومبو إلى عطارد؟",
-    "a": "بيبي كولومبو مهمة تقودها وكالة الفضاء الأوروبية بالتعاون مع وكالة استكشاف الفضاء اليابانية، وتحمل مركبتين: المركبة المدارية الأوروبية MPO والمركبة اليابانية ميو. بعد نحو ثماني سنوات في الفضاء انفصلت عنهما وحدة النقل في 3 سبتمبر 2026، ثم دخلت المركبة مدار عطارد في 21 نوفمبر 2026، وأكدت وكالة الفضاء الأوروبية نجاح دخولها المدار. ومن المقرر أن تنفصل المركبتان عن بعضهما في 9 و10 ديسمبر 2026، ويبدأ العمل العلمي في أبريل 2027.",
+    "a": "بيبي كولومبو مهمة تقودها وكالة الفضاء الأوروبية بالتعاون مع وكالة استكشاف الفضاء اليابانية، وتحمل مركبتين: المركبة المدارية الأوروبية MPO والمركبة اليابانية ميو. بعد نحو ثماني سنوات في الفضاء انفصلت عنهما وحدة النقل في 3 سبتمبر 2026، ثم دخلت المركبة مدار عطارد في 21 نوفمبر 2026. وليلة 9 إلى 10 ديسمبر 2026 انفصلت المركبتان، وأكدت وكالة الفضاء الأوروبية نجاح الانفصال. ومن المقرر أن يبدأ العمل العلمي في أبريل 2027.",
     "tag": ""
    }
   },
@@ -3847,10 +3847,10 @@
   {
    "id": "K273",
    "t": "What is China's Tianwen-2 mission?",
-   "a": "Tianwen-2 is a Chinese mission launched on 29 May 2025 to bring back samples from the asteroid Kamo'oalewa, one of Earth's “quasi-moons”: objects that orbit the Sun almost in step with Earth, so they seem to travel along with it. The spacecraft reached it in the summer of 2026, and its pictures showed that it is only about 20 meters wide. It is planned to leave in April 2027 and send the sample capsule back to the Gobi Desert in November 2027, and then head for the comet 311P, reaching it in 2035.",
+   "a": "Tianwen-2 is a Chinese mission launched on 29 May 2025 to bring back samples from the asteroid Kamo'oalewa, one of Earth's “quasi-moons”: objects that orbit the Sun almost in step with Earth, so they seem to travel along with it. On 5 December 2026 the spacecraft touched it and collected its first sample, according to the China National Space Administration, and it is the smallest object in the world that samples have been collected from. It will keep collecting samples until it leaves to head back to Earth in April 2027.",
    "ar": {
     "t": "ما مهمة تيانوين-2 الصينية؟",
-    "a": "تيانوين-2 مهمة صينية أُطلقت في 29 مايو 2025 لجلب عينات من الكويكب كاموأوليوا، أحد «أشباه أقمار» الأرض، وهي أجرام تدور حول الشمس بخطى متزامنة تقريبًا مع الأرض فتبدو كأنها ترافقها. وصلت المركبة إليه في صيف 2026، وأظهرت صورها أن عرضه نحو 20 مترًا فقط. ومن المخطط أن تغادره في أبريل 2027 وتعيد كبسولة العينات إلى صحراء غوبي في نوفمبر 2027، ثم تتجه إلى المذنب 311P لتصله عام 2035.",
+    "a": "تيانوين-2 مهمة صينية أُطلقت في 29 مايو 2025 لجلب عينات من الكويكب كاموأوليوا، أحد «أشباه أقمار» الأرض، وهي أجرام تدور حول الشمس بخطى متزامنة تقريبًا مع الأرض فتبدو كأنها ترافقها. وفي 5 ديسمبر 2026 لمسته المركبة وجمعت أول عينة منه، بحسب إدارة الفضاء الوطنية الصينية، وهو أصغر جرم جُمعت منه عينات في العالم. وستواصل جمع العينات حتى تغادره عائدة إلى الأرض في أبريل 2027.",
     "tag": ""
    }
   },
@@ -4347,6 +4347,36 @@
     "a": "لا نستطيع سماع الأصوات في الفضاء. فالصوت اهتزازات تنتقل في وسط مثل الهواء أو الماء، والفضاء الخالي لا هواء فيه، فلا ينتقل فيه الصوت. أما موجات الراديو فموجات كهرومغناطيسية مثل الضوء، فتعبر الفضاء، ثم تحوّلها أجهزة الاستقبال، مثل جهاز الراديو، إلى صوت نسمعه.",
     "tag": ""
    }
+  },
+  {
+   "id": "K323",
+   "t": "Why don't we feel Earth spinning?",
+   "a": "Because we feel changes in motion, like braking or turning, not steady motion itself. Earth spins at a steady rate, so its surface at the equator moves at about 1,000 miles per hour (about 1,600 kilometers per hour), but everything around us moves along with us at the same speed, and the acceleration from the spin is small and constant, so we do not sense it.",
+   "ar": {
+    "t": "لماذا لا نشعر بدوران الأرض؟",
+    "a": "لأننا نشعر بالتغيّر في الحركة، مثل الكبح أو الانعطاف، لا بالحركة الثابتة نفسها. والأرض تدور بانتظام، فسطحها عند خط الاستواء يتحرك بنحو 1,000 ميل في الساعة (نحو 1,600 كيلومتر في الساعة)، لكن كل ما حولنا يتحرك معنا بالسرعة نفسها، والتسارع الناتج عن الدوران صغير وثابت، فلا نحسّ به.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K324",
+   "t": "Why do we sometimes see the Moon during the day?",
+   "a": "The Moon does not give off light; we see it because it reflects sunlight off its surface. It is bright enough for us to see at night or during the day, as long as it is in the right part of the sky. At full Moon, the Moon is opposite the Sun, so it rises as the Sun sets, but that happens on only one day of the month; on the other days we may see it in the sky while the Sun is still up.",
+   "ar": {
+    "t": "لماذا نرى القمر في النهار أحيانًا؟",
+    "a": "القمر لا يُصدر ضوءًا، بل نراه لأنه يعكس ضوء الشمس عن سطحه. وهو ساطع بما يكفي لنراه في الليل أو في النهار، ما دام في الجزء المناسب من السماء. وفي البدر يكون القمر مقابل الشمس، فيشرق حين تغرب، لكن هذا يحدث في يوم واحد فقط من الشهر؛ أما في بقية الأيام فقد نراه في السماء والشمس ما زالت فيها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K325",
+   "t": "How do astronauts sleep?",
+   "a": "Astronauts sleep in sleeping bags that they attach to a wall or the ceiling, and they can sleep anywhere as long as they do not float around and bump into something. They are usually given eight hours of sleep at the end of each workday. The American part of the International Space Station has private, soundproof booths. Because the station sees 16 sunrises and sunsets every 24 hours, astronauts may wear eyeshades or pull down window shutters to block out the sunlight. Some of them have said they had dreams, and even nightmares, in space.",
+   "ar": {
+    "t": "كيف ينام رواد الفضاء؟",
+    "a": "ينام رواد الفضاء في أكياس نوم يربطونها بالجدار أو السقف، ويمكنهم النوم في أي مكان ما داموا لا يطفون فيصطدمون بشيء. ويُخصَّص لهم عادة ثماني ساعات نوم في نهاية كل يوم عمل. وفي القسم الأمريكي من محطة الفضاء الدولية حجرات خاصة عازلة للصوت. ولأن المحطة تشهد 16 شروقًا وغروبًا كل 24 ساعة، قد يلبس الرواد أغطية للعينين أو يُنزلون ستائر النوافذ ليحجبوا ضوء الشمس. وقال بعضهم إنهم رأوا أحلامًا بل وكوابيس في الفضاء.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -4418,6 +4448,8 @@
   "وكالة الفضاء الأوروبية": "European Space Agency",
   "وكالة الفضاء الأوروبية (تلسكوب هابل)": "European Space Agency (Hubble Space Telescope)",
   "وكالة الفضاء الأوروبية (هابل)": "European Space Agency (Hubble)",
-  "يورونيوز": "Euronews"
+  "يورونيوز": "Euronews",
+  "وكالة شينخوا (عن إدارة الفضاء الوطنية الصينية)": "Xinhua News Agency (citing the China National Space Administration)",
+  "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)"
  }
 }

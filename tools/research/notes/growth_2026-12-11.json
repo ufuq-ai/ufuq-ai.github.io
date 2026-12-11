@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-11",
+ "task": "النمو الأسبوعي: أسئلة يسألها الناس بالعربية ولم يكن «اسأل أفق» يجيب عنها (مجموعة GROWTH_2026_12_11 في ask.js: قبل الإضافة 2 من 11، وهما السؤالان الخارجان عن الموسوعة).",
+ "why_these": "أسئلة متكررة في صفحات الأسئلة العربية ومقالات الأطفال والطلاب: لماذا لا نشعر بدوران الأرض، ولماذا نرى القمر في النهار، وكيف ينام رواد الفضاء. قبل الإضافة: الأول يعتذر، والثاني يجيب خطأً بـK7 (وجه القمر الواحد)، والثالث يجيب خطأً بـK309 (كيف أصبح رائد فضاء).",
+ "entries": [
+  {
+   "id": "K323",
+   "section": "astronomy",
+   "q": "لماذا لا نشعر بدوران الأرض؟",
+   "keywords": "لماذا لا نشعر بدوران الأرض ما نحس ان الارض تدور ما نحس بدوران الارض لا نحس بحركة الأرض نشعر بحركة الأرض why don't we feel Earth spinning rotation",
+   "a": "لأننا نشعر بالتغيّر في الحركة، مثل الكبح أو الانعطاف، لا بالحركة الثابتة نفسها. والأرض تدور بانتظام، فسطحها عند خط الاستواء يتحرك بنحو 1,000 ميل في الساعة (نحو 1,600 كيلومتر في الساعة)، لكن كل ما حولنا يتحرك معنا بالسرعة نفسها، والتسارع الناتج عن الدوران صغير وثابت، فلا نحسّ به.",
+   "tag": "",
+   "source_name": "Cool Cosmos (معهد IPAC في كالتك)",
+   "url": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+   "evidence": [
+    "So really, it is changes in motion we most directly feel.",
+    "as most things around us move at the same velocities and accelerations with us, we cannot sense these low accelerations.",
+    "But again this effect will be constant since the Earth's rotation is constant",
+    "This means that at the equator the surface is moving at around 1,000 miles per hour",
+    "(ملخص الصفحة) we feel changes in motion, such as braking or swerving, not steady motion",
+    "(حسبة) 1,000 ميل ≈ 1,609 كم، فكُتبت «نحو 1,600»"
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K324",
+   "section": "astronomy",
+   "q": "لماذا نرى القمر في النهار أحيانًا؟",
+   "keywords": "لماذا نرى القمر في النهار القمر في النهار القمر بالنهار القمر يطلع الصبح القمر يبان بالنهار القمر والشمس معا see the Moon during the day daytime Moon",
+   "a": "القمر لا يُصدر ضوءًا، بل نراه لأنه يعكس ضوء الشمس عن سطحه. وهو ساطع بما يكفي لنراه في الليل أو في النهار، ما دام في الجزء المناسب من السماء. وفي البدر يكون القمر مقابل الشمس، فيشرق حين تغرب، لكن هذا يحدث في يوم واحد فقط من الشهر؛ أما في بقية الأيام فقد نراه في السماء والشمس ما زالت فيها.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19",
+   "evidence": [
+    "Unlike our Sun, the Moon doesn't create its own light.",
+    "We can only see it because light from the Sun is reflecting off of its surface.",
+    "the Moon actually shines bright enough that you can see it day or night as long as it's in the right part of the sky.",
+    "During a full Moon, the Moon is opposite the Sun in the sky.",
+    "As the Earth rotates, the Moon rises just as the Sun sets, but just on that one day of the month."
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K325",
+   "section": "exploration",
+   "q": "كيف ينام رواد الفضاء؟",
+   "keywords": "ينام ينامون نوم النوم النوم في الفضاء كيس النوم أكياس النوم how do astronauts sleep sleeping in space",
+   "a": "ينام رواد الفضاء في أكياس نوم يربطونها بالجدار أو السقف، ويمكنهم النوم في أي مكان ما داموا لا يطفون فيصطدمون بشيء. ويُخصَّص لهم عادة ثماني ساعات نوم في نهاية كل يوم عمل. وفي القسم الأمريكي من محطة الفضاء الدولية حجرات خاصة عازلة للصوت. ولأن المحطة تشهد 16 شروقًا وغروبًا كل 24 ساعة، قد يلبس الرواد أغطية للعينين أو يُنزلون ستائر النوافذ ليحجبوا ضوء الشمس. وقال بعضهم إنهم رأوا أحلامًا بل وكوابيس في الفضاء.",
+   "tag": "",
+   "source_name": "وكالة الفضاء الأوروبية",
+   "url": "https://www.esa.int/kids/en/learn/Life_in_Space/Living_in_space/Sleeping_in_space",
+   "evidence": [
+    "Astronauts can attach their sleeping bags to a wall or a ceiling",
+    "sleep anywhere as long as they don't float around and bump into something.",
+    "They are usually scheduled for eight hours of sleep at the end of each mission day.",
+    "private, soundproof booths where a crew member can also listen to music",
+    "There are 16 sunsets and sunrises every 24 hours on the ISS",
+    "They may wear eyeshades or pull down shutters over the windows to keep out the sunlight while they are sleeping.",
+    "Some astronauts have reported having dreams and nightmares."
+   ],
+   "confidence": "🟢"
+  }
+ ]
+}
