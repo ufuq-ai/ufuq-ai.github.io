@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-11",
+ "changed": [
+  {
+   "id": "K266",
+   "old": "ومن المقرر أن تنفصل المركبتان عن بعضهما في 9 و10 ديسمبر 2026 (المصدر: يورونيوز)",
+   "new": "وليلة 9 إلى 10 ديسمبر 2026 انفصلت المركبتان، وأكدت وكالة الفضاء الأوروبية نجاح الانفصال",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+   "evidence": [
+    "MPO and Mio should now have separated in orbit around Mercury. (22:47 GMT, 9 Dec)",
+    "Initial telemetry shows MPO recognised Mio separation and is in its expected state as stand-alone spacecraft.",
+    "BepiColombo officially has two spacecraft in orbit around Mercury! (09:10 GMT, 10 Dec)",
+    "confirms that the separation of ESA's MPO and JAXA's Mio orbiter was a success",
+    "The mission's science phase is set to begin in April 2027. (من تحديث سابق في الصفحة نفسها)"
+   ]
+  },
+  {
+   "id": "K273",
+   "old": "وصلت المركبة إليه في صيف 2026 … عرضه نحو 20 مترًا … تعيد الكبسولة إلى صحراء غوبي في نوفمبر 2027 … المذنب 311P عام 2035 (مجلة Astronomy)",
+   "new": "في 5 ديسمبر 2026 جمعت أول عينة، وهو أصغر جرم جُمعت منه عينات، ومن المخطط أن تغادره في أبريل 2027 وتصل العينات الأرض بحلول نهاية 2027 ثم تتجه إلى المذنب 311P. حُذف العرض (20 مترًا) لأن المصدر الجديد لا يذكر رقمًا، وصار موعد العودة «بحلول نهاية 2027» بدل «صحراء غوبي في نوفمبر 2027»، و311P بلا سنة وصول، لأن المصدر الرسمي يقول ذلك فقط (patch126.py بعد رد خالد «سو افضل خيار»)",
+   "url": "https://english.www.gov.cn/news/202612/05/content_WS6b13e000c6d00ca5f9a0ec50.html",
+   "evidence": [
+    "China's Tianwen-2 probe carried out its first sampling operation on asteroid 2016HO3 on Saturday (BEIJING, Dec. 5)",
+    "Known as a quasi-satellite of Earth, asteroid 2016HO3 orbits the Sun and appears to circle around Earth as well.",
+    "China launched its first asteroid sample-return mission, Tianwen-2, on May 29, 2025.",
+    "is the smallest celestial body ever sampled internationally",
+    "its return journey to Earth in April 2027",
+    "expected to deliver the samples to Earth by the end of 2027",
+    "the main-belt comet 311P, which is more distant than Mars",
+    "according to the China National Space Administration (CNSA)",
+    "(وتؤكد صفحة إدارة الفضاء الوطنية الصينية عند الإطلاق، cnsa.gov.cn: 预计于2027年底着陆地球并完成回收 … 前往主带彗星311P)"
+   ]
+  },
+  {
+   "id": "WEEK_EVENT",
+   "old": "انفصال مركبتي بيبي كولومبو (9 و10 ديسمبر)",
+   "new": "ذروة شهب التوأميات ليلة 13 إلى 14 ديسمبر",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
+   "evidence": [
+    "Night of Dec. 13 into the morning of Dec. 14",
+    "A waxing crescent Moon sinks below the horizon around 9 p.m. Sunday.",
+    "has been active since Dec. 4 and continues through Dec. 17."
+   ]
+  }
+ ],
+ "checked_no_change": {
+  "K17": "Live Science (حُدّث 29 يناير 2026): MoM-z14 بانزياح 14.44 ما زالت الأبعد",
+  "K254": "الجزء الأخير من جولة الرصد الرابعة لم يُنشر بعد (لا إعلان على ligo.org أو ligo.caltech.edu)",
+  "K265/K51/K155": "ناسا تجهّز «المكدس القصير» لأرتميس 3 للخروج إلى منصة الإطلاق في 28 ديسمبر على الأقرب؛ النص (رحلة اختبار في مدار أرضي 2027) ما زال صحيحًا",
+  "K271": "هيرا نفّذت أول مناورة ذاتية في 9 ديسمبر (خبر عن ESA)؛ النص الحالي ما زال صحيحًا ولا يحتاج تغييرًا",
+  "K25/K99/K231, K54/K264, K316, K258, K263, K269, K270, K275, K296, K314, K230, K232, K76, K144, K69, K284": "لا جديد من المصادر الرسمية"
+ },
+ "sky_events": "لا أحداث جديدة: في نافذة 35 يومًا البدر العملاق (24 ديسمبر) والقمر مع المشتري والمريخ (27 ديسمبر) والتوأميات والربعيات السنوية. شهب الدبيات (22 ديسمبر) يغطيها ضوء القمر شبه البدر؛ واحتجاب الثريا 21 ديسمبر يختلف حسب الموقع؛ وأبعد استطالة غربية للزهرة في 3 يناير 2027 (المرصد الفلكي الوطني الياباني) لم تُضف لأن الوقت الدقيق غير واضح المنطقة الزمنية ولا يُرى إلا قبيل الفجر؛ والقمر قرب الزهرة 4 يناير على بعد نحو 12 درجة فقط (ليس اقترانًا قريبًا)."
+}

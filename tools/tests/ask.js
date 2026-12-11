@@ -310,7 +310,20 @@ const GROWTH_2026_12_04=[
  ["خارج","كم تستغرق الرحلة من الرياض إلى جدة","none"],
  ["خارج","كيف اعزل صوت الغرفة","none"],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04]];
+const GROWTH_2026_12_11=[
+ ["صيغة","لماذا لا نشعر بدوران الأرض؟","K323"],
+ ["عامية","ليش ما نحس ان الارض تدور","K323"],
+ ["إملاء","ليه ما نحس بدوران الارض","K323"],
+ ["صيغة","لماذا نرى القمر في النهار؟","K324"],
+ ["عامية","ليش القمر يطلع الصبح","K324"],
+ ["إملاء","ليش القمر يبان بالنهار","K324"],
+ ["صيغة","كيف ينام رواد الفضاء؟","K325"],
+ ["عامية","وين ينامون رواد الفضاء","K325"],
+ ["إملاء","كيف ينام رائد الفضاء في المحطه","K325"],
+ ["خارج","كيف انام بسرعة","none"],
+ ["خارج","ليش راسي يدور اذا قمت بسرعة","none"],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');
