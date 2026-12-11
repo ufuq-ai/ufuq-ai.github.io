@@ -17,12 +17,18 @@
   {
    "id": "K273",
    "old": "وصلت المركبة إليه في صيف 2026 … عرضه نحو 20 مترًا … تعيد الكبسولة إلى صحراء غوبي في نوفمبر 2027 … المذنب 311P عام 2035 (مجلة Astronomy)",
-   "new": "في 5 ديسمبر 2026 لمسته وجمعت أول عينة، وهو أصغر جرم جُمعت منه عينات، وتغادره عائدة في أبريل 2027 (شينخوا عن إدارة الفضاء الوطنية الصينية). حُذفت تفاصيل غوبي و311P والعرض 20 مترًا لأن المصدر الجديد لا يذكرها وليبقى النص بالطول نفسه أو أقصر",
-   "url": "https://www.news.cn/tech/20261205/1135a39b9142453389f28e5086a75c64/c.html",
+   "new": "في 5 ديسمبر 2026 جمعت أول عينة، وهو أصغر جرم جُمعت منه عينات، ومن المخطط أن تغادره في أبريل 2027 وتصل العينات الأرض بحلول نهاية 2027 ثم تتجه إلى المذنب 311P. حُذف العرض (20 مترًا) لأن المصدر الجديد لا يذكر رقمًا، وصار موعد العودة «بحلول نهاية 2027» بدل «صحراء غوبي في نوفمبر 2027»، و311P بلا سنة وصول، لأن المصدر الرسمي يقول ذلك فقط (patch126.py بعد رد خالد «سو افضل خيار»)",
+   "url": "https://english.www.gov.cn/news/202612/05/content_WS6b13e000c6d00ca5f9a0ec50.html",
    "evidence": [
-    "记者从国家航天局获悉，天问二号探测器于2026年12月5日对小行星2016HO3实施首次采样，成功获取小行星样品。",
-    "是国际上开展采样的最小天体，难度和风险极大。",
-    "后续，天问二号任务将在2027年4月启程返回地球前，在确保探测器安全前提下，继续实施采样和科学探测。"
+    "China's Tianwen-2 probe carried out its first sampling operation on asteroid 2016HO3 on Saturday (BEIJING, Dec. 5)",
+    "Known as a quasi-satellite of Earth, asteroid 2016HO3 orbits the Sun and appears to circle around Earth as well.",
+    "China launched its first asteroid sample-return mission, Tianwen-2, on May 29, 2025.",
+    "is the smallest celestial body ever sampled internationally",
+    "its return journey to Earth in April 2027",
+    "expected to deliver the samples to Earth by the end of 2027",
+    "the main-belt comet 311P, which is more distant than Mars",
+    "according to the China National Space Administration (CNSA)",
+    "(وتؤكد صفحة إدارة الفضاء الوطنية الصينية عند الإطلاق، cnsa.gov.cn: 预计于2027年底着陆地球并完成回收 … 前往主带彗星311P)"
    ]
   },
   {
