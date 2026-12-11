@@ -738,6 +738,16 @@ await t('speed: search works the moment the page opens, before the index is warm
    await q.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await q.waitForTimeout(150);await q.click('#fact .btn-accent');
    const nc=await q.evaluate(()=>window.__gc.length);await c.close();
    return en===''&&nc===0||{en,nc};});
+ await t('visit counter (2.5.1): «entered» waits for the counter that loads after the page, as on the real site, and is sent once; it gives up after 30 seconds',async()=>{
+   const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh'});
+     const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (2.5.1): '+e.message));
+     await q.addInitScript(()=>{window.__gc=[];window.__vis='visible';Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.__vis});
+       try{localStorage.setItem('ufuq-set',JSON.stringify({talk:false}));}catch(_){}});
+     await q.clock.install({time:new Date('2026-12-12T21:00:00+03:00')});await q.goto(base+'#home');await q.waitForTimeout(300);return [c,q];};
+   const load=q=>q.evaluate(()=>{window.goatcounter={count:x=>window.__gc.push(x)};});
+   let [c,q]=await mk();const a=await gc(q);await later(q,1000);await load(q);await later(q,2500);const b1=await gc(q);await later(q,40000);const b2=await gc(q);await c.close();
+   [c,q]=await mk();await later(q,40000);await load(q);await later(q,5000);const late=await gc(q);await c.close();
+   return a===''&&b1==='visit-enter'&&b2==='visit-enter,visit-30s'&&late==='visit-30s'||{a,b1,b2,late};});
  await t('privacy line names the new visit counts (2.4)',async()=>{const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#about');const tx=await q.textContent('#view');await c.close();
    return tx.includes('ولنعرف هل يفيدك الموقع، نعدّ كم زيارة بقيت فيه 30 ثانية، وكم زيارة فُتحت فيها صفحة ثانية، أو نزلت إلى نصف الرئيسية، أو كُشف فيها جواب «سؤال اليوم»، دون أن نعرف من صاحبها.')||tx.slice(0,120);});}
 console.log(log.join('\n'));await b.close();})();
