@@ -98,7 +98,7 @@ await t('jupiter egg shows the truth, counts without text',async()=>{await p.got
   await p.click('#fab');await p.fill('#ask-input','November 2011');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
   await p.fill('#ask-input','ما حجم المشتري؟');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
   await p.locator('.egg-snd').click();await p.waitForTimeout(100);const snd=await p.locator('.egg-snd').isDisabled();
-  const n=await p.locator('.msg.egg').count(),txt=await p.locator('.msg.egg').textContent(),ev=await p.evaluate(()=>window.__gc);
+  const n=await p.locator('.msg.egg').count(),txt=await p.locator('.msg.egg').textContent(),ev=await p.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)));
   await p.evaluate(()=>closeDrawer());
   const crew=await p.locator('.msg.egg .egg-row').count();
   return crew===5&&/غاليليو/.test(txt)&&snd&&n===1&&/جونو/.test(txt)&&/أرتميس 2/.test(txt)&&ev.map(e=>e.path).join(',')==='ask-open,ask-egg,ask-answer'&&!/2011|المشتري/.test(JSON.stringify(ev.map(e=>e.path)))||[n,JSON.stringify(ev)]});
@@ -112,7 +112,7 @@ await t('page eggs open from their pages',async()=>{await p.emulateMedia({reduce
   await p.goto(base+'#home');await p.waitForTimeout(200);for(let i=0;i<3;i++){await p.click('a.brand');await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
   await p.goto(base+'#rocket');await p.waitForTimeout(300);for(let i=0;i<5;i++){await p.locator('.rp[data-p="dragon"],.rp[data-p="fairing"]').first().click({force:true});await p.waitForTimeout(60);}await p.waitForTimeout(100);await take();
-  const ev=await p.evaluate(()=>window.__gc.map(e=>e.path).join(','));await p.emulateMedia({reducedMotion:'no-preference'});
+  const ev=await p.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)).map(e=>e.path).join(','));await p.emulateMedia({reducedMotion:'no-preference'});
   return got.join(',')==='silk,drone,exit,dash,glitch,hk'&&ev==='egg-silk,egg-drone,egg-exit,egg-dash,egg-glitch,egg-hk'||[got.join(','),ev]});
 // «قبو أفق الذكاء»: مقفل حتى تُجمع المفاجآت السبع، ثم يُفتح
 await t('vault locked, then opens with all eggs',async()=>{await p.evaluate(()=>localStorage.removeItem('ufuq-eggs'));await p.goto(base+'#vault');await p.waitForTimeout(200);
@@ -150,7 +150,7 @@ await t('ask counter events without question text',async()=>{await p.goto(base+'
   await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});
   await p.click('#fab');await p.fill('#ask-input','ليش المريخ احمر');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
   await p.fill('#ask-input','من فاز بكأس العالم 2022');await p.press('#ask-input','Enter');await p.waitForTimeout(200);
-  const ev=await p.evaluate(()=>window.__gc);const paths=ev.map(e=>e.path).join(','),txt=JSON.stringify(ev);
+  const ev=await p.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)));const paths=ev.map(e=>e.path).join(','),txt=JSON.stringify(ev);
   return paths==='ask-open,ask-answer,ask-decline'&&ev.every(e=>e.event===true)&&!/المريخ|كأس/.test(txt)||txt});
 // ختم المصدر عند النسخ (1.8): فقرة طويلة يُضاف لها المصدر، والقصيرة وخانات الكتابة لا
 const copyAs=async(mode)=>p.evaluate(mode=>{const sel=window.getSelection();sel.removeAllRanges();let el;
@@ -188,7 +188,7 @@ await t('history comment shows its own source',async()=>{const h=await p.locator
 await t('drum plays without errors',async()=>{await p.goto(base+'#k-K30');await p.waitForTimeout(400);const d=p.locator('details.q[data-id=K30] .fun').first().locator('.fun-b').first();await d.click();await p.waitForTimeout(150);return await d.evaluate(x=>x.classList.contains('hit'))});
 await t('laugh counts once without personal data',async()=>{await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};localStorage.removeItem('ufuq-fun-likes');});
   const l=p.locator('details.q[data-id=K30] .fun').first().locator('.fun-b').nth(1);await l.click();await p.waitForTimeout(100);const pressed=await l.getAttribute('aria-pressed');await l.click();await p.waitForTimeout(100);
-  const ev=await p.evaluate(()=>window.__gc);return pressed==='true'&&ev.length===1&&ev[0].path==='fun-K30-0'&&ev[0].event===true&&!/[0-9]{3,}|@/.test(ev[0].title)||JSON.stringify(ev)});
+  const ev=await p.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)));return pressed==='true'&&ev.length===1&&ev[0].path==='fun-K30-0'&&ev[0].event===true&&!/[0-9]{3,}|@/.test(ev[0].title)||JSON.stringify(ev)});
 await t('share joke makes an image',async()=>{const r=await p.evaluate(async()=>{const c=await funCard('K30',1);return [c.width,c.height,c.toDataURL('image/jpeg',.5).length]});return r[0]===1080&&r[1]===1350&&r[2]>20000||r});
 await t('joke of the day on home when on',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);const s=await p.locator('#fun-day .fun-day-text').textContent();
   return await p.locator('#fun-day').isVisible()&&!(await p.locator('#fun-teaser').isVisible())&&s.length>20||s});
@@ -413,14 +413,14 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.clock.setSystemTime(new Date('2031-03-31T16:00:00+03:00'));await later(q,1200);const b2=await items(q);const age=await q.evaluate(()=>document.querySelector('#sg-age').textContent);await c.close();
    return a.v1.c==='past'&&a.v1.st==='✓ وصلتها الآن'&&a.ly.c==='next'&&nx==='تصل إلى مسافة سنة ضوئية بعد 11 شهرًا و30 يومًا'
      &&b2.proxima.c==='past'&&/^✓ وصلتها قبل 4[0-4] دقيقة$/.test(b2.proxima.st)&&b2.acen.c==='next'&&b2.acen.st==='تصلها بعد نحو شهرين'&&age==='انطلقت قبل 4 سنوات وشهرين، أي 4.25 سنة ضوئية'||{a:[a.v1,a.ly,nx],b:[b2.proxima,b2.acen,age]};});
- await t('signal: the home card counts down, then follows the signal live, and opens its page (2.0)',async()=>{
+ await t('signal: the home card counts down, then follows the signal live, and opens its page; under «ابدأ من هنا» since 2.4 (2.0)',async()=>{
    const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
    const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
-     after:!!x.closest('section').nextElementSibling.matches('#start-sec,.sec'),hero:x.closest('section').previousElementSibling.classList.contains('hero')};});
+     after:!!x.closest('section').nextElementSibling.matches('#start-sec,.sec'),prev:x.closest('section').previousElementSibling.id==='start-sec'};});
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
-   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.hero&&a.after
+   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.prev&&a.after
      &&/^قطعت إشارتنا 14[78],\d{3},\d{3} كم$/.test(b2.h)&&/^تجاوزت الشمس، وتصل إلى عطارد بعد 3 دقائق و4[2-6] ثانية\.$/.test(b2.p)&&b2.go==='تابع رحلتها ←'&&h==='#signal'||{a,b2,h};});
  await t('signal: Ufuq tells it once: the evening before, the launch and the big stops, never on home or its page, never a week late (2.0)',async()=>{
    let [c,q]=await sgCtx('2026-12-31T20:00:00+03:00','#about');await later(q,3000);const eve=await bub(q);await c.close();
@@ -448,7 +448,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
  const look=q=>q.evaluate(()=>{const p=document.querySelector('#view .poll');return p?{h:p.querySelector('h3').textContent,opts:[...p.querySelectorAll('.poll-o')].map(l=>l.dataset.k).sort().join(),
    titles:[...p.querySelectorAll('.poll-o b')].map(b=>b.textContent).sort().join('|'),dis:(p.querySelector('.poll-go button')||{}).disabled,left:(p.querySelector('.poll-go .muted')||{}).textContent,
-   done:(p.querySelector('.poll-done')||{}).textContent||'',gc:window.__gc,ov:document.documentElement.scrollWidth-innerWidth}:null;});
+   done:(p.querySelector('.poll-done')||{}).textContent||'',gc:window.__gc.filter(x=>!/^visit-/.test(x.path)),ov:document.documentElement.scrollWidth-innerWidth}:null;});
  await t('poll: home shows four ideas after the signal card, one vote per device counted as an event (2.1)',async()=>{
    const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home');
    const a=await look(q),order=await q.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return s.findIndex(x=>x.classList.contains('poll-sec'))-s.findIndex(x=>x.classList.contains('sg-sec'));});
@@ -480,15 +480,15 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
  const st=q=>q.evaluate(()=>{if(typeof setSync==='function')setSync();const H=document.documentElement,card=document.querySelector('#view .sea-card'),secs=[...document.querySelectorAll('#view section')];
    return {on:H.classList.contains('sea-on'),acc:getComputedStyle(H).getPropertyValue('--accent').trim(),card:!!card,h:card?card.querySelector('h3').textContent:'',btn:card?card.querySelector('button').textContent:'',
-     srcs:card?card.querySelectorAll('a.src-link').length:0,art:card?!!card.querySelector('.sea-art svg[role="img"]'):false,first:secs.length>1&&secs[1].classList.contains('sea-sec'),
+     srcs:card?card.querySelectorAll('a.src-link').length:0,art:card?!!card.querySelector('.sea-art svg[role="img"]'):false,afterEc:!!card&&card.closest('section').previousElementSibling.classList.contains('ec-sec'),
      row:!document.querySelector('#set-sea-row').hidden,sw:document.querySelector('#set-sea').getAttribute('aria-checked'),swc:getComputedStyle(document.querySelector('#set-sea')).backgroundColor,ov:document.documentElement.scrollWidth-innerWidth};});
  await t('sea week: nothing before Wednesday 9 December, Saudi time (2.2.2)',async()=>{const [c,q]=await seCtx('2026-12-08T23:59:00+03:00','#home');const r=await st(q);await c.close();
    return !r.on&&!r.card&&!r.row&&r.acc==='#6a2ff5'||r;});
- await t('sea week: on from the first visit, sea colors (teal switches since 2.2.1) and the celebration card with Suhail after the hero (2.2)',async()=>{
+ await t('sea week: on from the first visit, sea colors (teal switches since 2.2.1) and the celebration card with Suhail, last of the home news cards since 2.4 (2.2)',async()=>{
    const [c,q]=await seCtx('2026-12-09T00:00:01+03:00','#home');const r=await st(q);const txt=await q.evaluate(()=>document.querySelector('#view .sea-card').textContent);
    await q.goto(base+'#quiz');await q.waitForTimeout(200);const quiz=await st(q);await c.close();
    const [c2,q2]=await seCtx('2026-12-14T12:00:00+03:00','#home',{dark:true});const d=await st(q2);await c2.close();
-   return r.on&&r.acc==='#0e6b78'&&r.card&&r.first&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.swc==='rgb(14, 107, 120)'&&r.ov<=0
+   return r.on&&r.acc==='#0e6b78'&&r.card&&r.afterEc&&r.h==='أسبوع «بحر الأحزان»'&&r.btn==='رجّع شكل أفق المعتاد'&&r.srcs===2&&r.art&&r.row&&r.sw==='true'&&r.swc==='rgb(14, 107, 120)'&&r.ov<=0
      &&txt.includes('حتى آخر يوم الخميس 17 ديسمبر')&&txt.includes('ولا علاقة رسمية له بشركة «تيم شيري»')&&txt.includes('«سهيل» شخصية من رسم أفق')
      &&quiz.on&&!quiz.card&&d.on&&d.acc==='#6fd0dc'&&d.swc==='rgb(14, 107, 120)'||{r,txt:txt.slice(0,80),quiz,d};});
  await t('sea week: the card button and the Settings switch bring the usual look back, and it stays on the next visit (2.2)',async()=>{
@@ -628,4 +628,71 @@ await t('speed: search works the moment the page opens, before the index is warm
  await t('eclipse: the English edition has no eclipse page or card (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({h:location.hash,card:document.querySelectorAll('.ec-hcard,#ec-live').length}));await c.close();return r.h==='#home'&&r.card===0||r;});}
+// 2.4 «سؤال اليوم» وترتيب الرئيسية، وقياس بقاء الزوار: خمسة أحداث في العدّاد (نلتقطها هنا بعدّاد مزيف)، كل واحد مرة واحدة في كل فتح للموقع.
+// ظهور الصفحة مزيف أيضًا (window.__vis)، لنتأكد أن الثلاثين ثانية لا تُحسب والموقع في الخلفية
+{const vCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh'});
+   const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (2.4): '+e.message));
+   await q.addInitScript(v=>{window.__gc=[];window.goatcounter={count:x=>window.__gc.push(x)};window.__vis='visible';
+     Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.__vis});
+     try{localStorage.setItem('ufuq-set',JSON.stringify({talk:false}));if(v)localStorage.setItem('ufuq-tour-off','true');}catch(_){}},!!o.tourOff);
+   await q.clock.install({time:new Date(time)});await q.goto((o.base||base)+hash);await q.waitForTimeout(300);return [c,q];};
+ const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
+ const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
+ const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
+ await t('home (2.4): «سؤال اليوم» right after the top, «ابدأ من هنا» inside the first two phone screens, then signal, poll, eclipse, and the sea week last',async()=>{
+   const order=q=>q.evaluate(()=>{const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
+     return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
+       qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
+       ov:document.documentElement.scrollWidth-innerWidth};});
+   let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
+   [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();
+   [c,q]=await vCtx('2026-12-20T12:00:00+03:00','');const e=await order(q);await c.close();
+   return a.s==='hero|qd|start|sg|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<1.5*a.H&&a.start<2*a.H&&a.duo&&a.ov<=0
+     &&d.s==='hero|qd|sg|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|qd|start|sg|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
+ await t('«سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic',async()=>{
+   const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');
+   const look=()=>q.evaluate(()=>{const f=document.querySelector('#fact'),a=f.querySelector('.qd-ans'),e=KQ.find(x=>x.t===f.querySelector('h3').textContent)||{};
+     return {k:f.querySelector('.kick').textContent,h:f.querySelector('h3').textContent,hint:(f.querySelector('.qd-hint')||{}).textContent||'',hid:a.hidden,
+       src:a.querySelectorAll('a.src-link').length,ans:a.querySelector('p').textContent===e.a,btn:[...f.querySelectorAll('.row>*')].filter(x=>!x.hidden).map(x=>x.textContent).join('|'),
+       foc:document.activeElement===a?'ans':document.activeElement===f.querySelector('.btn-soft')?'more':'other',read:JSON.parse(localStorage.getItem('ufuq-read')||'[]'),id:e.id,cat:e.c,catName:CAT_NAMES[e.c],
+       gc:window.__gc.map(x=>x.path).join(','),ov:document.documentElement.scrollWidth-innerWidth};});
+   const a=await look();await q.click('#fact .btn-accent');await q.waitForTimeout(100);const r=await look();
+   await q.click('#fact .btn-soft');await q.waitForTimeout(100);const m=await look();
+   await q.click('#fact .btn-accent');await q.waitForTimeout(100);const m2=await look();
+   await q.click('#fact a.btn-line');await q.waitForTimeout(500);
+   const z=await q.evaluate(id=>{const d=document.querySelector('details.q[data-id="'+id+'"]');return {h:location.hash,open:!!d&&d.open,gc:window.__gc.map(x=>x.path).join(',')};},m.id);await c.close();
+   return a.k==='سؤال اليوم · '+a.catName&&a.h.endsWith('؟')&&a.hint==='فكّر في جوابك قبل أن تكشفه.'&&a.hid&&a.btn==='اكشف الجواب|سؤال آخر'&&a.gc==='visit-enter'&&!a.read.includes(a.id)
+     &&!r.hid&&r.hint===''&&r.src===1&&r.ans&&r.btn==='اقرأ في قسمها ←|سؤال آخر'&&r.foc==='ans'&&r.read.includes(a.id)&&r.gc==='visit-enter,visit-qd'&&r.ov<=0
+     &&m.h!==a.h&&m.hid&&m.hint==='فكّر في جوابك قبل أن تكشفه.'&&m.btn==='اكشف الجواب|سؤال آخر'&&m.foc==='more'
+     &&!m2.hid&&m2.gc==='visit-enter,visit-qd'&&z.h==='#topic-'+m.cat&&z.open&&z.gc==='visit-enter,visit-qd,visit-page2'||{a,r,m,m2,z};});
+ await t('visit counter (2.4): «entered» once on load; 30 seconds count only while the page shows; a second page once; nothing but the event name',async()=>{
+   const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await gc(q);
+   await later(q,20000);const b1=await gc(q);
+   await q.evaluate(()=>{window.__vis='hidden';document.dispatchEvent(new Event('visibilitychange'));});await later(q,60000);const hid=await gc(q);
+   await q.evaluate(()=>{window.__vis='visible';document.dispatchEvent(new Event('visibilitychange'));});await later(q,9000);const b2=await gc(q);
+   await later(q,2000);const b3=await gc(q);
+   await go(q,'#lab');const p1=await gc(q);await go(q,'#tools');await go(q,'#home');await later(q,60000);const p2=await gc(q);
+   const all=await q.evaluate(()=>window.__gc);await c.close();
+   const T={'visit-enter':'زيارة: دخل الموقع','visit-30s':'زيارة: بقي 30 ثانية','visit-page2':'زيارة: فتح صفحة ثانية'};
+   return a==='visit-enter'&&b1==='visit-enter'&&hid==='visit-enter'&&b2==='visit-enter'&&b3==='visit-enter,visit-30s'&&p1==='visit-enter,visit-30s,visit-page2'&&p2===p1
+     &&all.every(x=>Object.keys(x).sort().join()==='event,path,title'&&x.event===true&&T[x.path]===x.title)||{a,b1,hid,b2,b3,p1,p2,all};});
+ await t('visit counter (2.4): half of the home counts once; scrolling other pages never; landing elsewhere then opening home is a second page',async()=>{
+   const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#lab');const a=await gc(q);
+   await q.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await q.waitForTimeout(150);const lab=await gc(q);
+   await go(q,'#home');const h0=await gc(q);
+   const at=f=>q.evaluate(f=>{scrollTo(0,document.documentElement.scrollHeight*f-innerHeight);},f);
+   await at(.45);await q.waitForTimeout(150);const h1=await gc(q);
+   await at(.55);await q.waitForTimeout(150);const h2=await gc(q);
+   await q.evaluate(()=>scrollTo(0,0));await q.waitForTimeout(100);await at(.9);await q.waitForTimeout(150);const h3=await gc(q);
+   const title=await q.evaluate(()=>(window.__gc.find(x=>x.path==='visit-half')||{}).title);await c.close();
+   return a==='visit-enter'&&lab==='visit-enter'&&h0==='visit-enter,visit-page2'&&h1===h0&&h2==='visit-enter,visit-page2,visit-half'&&h3===h2&&title==='زيارة: نزل إلى نصف الرئيسية'||{a,lab,h0,h1,h2,h3,title};});
+ await t('visit counter (2.4): none in the English edition, and «لا تحسب زياراتي» silences them all',async()=>{
+   let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});await later(q,31000);await go(q,'#glossary');
+   await q.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await q.waitForTimeout(150);const en=await gc(q);await c.close();
+   [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#no-count');await later(q,31000);await go(q,'#lab');await go(q,'#home');
+   await q.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await q.waitForTimeout(150);await q.click('#fact .btn-accent');
+   const nc=await q.evaluate(()=>window.__gc.length);await c.close();
+   return en===''&&nc===0||{en,nc};});
+ await t('privacy line names the new visit counts (2.4)',async()=>{const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#about');const tx=await q.textContent('#view');await c.close();
+   return tx.includes('ولنعرف هل يفيدك الموقع، نعدّ كم زيارة بقيت فيه 30 ثانية، وكم زيارة فُتحت فيها صفحة ثانية، أو نزلت إلى نصف الرئيسية، أو كُشف فيها جواب «سؤال اليوم»، دون أن نعرف من صاحبها.')||tx.slice(0,120);});}
 console.log(log.join('\n'));await b.close();})();
