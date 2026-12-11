@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:37fb13a5f9bc-20270802T075900Z@ufuq-ai.github.io
+DTSTAMP:20270802T075900Z
+DTSTART:20270802T075900Z
+DTEND:20270802T103800Z
+SUMMARY:كسوف الشمس في الزاوية
+DESCRIPTION:كسوف جزئي في الزاوية: يختفي 99.5% من ا
+ لشمس في الذروة 11:15 ص. يبدأ 9:59 ص وينتهي 12:37 
+ م بتوقيت ليبيا. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الزاوية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

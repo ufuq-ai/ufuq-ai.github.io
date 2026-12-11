@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:d26c36953944-20270802T084000Z@ufuq-ai.github.io
+DTSTAMP:20270802T084000Z
+DTSTART:20270802T084000Z
+DTEND:20270802T111800Z
+SUMMARY:كسوف الشمس في الخليل
+DESCRIPTION:كسوف جزئي في الخليل: يختفي 81.6% من ال
+ شمس في الذروة 1:01 م. يبدأ 11:40 ص وينتهي 2:18 م 
+ بتوقيت فلسطين. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الخليل
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

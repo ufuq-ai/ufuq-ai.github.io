@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:08cf05152698-20270802T083300Z@ufuq-ai.github.io
+DTSTAMP:20270802T083300Z
+DTSTART:20270802T083300Z
+DTEND:20270802T111700Z
+SUMMARY:كسوف الشمس في القاهرة
+DESCRIPTION:كسوف جزئي في القاهرة: يختفي 94.7% من ا
+ لشمس في الذروة 12:55 م. يبدأ 11:33 ص وينتهي 2:16 
+ م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القاهرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:c2fc4c2f1edb-20270802T075200Z@ufuq-ai.github.io
+DTSTAMP:20270802T075200Z
+DTSTART:20270802T075200Z
+DTEND:20270802T102500Z
+SUMMARY:كسوف الشمس في خنشلة
+DESCRIPTION:كسوف كلي في خنشلة لمدة 5 دقائق و19 ثا
+ نية، من 10:02 ص إلى 10:07 ص. يبدأ 8:52 ص وينتهي 11:2
+ 4 ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في خنشلة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

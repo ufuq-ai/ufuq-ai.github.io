@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:70df8b5e9a03-20270802T075600Z@ufuq-ai.github.io
+DTSTAMP:20270802T075600Z
+DTSTART:20270802T075600Z
+DTEND:20270802T103100Z
+SUMMARY:كسوف الشمس في المهدية
+DESCRIPTION:كسوف كلي في المهدية لمدة دقيقتين و4
+ 8 ثانية، من 10:10 ص إلى 10:13 ص. يبدأ 8:56 ص وينته
+ ي 11:31 ص بتوقيت تونس. لا تنظر إلى الشمس إلا 
+ بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https
+ ://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المهدية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

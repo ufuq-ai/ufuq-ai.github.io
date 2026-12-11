@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:b6b00df5fbaa-20270802T093300Z@ufuq-ai.github.io
+DTSTAMP:20270802T093300Z
+DTSTART:20270802T093300Z
+DTEND:20270802T114800Z
+SUMMARY:كسوف الشمس في دبي
+DESCRIPTION:كسوف جزئي في دبي: يختفي 53.4% من الشمس
+  في الذروة 2:44 م. يبدأ 1:33 م وينتهي 3:48 م بتوق
+ يت الإمارات. لا تنظر إلى الشمس إلا بنظارة
+  كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.g
+ ithub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في دبي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

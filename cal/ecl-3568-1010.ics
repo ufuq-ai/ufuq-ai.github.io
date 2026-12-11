@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7b09b5515bd7-20270802T075500Z@ufuq-ai.github.io
+DTSTAMP:20270802T075500Z
+DTSTART:20270802T075500Z
+DTEND:20270802T102900Z
+SUMMARY:كسوف الشمس في القيروان
+DESCRIPTION:كسوف كلي في القيروان لمدة دقيقتين 
+ و44 ثانية، من 10:08 ص إلى 10:11 ص. يبدأ 8:55 ص وينت
+ هي 11:29 ص بتوقيت تونس. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القيروان
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

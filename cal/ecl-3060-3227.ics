@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8a5b8dc53b2f-20270802T083400Z@ufuq-ai.github.io
+DTSTAMP:20270802T083400Z
+DTSTART:20270802T083400Z
+DTEND:20270802T111600Z
+SUMMARY:كسوف الشمس في الإسماعيلية
+DESCRIPTION:كسوف جزئي في الإسماعيلية: يختفي 90.8%
+  من الشمس في الذروة 12:57 م. يبدأ 11:34 ص وينته
+ ي 2:16 م بتوقيت مصر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الإسماعيلية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

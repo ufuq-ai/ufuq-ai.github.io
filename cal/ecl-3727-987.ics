@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:56e77501b557-20270802T075500Z@ufuq-ai.github.io
+DTSTAMP:20270802T075500Z
+DTSTART:20270802T075500Z
+DTEND:20270802T102700Z
+SUMMARY:كسوف الشمس في بنزرت
+DESCRIPTION:كسوف جزئي في بنزرت: يختفي 95.4% من الش
+ مس في الذروة 10:09 ص. يبدأ 8:55 ص وينتهي 11:27 ص ب
+ توقيت تونس. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بنزرت
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

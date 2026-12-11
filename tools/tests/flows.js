@@ -543,7 +543,7 @@ await t('speed: search works the moment the page opens, before the index is warm
   await q.waitForTimeout(100);await c.close();return r.cold&&r.id==='K20'&&r.ok&&r.n||r;});
 // كسوف 2 أغسطس 2027 (2.3): الحساب في الصفحة نفسها، وملف تقويم لكل مدينة للآيفون. الساعة مزيفة: الوقت يجري، وrunFor يقفز
 {const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
- const ecCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:'Asia/Riyadh',
+ const ecCtx=async(time,hash,o={})=>{const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light',timezoneId:o.tz||'Asia/Riyadh',
      ...(o.geo?{geolocation:o.geo,permissions:['geolocation']}:{}),...(o.ua?{userAgent:o.ua}:{}),...(o.rm?{reducedMotion:'reduce'}:{})});
    const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (eclipse): '+e.message));
    if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('ec-init')){sessionStorage.setItem('ec-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
@@ -569,13 +569,14 @@ await t('speed: search works the moment the page opens, before the index is warm
    return r.badge==='كسوف جزئي'&&r.k==='يختفي من قرص الشمس في الرياض'&&r.big==='75.8%'&&r.tl.join('|')==='12:13 م بداية الكسوف|1:32 م الذروة|2:44 م نهاية الكسوف'
      &&r.notes[1].startsWith('الرياض خارج مسار الكسوف الكلي، وأقرب نقطة منه على بعد نحو 690 كم جهة الجنوب الغربي.')&&/وأقرب مدينة في القائمة يُرى فيها كليًا: .+، على بعد نحو \d+ كم\.$/.test(r.notes[1])
      &&r.live.includes('يبدأ الكسوف في الرياض بعد')&&saved==='"الرياض"'&&r2.sel==='29'&&r2.big==='75.8%'||{r,saved,r2};});
- await t('eclipse: every city has a result with no NaN, and Taif and Jazan are total but near the edge (2.3)',async()=>{
+ await t('eclipse: every city, Saudi and Arab (2.5), has a result with no NaN, and Taif and Jazan are total but near the edge (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');const bad=[];let tf=null,jz=null;
    const n=await q.evaluate(()=>ECITY.length);
-   for(let i=0;i<n;i++){await q.selectOption('#ec-city',String(i));const r=await res(q);const all=JSON.stringify(r);
+   for(let i=0;i<n;i++){const cc=await q.evaluate(i=>ecCc(ECITY[i]),i);if(await q.inputValue('#ec-cc')!==cc)await q.selectOption('#ec-cc',cc);
+     await q.selectOption('#ec-city',String(i));const r=await res(q);const all=JSON.stringify(r);
      if(/NaN|undefined|Infinity/.test(all)||!r.badge||r.tl.length<3)bad.push(i);if(i===2)tf=r;if(i===20)jz=r;}
-   await c.close();return bad.length===0&&tf.badge==='كسوف كلي'&&/^الطائف داخل مسار الكسوف الكلي، على بعد نحو 2\d كم/.test(tf.notes[1])
-     &&jz.badge==='كسوف كلي'&&/^جازان قرب حافة مسار الكسوف الكلي، على بعد نحو 1\d كم منها/.test(jz.notes[1])||{bad,tf,jz};});
+   await c.close();return n===241&&bad.length===0&&tf.badge==='كسوف كلي'&&/^الطائف داخل مسار الكسوف الكلي، على بعد نحو 2\d كم/.test(tf.notes[1])
+     &&jz.badge==='كسوف كلي'&&/^جازان قرب حافة مسار الكسوف الكلي، على بعد نحو 1\d كم منها/.test(jz.notes[1])||{n,bad,tf,jz};});
  await t('eclipse: «my location» works in the device, is never stored, and on iPhone says to pick a city for the calendar (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{geo:{latitude:20.9,longitude:40.1}});await q.click('#ec-me');await q.waitForTimeout(300);const r=await res(q);
    const st=await q.evaluate(()=>JSON.stringify(Object.assign({},localStorage)));const opt=await q.evaluate(()=>document.querySelector('#ec-city option[value="me"]').textContent);await c.close();
@@ -613,18 +614,62 @@ await t('speed: search works the moment the page opens, before the index is warm
    const src=await q.evaluate(()=>document.documentElement.outerHTML);await c.close();
    const six=(src.match(/في جدة قرابة 6 دقائق/g)||[]).length;
    return n===1&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&h[2]&&!src.includes('5 دقائق و55')&&six===2&&src.includes('ويستمر قرابة 6 دقائق. جهّز نظارة')||{n,h,six};});
- await t('eclipse: «add to calendar» uses the city times; on iPhone it opens the city file the build wrote, and every city file matches the page word for word (2.3)',async()=>{
+ await t('eclipse: «add to calendar» uses the city times; on iPhone it opens the city file the build wrote, and every city file, Saudi and Arab (2.5), matches the page word for word (2.3)',async()=>{
    const fs=require('fs'),path=require('path'),dir=path.join(process.cwd(),'..','..','cal');
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{ua:IPH});const urls=[];
    await q.route('https://ufuq-ai.github.io/cal/**',r=>{urls.push(r.request().url());r.fulfill({status:200,contentType:'text/calendar',body:'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n'});});
-   const mine=await q.evaluate(()=>ECITY.map(([n,lat,lon])=>{const ev=ecEvent({n,lat,lon},eLocal(lat,lon));return {key:calKey(ev),ics:calICS(ev)};}));
+   const mine=await q.evaluate(()=>ECITY.map((c,i)=>{const s=ecOf(i),ev=ecEvent(s,eLocal(s.lat,s.lon));return {key:calKey(ev),ics:calICS(ev)};}));
    await q.click('#ec-res .cal-btn');await q.waitForTimeout(400);await c.close();
    const pick=(ics,k)=>{const u=ics.replace(/\r\n /g,'');const m=u.match(new RegExp('^'+k+'[:;][^\\r\\n]*','m'));return m?m[0]:null;};
    const bad=[];for(const m of mine){const f=path.join(dir,m.key+'.ics');if(!fs.existsSync(f)){bad.push(m.key+' missing');continue;}const s=fs.readFileSync(f,'utf8');
      for(const k of ['SUMMARY','DTSTART','DTEND','DESCRIPTION','URL'])if(pick(s,k)!==pick(m.ics,k))bad.push(m.key+' '+k+': '+pick(s,k)+' / '+pick(m.ics,k));}
    const files=fs.readdirSync(dir).filter(f=>/^ecl-.*\.ics$/.test(f)).length;
-   return bad.length===0&&files===mine.length&&mine.length===68&&urls.length===1&&urls[0]==='https://ufuq-ai.github.io/cal/ecl-2149-3919.ics'
+   return bad.length===0&&files===mine.length&&mine.length===241&&urls.length===1&&urls[0]==='https://ufuq-ai.github.io/cal/ecl-2149-3919.ics'
      &&pick(mine[0].ics,'SUMMARY')==='SUMMARY:كسوف الشمس في جدة'&&pick(mine[0].ics,'DTSTART')==='DTSTART:20270802T090000Z'||{bad:bad.slice(0,5),files,n:mine.length,urls};});
+ // 2.5: مدن الدول العربية، كل مدينة بتوقيت بلدها يوم الكسوف (ECC)، وتحت كل وقت ما يقابله بتوقيت السعودية إن اختلف
+ await t('eclipse (2.5): the country list is Saudi Arabia then 21 Arab countries in letter order; Egypt opens Cairo, its cities grouped, in Egypt\'s time that equals Saudi time, and the choice is remembered',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse');
+   const cs=await q.evaluate(()=>[...document.querySelectorAll('#ec-cc option')].map(o=>o.textContent));
+   await q.selectOption('#ec-cc','eg');await q.waitForTimeout(100);const r=await res(q);
+   const g=await q.evaluate(()=>[document.querySelector('#ec-city').selectedOptions[0].textContent,[...document.querySelectorAll('#ec-city optgroup')].map(g=>g.label+':'+g.children.length).join('|'),
+     document.querySelector('.ec-zn').textContent,document.querySelectorAll('.ec-tm small').length,localStorage.getItem('ufuq-ecl')]);
+   await q.reload();await q.waitForTimeout(300);const r2=await res(q),cc2=await q.inputValue('#ec-cc');await c.close();
+   const rest=cs.slice(1),sorted=[...rest].sort((a,b)=>a.localeCompare(b,'ar'));
+   return cs.length===22&&cs[0]==='السعودية'&&rest.join()===sorted.join()&&cs.includes('موريتانيا')&&cs.includes('جزر القمر')
+     &&g[0]==='القاهرة'&&g[1]==='يُرى فيها كليًا:9|يُرى فيها جزئيًا:16'&&r.badge==='كسوف جزئي'&&r.big==='94.7%'
+     &&r.tl.join('|')==='11:33 ص بداية الكسوف|12:55 م الذروة|2:16 م نهاية الكسوف'&&g[2]==='الأوقات هنا بتوقيت مصر، وهو مثل توقيت السعودية يوم الكسوف.'&&g[3]===0
+     &&r.live.includes('الساعة 11:33 ص بتوقيت مصر')&&!r.live.includes('بتوقيت السعودية')&&/وأقرب مدينة في القائمة يُرى فيها كليًا: المنيا، على بعد نحو \d+ كم\./.test(r.notes[1])
+     &&g[4]==='"القاهرة|eg"'&&cc2==='eg'&&r2.big==='94.7%'||{cs,g,r,cc2,r2};});
+ await t('eclipse (2.5): Tangier is total for 4 minutes 51 seconds, in Morocco time (+0 since September 2026) with Saudi time under each time, on the day and after it, and its calendar file is in Morocco time',async()=>{
+   const fs=require('fs'),path=require('path');
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{store:{'ufuq-ecl':'طنجة|ma'}});const r=await res(q);
+   const x=await q.evaluate(()=>[document.querySelector('#ec-cc').value,[...document.querySelectorAll('.ec-tm small')].map(s=>s.textContent).join('|'),document.querySelector('.ec-zn').textContent,
+     document.querySelector('.ec-ends').textContent,ecKey(ecSel.lat,ecSel.lon)]);await c.close();
+   const ics=fs.readFileSync(path.join(process.cwd(),'..','..','cal',x[4]+'.ics'),'utf8').replace(/\r\n /g,'');
+   const [c2,q2]=await ecCtx('2027-08-02T11:46:00+03:00','#eclipse',{store:{'ufuq-ecl':'طنجة|ma'}});const l2=(await res(q2)).live;await c2.close();
+   const [c3,q3]=await ecCtx('2027-08-03T10:00:00+03:00','#eclipse',{store:{'ufuq-ecl':'طنجة|ma'}});const l3=(await res(q3)).live;await c3.close();
+   return x[0]==='ma'&&r.badge==='كسوف كلي'&&r.big==='4 دقائق و51 ثانية'&&r.k==='مدة الكسوف الكلي في طنجة'
+     &&r.tl.join('|')==='7:40 ص بداية الكسوف|8:44 ص بداية الكسوف الكلي|8:47 ص الذروة|8:49 ص نهاية الكسوف الكلي|10:00 ص نهاية الكسوف'
+     &&x[1]==='السعودية 10:40 ص|السعودية 11:44 ص|السعودية 11:47 ص|السعودية 11:49 ص|السعودية 1:00 م'
+     &&x[2]==='الأوقات هنا بتوقيت المغرب، وهو متأخر عن توقيت السعودية 3 ساعات.'&&r.live.includes('الساعة 7:40 ص بتوقيت المغرب (10:40 ص بتوقيت السعودية)')
+     &&r.cap.startsWith('8:47 ص · كسوف كلي')&&x[3].includes('البداية 7:40 ص')&&x[3].includes('النهاية 10:00 ص')
+     &&ics.includes('SUMMARY:كسوف الشمس في طنجة')&&ics.includes('DTSTART:20270802T074000Z')&&ics.includes('يبدأ 7:40 ص وينتهي 10:00 ص بتوقيت المغرب.')
+     &&l2.includes('الكسوف يحدث الآن في طنجة')&&l2.includes('ينتهي الكلي الساعة 8:49 ص بتوقيت المغرب.')
+     &&l3.includes('بدأ في طنجة الساعة 7:40 ص، وانتهى الساعة 10:00 ص بتوقيت المغرب.')||{x,r,l2,l3,ics:ics.slice(0,700)};});
+ await t('eclipse (2.5): Lebanon\'s Tripoli is remembered apart from Libya\'s, the nearest total city names its country only when it is in another one, and the UAE is an hour ahead of Saudi time',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{store:{'ufuq-ecl':'طرابلس|lb'}});const r=await res(q);const cc=await q.inputValue('#ec-cc');
+   await q.selectOption('#ec-cc','ly');await q.waitForTimeout(100);const ly=await res(q);
+   await q.selectOption('#ec-cc','ae');await q.selectOption('#ec-city',await q.evaluate(()=>String(ECITY.findIndex(c=>c[0]==='دبي'))));await q.waitForTimeout(100);const ae=await res(q);
+   const sm=await q.evaluate(()=>[...document.querySelectorAll('.ec-tm small')].map(s=>s.textContent).join('|'));const zn=await q.textContent('.ec-zn');await c.close();
+   return cc==='lb'&&r.big==='70.1%'&&r.k==='يختفي من قرص الشمس في طرابلس'&&/وأقرب مدينة في القائمة يُرى فيها كليًا: المنيا \(مصر\)، على بعد نحو \d+ كم\./.test(r.notes[1])
+     &&ly.big==='99.9%'&&ly.k==='يختفي من قرص الشمس في طرابلس'&&/وأقرب مدينة في القائمة يُرى فيها كليًا: تاجوراء، على بعد نحو \d+ كم\./.test(ly.notes[1])
+     &&ae.tl.join('|')==='1:33 م بداية الكسوف|2:44 م الذروة|3:48 م نهاية الكسوف'&&sm==='السعودية 12:33 م|السعودية 1:44 م|السعودية 2:48 م'
+     &&zn==='الأوقات هنا بتوقيت الإمارات، وهو متقدم على توقيت السعودية ساعة.'||{cc,r,ly,ae,sm,zn};});
+ await t('eclipse (2.5): «my location» shows the device time, with Saudi time under it when they differ',async()=>{
+   const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{geo:{latitude:35.77,longitude:-5.8},tz:'Africa/Algiers'});await q.click('#ec-me');await q.waitForTimeout(300);const r=await res(q);
+   const x=await q.evaluate(()=>[document.querySelector('.ec-zn').textContent,document.querySelector('.ec-tm small').textContent]);await c.close();
+   return r.sel==='me'&&r.k==='مدة الكسوف الكلي في موقعك'&&r.tl[0]==='8:40 ص بداية الكسوف'&&x[1]==='السعودية 10:40 ص'
+     &&x[0]==='الأوقات هنا بتوقيت جهازك، وهو متأخر عن توقيت السعودية ساعتين.'&&r.live.includes('الساعة 8:40 ص بتوقيت جهازك (10:40 ص بتوقيت السعودية)')||{r,x};});
  await t('eclipse: the English edition has no eclipse page or card (2.3)',async()=>{
    const [c,q]=await ecCtx('2026-12-10T22:00:00+03:00','#eclipse',{base:'file://'+process.cwd()+'/en.html'});
    const r=await q.evaluate(()=>({h:location.hash,card:document.querySelectorAll('.ec-hcard,#ec-live').length}));await c.close();return r.h==='#home'&&r.card===0||r;});}

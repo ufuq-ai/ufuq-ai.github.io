@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ce7b618988cd-20270802T092800Z@ufuq-ai.github.io
+DTSTAMP:20270802T092800Z
+DTSTART:20270802T092800Z
+DTEND:20270802T120600Z
+SUMMARY:كسوف الشمس في عدن
+DESCRIPTION:كسوف جزئي في عدن: يختفي 96% من الشمس 
+ في الذروة 1:51 م. يبدأ 12:28 م وينتهي 3:05 م بتوق
+ يت اليمن. لا تنظر إلى الشمس إلا بنظارة كس
+ وف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.github
+ .io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في عدن
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

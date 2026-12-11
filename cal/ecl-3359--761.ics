@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:09259219f59a-20270802T073800Z@ufuq-ai.github.io
+DTSTAMP:20270802T073800Z
+DTSTART:20270802T073800Z
+DTEND:20270802T095700Z
+SUMMARY:كسوف الشمس في الدار البيضاء
+DESCRIPTION:كسوف جزئي في الدار البيضاء: يختفي 97
+ .1% من الشمس في الذروة 8:44 ص. يبدأ 7:38 ص وينته
+ ي 9:57 ص بتوقيت المغرب. لا تنظر إلى الشمس إل
+ ا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: ht
+ tps://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الدار البيضاء
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

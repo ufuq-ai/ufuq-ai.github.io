@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fd1739309ef6-20270802T093200Z@ufuq-ai.github.io
+DTSTAMP:20270802T093200Z
+DTSTART:20270802T093200Z
+DTEND:20270802T115000Z
+SUMMARY:كسوف الشمس في أبوظبي
+DESCRIPTION:كسوف جزئي في أبوظبي: يختفي 57.3% من ال
+ شمس في الذروة 2:43 م. يبدأ 1:32 م وينتهي 3:49 م ب
+ توقيت الإمارات. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أبوظبي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

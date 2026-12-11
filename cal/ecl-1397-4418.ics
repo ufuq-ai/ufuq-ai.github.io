@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0d57f2c99a4d-20270802T092400Z@ufuq-ai.github.io
+DTSTAMP:20270802T092400Z
+DTSTART:20270802T092400Z
+DTEND:20270802T120300Z
+SUMMARY:كسوف الشمس في إب
+DESCRIPTION:كسوف جزئي في إب: يختفي 97.2% من الشمس 
+ في الذروة 1:47 م. يبدأ 12:24 م وينتهي 3:02 م بتوق
+ يت اليمن. لا تنظر إلى الشمس إلا بنظارة كس
+ وف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.github
+ .io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في إب
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dae387bfa29c-20270802T081000Z@ufuq-ai.github.io
+DTSTAMP:20270802T081000Z
+DTSTART:20270802T081000Z
+DTEND:20270802T105300Z
+SUMMARY:كسوف الشمس في بنغازي
+DESCRIPTION:كسوف كلي في بنغازي لمدة 6 دقائق و9 ث
+ وانٍ، من 11:27 ص إلى 11:33 ص. يبدأ 10:10 ص وينتهي 1
+ 2:53 م بتوقيت ليبيا. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بنغازي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

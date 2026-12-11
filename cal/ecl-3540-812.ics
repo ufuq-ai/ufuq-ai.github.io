@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ff832cbb3e27-20270802T075300Z@ufuq-ai.github.io
+DTSTAMP:20270802T075300Z
+DTSTART:20270802T075300Z
+DTEND:20270802T102600Z
+SUMMARY:كسوف الشمس في تبسة
+DESCRIPTION:كسوف كلي في تبسة لمدة 5 دقائق و12 ثان
+ ية، من 10:04 ص إلى 10:09 ص. يبدأ 8:53 ص وينتهي 11:26 
+ ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في تبسة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

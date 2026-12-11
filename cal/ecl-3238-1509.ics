@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0bc181c8d593-20270802T080200Z@ufuq-ai.github.io
+DTSTAMP:20270802T080200Z
+DTSTART:20270802T080200Z
+DTEND:20270802T104300Z
+SUMMARY:كسوف الشمس في مصراتة
+DESCRIPTION:كسوف جزئي في مصراتة: يختفي 99.9% من ال
+ شمس في الذروة 11:20 ص. يبدأ 10:02 ص وينتهي 12:42 م
+  بتوقيت ليبيا. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في مصراتة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

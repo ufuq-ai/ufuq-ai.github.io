@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a3b3c5fff22a-20270802T090500Z@ufuq-ai.github.io
+DTSTAMP:20270802T090500Z
+DTSTART:20270802T090500Z
+DTEND:20270802T115000Z
+SUMMARY:كسوف الشمس في كسلا
+DESCRIPTION:كسوف جزئي في كسلا: يختفي 80.9% من الشم
+ س في الذروة 12:30 م. يبدأ 11:05 ص وينتهي 1:49 م بت
+ وقيت السودان. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في كسلا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

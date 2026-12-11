@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:627fb439b12b-20270802T073700Z@ufuq-ai.github.io
+DTSTAMP:20270802T073700Z
+DTSTART:20270802T073700Z
+DTEND:20270802T095600Z
+SUMMARY:كسوف الشمس في مراكش
+DESCRIPTION:كسوف جزئي في مراكش: يختفي 89.1% من الش
+ مس في الذروة 8:43 ص. يبدأ 7:37 ص وينتهي 9:56 ص بت
+ وقيت المغرب. لا تنظر إلى الشمس إلا بنظارة
+  كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.g
+ ithub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في مراكش
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

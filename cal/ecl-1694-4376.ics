@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2ce917a7dc55-20270802T091800Z@ufuq-ai.github.io
+DTSTAMP:20270802T091800Z
+DTSTART:20270802T091800Z
+DTEND:20270802T115800Z
+SUMMARY:كسوف الشمس في صعدة
+DESCRIPTION:كسوف كلي في صعدة لمدة 5 دقائق و54 ثان
+ ية، من 1:38 م إلى 1:44 م. يبدأ 12:18 م وينتهي 2:57 م
+  بتوقيت اليمن. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في صعدة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

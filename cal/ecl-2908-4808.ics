@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5aa244f042fd-20270802T091200Z@ufuq-ai.github.io
+DTSTAMP:20270802T091200Z
+DTSTART:20270802T091200Z
+DTEND:20270802T113600Z
+SUMMARY:كسوف الشمس في الأحمدي
+DESCRIPTION:كسوف جزئي في الأحمدي: يختفي 59.5% من ا
+ لشمس في الذروة 1:26 م. يبدأ 12:12 م وينتهي 2:35 م
+  بتوقيت الكويت. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الأحمدي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

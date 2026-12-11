@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ec9edd3c2d4e-20270802T080500Z@ufuq-ai.github.io
+DTSTAMP:20270802T080500Z
+DTSTART:20270802T080500Z
+DTEND:20270802T104800Z
+SUMMARY:كسوف الشمس في سرت
+DESCRIPTION:كسوف جزئي في سرت: يختفي 97.8% من الشمس
+  في الذروة 11:24 ص. يبدأ 10:05 ص وينتهي 12:47 م بت
+ وقيت ليبيا. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سرت
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

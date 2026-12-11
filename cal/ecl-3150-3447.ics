@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1c269b47668b-20270802T083900Z@ufuq-ai.github.io
+DTSTAMP:20270802T083900Z
+DTSTART:20270802T083900Z
+DTEND:20270802T111800Z
+SUMMARY:كسوف الشمس في غزة
+DESCRIPTION:كسوف جزئي في غزة: يختفي 83% من الشمس 
+ في الذروة 12:59 م. يبدأ 11:39 ص وينتهي 2:17 م بتو
+ قيت فلسطين. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في غزة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

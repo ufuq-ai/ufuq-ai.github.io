@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6e61df3a3d34-20270802T092400Z@ufuq-ai.github.io
+DTSTAMP:20270802T092400Z
+DTSTART:20270802T092400Z
+DTEND:20270802T114600Z
+SUMMARY:كسوف الشمس في الدوحة
+DESCRIPTION:كسوف جزئي في الدوحة: يختفي 61.9% من ال
+ شمس في الذروة 1:38 م. يبدأ 12:24 م وينتهي 2:46 م 
+ بتوقيت قطر. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الدوحة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

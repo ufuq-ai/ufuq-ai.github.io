@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9d3a576afc12-20270802T084100Z@ufuq-ai.github.io
+DTSTAMP:20270802T084100Z
+DTSTART:20270802T084100Z
+DTEND:20270802T112600Z
+SUMMARY:كسوف الشمس في الغردقة
+DESCRIPTION:كسوف جزئي في الغردقة: يختفي 98.5% من ا
+ لشمس في الذروة 1:05 م. يبدأ 11:41 ص وينتهي 2:25 م
+  بتوقيت مصر. لا تنظر إلى الشمس إلا بنظارة 
+ كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gi
+ thub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الغردقة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

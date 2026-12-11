@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f1e20f2bafd4-20270802T084000Z@ufuq-ai.github.io
+DTSTAMP:20270802T084000Z
+DTSTART:20270802T084000Z
+DTEND:20270802T111200Z
+SUMMARY:كسوف الشمس في طرطوس
+DESCRIPTION:كسوف جزئي في طرطوس: يختفي 68.5% من الش
+ مس في الذروة 12:57 م. يبدأ 11:40 ص وينتهي 2:11 م ب
+ توقيت سوريا. لا تنظر إلى الشمس إلا بنظارة
+  كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.g
+ ithub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في طرطوس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

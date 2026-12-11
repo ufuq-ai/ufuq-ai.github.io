@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0392b0f004eb-20270802T075100Z@ufuq-ai.github.io
+DTSTAMP:20270802T075100Z
+DTSTART:20270802T075100Z
+DTEND:20270802T102200Z
+SUMMARY:كسوف الشمس في قسنطينة
+DESCRIPTION:كسوف جزئي في قسنطينة: يختفي 99.9% من ا
+ لشمس في الذروة 10:04 ص. يبدأ 8:51 ص وينتهي 11:22 
+ ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في قسنطينة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

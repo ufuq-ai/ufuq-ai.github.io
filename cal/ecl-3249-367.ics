@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:005626d74269-20270802T074700Z@ufuq-ai.github.io
+DTSTAMP:20270802T074700Z
+DTSTART:20270802T074700Z
+DTEND:20270802T101800Z
+SUMMARY:كسوف الشمس في غرداية
+DESCRIPTION:كسوف جزئي في غرداية: يختفي 93.4% من ال
+ شمس في الذروة 9:59 ص. يبدأ 8:47 ص وينتهي 11:18 ص 
+ بتوقيت الجزائر. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في غرداية
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

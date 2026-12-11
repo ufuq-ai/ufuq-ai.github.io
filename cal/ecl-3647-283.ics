@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:adb6f1641c30-20270802T074700Z@ufuq-ai.github.io
+DTSTAMP:20270802T074700Z
+DTSTART:20270802T074700Z
+DTEND:20270802T101500Z
+SUMMARY:كسوف الشمس في البليدة
+DESCRIPTION:كسوف كلي في البليدة لمدة دقيقتين و5
+ 3 ثانية، من 9:57 ص إلى 10:00 ص. يبدأ 8:47 ص وينتهي
+  11:15 ص بتوقيت الجزائر. لا تنظر إلى الشمس إ
+ لا بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: 
+ https://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في البليدة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

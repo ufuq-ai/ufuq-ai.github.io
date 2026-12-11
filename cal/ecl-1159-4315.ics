@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6ffc92eb6c39-20270802T092700Z@ufuq-ai.github.io
+DTSTAMP:20270802T092700Z
+DTSTART:20270802T092700Z
+DTEND:20270802T120500Z
+SUMMARY:كسوف الشمس في جيبوتي
+DESCRIPTION:كسوف جزئي في جيبوتي: يختفي 87.2% من ال
+ شمس في الذروة 1:50 م. يبدأ 12:27 م وينتهي 3:05 م 
+ بتوقيت جيبوتي. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في جيبوتي
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

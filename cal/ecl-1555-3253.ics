@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:50d925d3478b-20270802T085700Z@ufuq-ai.github.io
+DTSTAMP:20270802T085700Z
+DTSTART:20270802T085700Z
+DTEND:20270802T114200Z
+SUMMARY:كسوف الشمس في الخرطوم
+DESCRIPTION:كسوف جزئي في الخرطوم: يختفي 70.9% من ا
+ لشمس في الذروة 12:22 م. يبدأ 10:57 ص وينتهي 1:42 
+ م بتوقيت السودان. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الخرطوم
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

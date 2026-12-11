@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bf9f4d26e7f9-20270802T083500Z@ufuq-ai.github.io
+DTSTAMP:20270802T083500Z
+DTSTART:20270802T083500Z
+DTEND:20270802T112100Z
+SUMMARY:كسوف الشمس في أسيوط
+DESCRIPTION:كسوف كلي في أسيوط لمدة 6 دقائق و7 ثو
+ انٍ، من 12:56 م إلى 1:02 م. يبدأ 11:35 ص وينتهي 2:21
+  م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أسيوط
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

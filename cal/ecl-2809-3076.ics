@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bb5d7d449de6-20270802T083300Z@ufuq-ai.github.io
+DTSTAMP:20270802T083300Z
+DTSTART:20270802T083300Z
+DTEND:20270802T111900Z
+SUMMARY:كسوف الشمس في المنيا
+DESCRIPTION:كسوف كلي في المنيا لمدة 4 دقائق و12 ث
+ انية، من 12:55 م إلى 12:59 م. يبدأ 11:33 ص وينتهي 2
+ :19 م بتوقيت مصر. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في المنيا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

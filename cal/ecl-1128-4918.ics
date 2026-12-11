@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:942966a758a8-20270802T093900Z@ufuq-ai.github.io
+DTSTAMP:20270802T093900Z
+DTSTART:20270802T093900Z
+DTEND:20270802T121200Z
+SUMMARY:كسوف الشمس في بوصاصو
+DESCRIPTION:كسوف كلي في بوصاصو لمدة 4 دقائق، من 
+ 1:58 م إلى 2:02 م. يبدأ 12:39 م وينتهي 3:11 م بتوقي
+ ت الصومال. لا تنظر إلى الشمس إلا بنظارة ك
+ سوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai.gith
+ ub.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بوصاصو
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7a3f3223d5f7-20270802T075000Z@ufuq-ai.github.io
+DTSTAMP:20270802T075000Z
+DTSTART:20270802T075000Z
+DTEND:20270802T102200Z
+SUMMARY:كسوف الشمس في بسكرة
+DESCRIPTION:كسوف كلي في بسكرة لمدة 5 دقائق وثان
+ يتين، من 10:00 ص إلى 10:05 ص. يبدأ 8:50 ص وينتهي 11
+ :21 ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا
+  بنظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: http
+ s://ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في بسكرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

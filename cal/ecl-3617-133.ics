@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:273b67a7c629-20270802T074600Z@ufuq-ai.github.io
+DTSTAMP:20270802T074600Z
+DTSTART:20270802T074600Z
+DTEND:20270802T101300Z
+SUMMARY:كسوف الشمس في الشلف
+DESCRIPTION:كسوف كلي في الشلف لمدة 4 دقائق و35 ثا
+ نية، من 9:54 ص إلى 9:58 ص. يبدأ 8:46 ص وينتهي 11:12 
+ ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في الشلف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

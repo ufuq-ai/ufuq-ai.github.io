@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:0c10187f1891-20270802T073900Z@ufuq-ai.github.io
+DTSTAMP:20270802T073900Z
+DTSTART:20270802T073900Z
+DTEND:20270802T095900Z
+SUMMARY:كسوف الشمس في القنيطرة
+DESCRIPTION:كسوف جزئي في القنيطرة: يختفي 99.2% من 
+ الشمس في الذروة 8:45 ص. يبدأ 7:39 ص وينتهي 9:59 
+ ص بتوقيت المغرب. لا تنظر إلى الشمس إلا بن
+ ظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://u
+ fuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في القنيطرة
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

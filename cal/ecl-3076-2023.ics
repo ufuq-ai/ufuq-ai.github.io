@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:e19548475356-20270802T081100Z@ufuq-ai.github.io
+DTSTAMP:20270802T081100Z
+DTSTART:20270802T081100Z
+DTEND:20270802T105500Z
+SUMMARY:كسوف الشمس في أجدابيا
+DESCRIPTION:كسوف جزئي في أجدابيا: يختفي 99.9% من ا
+ لشمس في الذروة 11:32 ص. يبدأ 10:11 ص وينتهي 12:55 
+ م بتوقيت ليبيا. لا تنظر إلى الشمس إلا بنظ
+ ارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufu
+ q-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أجدابيا
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

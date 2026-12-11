@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:daf2f4c2aeb1-20270802T073600Z@ufuq-ai.github.io
+DTSTAMP:20270802T073600Z
+DTSTART:20270802T073600Z
+DTEND:20270802T095300Z
+SUMMARY:كسوف الشمس في أكادير
+DESCRIPTION:كسوف جزئي في أكادير: يختفي 84.4% من ال
+ شمس في الذروة 8:41 ص. يبدأ 7:36 ص وينتهي 9:53 ص ب
+ توقيت المغرب. لا تنظر إلى الشمس إلا بنظار
+ ة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-ai
+ .github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في أكادير
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fd225f44cb77-20270802T075000Z@ufuq-ai.github.io
+DTSTAMP:20270802T075000Z
+DTSTART:20270802T075000Z
+DTEND:20270802T102000Z
+SUMMARY:كسوف الشمس في سطيف
+DESCRIPTION:كسوف كلي في سطيف لمدة 3 دقائق و24 ثان
+ ية، من 10:00 ص إلى 10:04 ص. يبدأ 8:50 ص وينتهي 11:20 
+ ص بتوقيت الجزائر. لا تنظر إلى الشمس إلا ب
+ نظارة كسوف معتمدة.\n\nمن «أفق الذكاء»: https:/
+ /ufuq-ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في سطيف
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

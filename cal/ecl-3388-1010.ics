@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:f6836dfda310-20270802T075500Z@ufuq-ai.github.io
+DTSTAMP:20270802T075500Z
+DTSTART:20270802T075500Z
+DTEND:20270802T103100Z
+SUMMARY:كسوف الشمس في قابس
+DESCRIPTION:كسوف كلي في قابس لمدة 4 دقائق و5 ثوا
+ نٍ، من 10:08 ص إلى 10:12 ص. يبدأ 8:55 ص وينتهي 11:31 
+ ص بتوقيت تونس. لا تنظر إلى الشمس إلا بنظا
+ رة كسوف معتمدة.\n\nمن «أفق الذكاء»: https://ufuq-
+ ai.github.io/#eclipse
+URL:https://ufuq-ai.github.io/#eclipse
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:كسوف الشمس في قابس
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
