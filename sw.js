@@ -1,8 +1,9 @@
 /* أفق الذكاء: يعمل دون إنترنت (الموقع العام فقط).
    الصفحة: من الشبكة أولًا حتى تصل التحديثات فورًا، ومن النسخة المحفوظة إذا انقطع الإنترنت أو تأخر الرد أكثر من 4 ثوانٍ.
    الأيقونات والخطوط: من النسخة المحفوظة أولًا. ملفات التقويم cal/ لا تُحفظ لأنها تتغير مع كل تحديث.
+   ملفات «مخ أفق الصغير» ai/ (2.6) لا تمر بهذا الملف: تحفظها الصفحة نفسها في ufuq-mini، ولا يحذفها تحديث هذا الملف.
    غيّر رقم CACHE فقط إذا غيّرت منطق هذا الملف؛ تحديثات المحتوى لا تحتاج ذلك. */
-const CACHE = "ufuq-v1", FONTS = "ufuq-fonts-v1";
+const CACHE = "ufuq-v2", FONTS = "ufuq-fonts-v1", MINI = "ufuq-mini";
 const CORE = ["./", "./manifest.webmanifest", "./favicon.svg", "./favicon-32.png", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -10,7 +11,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FONTS).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FONTS && k !== MINI).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -32,7 +33,7 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   const u = new URL(r.url);
   if (u.origin === location.origin) {
-    if (u.pathname.startsWith("/cal/") || u.pathname.endsWith("/sw.js")) return;
+    if (u.pathname.startsWith("/cal/") || u.pathname.startsWith("/ai/") || u.pathname.endsWith("/sw.js")) return;
     if (r.mode === "navigate") { if (u.pathname === "/" || u.pathname === "/index.html") e.respondWith(page(r)); return; }
     e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }

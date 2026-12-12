@@ -750,4 +750,125 @@ await t('speed: search works the moment the page opens, before the index is warm
    return a===''&&b1==='visit-enter'&&b2==='visit-enter,visit-30s'&&late==='visit-30s'||{a,b1,b2,late};});
  await t('privacy line names the new visit counts (2.4)',async()=>{const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#about');const tx=await q.textContent('#view');await c.close();
    return tx.includes('ولنعرف هل يفيدك الموقع، نعدّ كم زيارة بقيت فيه 30 ثانية، وكم زيارة فُتحت فيها صفحة ثانية، أو نزلت إلى نصف الرئيسية، أو كُشف فيها جواب «سؤال اليوم»، دون أن نعرف من صاحبها.')||tx.slice(0,120);});}
+// 2.6 «أفق الذكي»: السوالف والمتابعة (من الملف نفسه)، و«مخ أفق الصغير» (الصفحة كأنها على الموقع، لأن المتصفح لا يحمّل ai/ من file://، والملفات من المستودع)
+{const fs=require('fs'),path=require('path'),ROOT=path.resolve(process.cwd(),'../..'),zw=s=>String(s).replace(/[​-⁤]/g,'');
+ const chatPage=async(opt={})=>{const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const q=await c.newPage();const reqs=[];
+   q.on('pageerror',e=>log.push('JS ERROR (2.6): '+e.message));await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   if(opt.site){await c.route('https://ufuq-ai.github.io/**',r=>{const u=new URL(r.request().url());reqs.push(u.pathname);
+       if(opt.block&&opt.block.test(u.pathname))return r.abort();
+       const f=u.pathname==='/'?path.join(process.cwd(),'site.html'):path.join(ROOT,u.pathname);if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
+       r.fulfill({status:200,body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'});});
+     await q.goto('https://ufuq-ai.github.io/');}
+   else await q.goto(base);
+   await q.waitForTimeout(400);await q.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});await q.click('#fab');await q.waitForTimeout(100);return [c,q,reqs];};
+ const say=async(q,text,wait=150)=>{await q.fill('#ask-input',text);await q.press('#ask-input','Enter');await q.waitForTimeout(wait);return q.locator('.msg.bot').last();};
+ const deepDone=q=>q.waitForFunction(()=>{const m=[...document.querySelectorAll('.msg.bot')].pop(),d=m&&m.querySelector('.deep');return !!m&&(!d||/فكّرت أعمق|لم أستطع/.test(d.textContent));},null,{timeout:120000});
+ const evs=q=>q.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)).map(e=>e.path).join(','));
+ await t('small talk (2.6): greeting, name, how are you, laughter, bye; counted as «سوالف» without text',async()=>{const [c,q]=await chatPage();const r=[];
+   let chips=-1;for(const x of ['السلام عليكم','اسمي سهيل','كيف حالك','هههههه','مع السلامة']){const m=await say(q,x);r.push(await m.innerText());if(chips<0)chips=await m.locator('.schip').count();}
+   const ev=await evs(q),all=await q.evaluate(()=>JSON.stringify(window.__gc));await c.close();
+   return /^وعليكم السلام! 👋 أنا أفق/.test(r[0])&&chips===3&&/تشرّفنا بمعرفتك يا سهيل!/.test(r[1])&&/وأنت يا سهيل؟/.test(r[2])&&/وضع المزح/.test(r[3])&&/^في أمان الله يا سهيل!/.test(r[4])
+     &&ev==='ask-open,ask-chat,ask-chat,ask-chat,ask-chat,ask-chat'&&!/سهيل|السلام/.test(all)||{r,chips,ev};});
+ await t('who are you (2.6): counts from the encyclopedia, and its chip opens «كيف يعمل أفق»',async()=>{const [c,q]=await chatPage();const m=await say(q,'مين انت');const tx=await m.innerText();
+   const N=await q.evaluate(()=>[KN,KB.length-KN]);await m.locator('.schip').click();await q.waitForTimeout(200);const last=zw(await q.locator('.msg.bot').last().locator('strong').first().textContent());await c.close();
+   return tx.includes('أجيب من '+N[0]+' معلومة موثقة و'+N[1]+' مصطلحًا')&&tx.includes('يفكّر «مخي الصغير» في معناه')&&last==='كيف يعمل أفق، مساعد هذه الموسوعة؟'||{tx,N,last};});
+ await t('greeting with a question (2.6): greets, then answers the question',async()=>{const [c,q]=await chatPage();const m=await say(q,'السلام عليكم، كم بعد القمر عنا؟');
+   const lead=await m.locator('.lead').first().textContent(),tt=zw(await m.locator('strong').first().textContent()),ev=await evs(q);await c.close();
+   return lead==='وعليكم السلام! 👋'&&tt==='كم يبعد القمر عن الأرض؟'&&ev==='ask-open,ask-answer'||{lead,tt,ev};});
+ await t('follow-ups (2.6): «والمريخ؟» asks the same about Mars; «زيدني» and «متأكد؟» use the last answer',async()=>{const [c,q]=await chatPage();await say(q,'كم تبلغ حرارة الشمس');
+   const m1=await say(q,'والمريخ؟');const lead=await m1.locator('.lead').first().textContent(),t1=zw(await m1.locator('strong').first().textContent());
+   const t2=await (await say(q,'زيدني')).innerText(),t3=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
+   return lead==='فهمت أنك تسأل السؤال نفسه عن المريخ:'&&t1==='كم تبلغ الحرارة على المريخ؟'&&/^هذه معلومات أخرى قريبة من «كم تبلغ الحرارة على المريخ»:/.test(t2)
+     &&/^هذا نص الموسوعة كما هو، ومصدره \(«.+»\) مذكور تحت الجواب/.test(t3)&&ev==='ask-open,ask-answer,ask-answer,ask-chat,ask-chat'||{lead,t1,t2,t3,ev};});
+ await t('follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know',async()=>{const [c,q]=await chatPage();await say(q,'كم قمر للمشتري');
+   const m1=await say(q,'طيب والمريخ؟');const t1=await m1.innerText(),chips=(await m1.locator('.schip').allTextContents()).map(zw);const t2=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
+   return /^فهمت أنك تسأل السؤال نفسه عن المريخ:\s*لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن المريخ:/.test(t1)&&chips.length>0&&chips.every(x=>x.includes('المريخ'))
+     &&/وأفضّل أن أقول «لا أعرف» على أن أخمّن/.test(t2)&&ev==='ask-open,ask-answer,ask-decline,ask-chat'||{t1,chips,t2,ev};});
+ await t('follow-ups (2.6): «متى اكتشفوه» completes the question with its subject; a new question is not a follow-up',async()=>{const [c,q]=await chatPage();await say(q,'وش الجاذبيه');
+   const m1=await say(q,'متى اكتشفوه');const lead=await m1.locator('.lead').first().textContent(),t1=zw(await m1.locator('strong').first().textContent());
+   const l2=await (await say(q,'كيف تتكون النجوم')).locator('.lead').count(),l3=await (await say(q,'فيه كائنات فضائية؟')).locator('.lead').count();await c.close();
+   return lead==='فهمت أنك تكمل سؤالك عن «الجاذبيه»:'&&/الجاذبية/.test(t1)&&l2===0&&l3===0||{lead,t1,l2,l3};});
+ {let c,q,reqs;
+  await t('small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text',async()=>{[c,q,reqs]=await chatPage({site:true});
+    const m=await say(q,'كم ياخذ وقت لين يوصلنا ضوء الشمس؟',300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
+    await m.locator('.deep .dbtn').click();await deepDone(q);
+    const lead=await m.locator('.lead').first().textContent(),tt=zw(await m.locator('strong').first().textContent());await m.locator('details.think summary').click();
+    const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q),ai=reqs.filter(x=>x.startsWith('/ai/')).sort().join(',');
+    return offer==='🧠 فكّر أعمق'&&/31 ميغابايت/.test(note)&&/لا يخرج من جهازك/.test(note)&&lead==='🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:'&&tt==='كم عمر ضوء الشمس الذي يصلنا؟'
+      &&/^فكّر أعمق\. حوّل «المخ الصغير» سؤالك إلى 384 رقمًا/.test(step)&&/فاتفقت الطريقتان/.test(step)&&ev==='ask-open,ask-decline,ask-mini,ask-deep'
+      &&ai==='/ai/kb.bin,/ai/kb.json,/ai/mini.bin,/ai/mini.json'||{offer,note,lead,tt,step:step.slice(0,120),ev,ai};});
+  await t('small brain (2.6): next time it thinks without asking; when the two ways disagree it keeps its apology and says why',async()=>{if(!q)return 'no page';
+    const m=await say(q,'كم سعر رحلة سياحية للفضاء',100);await deepDone(q);
+    const tx=await m.locator('.deep').innerText(),chip=await m.locator('.deep .schip').count(),btn=await m.locator('.deep .dbtn').count();await m.locator('details.think summary').click();
+    const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q);
+    return /^🧠 فكّرت أعمق، وما زلت غير متأكد أن عندي جواب سؤالك\./.test(tx)&&chip===1&&btn===0&&/فبقي على اعتذاره\.$/.test(step.trim())&&/ask-decline,ask-deepno$/.test(ev)||{tx,chip,btn,step:step.slice(-90),ev};});
+  await t('small brain (2.6): after reopening the site it is saved in the browser: the model is not downloaded again',async()=>{if(!q)return 'no page';reqs.length=0;await q.reload();await q.waitForTimeout(400);await q.click('#fab');await q.waitForTimeout(100);
+    const m=await say(q,'ودي أعرف ليش رواد الفضاء ما يطيحون على الأرض وهم فوق في المحطة',100);await deepDone(q);
+    const tt=zw(await m.locator('strong').first().textContent()),ai=reqs.filter(x=>x.startsWith('/ai/')).sort().join(',');await c.close();
+    return tt==='لماذا يطفو رواد الفضاء في المحطة؟'&&ai==='/ai/kb.bin,/ai/kb.json'||{tt,ai};});}
+ await t('small brain (2.6): no offer when the question shares too few words with the encyclopedia; a failed download offers to try again',async()=>{const [c,q]=await chatPage({site:true,block:/^\/ai\/mini\.bin/});
+   const n1=await (await say(q,'كيف اسوي كيكة بالشوكولاتة',200)).locator('.deep').count();
+   const m=await say(q,'كم ياخذ وقت لين يوصلنا ضوء الشمس؟',300);await m.locator('.deep .dbtn').click();await deepDone(q);
+   const tx=await m.locator('.deep').innerText(),retry=await m.locator('.deep .dbtn').textContent();await c.close();
+   return n1===0&&/^لم أستطع تحميل المخ الصغير الآن/.test(tx)&&retry==='جرّب مرة أخرى'||{n1,tx,retry};});
+ await t('no small brain in the English edition or the Claude copy (2.6)',async()=>{const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   await q.goto('file://'+process.cwd()+'/en.html');await q.waitForTimeout(300);const en=await q.evaluate(()=>typeof MINI_URL==='string'?MINI_URL:'none');await q.close();
+   const src=fs.readFileSync(path.join(ROOT,'tools/src/ai-horizon.html'),'utf8'),site=fs.readFileSync(path.join(process.cwd(),'site.html'),'utf8');
+   return en===''&&src.includes('const MINI_URL="",MINI_VER=""')&&/const MINI_URL="ai\/",MINI_VER="[0-9a-f]{12}"/.test(site)||{en};});
+ await t('offline file (2.6) leaves ai/ to the page and keeps the saved small brain',async()=>{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
+   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v2"')||'sw.js';});
+ await t('privacy line names the small brain (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);const tx=await p.textContent('#view');
+   return tx.includes('و«مخ أفق الصغير» في «اسأل أفق» يفهم سؤالك داخل جهازك، فلا يُرسل سؤالك إلى أي مكان، ونعدّ فقط كم مرة حُمّل وكم مرة وجد جوابًا')||tx.slice(0,100);});}
+// 2.6 «اصنع ذكاءك بنفسك» (#myai): نموذج لغوي صغير يتعلم من الصفر في المتصفح (المخ رقم 1 يتعلم بالطريقة نفسها كل مرة)
+{const myPage=async(opt={})=>{const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:opt.still?'reduce':'no-preference'});const q=await c.newPage();
+   q.on('pageerror',e=>log.push('JS ERROR (myai): '+e.message));await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   await q.goto(base+'#myai');await q.waitForTimeout(400);await q.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});return [c,q];};
+ const tiles=(q,id)=>q.$$eval(id+' > div',d=>d.map(x=>x.querySelector('b').textContent+'|'+x.querySelector('span').textContent));
+ const fin=q=>q.waitForFunction(()=>!document.querySelector('#my-fin').hidden,null,{timeout:240000});
+ let c,q;
+ await t('make your own AI (2.6): an untrained model writes random letters; 3,000 steps lift its next-letter score; counted once, without text',async()=>{[c,q]=await myPage();
+   const exp=await q.evaluate(()=>{const D=myData();return {L:D.L.length.toLocaleString('en-US'),ep:arN(Math.floor(MY.N*MY.B/D.n),W_TIME)};});
+   const t0=await tiles(q,'#my-st0'),z=await q.locator('#my-zero span').count(),title=await q.title(),go0=await q.textContent('#my-go'),nav=await q.getAttribute('.links a[href="#lab"]','aria-current');
+   await q.click('#my-go');await fin(q);
+   const st=await tiles(q,'#my-st'),tl=await q.$$eval('#my-tl small b',x=>x.map(e=>e.textContent)),fx=await q.textContent('#my-fin'),lbl=await q.getAttribute('#my-lc','aria-label'),
+     ev=await q.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)).map(e=>e.path).join(',')),go1=await q.locator('#my-go').isHidden(),nw=await q.locator('#my-new').isVisible(),
+     ow=await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth),acc=parseInt(st[2]);
+   return title==='اصنع ذكاءك بنفسك · أفق الذكاء'&&nav==='page'&&/^27,\d{3}\|رقمًا عشوائيًا في نموذجك$/.test(t0[0])&&t0[1]==='36|حرفًا يستطيع كتابتها'&&t0[2].startsWith(exp.L+'|')&&z===2&&go0==='▶ ابدأ التدريب'
+     &&st[0]==='3,000|خطوة من 3,000'&&st[1]===exp.ep+'|قرأ كل الأسئلة'&&acc>=75&&tl.join(',')==='قبل التدريب,بعد 100 خطوة,بعد 300 خطوة,بعد 1,000 خطوة,بعد 3,000 خطوة'
+     &&fx.startsWith('انتهى التدريب!قرأ نموذجك أسئلة الموسوعة '+exp.ep+' في ')&&lbl.includes('إلى '+acc+'%')&&ev==='myai-start,myai-done'&&go1&&nw&&ow<=0||{t0,z,title,nav,go0,st,tl,fx,lbl,ev,go1,nw,ow};});
+ await t('write with it (2.6): its five likeliest next letters, add one, finish the question, and it says whether it copied it',async()=>{if(!q)return 'no page';
+   await q.click('#my-starts button:nth-child(1)');const ps=await q.$$eval('#my-pred .m-opt b',x=>x.map(e=>parseFloat(e.textContent))),s0=await q.textContent('#my-sent'),hint=await q.textContent('#my-pred .lab-note');
+   await q.locator('#my-pred .m-opt').first().click();const s1=await q.textContent('#my-sent');
+   await q.click('#my-auto');await q.waitForFunction(()=>document.querySelector('#my-note').textContent.length>0,null,{timeout:15000});
+   const note=await q.textContent('#my-note'),txt=(await q.textContent('#my-sent')),copied=await q.evaluate(t=>myData().by.has(t),txt),auto=await q.isDisabled('#my-auto'),undo=await q.isEnabled('#my-undo');
+   await q.click('#my-undo');const back=await q.locator('#my-pred .m-opt').count();
+   await q.fill('#my-in','abc');await q.press('#my-in','Enter');const bad=await q.textContent('#my-note');
+   return ps.length===5&&ps.every((x,i)=>!i||x<=ps[i-1])&&s0==='ما ▍'&&hint==='يرى نموذجك ما كتبته: «ما ». وهذه أرجح الحروف بعدها عنده:'&&s1!==s0
+     &&(copied?note==='هذا السؤال موجود في الموسوعة كما هو: نسخه نموذجك مما قرأ.':note==='هذا السؤال ليس في الموسوعة: ألّفه نموذجك من عنده، حرفًا حرفًا.')&&!txt.includes('▍')&&auto&&undo&&back===5
+     &&bad==='لم يرَ نموذجك «a» في أسئلة الموسوعة أبدًا، فلا يعرف ما يأتي بعده. النموذج لا يعرف إلا ما تعلّمه.'||{ps,s0,hint,s1,note,txt,copied,auto,undo,back,bad};});
+ await t('does it know what it writes (2.6): five questions, each checked against the encyclopedia, then what hallucination is',async()=>{if(!q)return 'no page';
+   await q.click('#my-five-b');const rows=await q.$$eval('#my-five li',L=>L.map(li=>[li.querySelector('.my-q').textContent,li.querySelector('.my-tag').textContent]));
+   const real=await q.evaluate(r=>r.map(([x])=>myData().by.has(x)),rows),h3=await q.textContent('#my-why h3'),g97=await q.locator('#my-why a[href="#k-G97"]').count(),mine=rows.filter(r=>r[1]==='من تأليفه').length;
+   await c.close();
+   return rows.length===5&&rows.every((r,i)=>r[1]===(real[i]?'موجود في الموسوعة ←':'من تأليفه'))&&g97===1&&(mine?h3.startsWith('ألّف '):h3==='نسخ الأسئلة الخمسة من الموسوعة')||{rows,real,h3,g97};});
+ await t('make your own AI (2.6): pause, resume, a new model from scratch, and leaving the page stops the training',async()=>{const [c,q]=await myPage();
+   await q.evaluate(()=>{const o=myStep;window.__n=0;myStep=function(){window.__n++;return o.apply(this,arguments);};});const z1=await q.textContent('#my-zero');
+   await q.click('#my-go');await q.waitForTimeout(700);await q.click('#my-go');const paused=await q.textContent('#my-go'),nv=await q.locator('#my-new').isVisible(),n1=await q.evaluate(()=>__n);
+   await q.waitForTimeout(400);const n2=await q.evaluate(()=>__n);await q.click('#my-go');await q.waitForTimeout(300);const n3=await q.evaluate(()=>__n);
+   await q.click('#my-go');await q.click('#my-new');const st=await tiles(q,'#my-st'),go=await q.textContent('#my-go'),z2=await q.textContent('#my-zero'),tl=await q.locator('#my-tl li').count();
+   await q.click('#my-go');await q.waitForTimeout(300);await q.evaluate(()=>{location.hash='home';});await q.waitForTimeout(100);const n4=await q.evaluate(()=>__n);await q.waitForTimeout(500);const n5=await q.evaluate(()=>__n);
+   const ev=await q.evaluate(()=>window.__gc.filter(e=>!/^visit-/.test(e.path)).map(e=>e.path).join(','));await c.close();
+   return paused==='▶ أكمل التدريب'&&nv&&n1>0&&n2===n1&&n3>n2&&st[0]==='0|خطوة من 3,000'&&st[2]==='—|يصيب الحرف التالي'&&go==='▶ ابدأ التدريب'&&z2!==z1&&tl===0&&n4>0&&n5===n4&&ev==='myai-start'||{paused,nv,n1,n2,n3,st,go,z1,z2,tl,n4,n5,ev};});
+ await t('make your own AI (2.6): with reduced motion «أكمل السؤال» writes at once',async()=>{const [c,q]=await myPage({still:true});await q.click('#my-starts button:nth-child(5)');await q.click('#my-auto');
+   const note=await q.textContent('#my-note'),cur=(await q.textContent('#my-sent')).includes('▍');await c.close();return /^هذا السؤال (موجود|ليس)/.test(note)&&!cur||{note,cur};});
+ await t('make your own AI (2.6): a card on the home page, a link from the lab, three sources, and the weekly link check reads them',async()=>{
+   await p.goto(base+'#home');await p.waitForTimeout(300);const home=await p.textContent('a.pt-tease[href="#myai"] h3');
+   await p.goto(base+'#lab');await p.waitForTimeout(300);await p.click('.lab-tab[data-x="lm"]');const lab=await p.locator('#x-lm a[href="#myai"]').count();
+   await p.goto(base+'#myai');await p.waitForTimeout(300);const src=await p.$$eval('#my-big .my-src a',a=>a.map(x=>x.href)),want=await p.evaluate(()=>Object.values(MYSRC).map(x=>x[0])),tl=await p.locator('#my-scale > div').count();
+   const lc=require('child_process').execSync('python3 ../linkcheck.py --all',{encoding:'utf8'}),n=(lc.match(/"MYSRC:[a-z0-9]+"/g)||[]).length;
+   return home==='جديد: اصنع ذكاءك بنفسك'&&lab===1&&src.join()===want.join()&&src.length===3&&tl===3&&n===3||{home,lab,src,tl,n};});
+ await t('the English edition does not open «اصنع ذكاءك بنفسك» (2.6)',async()=>{const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   await q.goto('file://'+process.cwd()+'/en.html#myai');await q.waitForTimeout(400);const h=await q.textContent('#view h1'),g=await q.locator('#my-go').count();await q.close();return h==='AI Horizon'&&g===0||{h,g};});
+ await t('privacy line names the training count (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);
+   return (await p.textContent('#view')).includes('وفي «اصنع ذكاءك بنفسك» نعدّ كم مرة بدأ تدريب نموذج وكم مرة اكتمل، والتدريب كله يجري في جهازك.')||'missing';});}
 console.log(log.join('\n'));await b.close();})();
