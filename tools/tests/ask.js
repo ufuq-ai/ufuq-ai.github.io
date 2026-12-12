@@ -19,6 +19,11 @@
    - CHECK5: عشرة أسئلة لمعلومات بيض 1.5 (K315–K318)، كُتبت قبل إضافتها.
    - CHECK6: أربعة أسئلة لمعلومة ذباب الفاكهة (K319، بيضة هولو نايت)، كُتبت قبل إضافتها.
    - CHECK7: ثمانية أسئلة عن «يموت/تموت/ماتت» (جولة الفحص 1.7.1)، كُتبت قبل إضافة أخوات الكلمة.
+   - CHECK8: واحد وخمسون سؤالًا كُتبت قبل تجربة نماذج المعنى في 2.6 (التفاصيل فوقها).
+
+   «مخ أفق الصغير» (2.6): بعد البحث بالكلمات، يعيد الاختبار الأسئلة التي اعتذر عنها على «فكّر أعمق» (miniDecide في الصفحة نفسها)،
+   ويطبع النتيجتين: ASK SCORE (الكلمات وحدها، وهو ما يراه الزائر أولًا) وASK SCORE WITH SMALL BRAIN (بعد «فكّر أعمق»).
+   ولكل منهما رقم الأسئلة الـ252 التي سبقت 2.6، للمقارنة مع النتائج القديمة. يستغرق دقيقة إضافية تقريبًا؛ و node ask.js --fast بلا المخ الصغير.
 
    كل سؤال: [النوع، السؤال، الجواب المتوقع]
    الجواب المتوقع: رقم معلومة (K…) أو مصطلح (G…)، أو قائمة أرقام كلها مقبولة، أو "none" يعني «ما فيه جواب في الموسوعة».
@@ -323,7 +328,62 @@ const GROWTH_2026_12_11=[
  ["خارج","كيف انام بسرعة","none"],
  ["خارج","ليش راسي يدور اذا قمت بسرعة","none"],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11]];
+/* CHECK8 (2.6، 12 ديسمبر 2026): 51 سؤالًا كُتبت قبل تجربة أي نموذج يفهم المعنى، لنقيس «مخ أفق الصغير» على أسئلة لم يُضبط عليها:
+   38 سؤالًا لها جواب في الموسوعة (طويلة، وبالعامية، وبصياغة بعيدة عن عنوان المعلومة)، و10 خارج الموسوعة، و3 قريبة. */
+const CHECK8=[
+ ["صيغة","عندي سؤال يحيرني من زمان: الشمس تشتعل من مليارات السنين، طيب وش اللي يخليها تحترق إذا ما فيه هواء في الفضاء؟",["K305", "G15"]],
+ ["عامية","لما أطالع السما من حوش البيت ما أشوف إلا كم نجمة، بينما في البر أشوف آلاف، وش السبب؟",["K168", "G33", "K167", "K210"]],
+ ["صيغة","هل صحيح أن البرج اللي ولدت فيه يحدد شخصيتي؟","K6"],
+ ["صيغة","قرأت أن القمر يبتعد عنا كل سنة، كم المسافة بيننا وبينه الحين؟","K86"],
+ ["عامية","ودي أعرف ليش رواد الفضاء ما يطيحون على الأرض وهم فوق في المحطة",["K56", "G91"]],
+ ["عامية","كيف قدروا العلماء يعرفون وش في الشمس من غازات وهم ما راحوا لها؟",["K44", "G72"]],
+ ["صيغة","هل فيه احتمال صخرة من الفضاء تضرب الأرض وتنهينا مثل الديناصورات، وهل نقدر نوقفها؟",["K66", "K65"]],
+ ["عامية","ليش القمر أحيانًا يكون هلال وأحيانًا بدر؟","K8"],
+ ["عامية","أبغى أصير رائد فضاء لما أكبر، وش لازم أدرس؟",["K309", "K310", "K311"]],
+ ["صيغة","اذا طرت بسرعة الضوء وش يصير؟ ليش ما نقدر نتجاوزها؟","K42"],
+ ["إملاء","كيف عرفو ان عمر الكون ١٣.٨ مليار سنه ومين قاسه؟","K40"],
+ ["عامية","سمعت ان فيه ثقب اسود قريب منا، كم يبعد عنا؟","K238"],
+ ["صيغة","هل الصوت ينتقل في الفضاء ولا الانفجارات اللي بالأفلام كذب؟","K322"],
+ ["عامية","ليش القمر يطلع كبير مرة وهو قريب من الأفق وبعدين يصغر؟","K214"],
+ ["صيغة","كيف كان المسلمون قديمًا يعرفون الوقت والاتجاهات بالنجوم؟ وما الأداة التي استخدموها؟",["K164", "G35", "K165"]],
+ ["صيغة","من الذي قاس حجم الأرض قبل ألف سنة تقريبًا؟","K206"],
+ ["عامية","كم ياخذ وقت لين يوصلنا ضوء الشمس؟","K47"],
+ ["عامية","هل لقوا كائنات فضائية؟ فيه حياة غيرنا؟",["K141", "K142", "K182"]],
+ ["صيغة","لماذا الزهرة أحر من عطارد مع أنها أبعد منه عن الشمس؟","K77"],
+ ["عامية","متى بيرجعون البشر يمشون على القمر؟","K265"],
+ ["عامية","وش صار للمركبة الإماراتية اللي نزلت على القمر؟","K262"],
+ ["إملاء","كم يوم تاخذ الرحله للمريخ؟","K321"],
+ ["عامية","ليش ما يصير خسوف كل ما صار القمر بدر؟","K59"],
+ ["صيغة","هل صحيح أن بعض النجوم التي نراها ماتت من زمان ونحن ما زلنا نرى ضوءها؟","K313"],
+ ["عامية","الذهب اللي في خواتمنا من وين جا أصلًا؟","K249"],
+ ["عامية","وش يصير للشمس بعد مليارات السنين؟ بتموت؟","K32"],
+ ["صيغة","كيف يعرف الفلكيون أن هناك كوكبًا يدور حول نجم بعيد وهم لا يرونه؟","K134"],
+ ["عامية","الحلقات اللي حول زحل صلبة ولا وش هي؟","K23"],
+ ["عامية","كم كوكب في نظامنا الشمسي بعد ما شالوا بلوتو؟",["K302", "K30"]],
+ ["صيغة","ما هي المادة المظلمة وكيف عرفوا أنها موجودة إذا كانت لا تُرى؟",["K15", "G10"]],
+ ["صيغة","كيف تشتغل الصواريخ وليش تنقسم أجزاء وهي طالعة؟",["K195", "K188", "G23"]],
+ ["عامية","متى أقدر أشوف شهب هالسنة؟",["K63", "G43"]],
+ ["عامية","ابي اعرف عن الكسوف اللي بيصير عندنا في السعودية 2027","K69"],
+ ["عامية","كيف صلحوا فوييجر وهو بعيد كذا؟","K318"],
+ ["عامية","العنكبوت يقدر يسوي شبكته بدون جاذبية؟","K315"],
+ ["عامية","وش يعني سنة ضوئية؟","G2"],
+ ["صيغة","لماذا يظهر الجزء المظلم من الهلال مضيئًا قليلًا؟","K215"],
+ ["صيغة","هل الأرض مسطحة؟",["K306", "K206"]],
+ ["خارج","شنو هو الثقب الدودي؟","none"],
+ ["خارج","كم سعر رحلة سياحية للفضاء؟","none"],
+ ["خارج","ليش البحر لونه أزرق؟","none"],
+ ["خارج","ليش السماء زرقاء في النهار؟","none"],
+ ["خارج","كيف أصور القمر بالجوال؟","none"],
+ ["خارج","مين أقوى لاعب كورة في التاريخ؟","none"],
+ ["خارج","كيف اذاكر للاختبار النهائي؟","none"],
+ ["خارج","وش أحسن أنمي؟","none"],
+ ["خارج","كم عدد سكان الأرض؟","none"],
+ ["خارج","ليش يصير زلزال؟","none"],
+ ["قريب","ايش افضل تلسكوب اشتريه للمبتدئين؟",["none", "K10", "G34"]],
+ ["قريب","وش برجي اذا مواليد مارس؟",["none", "K6", "K217"]],
+ ["قريب","هل الذكاء الاصطناعي بياخذ وظايف الناس؟",["none", "K169"]],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11],["check8 2.6",CHECK8]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');
@@ -365,6 +425,31 @@ console.log('missed (said no answer but there is one):',miss,'| wrong fact:',wro
 const ms=res.filter(r=>!r.pass&&r.got==='none'&&!r.exp.includes('none'));
 console.log('misses rescued by suggestions (right card among the up-to-3 shown when it declines): '+ms.filter(r=>r.sugg.some(i=>r.exp.includes(i))).length+'/'+ms.length);
 console.log('stems with/without «ال» that differ: '+stems.bad.length+'/'+stems.n+(stems.bad.length?' e.g. '+stems.bad.slice(0,5).join(' '):''));
-console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)');
+const old=res.filter(r=>r.group!=='check8 2.6');
+console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)   [the '+old.length+' questions before 2.6: '+old.filter(r=>r.pass).length+']');
+/* «مخ أفق الصغير»: الصفحة تُفتح كأنها على الموقع، لأن المتصفح لا يحمّل ملفات ai/ من file://، والملفات من مجلد ai/ في المستودع */
+if(!process.argv.includes('--fast')){
+  const fs=require('fs'),AI=path.resolve(__dirname,'../../ai');
+  const b2=await chromium.launch();const ctx=await b2.newContext({serviceWorkers:'block'});const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));
+  await ctx.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await ctx.route('https://ufuq-ai.github.io/**',r=>{const u=new URL(r.request().url());
+    const f=u.pathname==='/'?path.resolve(file):u.pathname.startsWith('/ai/')?path.join(AI,u.pathname.slice(4)):null;
+    if(!f||!fs.existsSync(f))return r.fulfill({status:404,body:''});
+    r.fulfill({status:200,body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'});});
+  await q.goto('https://ufuq-ai.github.io/');await q.waitForTimeout(500);
+  const deep=await q.evaluate(async no=>{if(typeof miniDecide!=='function'||!MINI_URL)return null;await miniLoad();const out={};
+    for(const q of no){const r=await miniDecide(q,searchKB(q));out[q]=r.ok?r.h.e.id:'none';}return out;},res.filter(r=>r.got==='none').map(r=>r.q));
+  await b2.close();
+  if(!deep)console.log('\nno small brain in '+file);
+  else{
+    const dres=res.map(r=>{const got=r.got==='none'?deep[r.q]:r.got;return {...r,dgot:got,dpass:r.exp.includes(got)};}),ch=dres.filter(r=>r.dgot!==r.got);
+    console.log('\nsmall brain («فكّر أعمق»): answers '+ch.length+' questions the keywords declined: '+ch.filter(r=>r.dpass).length+' right, '
+      +ch.filter(r=>!r.dpass&&!r.exp.includes('none')).length+' wrong fact, '+ch.filter(r=>!r.dpass&&r.exp.includes('none')).length+' out of scope');
+    for(const r of ch)if(verbose||!r.dpass)console.log('  '+(r.dpass?'ok  ':'BAD ')+r.q+' -> '+r.dgot+' | expected '+r.exp.join('/')+' | '+r.group);
+    console.log('by group with the small brain:');for(const [g] of GROUPS){const rs=dres.filter(r=>r.group===g),ok=rs.filter(r=>r.dpass).length;console.log('  '+g+': '+ok+'/'+rs.length+' ('+pct(ok/rs.length)+'%)');}
+    const dp=dres.filter(r=>r.dpass).length,dold=dres.filter(r=>r.group!=='check8 2.6');
+    console.log('ASK SCORE WITH SMALL BRAIN '+dp+'/'+dres.length+' ('+pct(dp/dres.length)+'%)   [the '+dold.length+' questions before 2.6: '+dold.filter(r=>r.dpass).length+']');
+  }
+}
 if(errs.length)console.log('ERR',errs);
 })();

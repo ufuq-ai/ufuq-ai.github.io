@@ -13,6 +13,24 @@ head=head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n',''
 # The Claude copy (the source) keeps its Google Fonts link. Details in tools/fonts.py
 head=fonts.swap(head,'fonts/',['plex-arabic-400-arabic.woff2','cairo-arabic.woff2'])
 body=body.replace('أفق يجيب الآن من معلومات الموسوعة المحفوظة. للحوار الكامل افتح الموقع داخل Claude.','أفق يجيب هنا من معلومات الموسوعة المحفوظة.')
+# 2.6 «مخ أفق الصغير»: نموذج في ai/ يفهم معنى السؤال في جهاز الزائر (التفاصيل في tools/ai/mini.py وtools/patches/patch129.py).
+# يعمل في الموقع العام فقط: MINI_URL مكان ملفاته، وMINI_VER بصمة ai/mini.bin (بها تتجدد نسخته المحفوظة في متصفح الزائر إن تغيّر)، وMINI_MB حجمه.
+# ومعاني المعلومات (ai/kb.*) تُحسب هنا مع كل بناء، للمعلومات الجديدة أو المتغيرة فقط (تحتاج numpy). نسخة Claude والإنجليزية بلا مخ صغير.
+import hashlib
+AI_DIR=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ai')
+MINI_BIN=os.path.join(AI_DIR,'mini.bin')
+if os.path.exists(MINI_BIN):
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'ai'))
+    try:
+        import mini
+        mini.kb_build(src)
+    except ImportError as e:
+        print('build_public: تنبيه: لم تُحسب معاني المعلومات الجديدة أو المتغيرة (ai/kb.*)، لأن numpy غير مثبت:',e)
+    MI='const MINI_URL="",MINI_VER="",MINI_MB=31,'
+    assert body.count(MI)==1,'build_public: the MINI line changed; update the 2.6 part'
+    body=body.replace(MI,'const MINI_URL="ai/",MINI_VER="%s",MINI_MB=%d,'%(hashlib.sha1(open(MINI_BIN,'rb').read()).hexdigest()[:12],round(os.path.getsize(MINI_BIN)/1e6)))
+else:
+    print('build_public: تنبيه: ai/mini.bin غير موجود، فالموقع بلا «مخ أفق الصغير»')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
