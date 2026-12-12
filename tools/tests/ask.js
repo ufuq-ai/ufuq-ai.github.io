@@ -20,6 +20,7 @@
    - CHECK6: أربعة أسئلة لمعلومة ذباب الفاكهة (K319، بيضة هولو نايت)، كُتبت قبل إضافتها.
    - CHECK7: ثمانية أسئلة عن «يموت/تموت/ماتت» (جولة الفحص 1.7.1)، كُتبت قبل إضافة أخوات الكلمة.
    - CHECK8: واحد وخمسون سؤالًا كُتبت قبل تجربة نماذج المعنى في 2.6 (التفاصيل فوقها).
+   - CHECK9: واحد وثلاثون سؤالًا عن الأجرام كُتبت قبل «حارس الموضوع» في 2.6.1 (التفاصيل فوقها).
 
    «مخ أفق الصغير» (2.6): بعد البحث بالكلمات، يعيد الاختبار الأسئلة التي اعتذر عنها على «فكّر أعمق» (miniDecide في الصفحة نفسها)،
    ويطبع النتيجتين: ASK SCORE (الكلمات وحدها، وهو ما يراه الزائر أولًا) وASK SCORE WITH SMALL BRAIN (بعد «فكّر أعمق»).
@@ -383,7 +384,47 @@ const CHECK8=[
  ["قريب","وش برجي اذا مواليد مارس؟",["none", "K6", "K217"]],
  ["قريب","هل الذكاء الاصطناعي بياخذ وظايف الناس؟",["none", "K169"]],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11],["check8 2.6",CHECK8]];
+/* CHECK9 (2.6.1، 12 ديسمبر 2026): واحد وثلاثون سؤالًا كُتبت قبل «حارس الموضوع»، بعد أن جاوب أفق بثقة عن شيء آخر:
+   «كم حجم المريخ» بحجم الكون، و«كم قمر للمريخ» بموعد وصول يوروبا كليبر إلى المشتري، و«فيه كائنات فضائية؟» بطقس الفضاء.
+   اثنا عشر عن جرم ليس في الموسوعة جواب سؤاله (يعتذر، أو يعرض المعلومة القريبة المذكورة بجانبه)، وخمسة عشر عن جرم لسؤاله جواب
+   قد لا يذكر الجرم في عنوانه (يجب ألا يمنعه الحارس)، وأربعة عن الكائنات الفضائية والكون المرئي. المتوقع من نصوص المعلومات لا من المحرك. */
+const CHECK9=[
+ // جرم ليس في الموسوعة جواب سؤاله
+ ["خارج","كم حجم المريخ","none"],
+ ["قريب","كم قمر للمريخ",["none","K119"]], // K119: لكل الكواكب أقمار إلا عطارد والزهرة، دون العدد
+ ["خارج","كم حرارة زحل","none"],
+ ["خارج","كم جاذبية المريخ","none"],
+ ["خارج","كم وزن المريخ","none"],
+ ["قريب","كم عمر المشتري",["none","K111"]], // K111: تكوّنت الكواكب قبل نحو 4.6 مليار سنة
+ ["قريب","هل في المشتري ماء",["none","K98"]], // K98: معظمه هيدروجين وهيليوم
+ ["خارج","متى اكتشفوا زحل","none"],
+ ["خارج","كم حجم زحل","none"],
+ ["قريب","كم ياخذ الوصول للقمر",["none","K321","K50"]], // K321: رحلات أبولو إلى القمر بضعة أيام
+ ["خارج","هل فيه براكين على الزهرة","none"],
+ ["خارج","مين اكتشف المريخ","none"],
+ // جرم لسؤاله جواب، قد لا يذكره عنوان المعلومة
+ ["عامية","كم حجم المشتري","K97"],
+ ["عامية","كم قمر للزهرة","K119"],
+ ["عامية","هل لعطارد قمر","K119"],
+ ["عامية","كم قمر لنبتون","K108"], // K108: ترايتون أكبر أقمار نبتون الستة عشر المعروفة
+ ["عامية","كم حرارة القمر","K88"],
+ ["عامية","كم عمر الشمس","K70"],
+ ["عامية","كم مره الشمس اكبر من الارض","K70"],
+ ["عامية","كم كوكب يدور حول الشمس","K302"],
+ ["عامية","وش الكواكب اللي نشوفها بعيوننا من الارض","K110"],
+ ["صيغة","ما القمر الذي على سطحه بحيرات وأنهار؟","K27"],
+ ["عامية","كم ساعة اليوم في المشتري","K102"],
+ ["عامية","كم يبعد نبتون عن الشمس","K106"],
+ ["عامية","كم يوم سنة عطارد","K19"],
+ ["عامية","كم بعد محطة الفضاء عن الارض","K49"],
+ ["صيغة","كيف تكونت الأرض والكواكب؟",["K111","K81"]],
+ // الكائنات الفضائية والكون المرئي
+ ["عامية","فيه كائنات فضائية؟",["K141","K142","K182"]],
+ ["عامية","هل الفضايين موجودين؟",["K141","K142","K182"]],
+ ["صيغة","هل توجد مخلوقات على كواكب أخرى؟",["K141","K142","K182"]],
+ ["صيغة","ما حجم الكون المرئي؟","K12"],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11],["check8 2.6",CHECK8],["check9 2.6.1",CHECK9]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');
@@ -425,8 +466,8 @@ console.log('missed (said no answer but there is one):',miss,'| wrong fact:',wro
 const ms=res.filter(r=>!r.pass&&r.got==='none'&&!r.exp.includes('none'));
 console.log('misses rescued by suggestions (right card among the up-to-3 shown when it declines): '+ms.filter(r=>r.sugg.some(i=>r.exp.includes(i))).length+'/'+ms.length);
 console.log('stems with/without «ال» that differ: '+stems.bad.length+'/'+stems.n+(stems.bad.length?' e.g. '+stems.bad.slice(0,5).join(' '):''));
-const old=res.filter(r=>r.group!=='check8 2.6');
-console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)   [the '+old.length+' questions before 2.6: '+old.filter(r=>r.pass).length+']');
+const NEW={'check8 2.6':1,'check9 2.6.1':2},old=res.filter(r=>!NEW[r.group]),old1=res.filter(r=>NEW[r.group]!==2);
+console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)   [the '+old.length+' questions before 2.6: '+old.filter(r=>r.pass).length+'] [the '+old1.length+' before 2.6.1: '+old1.filter(r=>r.pass).length+']');
 /* «مخ أفق الصغير»: الصفحة تُفتح كأنها على الموقع، لأن المتصفح لا يحمّل ملفات ai/ من file://، والملفات من مجلد ai/ في المستودع */
 if(!process.argv.includes('--fast')){
   const fs=require('fs'),AI=path.resolve(__dirname,'../../ai');
@@ -447,8 +488,8 @@ if(!process.argv.includes('--fast')){
       +ch.filter(r=>!r.dpass&&!r.exp.includes('none')).length+' wrong fact, '+ch.filter(r=>!r.dpass&&r.exp.includes('none')).length+' out of scope');
     for(const r of ch)if(verbose||!r.dpass)console.log('  '+(r.dpass?'ok  ':'BAD ')+r.q+' -> '+r.dgot+' | expected '+r.exp.join('/')+' | '+r.group);
     console.log('by group with the small brain:');for(const [g] of GROUPS){const rs=dres.filter(r=>r.group===g),ok=rs.filter(r=>r.dpass).length;console.log('  '+g+': '+ok+'/'+rs.length+' ('+pct(ok/rs.length)+'%)');}
-    const dp=dres.filter(r=>r.dpass).length,dold=dres.filter(r=>r.group!=='check8 2.6');
-    console.log('ASK SCORE WITH SMALL BRAIN '+dp+'/'+dres.length+' ('+pct(dp/dres.length)+'%)   [the '+dold.length+' questions before 2.6: '+dold.filter(r=>r.dpass).length+']');
+    const dp=dres.filter(r=>r.dpass).length,dold=dres.filter(r=>!NEW[r.group]),dold1=dres.filter(r=>NEW[r.group]!==2);
+    console.log('ASK SCORE WITH SMALL BRAIN '+dp+'/'+dres.length+' ('+pct(dp/dres.length)+'%)   [the '+dold.length+' questions before 2.6: '+dold.filter(r=>r.dpass).length+'] [the '+dold1.length+' before 2.6.1: '+dold1.filter(r=>r.dpass).length+']');
   }
 }
 if(errs.length)console.log('ERR',errs);

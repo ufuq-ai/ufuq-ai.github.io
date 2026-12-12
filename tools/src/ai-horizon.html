@@ -1857,7 +1857,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.6 · آخر تحديث 12 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.6.1 · آخر تحديث 13 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2517,6 +2517,8 @@ function kstem(t){
   /* و/ل/ب/ف/ك في أول الكلمة: تُحذف فقط إذا كان الباقي كلمة في الموسوعة («وكوكب» ← «كوكب»)، ولم ترد الكلمة نفسها بـ«ال»
      في الموسوعة («الكوكب»، «الفلكي»)؛ فتبقى «كوكب» و«فلكي» و«بلوتو» و«بارد» كما هي */
   if(!cut&&t.length>=4&&/^[ولبفك]/.test(t)&&!KB_VOCAB.has("ال"+t)&&KB_VOCAB.has(t.slice(1))) t=t.slice(1);
+  /* 2.6.1: «فضائيين» و«فضايين» (الكائنات الفضائية) كلمة واحدة لا تُقطع إلى «فضا» (الفضاء)، وإلا صارت كل معلومة فيها «الفضاء» أختًا لـ«كائنات» */
+  if(/^فضاي{1,2}ين$/.test(t)) return "فضايين";
   if(t.length>4) for(const s of ["ات","ون","ين","يه","ها","هم","ان"]) if(t.endsWith(s)){t=t.slice(0,-s.length);break;}
   if(t.length>3&&/[هي]$/.test(t)) t=t.slice(0,-1);
   return t;
@@ -2561,7 +2563,9 @@ function searchKB(q){
       const isTerm=!askQ&&content.length&&content.every(al=>al.some(w=>ks.some(x=>x===w||(w.length>=3&&x.length>=3&&(x.startsWith(w)||w.startsWith(x))))));
       if(!isTerm)h.rank*=.7;}
     delete h.mt;delete h.f;}
-  return out.sort((a,b)=>b.rank-a.rank||b.score-a.score);
+  const res=out.sort((a,b)=>b.rank-a.rank||b.score-a.score);
+  res.ents=chatEnts(q);
+  return res;
 }
 const GLOSS_TAIL=" بمثال بسيط من الحياة اليومية.";
 /* كلمات بمعنى واحد: كل كلمة في السؤال تطابق أخواتها في المعلومات. كلمات عامة يقولها الناس، لا مفصّلة على أسئلة الاختبار */
@@ -2629,9 +2633,15 @@ function kfix(w,alts){
   const c=[];for(const [x,n] of V)if(x.length>=4&&!/^[a-z0-9.]+$/.test(x)&&kd1(w,x))c.push([x,n]);
   return c.sort((p,q)=>q[1]-p[1]).slice(0,3).map(p=>p[0]);
 }
-/* «اسأل أفق» يجيب من المعلومة الأعلى درجة فقط إذا كانت درجتها 2 أو أكثر وغطّت نصف وزن كلمات السؤال على الأقل، وإلا اعتذر */
+/* «اسأل أفق» يجيب من المعلومة الأعلى درجة فقط إذا كانت درجتها 2 أو أكثر وغطّت نصف وزن كلمات السؤال على الأقل،
+   وكانت عن الجرم الذي سألت عنه إن ذكرت جرمًا (2.6.1، kbOff)، وإلا اعتذر */
 const KCOV=.5;
-function kbPick(hits){const h=hits[0];return h&&h.score>=2&&h.cov>=KCOV?h:null;}
+function kbPick(hits){const h=hits[0];return h&&h.score>=2&&h.cov>=KCOV&&!kbOff(hits)?h:null;}
+/* 2.6.1: المعلومة الأعلى قوية بالكلمات لكنها عن غير الجرم الذي في السؤال؟ */
+function kbOff(hits){const h=hits[0];return !!h&&!!hits.ents&&h.score>=2&&h.cov>=KCOV&&chatOff(h.e,hits.ents);}
+/* معلومات عن أجرام السؤال (في عنوانها) للاقتراح، من نتائج البحث أولًا ثم من الموسوعة */
+function kbAbout(hits){const E=hits.ents||[],on=e=>e.c!=="glossary"&&E.some(x=>chatHas(e.t,x));
+  const a=hits.filter(h=>on(h.e)).map(h=>h.e);for(const e of KB)if(a.length<3&&on(e)&&!a.includes(e))a.push(e);return a.slice(0,3);}
 /* حين لا يجيب: أقرب ثلاث معلومات فيها كلمات من السؤال، تُعرض اقتراحات لا جوابًا */
 function kbSuggest(hits){return hits.filter(h=>h.score>=2).slice(0,3);}
 const stripCites = t => String(t).replace(/\s*\[(?:K|G|S|C)\d+\]/g,"");
@@ -4105,11 +4115,11 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"2.6",date:"2026-12-12",title:"أفق الذكي",items:[
+ {v:"2.6",date:"2026-12-13",title:"أفق الذكي",items:[
    "«اسأل أفق» صار يفهم أكثر: إذا لم يجد جواب سؤالك بالكلمات، يعرض عليك «فكّر أعمق»، فيفكّر «مخه الصغير» في معنى سؤالك، ويختار جوابه من معلومات الموسوعة الموثقة وحدها. وفي اختبارنا الذي فيه 303 أسئلة، صار يجيب عن 264 سؤالًا جوابًا صحيحًا بدل 249.",
    "«المخ الصغير» نموذج ذكاء اصطناعي مفتوح المصدر، يحمّله جهازك مرة واحدة (31 ميغابايت) ثم يعمل دون تحميل، وسؤالك لا يخرج من جهازك. ويريك «كيف فكّر أفق؟» ماذا فهم من سؤالك.",
    "وصار أفق يحادثك: يرد على التحية والشكر، ويخبرك من هو، ويفهم المتابعة بعد جوابه مثل «طيب والمريخ؟» و«زدني» و«متأكد؟». وأجوبته دائمًا من الموسوعة.",
-   "صفحة جديدة: «اصنع ذكاءك بنفسك». درّب شبكة عصبية صغيرة من الصفر داخل متصفحك، وشاهدها تتعلم الكتابة حرفًا حرفًا من أسئلة الموسوعة، ثم اكتشف: هل تعرف ما تكتب؟"]},
+   "صفحة جديدة: «اصنع ذكاءك بنفسك». درّب شبكة عصبية صغيرة من الصفر داخل متصفحك، وشاهدها تتعلم الكتابة حرفًا حرفًا من أسئلة الموسوعة، ثم اكتشف: هل تعرف ما تكتب؟"],fixes:[{v:"2.6.1",date:"2026-12-13",text:"«اسأل أفق» صار أصدق: إذا سألت عن جرم وليس في الموسوعة جواب سؤالك عنه، يقول ذلك ويقترح عليك معلومات عن الجرم نفسه، بدل أن يجيب بثقة عن شيء آخر. فقد كان يجيب «كم حجم المريخ؟» بحجم الكون. وصار يجيب «فيه كائنات فضائية؟» عن البحث عن حياة خارج الأرض، لا عن طقس الفضاء."}]},
  {v:"2.5",date:"2026-12-12",title:"الكسوف في المدن العربية",items:[
    "صفحة «كسوف 2027» صارت للعالم العربي كله: اختر دولتك ثم مدينتك، من 173 مدينة في 21 دولة عربية غير السعودية، من نواكشوط والرباط إلى بغداد ومسقط.",
    "أوقات كل مدينة بتوقيت بلدها يوم الكسوف، وتحتها ما يقابلها بتوقيت السعودية. وإن ضغطت «موقعي» فالأوقات بتوقيت جهازك.",
@@ -8002,7 +8012,8 @@ function thinkBlock(bubble,q,hits,mode,deep){
   if(mode==="ai")l4.append(el("b",null,"كتب الجواب. "),n?`أرسل ${n===1?"أفضل معلومة":n===2?"أفضل معلومتين":"أفضل "+n+" معلومات"} إلى نموذج لغوي ليصوغ منها جوابًا بأسلوبه، ويذكر مصدر ما استخدمه.`:"لم يجد معلومة قوية، فطلب من النموذج اللغوي أن يجيب من معرفته العامة وأن ينبّهك إلى ذلك.");
   else if(deep&&deep.ok)l4.append(el("b",null,"اختار الجواب. "),(deep.cov<KCOV?`المعلومة الأعلى درجة لا تغطي إلا ${Math.round(deep.cov*100)}% من وزن كلماتك، والمطلوب النصف حتى يكتفي بالكلمات.`:"درجة المعلومة الأعلى أقل من 2، وهذا تطابق ضعيف لا يكتفي به.")+" فسأل «المخ الصغير» عن معنى سؤالك:");
   else{const pc=hits[0]?Math.round(hits[0].cov*100)+"%":"";
-    l4.append(el("b",null,"اختار الجواب. "),kbPick(hits)?`تأكد أن المعلومة الأعلى درجة تغطي نصف وزن كلماتك على الأقل (غطّت ${pc})، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`
+    if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),`سؤالك عن ${chatAnd(hits.ents)}، والمعلومة الأعلى درجة («${hits[0].e.t}») عن شيء آخر. فاعتذر بدل أن يعرض جوابًا عن غير ما سألت عنه، واقترح معلومات عن ${chatAnd(hits.ents)}.`);
+    else l4.append(el("b",null,"اختار الجواب. "),kbPick(hits)?`تأكد أن المعلومة الأعلى درجة تغطي نصف وزن كلماتك على الأقل (غطّت ${pc})، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`
       :n?`المعلومة الأعلى درجة لا تغطي إلا ${pc} من وزن كلماتك، والمطلوب النصف على الأقل. والكلمة النادرة في الموسوعة أثقل، والكلمة غير الموجودة فيها أثقل شيء. فاعتذر بدل أن يعرض معلومة لا تخص سؤالك، ثم اقترح أقرب المعلومات لكلماتك دون أن يقول إنها الجواب.`
       :"لم يجد معلومة قوية، فاعتذر بدل أن يخمّن.");}
   ol.append(l1,l2,l3,l4);if(deep)ol.append(miniThink(deep));
@@ -8014,9 +8025,12 @@ function answerLocal(bubble,hits,q,deep,lead){
   if(lead)bubble.append(el("p","lead",lead));
   const good=hits.filter(h=>h.score>=2),pick=deep&&deep.ok?hits[0]:kbPick(hits);
   if(!deep)askCount(pick?"answer":"decline");
-  if(!pick){const sg=kbSuggest(hits);CHAT.last={e:null,q,rel:[],subj:CHAT.subj,no:1};
+  if(!pick){const off=kbOff(hits),sg=off?kbAbout(hits).map(e=>({e})):kbSuggest(hits);CHAT.last={e:null,q,rel:[],subj:CHAT.subj,no:1};
     bubble.append(el("p","fun-x fun-say",funPick(FUN_NO)));
-    if(!sg.length)bubble.append(el("p",null,"لم أجد هذا في الموسوعة بعد. جرّب كلمات أخرى، أو تصفّح المواضيع والقاموس."));
+    if(off){bubble.append(el("p",null,"لم أجد في الموسوعة جوابًا عن هذا بعد."+(sg.length?" وهذه معلومات عن "+chatAnd(hits.ents)+":":"")));
+      if(sg.length){const more=el("div","schips");more.style.marginTop="8px";
+        sg.forEach(({e})=>{const c=el("button","schip",e.t);c.type="button";c.onclick=()=>ask(e.t);more.append(c);});bubble.append(more);}}
+    else if(!sg.length)bubble.append(el("p",null,"لم أجد هذا في الموسوعة بعد. جرّب كلمات أخرى، أو تصفّح المواضيع والقاموس."));
     else{bubble.append(el("p",null,"لم أجد جوابًا لسؤالك في الموسوعة بعد. هذه أقرب معلوماتها لكلمات سؤالك، وقد لا تكون ما تبحث عنه:"));
       const more=el("div","schips");more.style.marginTop="8px";
       sg.forEach(({e})=>{const c=el("button","schip",e.t);c.type="button";c.onclick=()=>ask(e.t);more.append(c);});bubble.append(more);}
@@ -8138,7 +8152,7 @@ async function miniDecide(q,hits,tick){
   for(const [id,v] of MINI.vec){let t=0;for(let k=0;k<e.length;k++)t+=e[k]*v[k];all.push([t,id]);}
   all.sort((a,b)=>b[0]-a[0]);
   const h=hits[0],top=all.slice(0,MINI_RULE.top).map(x=>x[1]),sim=h?((all.find(x=>x[1]===h.e.id)||[0])[0]):0,cov=h?h.cov||0:0;
-  return {ok:!!h&&cov>=MINI_RULE.cov&&sim>=MINI_RULE.sim&&top.includes(h.e.id),h,sim,cov,near:all.slice(0,3)};
+  return {ok:!!h&&cov>=MINI_RULE.cov&&sim>=MINI_RULE.sim&&top.includes(h.e.id)&&!(hits.ents&&chatOff(h.e,hits.ents)),h,sim,cov,near:all.slice(0,3)};
 }
 function miniSaved(){try{return caches.open("ufuq-mini").then(c=>c.match(MINI_URL+"mini.bin?v="+MINI_VER)).then(r=>!!r).catch(()=>false);}catch(_){return Promise.resolve(false);}}
 /* MINI:END */
@@ -8154,7 +8168,7 @@ function miniThink(r){
 /* زر «فكّر أعمق» تحت الاعتذار، أو يفكّر وحده إن كان المخ محمّلًا أو محفوظًا في المتصفح */
 function miniOffer(bubble,q,hits,lead){
   const h=hits[0];
-  if(!MINI_URL||!h||!((h.cov||0)>=MINI_RULE.cov)||typeof fetch!=="function")return;
+  if(!MINI_URL||!h||!((h.cov||0)>=MINI_RULE.cov)||typeof fetch!=="function"||(hits.ents&&chatOff(h.e,hits.ents)))return;
   const box=el("div","deep"),turn=CHAT.turn;bubble.append(box);
   const run=async()=>{
     box.replaceChildren(el("p",null,"🧠 أفق يفكّر أعمق في معنى سؤالك…"));
@@ -8231,6 +8245,17 @@ function chatEntOf(w){for(const e of CH_ENT){const f=chatForms(knorm(e)).indexOf
 function chatEntIn(t){const ws=String(t).trim().split(/\s+/);for(let i=0;i<ws.length;i++){const x=chatEntOf(chatN(ws[i]));if(x)return {e:x.e,f:x.f,i,ws};}return null;}
 /* عنوان المعلومة يذكر الجرم؟ («المريخ» أو «للمريخ»؛ و«قمرًا» لا تعني «القمر») */
 function chatHas(t,ent){const k=knorm(t),e=knorm(ent);return e.startsWith("ال")?k.includes(e)||k.includes("ل"+e.slice(1)):k.includes(e);}
+/* 2.6.1 «حارس الموضوع»: كل الأجرام المذكورة في السؤال، ونوع كل جرم (الشمس نجم، والقمر قمر، والباقي كواكب) */
+function chatEnts(q){const E=[];String(q).trim().split(/\s+/).forEach(w=>{const x=chatEntOf(chatN(w));if(x&&!E.includes(x.e))E.push(x.e);});return E;}
+const chatCls=x=>x==="الشمس"?1:x==="القمر"?2:0;
+/* المعلومة ليست عن أي جرم في السؤال؟ لا يذكره عنوانها، وعنوانها عن جرم آخر من نوعه («كم قمر للمريخ» ومعلومة عن المشتري)،
+   أو لا يرد الجرم في كلماتها المفتاحية ونصها أبدًا («كم حجم المريخ» و«ما حجم الكون المرئي؟»). و«وش أقرب كوكب للشمس» جوابها
+   عن عطارد: الشمس فيه مرجع، وعطارد كوكب لا نجم */
+function chatOff(e,E){
+  if(!E||!E.length||E.some(x=>chatHas(e.t,x)))return false;
+  if(CH_ENT.some(x=>!E.includes(x)&&chatHas(e.t,x)&&E.some(y=>chatCls(y)===chatCls(x))))return true;
+  return !E.some(x=>chatHas(e.k+" "+e.a,x));}
+const chatAnd=E=>E.map((x,i)=>i?"و"+x:x).join(" ");
 /* كلمات موضوع السؤال بلا «ال» وأخواتها: «الثقب الأسود» ← ثقب، اسود */
 function chatWords(s){return String(s).split(/\s+/).map(w=>knorm(w).replace(/^(?:وال|بال|فال|كال|لل|ال)/,"")).filter(w=>w.length>=3);}
 /* المعلومة عن موضوع السؤال؟ الجرم في عنوانها، أو كلمة من الموضوع في عنوانها وكلماتها المفتاحية */
@@ -8286,7 +8311,7 @@ function localTurn(bubble,q){
     return;}
   if(f){const h2=searchKB(f.q),pk=kbPick(h2),ld=(lead?lead+" ":"")+f.lead;CHAT.subj=f.subj;
     if(pk&&L.e&&pk.e===L.e){const P=prev();say(ld,all(P),P.chips);return;}
-    if(pk&&!chatAbout(pk.e,f.subj)){const ab=h2.filter(h=>chatAbout(h.e,f.subj)).slice(0,3).map(h=>h.e.t);CHAT.last={e:null,q:f.q,rel:[],subj:f.subj,no:1};
+    if((pk&&!chatAbout(pk.e,f.subj))||kbOff(h2)){const ab=h2.filter(h=>chatAbout(h.e,f.subj)).slice(0,3).map(h=>h.e.t);CHAT.last={e:null,q:f.q,rel:[],subj:f.subj,no:1};
       say(ld,"لم أجد في الموسوعة جوابًا عن هذا بعد."+(ab.length?" وهذه معلومات عن "+(f.subj.ent||"«"+f.subj.s+"»")+":":" جرّب سؤالًا آخر، مثل:"),ab.length?ab:chatPicks(2),"decline");return;}
     answerLocal(bubble,h2,f.q,null,ld);return;}
   CHAT.subj=chatSubj(qq.replace(GLOSS_TAIL,""));

@@ -788,6 +788,20 @@ await t('speed: search works the moment the page opens, before the index is warm
    const m1=await say(q,'متى اكتشفوه');const lead=await m1.locator('.lead').first().textContent(),t1=zw(await m1.locator('strong').first().textContent());
    const l2=await (await say(q,'كيف تتكون النجوم')).locator('.lead').count(),l3=await (await say(q,'فيه كائنات فضائية؟')).locator('.lead').count();await c.close();
    return lead==='فهمت أنك تكمل سؤالك عن «الجاذبيه»:'&&/الجاذبية/.test(t1)&&l2===0&&l3===0||{lead,t1,l2,l3};});
+ await t('subject guard (2.6.1): a question about a planet whose best match is about something else says so, suggests facts about that planet, and offers no «فكّر أعمق»',async()=>{const [c,q]=await chatPage({site:true});
+   const m=await say(q,'كم حجم المريخ',300);const tx=await m.innerText(),chips=(await m.locator('.schip').allTextContents()).map(zw),deep=await m.locator('.deep').count();
+   await m.locator('details.think summary').click();const step=zw(await m.locator('details.think ol > li').nth(3).innerText());
+   const m2=await say(q,'كم قمر للمريخ',300);const t2=zw(await m2.innerText()),deep2=await m2.locator('.deep').count(),ev=await evs(q);await c.close();
+   return /^[^\n]*\n?لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن المريخ:/m.test(tx)&&chips.length===3&&chips.every(x=>x.includes('المريخ'))&&deep===0
+     &&/^اختار الجواب\. سؤالك عن المريخ، والمعلومة الأعلى درجة \(«ما حجم الكون المرئي؟»\) عن شيء آخر\. فاعتذر/.test(step)
+     &&/وهذه معلومات عن المريخ:/.test(t2)&&!/يوروبا/.test(t2)&&deep2===0&&ev==='ask-open,ask-decline,ask-decline'||{tx:tx.slice(0,200),chips,deep,step:step.slice(0,160),t2:t2.slice(0,200),deep2,ev};});
+ await t('subject guard (2.6.1): a body named only as a reference does not block the answer, and «كائنات فضائية» means life beyond Earth, not space weather',async()=>{const [c,q]=await chatPage();
+   const a=zw(await (await say(q,'وش اقرب كوكب للشمس')).locator('strong').first().textContent());
+   const a2=zw(await (await say(q,'كم قمر لنبتون')).locator('strong').first().textContent());
+   const b2=zw(await (await say(q,'فيه كائنات فضائية؟')).locator('strong').first().textContent());
+   const st=await q.evaluate(()=>['الفضائيين','فضايين','الفضاء','فضائية'].map(w=>ktoks(w).join('+')).join(' '));await c.close();
+   return a==='ما الذي يميز كوكب عطارد؟'&&a2==='ما قمر ترايتون؟'&&['هل يبحث الذكاء الاصطناعي عن حضارات فضائية؟','هل وُجدت حياة خارج الأرض؟'].includes(b2)
+     &&st==='فضايين فضايين فضا فضا'||{a,a2,b2,st};});
  {let c,q,reqs;
   await t('small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text',async()=>{[c,q,reqs]=await chatPage({site:true});
     const m=await say(q,'كم ياخذ وقت لين يوصلنا ضوء الشمس؟',300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
