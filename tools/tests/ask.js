@@ -21,6 +21,7 @@
    - CHECK7: ثمانية أسئلة عن «يموت/تموت/ماتت» (جولة الفحص 1.7.1)، كُتبت قبل إضافة أخوات الكلمة.
    - CHECK8: واحد وخمسون سؤالًا كُتبت قبل تجربة نماذج المعنى في 2.6 (التفاصيل فوقها).
    - CHECK9: واحد وثلاثون سؤالًا عن الأجرام كُتبت قبل «حارس الموضوع» في 2.6.1 (التفاصيل فوقها).
+   - CHECK10: ستة وثلاثون سؤالًا كُتبت قبل تعديل 2.6.2 (رفض الأسئلة البعيدة وتصحيح الأجوبة الخاطئة، التفاصيل فوقها).
 
    «مخ أفق الصغير» (2.6): بعد البحث بالكلمات، يعيد الاختبار الأسئلة التي اعتذر عنها على «فكّر أعمق» (miniDecide في الصفحة نفسها)،
    ويطبع النتيجتين: ASK SCORE (الكلمات وحدها، وهو ما يراه الزائر أولًا) وASK SCORE WITH SMALL BRAIN (بعد «فكّر أعمق»).
@@ -424,7 +425,52 @@ const CHECK9=[
  ["صيغة","هل توجد مخلوقات على كواكب أخرى؟",["K141","K142","K182"]],
  ["صيغة","ما حجم الكون المرئي؟","K12"],
 ];
-const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11],["check8 2.6",CHECK8],["check9 2.6.1",CHECK9]];
+/* CHECK10 (2.6.2، 13 ديسمبر 2026): ستة وثلاثون سؤالًا كُتبت قبل تعديل 2.6.2، بعد جولة فحص وجدت أن أفق يجيب بثقة عن أسئلة
+   ليست في الموسوعة («كم سنة تعيش القطط» بعمر النجوم، و«ليش البحر لونه أزرق» بألوان النجوم) ويخطئ في عشرة.
+   ثلاثة عشر سؤالًا خارج الموسوعة بموضوعات مختلفة، وخمسة عن جرم بعضها له جواب وبعضها لا، وثمانية عشر جوابها موجود بالعامية.
+   المتوقع من نصوص المعلومات لا من المحرك. */
+const CHECK10=[
+ // خارج الموسوعة
+ ["خارج","كم ساعة ينام الأسد","none"],
+ ["خارج","وش أسرع حيوان في العالم","none"],
+ ["خارج","ليش الموز أصفر","none"],
+ ["خارج","كيف أسوي كيكة","none"],
+ ["خارج","مين فاز بكأس العالم","none"],
+ ["خارج","كم حرارة الصحراء في الصيف","none"],
+ ["خارج","ليش الثلج أبيض","none"],
+ ["خارج","كم عمر القرش","none"],
+ ["خارج","وش أطول نهر في العالم","none"],
+ ["خارج","كيف أتعلم البرمجة","none"],
+ ["خارج","كم سعر الآيفون","none"],
+ ["خارج","ليش الأوراق خضراء","none"],
+ ["خارج","متى اكتشفوا أورانوس","none"],
+ // عن جرم
+ ["خارج","كم حجم نبتون","none"],
+ ["عامية","كم حرارة عطارد","K19"],
+ ["عامية","كم قمر لزحل","K25"],
+ ["قريب","كم عمر القمر",["none","K87"]], // K87 عن تكوّن القمر، دون عمره بالأرقام
+ ["عامية","كم عمر الشمس بالضبط","K70"],
+ // جوابها موجود
+ ["عامية","ليش القمر يصير أحمر في الخسوف","K60"],
+ ["عامية","وش اللي يخلي الشفق ألوان","K160"],
+ ["عامية","كم تبعد الشمس عنا","K73"],
+ ["عامية","وش أقرب نجم لنا بعد الشمس","K74"],
+ ["عامية","ليش رواد الفضاء يطيرون في المحطة","K56"],
+ ["عامية","كم ياخذ الوصول للمريخ","K321"],
+ ["عامية","مين أول عربي راح الفضاء","K255"],
+ ["عامية","وش هي الكواكب القزمة","K114"],
+ ["عامية","ليش بلوتو مو كوكب","K30"],
+ ["عامية","كم حرارة الشمس","K71"],
+ ["عامية","هل فيه موية على القمر","K89"],
+ ["عامية","كم عدد المجرات في الكون","K11"],
+ ["عامية","كيف يصير المد والجزر","K90"],
+ ["عامية","وش أكبر قمر بالمجموعة الشمسية","K101"],
+ ["عامية","هل نقدر نسمع صوت في الفضاء","K322"],
+ ["عامية","كيف ينامون رواد الفضاء","K325"],
+ ["عامية","وش يصير لو الشمس ماتت","K32"],
+ ["عامية","كم كوكب في مجرتنا","K144"],
+];
+const GROUPS=[["first 50",CASES],["check 60",CHECK],["quora 30",QUORA],["quora2 30",QUORA2],["cards 10",CARDS],["check2 17",CHECK2],["check3 10",CHECK3],["check4 4",CHECK4],["check5 10",CHECK5],["check6 4",CHECK6],["check7 8",CHECK7],["growth 2026-12-04 8",GROWTH_2026_12_04],["growth 2026-12-11 11",GROWTH_2026_12_11],["check8 2.6",CHECK8],["check9 2.6.1",CHECK9],["check10 2.6.2",CHECK10]];
 const {chromium}=require('playwright');
 const path=require('path');
 const verbose=process.argv.includes('-v');
@@ -466,8 +512,8 @@ console.log('missed (said no answer but there is one):',miss,'| wrong fact:',wro
 const ms=res.filter(r=>!r.pass&&r.got==='none'&&!r.exp.includes('none'));
 console.log('misses rescued by suggestions (right card among the up-to-3 shown when it declines): '+ms.filter(r=>r.sugg.some(i=>r.exp.includes(i))).length+'/'+ms.length);
 console.log('stems with/without «ال» that differ: '+stems.bad.length+'/'+stems.n+(stems.bad.length?' e.g. '+stems.bad.slice(0,5).join(' '):''));
-const NEW={'check8 2.6':1,'check9 2.6.1':2},old=res.filter(r=>!NEW[r.group]),old1=res.filter(r=>NEW[r.group]!==2);
-console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)   [the '+old.length+' questions before 2.6: '+old.filter(r=>r.pass).length+'] [the '+old1.length+' before 2.6.1: '+old1.filter(r=>r.pass).length+']');
+const NEW={'check8 2.6':1,'check9 2.6.1':2,'check10 2.6.2':3},old=res.filter(r=>!NEW[r.group]),old1=res.filter(r=>(NEW[r.group]||0)<2),old2=res.filter(r=>(NEW[r.group]||0)<3);
+console.log('ASK SCORE '+pass+'/'+res.length+' ('+pct(pass/res.length)+'%)   [the '+old.length+' questions before 2.6: '+old.filter(r=>r.pass).length+'] [the '+old1.length+' before 2.6.1: '+old1.filter(r=>r.pass).length+'] [the '+old2.length+' before 2.6.2: '+old2.filter(r=>r.pass).length+']');
 /* «مخ أفق الصغير»: الصفحة تُفتح كأنها على الموقع، لأن المتصفح لا يحمّل ملفات ai/ من file://، والملفات من مجلد ai/ في المستودع */
 if(!process.argv.includes('--fast')){
   const fs=require('fs'),AI=path.resolve(__dirname,'../../ai');
@@ -488,8 +534,8 @@ if(!process.argv.includes('--fast')){
       +ch.filter(r=>!r.dpass&&!r.exp.includes('none')).length+' wrong fact, '+ch.filter(r=>!r.dpass&&r.exp.includes('none')).length+' out of scope');
     for(const r of ch)if(verbose||!r.dpass)console.log('  '+(r.dpass?'ok  ':'BAD ')+r.q+' -> '+r.dgot+' | expected '+r.exp.join('/')+' | '+r.group);
     console.log('by group with the small brain:');for(const [g] of GROUPS){const rs=dres.filter(r=>r.group===g),ok=rs.filter(r=>r.dpass).length;console.log('  '+g+': '+ok+'/'+rs.length+' ('+pct(ok/rs.length)+'%)');}
-    const dp=dres.filter(r=>r.dpass).length,dold=dres.filter(r=>!NEW[r.group]),dold1=dres.filter(r=>NEW[r.group]!==2);
-    console.log('ASK SCORE WITH SMALL BRAIN '+dp+'/'+dres.length+' ('+pct(dp/dres.length)+'%)   [the '+dold.length+' questions before 2.6: '+dold.filter(r=>r.dpass).length+'] [the '+dold1.length+' before 2.6.1: '+dold1.filter(r=>r.dpass).length+']');
+    const dp=dres.filter(r=>r.dpass).length,dold=dres.filter(r=>!NEW[r.group]),dold1=dres.filter(r=>(NEW[r.group]||0)<2),dold2=dres.filter(r=>(NEW[r.group]||0)<3);
+    console.log('ASK SCORE WITH SMALL BRAIN '+dp+'/'+dres.length+' ('+pct(dp/dres.length)+'%)   [the '+dold.length+' questions before 2.6: '+dold.filter(r=>r.dpass).length+'] [the '+dold1.length+' before 2.6.1: '+dold1.filter(r=>r.dpass).length+'] [the '+dold2.length+' before 2.6.2: '+dold2.filter(r=>r.dpass).length+']');
   }
 }
 if(errs.length)console.log('ERR',errs);
