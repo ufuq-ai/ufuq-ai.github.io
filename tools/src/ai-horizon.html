@@ -1857,7 +1857,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.6.3 · آخر تحديث 13 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.6.4 · آخر تحديث 13 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2920,13 +2920,14 @@ function weekEvent(){
   const box=$("#wk-ev");if(!box)return;
   const E=WEEK_EVENT,day=v=>{const [y,m,d]=String(v).split("-").map(Number);return new Date(y,m-1,d);};
   if(!E||!E.date){box.remove();return;}
-  const t0=new Date();t0.setHours(0,0,0,0);const d=day(E.date);
-  if(t0>day(E.until||E.date)){box.remove();return;}
-  const past=t0>d,today=t0.getTime()===d.getTime(),e=E.entry?KB_BY_ID[E.entry]:null;
+  /* «اليوم» بتوقيت السعودية لا بساعة جهاز الزائر، لأن date وuntil بتوقيت السعودية (2.6.4) */
+  const ks=new Date(Date.now()+3*36e5).toISOString().slice(0,10),d=day(E.date);
+  if(ks>(E.until||E.date)){box.remove();return;}
+  const past=ks>E.date,today=ks===E.date,e=E.entry?KB_BY_ID[E.entry]:null;
   const b=el(e?"button":"div","wk-ev"+(today?" now":""));if(e)b.type="button";
   b.innerHTML=`<span class="wk-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="#cbb999"/><circle cx="17" cy="17.5" r="2.2" fill="#a8957a" opacity=".75"/><circle cx="23" cy="23" r="1.4" fill="#a8957a" opacity=".6"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-24 20 20)" fill="none" stroke="#c3a6ff" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="33.6" cy="11.3" r="3" fill="#ffd796"/></svg></span>`
    +`<span class="wk-tx"><span class="wk-k">${past?"حدث هذا الأسبوع":"حدث الأسبوع"}</span><b>${E.title}</b><small>${past&&E.after?E.after:E.note}</small>${e?`<span class="wk-go">اقرأ التفاصيل في الموسوعة ←</span>`:""}</span>`
-   +`<span class="wk-when"><b>${past?"حدث":daysText(d)}</b><small>${dateText(d)}</small></span>`;
+   +`<span class="wk-when"><b>${past?"حدث":daysN(Math.round((Date.parse(E.date)-Date.parse(ks))/864e5))}</b><small>${dateText(d)}</small></span>`;
   if(e)b.onclick=()=>goTo(e);
   box.replaceWith(b);
   if(!past){const w=el("div","wk-cal");w.append(calBtn({t:E.title,note:E.note,day:E.date,hash:E.entry?"#k-"+E.entry:""}));b.after(w);}
@@ -4131,7 +4132,7 @@ const CHANGELOG=[
    "«اسأل أفق» صار يفهم أكثر: إذا لم يجد جواب سؤالك بالكلمات، يعرض عليك «فكّر أعمق»، فيفكّر «مخه الصغير» في معنى سؤالك، ويختار جوابه من معلومات الموسوعة الموثقة وحدها. وفي اختبارنا الذي فيه 303 أسئلة، صار يجيب عن 264 سؤالًا جوابًا صحيحًا بدل 249.",
    "«المخ الصغير» نموذج ذكاء اصطناعي مفتوح المصدر، يحمّله جهازك مرة واحدة (31 ميغابايت) ثم يعمل دون تحميل، وسؤالك لا يخرج من جهازك. ويريك «كيف فكّر أفق؟» ماذا فهم من سؤالك.",
    "وصار أفق يحادثك: يرد على التحية والشكر، ويخبرك من هو، ويفهم المتابعة بعد جوابه مثل «طيب والمريخ؟» و«زدني» و«متأكد؟». وأجوبته دائمًا من الموسوعة.",
-   "صفحة جديدة: «اصنع ذكاءك بنفسك». درّب شبكة عصبية صغيرة من الصفر داخل متصفحك، وشاهدها تتعلم الكتابة حرفًا حرفًا من أسئلة الموسوعة، ثم اكتشف: هل تعرف ما تكتب؟"],fixes:[{v:"2.6.3",date:"2026-12-13",text:"في قاموس المصطلحات، كلمة «عبور» في تعريف الثقب الأسود لم تعد تفتح مصطلح «العبور» (مرور كوكب أمام نجمه)، و«تلسكوب أفق الحدث» لم يعد ينقسم إلى رابطين، لأنه اسم تلسكوب واحد."},{v:"2.6.2",date:"2026-12-13",text:"«اسأل أفق» صار يعتذر عن الأسئلة البعيدة عن الموسوعة، مثل «ماذا يأكل الأسد؟»، بدل أن يجيب بمعلومة لا علاقة لها بسؤالك. وصحّحنا أجوبة كانت تعرض معلومة غير المطلوبة، مثل بُعد محطة الفضاء الدولية عن الأرض، وبُعد نبتون عن الشمس، والفرق بين الشهب والنيازك."},{v:"2.6.1",date:"2026-12-13",text:"«اسأل أفق» صار أصدق: إذا سألت عن جرم وليس في الموسوعة جواب سؤالك عنه، يقول ذلك ويقترح عليك معلومات عن الجرم نفسه، بدل أن يجيب بثقة عن شيء آخر. فقد كان يجيب «كم حجم المريخ؟» بحجم الكون. وصار يجيب «فيه كائنات فضائية؟» عن البحث عن حياة خارج الأرض، لا عن طقس الفضاء."}]},
+   "صفحة جديدة: «اصنع ذكاءك بنفسك». درّب شبكة عصبية صغيرة من الصفر داخل متصفحك، وشاهدها تتعلم الكتابة حرفًا حرفًا من أسئلة الموسوعة، ثم اكتشف: هل تعرف ما تكتب؟"],fixes:[{v:"2.6.4",date:"2026-12-13",text:"صار الموقع يتفق على موعد ذروة شهب التوأميات: ليلة 13 إلى 14 ديسمبر، في شريط «حدث الأسبوع» وبطاقة «سماء اليوم» وقائمة الأحداث، ويبقى الحدث ظاهرًا طوال ليلته. وشريط «حدث الأسبوع» يحسب اليوم بتوقيت السعودية أينما كنت."},{v:"2.6.3",date:"2026-12-13",text:"في قاموس المصطلحات، كلمة «عبور» في تعريف الثقب الأسود لم تعد تفتح مصطلح «العبور» (مرور كوكب أمام نجمه)، و«تلسكوب أفق الحدث» لم يعد ينقسم إلى رابطين، لأنه اسم تلسكوب واحد."},{v:"2.6.2",date:"2026-12-13",text:"«اسأل أفق» صار يعتذر عن الأسئلة البعيدة عن الموسوعة، مثل «ماذا يأكل الأسد؟»، بدل أن يجيب بمعلومة لا علاقة لها بسؤالك. وصحّحنا أجوبة كانت تعرض معلومة غير المطلوبة، مثل بُعد محطة الفضاء الدولية عن الأرض، وبُعد نبتون عن الشمس، والفرق بين الشهب والنيازك."},{v:"2.6.1",date:"2026-12-13",text:"«اسأل أفق» صار أصدق: إذا سألت عن جرم وليس في الموسوعة جواب سؤالك عنه، يقول ذلك ويقترح عليك معلومات عن الجرم نفسه، بدل أن يجيب بثقة عن شيء آخر. فقد كان يجيب «كم حجم المريخ؟» بحجم الكون. وصار يجيب «فيه كائنات فضائية؟» عن البحث عن حياة خارج الأرض، لا عن طقس الفضاء."}]},
  {v:"2.5",date:"2026-12-12",title:"الكسوف في المدن العربية",items:[
    "صفحة «كسوف 2027» صارت للعالم العربي كله: اختر دولتك ثم مدينتك، من 173 مدينة في 21 دولة عربية غير السعودية، من نواكشوط والرباط إلى بغداد ومسقط.",
    "أوقات كل مدينة بتوقيت بلدها يوم الكسوف، وتحتها ما يقابلها بتوقيت السعودية. وإن ضغطت «موقعي» فالأوقات بتوقيت جهازك.",
@@ -5073,12 +5074,14 @@ function allEvents(){
     {t:"البدر العملاق: أقرب بدر في السنة",d:new Date(Date.UTC(2026,11,24,1,28)),note:"آخر بدر في 2026 وأقربها إلى الأرض، فيبدو أكبر وأسطع قليلًا. انظر إليه في الشرق بعد غروب الشمس ليلة 23 ديسمبر، ويكتمل قبيل فجر 24 ديسمبر. يُرى بالعين.",once:true},
     {t:"القمر مع المشتري والمريخ",d:new Date(Date.UTC(2026,11,27,18,0)),note:"مساءً، بعد شروق القمر في الشرق، يظهر قرب المشتري اللامع والمريخ الأحمر ونجم قلب الأسد. يُرى بالعين.",once:true},
     {t:"الكسوف الكلي فوق جدة ومكة",d:new Date(Date.UTC(2027,7,2,10,22)),note:"يبدأ الكسوف الكلي في جدة نحو الساعة 1:22 ظهرًا ويستمر قرابة 6 دقائق. جهّز نظارة كسوف معتمدة.",once:true,big:true},
-    {t:"ذروة شهب التوأميات",d:nextAnnual(12,14),note:"من أغزر زخات السنة. أفضل وقت بعد منتصف الليل، بعيدًا عن أضواء المدينة."},
-    {t:"ذروة شهب الربعيات",d:nextAnnual(1,3),note:"ذروتها قصيرة لا تتجاوز ساعات، في أول ليالي يناير."},
-    {t:"ذروة شهب البرشاويات",d:nextAnnual(8,12),note:"أشهر زخات الصيف، من بقايا المذنب سويفت-تتل."}
+    {t:"ذروة شهب التوأميات",d:nextAnnual(12,13),note:"من أغزر زخات السنة، وذروتها ليلة 13 إلى 14 ديسمبر. أفضل وقت بعد منتصف الليل، بعيدًا عن أضواء المدينة.",mins:480},
+    {t:"ذروة شهب الربعيات",d:nextAnnual(1,3),note:"ذروتها قصيرة لا تتجاوز ساعات، في أول ليالي يناير.",mins:480},
+    {t:"ذروة شهب البرشاويات",d:nextAnnual(8,12),note:"أشهر زخات الصيف، من بقايا المذنب سويفت-تتل.",mins:480}
   ].sort((a,b)=>a.d-b.d);
 }
-const upcoming=()=>allEvents().filter(e=>e.d.getTime()>Date.now());
+/* نهاية الحدث: mins دقائق بعد بدايته (ليلة زخة الشهب 480)، وإلا لحظة بدايته (2.6.4) */
+const evEnd=e=>e.d.getTime()+(e.mins||0)*6e4;
+const upcoming=()=>allEvents().filter(e=>evEnd(e)>Date.now());
 
 /* ---------- أضف إلى تقويمك ----------
    ev={t,note,d:Date} لحدث بوقت، أو {t,note,day:"YYYY-MM-DD"} لحدث يوم كامل، و hash لرابط الحدث في الموقع.
@@ -5119,7 +5122,8 @@ async function addToCal(ev){
   toast("حفظنا ملف الحدث في جهازك. افتحه ليُضاف إلى تقويمك.");
 }
 function calBtn(ev){const b=el("button","cal-btn");b.type="button";b.innerHTML=CAL_SVG+"<span>أضف إلى تقويمك</span>";b.setAttribute("aria-label","أضف «"+cleanTxt(ev.t)+"» إلى تقويمك");b.onclick=e=>{e.preventDefault();e.stopPropagation();addToCal(ev);};return b;}
-function daysText(d){const t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(d);t1.setHours(0,0,0,0);const n=Math.round((t1-t0)/864e5);return n<=0?"اليوم":n===1?"غدًا":n===2?"بعد يومين":n<=10?`بعد ${n} أيام`:`بعد ${n} يومًا`;}
+function daysN(n){return n<=0?"اليوم":n===1?"غدًا":n===2?"بعد يومين":n<=10?`بعد ${n} أيام`:`بعد ${n} يومًا`;}
+function daysText(d){const t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(d);t1.setHours(0,0,0,0);return daysN(Math.round((t1-t0)/864e5));}
 function dateText(d){try{return d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"});}catch(_){return d.toISOString().slice(0,10);}}
 const BODIES=[["عطارد",3.7,0.2408],["الزهرة",8.87,0.6152],["القمر",1.62,null],["المريخ",3.71,1.8809],["المشتري",24.79,11.862],["زحل",10.44,29.457],["أورانوس",8.87,84.01],["نبتون",11.15,164.8],["بلوتو",0.62,247.9]];
 const LIGHT=[["القمر","1.3 ثانية"],["الشمس","8 دقائق و20 ثانية"],["المريخ","من 3 إلى 22 دقيقة، حسب موقعه"],["المشتري","من 33 إلى 54 دقيقة"],["زحل","نحو ساعة وربع"],["نبتون","نحو 4 ساعات"],["فوييجر 1","نحو يوم كامل"],["أقرب نجم (بروكسيما قنطورس)","4.24 سنة"],["مركز مجرتنا","نحو 26,000 سنة"],["مجرة أندروميدا","نحو 2.5 مليون سنة"]];
@@ -5175,7 +5179,7 @@ function renderTools(){
   paintEclipse();toolTimer=setInterval(paintEclipse,30000);
   const tv=$("#t-events");tv.append(el("span","kick","أحداث فلكية"),el("h3",null,"ماذا ينتظرنا في السماء؟"));
   const ul=el("div","ev-list");
-  evs.forEach(e=>{const past=e.d.getTime()<=Date.now();const r=el("div","ev"+(past?" past":""));
+  evs.forEach(e=>{const past=evEnd(e)<=Date.now();const r=el("div","ev"+(past?" past":""));
     const when=el("div","ev-when");when.append(el("b",null,past?"حدث":daysText(e.d)),el("small",null,(e.once?"":"نحو ")+dateText(e.d)));
     const what=el("div");what.append(el("b",null,e.t),el("p",null,e.note));if(!past)what.append(calBtn({t:e.t,note:e.note,d:e.d,hash:e.big?"#saudi":"#tools"}));r.append(when,what);ul.append(r);});
   tv.append(ul,el("p","legend","مواعيد ذروة الشهب تقريبية وتتغير يومًا من سنة إلى أخرى."));
