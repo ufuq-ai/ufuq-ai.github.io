@@ -14,6 +14,12 @@ function eggShow(){}
 function eggFx(){}
 function eggSilk(){}
 function eggDoor(){}
+/* the deeper secrets (2.7) are Arabic too: no secret answers, no sky nights, no binary stars */
+function secretAsk(){return false;}
+function skyStart(){}
+function binOn(){return false;}
+function plutoEgg(){}
+function secBin(){}
 /* Settings → Language → العربية */
 {const b=document.getElementById("set-lang-ar");if(b)b.onclick=()=>{location.href=enArabic(location.hash);};}
 
