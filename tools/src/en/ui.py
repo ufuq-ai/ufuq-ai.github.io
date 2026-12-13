@@ -170,12 +170,17 @@ PAIRS = [
   all.filter(t=>!G_NOLINK.has(t.ar)).forEach(t=>{const ws=t.ar.split(" ");
     for(let m=0;m<(1<<ws.length);m++){const v=ws.map((w,i)=>(m>>i&1)&&w.startsWith("ال")&&w.length>4?w.slice(2):w).join(" ");if(!variant.has(v))variant.set(v,t.ar);}
     if(t.ar.startsWith("ال")&&t.ar.length>4)variant.set("لل"+t.ar.slice(2),t.ar);});
+  /* عبارات تشبه اسم مصطلح ولا تعنيه، يتخطاها الربط كاملة: «عبور» في «بعد عبور أفق الحدث» ليست عبور كوكب أمام نجمه،
+     و«تلسكوب أفق الحدث» اسم تلسكوب واحد (2.6.3) */
+  ["عبور","تلسكوب أفق الحدث"].forEach(v=>variant.set(v,""));
   const AR="\u0621-\u064A";
   const nameRe=new RegExp(`(?<![${AR}])([وفبك]?)(${[...variant.keys()].sort((a,b)=>b.length-a.length).map(glossEsc).join("|")})(?![${AR}])`,"g");''',
      r'''  /* every way a term can appear inside another definition: its name without the bracket, in any letter case, singular or plural */
   const variant=new Map();
   all.filter(t=>!G_NOLINK.has(t.ar)).forEach(t=>{const v=t.ar.replace(/\s*\(.*\)$/,"").toLowerCase();
     [v,/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":/(s|x|ch|sh)$/.test(v)?v+"es":v+"s"].forEach(k=>{if(!variant.has(k))variant.set(k,t.ar);});});
+  /* a phrase that looks like a term but names something else is skipped whole: the Event Horizon Telescope is one telescope (2.6.3) */
+  ["event horizon telescope"].forEach(v=>variant.set(v,""));
   const AR="A-Za-z";
   const nameRe=new RegExp(`(?<![${AR}])()(${[...variant.keys()].sort((a,b)=>b.length-a.length).map(glossEsc).join("|")})(?![${AR}])`,"gi");'''),
     ('hw.append(el("h1",null,"قاموس المصطلحات"),el("p","muted",`${N} مصطلحًا في علوم الفلك والفضاء والذكاء الاصطناعي، بشرح مختصر، مرتبة أبجديًا ومصنفة حسب مواضيع الموسوعة.`));',
