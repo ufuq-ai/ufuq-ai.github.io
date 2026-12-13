@@ -2968,10 +2968,10 @@
   {
    "id": "K187",
    "t": "How does Ufuq, this encyclopedia's assistant, work?",
-   "a": "Ufuq works with a method called “retrieval-augmented generation” (RAG). When you ask it something, it turns your question into keywords, searches for them in the encyclopedia's sourced facts, and gives each fact a match score. Then it shows you the top-scoring fact as it is, if it covers at least half of the important words in your question; otherwise, it tells you it did not find the answer. Or it sends the best facts to a language model, which writes an answer from them and cites their numbers. In the Arabic edition, the “How did Ufuq think?” button under each answer shows these steps.",
+   "a": "Ufuq works with a method called “retrieval-augmented generation” (RAG): it first searches the encyclopedia's sourced facts, then answers from them. When you ask it something, it turns your question into keywords, gives each fact a match score, and shows you the top-scoring fact as it is if it covers enough of the important words in your question. If it does not find the answer by keywords, the Arabic edition offers “Think deeper”: Ufuq's small brain turns your question into numbers that represent its meaning, on your own device, and picks the fact closest to it in meaning; otherwise, it tells you it did not find the answer. In the edition of Ufuq inside Claude, it sends the best facts to a language model, which writes an answer from them and cites their numbers. In the Arabic edition, the “How did Ufuq think?” button under each answer shows these steps.",
    "ar": {
     "t": "كيف يعمل أفق، مساعد هذه الموسوعة؟",
-    "a": "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع». حين تسأله يحوّل سؤالك إلى كلمات مفتاحية، ويبحث عنها في معلومات الموسوعة الموثقة، ويعطي كل معلومة درجة تطابق. ثم يعرض لك المعلومة الأعلى درجة كما هي إذا غطّت نصف كلمات سؤالك المهمة على الأقل، وإلا أخبرك أنه لم يجد الجواب. أو يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى هذه الخطوات.",
+    "a": "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع»: يبحث أولًا في معلومات الموسوعة الموثقة، ثم يجيب منها. حين تسأله يحوّل سؤالك إلى كلمات مفتاحية، ويعطي كل معلومة درجة تطابق، ويعرض لك المعلومة الأعلى درجة كما هي إذا غطّت كلمات سؤالك المهمة بما يكفي. وإذا لم يجد الجواب بالكلمات، يعرض عليك «فكّر أعمق»، فيحوّل «مخ أفق الصغير» سؤالك إلى أرقام تمثل معناه داخل جهازك، ويختار المعلومة الأقرب إليه في المعنى، وإلا أخبرك أنه لم يجد الجواب. وفي نسخة أفق داخل Claude يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى هذه الخطوات.",
     "tag": ""
    }
   },
@@ -4450,6 +4450,7 @@
   "وكالة الفضاء الأوروبية (هابل)": "European Space Agency (Hubble)",
   "يورونيوز": "Euronews",
   "وكالة شينخوا (عن إدارة الفضاء الوطنية الصينية)": "Xinhua News Agency (citing the China National Space Administration)",
-  "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)"
+  "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)",
+  "arXiv (ورقة لويس وزملائه 2020)": "arXiv (Lewis et al. 2020)"
  }
 }
