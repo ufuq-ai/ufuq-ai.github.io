@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6e3d54fade5e-20271213T190000Z@ufuq-ai.github.io
+DTSTAMP:20271213T190000Z
+DTSTART:20271213T190000Z
+DTEND:20271213T200000Z
+SUMMARY:ذروة شهب التوأميات
+DESCRIPTION:من أغزر زخات السنة، وذروتها ليلة 13 
+ إلى 14 ديسمبر. أفضل وقت بعد منتصف الليل، ب
+ عيدًا عن أضواء المدينة.\n\nمن «أفق الذكاء»
+ : https://ufuq-ai.github.io/#tools
+URL:https://ufuq-ai.github.io/#tools
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ذروة شهب التوأميات
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

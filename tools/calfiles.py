@@ -53,7 +53,8 @@ def events(src, now=None):
     if w:
         t, note, day, entry = w.groups()
         d = dt.date.fromisoformat(day)
-        if d >= now.astimezone(RIY).date():
+        same = any(x['t'] == _js(t) and x['key'] == d.strftime('%Y%m%d') for x in out)  # 2.6.4: نفس حدث القائمة
+        if d >= now.astimezone(RIY).date() and not same:
             out.append({'t': _js(t), 'note': _js(note), 'day': d, 'hash': ('#k-' + entry) if entry else '', 'key': d.strftime('%Y%m%d')})
     out += [e for e in eclipse.events(src) if e['start'] > now]  # 2.3: كسوف 2 أغسطس 2027 في كل مدينة، حتى يبدأ فيها
     return out
