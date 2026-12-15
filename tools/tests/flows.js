@@ -413,10 +413,10 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.clock.setSystemTime(new Date('2031-03-31T16:00:00+03:00'));await later(q,1200);const b2=await items(q);const age=await q.evaluate(()=>document.querySelector('#sg-age').textContent);await c.close();
    return a.v1.c==='past'&&a.v1.st==='✓ وصلتها الآن'&&a.ly.c==='next'&&nx==='تصل إلى مسافة سنة ضوئية بعد 11 شهرًا و30 يومًا'
      &&b2.proxima.c==='past'&&/^✓ وصلتها قبل 4[0-4] دقيقة$/.test(b2.proxima.st)&&b2.acen.c==='next'&&b2.acen.st==='تصلها بعد نحو شهرين'&&age==='انطلقت قبل 4 سنوات وشهرين، أي 4.25 سنة ضوئية'||{a:[a.v1,a.ly,nx],b:[b2.proxima,b2.acen,age]};});
- await t('signal: the home card counts down, then follows the signal live, and opens its page; under «ابدأ من هنا» since 2.4 (2.0)',async()=>{
+ await t('signal: the home card counts down, then follows the signal live, and opens its page; right after the top since 2.7.2 (2.0)',async()=>{
    const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
    const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
-     after:!!x.closest('section').nextElementSibling.matches('#start-sec,.sec'),prev:x.closest('section').previousElementSibling.id==='start-sec'};});
+     after:!!x.closest('section').nextElementSibling.matches('.qd-sec'),prev:x.closest('section').previousElementSibling.classList.contains('hero')};});
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
@@ -449,14 +449,14 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const look=q=>q.evaluate(()=>{const p=document.querySelector('#view .poll');return p?{h:p.querySelector('h3').textContent,opts:[...p.querySelectorAll('.poll-o')].map(l=>l.dataset.k).sort().join(),
    titles:[...p.querySelectorAll('.poll-o b')].map(b=>b.textContent).sort().join('|'),dis:(p.querySelector('.poll-go button')||{}).disabled,left:(p.querySelector('.poll-go .muted')||{}).textContent,
    done:(p.querySelector('.poll-done')||{}).textContent||'',gc:window.__gc.filter(x=>!/^visit-/.test(x.path)),ov:document.documentElement.scrollWidth-innerWidth}:null;});
- await t('poll: home shows four ideas after the signal card, one vote per device counted as an event (2.1)',async()=>{
+ await t('poll: home shows four ideas below the signal card, one vote per device counted as an event (2.1, 2.7.2)',async()=>{
    const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home');
    const a=await look(q),order=await q.evaluate(()=>{const s=[...document.querySelectorAll('#view section')];return s.findIndex(x=>x.classList.contains('poll-sec'))-s.findIndex(x=>x.classList.contains('sg-sec'));});
    await q.click('#view .poll-o[data-k="stars"]');const en=await q.evaluate(()=>!document.querySelector('#view .poll-go button').disabled&&document.querySelector('#view .poll-o[data-k="stars"]').classList.contains('on'));
    await q.click('#view .poll-go button');await q.waitForTimeout(100);const v=await look(q),ls=await q.evaluate(()=>localStorage.getItem('ufuq-poll'));
    await q.goto(base+'#about');await q.waitForTimeout(150);await q.goto(base+'#home');await q.waitForTimeout(300);const r2=await look(q);await q.goto(base+'#changelog');await q.waitForTimeout(300);const cl=await look(q);await c.close();
    return a&&a.h==='اختر تحديث أفق الجاي'&&a.opts==='cosmic,moon,planet,stars'&&a.titles==='اصنع كوكبك|التقويم الكوني|خريطة القمر|نجوم سمّاها العرب'&&a.dis===true
-     &&a.left==='ينتهي بعد 3 أيام و11 ساعة'&&a.ov<=0&&order===1&&en
+     &&a.left==='ينتهي بعد 3 أيام و11 ساعة'&&a.ov<=0&&order>0&&en
      &&v.done==='✓ صوّتَّ لـ«نجوم سمّاها العرب». شكرًا! نعلن النتيجة في «سجل التحديثات» بعد انتهاء التصويت، آخر يوم السبت 12 ديسمبر بتوقيت السعودية.'
      &&v.gc.length===1&&v.gc[0].path==='poll-p1-stars'&&v.gc[0].event===true&&v.gc[0].title==='استطلاع التحديث الجاي: نجوم سمّاها العرب'&&ls==='{"p1":"stars"}'
      &&r2.done===v.done&&r2.opts===''&&r2.gc.length===1&&cl&&cl.done===v.done&&cl.gc.length===1||{a,order,en,v,ls,r2,cl};});
@@ -465,12 +465,12 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const a=await look(q),top=await q.evaluate(()=>{const p=document.querySelector('#view .poll'),s=document.querySelector('#view .cl-sum');return !!p&&!!(p.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING);});
    await q.click('#view .poll-o[data-k="moon"]');await q.click('#view .poll-go button');await q.waitForTimeout(100);const v=await look(q);await c.close();
    return a&&a.opts==='cosmic,moon,planet,stars'&&a.left==='ينتهي بعد 30 دقيقة'&&top&&v.gc.length===1&&v.gc[0].path==='poll-p1-moon'&&v.done.startsWith('✓ صوّتَّ لـ«خريطة القمر»')||{a,top,v};});
- await t('poll: closes at the end of Saturday 12 December, says so for a week, then leaves (2.1)',async()=>{
-   const [c,q]=await plCtx('2026-12-13T00:00:01+03:00','#home',{vote:{p1:'planet'}});const a=await look(q);await c.close();
+ await t('poll: closes at the end of Saturday 12 December, leaves the home page at once, says so in the changelog for a week, then leaves (2.1, 2.7.2)',async()=>{
+   const [c,q]=await plCtx('2026-12-13T00:00:01+03:00','#home',{vote:{p1:'planet'}});const h=await look(q);await q.goto(base+'#changelog');await q.waitForTimeout(300);const a=await look(q);await c.close();
    const [c2,q2]=await plCtx('2026-12-13T09:00:00+03:00','#changelog');const b2=await look(q2);await c2.close();
    const [c3,q3]=await plCtx('2026-12-20T00:00:01+03:00','#home');const h3=await look(q3);await q3.goto(base+'#changelog');await q3.waitForTimeout(300);const cl3=await look(q3);await c3.close();
    return a&&a.opts===''&&a.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات». واخترتَ «اصنع كوكبك».'
-     &&b2&&b2.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات».'&&h3===null&&cl3===null||{a,b2,h3,cl3};});
+     &&h===null&&b2&&b2.done==='انتهى التصويت، شكرًا لكل من صوّت! نعلن النتيجة قريبًا في «سجل التحديثات».'&&h3===null&&cl3===null||{h,a,b2,h3,cl3};});
  await t('poll: the English edition has no poll (2.1)',async()=>{
    const [c,q]=await plCtx('2026-12-09T13:00:00+03:00','#home',{base:'file://'+process.cwd()+'/en.html'});const r=await q.evaluate(()=>document.querySelectorAll('.poll').length);await c.close();return r===0||r;});}
 // أسبوع «بحر الأحزان» (2.2): ألوان البحر من الخميس 11 ديسمبر حتى آخر الخميس 17 ديسمبر بتوقيت السعودية، وزر يرجّع الشكل المعتاد
@@ -684,7 +684,7 @@ await t('speed: search works the moment the page opens, before the index is warm
  const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
  const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
  const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
- await t('home (2.4): «سؤال اليوم» right after the top, «ابدأ من هنا» inside the first two phone screens, then signal, poll, eclipse, and the sea week last',async()=>{
+ await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم», «ابدأ من هنا» inside the first two phone screens, then poll, eclipse, and the sea week last',async()=>{
    const order=q=>q.evaluate(()=>{const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
      return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
        qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
@@ -692,8 +692,8 @@ await t('speed: search works the moment the page opens, before the index is warm
    let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-20T12:00:00+03:00','');const e=await order(q);await c.close();
-   return a.s==='hero|qd|start|sg|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<1.5*a.H&&a.start<2*a.H&&a.duo&&a.ov<=0
-     &&d.s==='hero|qd|sg|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|qd|start|sg|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
+   return a.s==='hero|sg|qd|start|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<1.5*a.H&&a.start<2*a.H&&a.duo&&a.ov<=0
+     &&d.s==='hero|sg|qd|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|sg|qd|start|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
  await t('«سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic',async()=>{
    const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');
    const look=()=>q.evaluate(()=>{const f=document.querySelector('#fact'),a=f.querySelector('.qd-ans'),e=KQ.find(x=>x.t===f.querySelector('h3').textContent)||{};
