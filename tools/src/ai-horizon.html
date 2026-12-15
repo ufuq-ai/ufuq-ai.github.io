@@ -6719,7 +6719,7 @@ function bsMission(host){
     const {age,pick,bt}=ctx,d=pick[3],now=Date.now(),c=el("div","k90-card");
     c.append(el("h2",null,"المرحلة 1: نوره في الطريق"),el("p",null,`النور الذي يصلك الليلة من «${pick[0]}» قطع ${d.toFixed(1)} سنة ضوئية. اسحب الزمن من يوم ميلادك حتى الليلة، وتابع أين كان هذا النور في كل سنة من عمرك.`));
     const cv=el("canvas","k90-cv");cv.setAttribute("role","img");cv.setAttribute("aria-label",`خط من الأرض إلى ${pick[0]} ونقطة نور تقترب`);
-    const sl=el("div","bsm-sl"),rg=el("input"),say=el("p","k90-say");rg.type="range";rg.min=0;rg.max=1000;rg.step=1;rg.value=0;rg.dir="ltr";rg.setAttribute("aria-label","الزمن من يوم ميلادك حتى الليلة");say.setAttribute("role","status");
+    const sl=el("div","bsm-sl"),rg=el("input"),say=el("p","k90-say");rg.type="range";rg.min=0;rg.max=1000;rg.step=1;rg.value=0;rg.dir="rtl";rg.setAttribute("aria-label","الزمن من يوم ميلادك حتى الليلة");say.setAttribute("role","status");
     sl.append(el("small",null,"يوم ميلادك"),rg,el("small",null,"الليلة"));
     let raf=0,done=false;
     const play=btn("شغّل رحلة النور","btn-accent",()=>{play.disabled=true;const v0=+rg.value>=995?0:+rg.value,T=still?1:7000*(1-v0/1000)+400,t0=performance.now();
@@ -6752,12 +6752,12 @@ function bsMission(host){
     let cur=0,raf=0,shown=0;
     const play=btn("شغّل الفقاعة","btn-accent",run);
     const next=row(btn("التالي: قِس المسافة بنفسك ←","btn-accent",()=>go(2)));next.hidden=true;
-    c.append(cv,el("small","muted md-scale","بُعد كل نجم عن الأرض هنا حقيقي، والمقياس يكبّر المسافات القريبة، أما الاتجاهات فللتوضيح فقط."),row(play),list,say,next);stageBox.append(c);
+    c.append(cv,el("small","muted md-scale","الدوائر على 10 و25 و50 و100 سنة ضوئية. بُعد كل نجم عن الأرض هنا حقيقي، والمقياس يكبّر المسافات القريبة، أما الاتجاهات فللتوضيح فقط."),row(play),list,say,next);stageBox.append(c);
     const F=fitWatch(cv,w=>Math.round(Math.min(360,w)),paint);
     function paint(){const {g,w,h}=F(),cx=w/2,cy=h/2,R=Math.min(w,h)/2-16,rp=d=>R*Math.sqrt(Math.min(d,100)/100);
       g.fillStyle="#07060f";g.fillRect(0,0,w,h);
       g.strokeStyle="rgba(200,190,255,.16)";g.fillStyle="rgba(200,190,255,.5)";g.font="10px system-ui,sans-serif";g.textAlign="center";
-      [10,25,50,100].forEach(l=>{g.beginPath();g.arc(cx,cy,rp(l),0,7);g.stroke();g.fillText(l+" س.ض",cx,cy-rp(l)+12);});
+      [10,25,50,100].forEach(l=>{g.beginPath();g.arc(cx,cy,rp(l),0,7);g.stroke();g.fillText(String(l),cx,cy-rp(l)+12);});
       if(cur>0){const r=rp(cur),gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,"rgba(79,216,255,.05)");gr.addColorStop(.85,"rgba(79,216,255,.13)");gr.addColorStop(1,"rgba(160,235,255,.55)");g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle="rgba(160,235,255,.9)";g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();}
       near.forEach(s=>{const a=bsmAng(s),x=cx+Math.cos(a)*rp(s[3]),y=cy+Math.sin(a)*rp(s[3]),hit=s[3]<=cur;
         g.fillStyle=hit?(BS_COL[s[6]]||"#fff"):"rgba(200,195,230,.35)";if(hit){g.shadowColor=g.fillStyle;g.shadowBlur=8;}g.beginPath();g.arc(x,y,hit?3.4:2.2,0,7);g.fill();g.shadowBlur=0;
@@ -6799,7 +6799,7 @@ function bsMission(host){
       const box=el("div","mt-q"),pc=p.toFixed(3),pcs=(d/3.2616).toFixed(2);
       box.append(el("h3",null,"احسب بُعده"),el("p",null,`تحرك «${pick[0]}» بين الصورتين في الحقيقة ${(2*p).toFixed(3)} ثانية قوسية، والثانية القوسية جزء من 3600 جزء من الدرجة. ونصف هذه الحركة اسمه «اختلاف المنظر»: ${pc} ثانية قوسية.`),
         el("p","bsm-calc",`البعد = 1 ÷ ${pc} = ${pcs} فرسخ فلكي، والفرسخ نحو 3.26 سنة ضوئية، فبُعد «${pick[0]}» نحو ${d.toFixed(1)} سنة ضوئية.`),
-        el("p",null,"أول من نجح في هذا القياس الفلكي الألماني فريدريش بيسل سنة 1838، مع نجم اسمه «61 الدجاجة»: وجد أنه يبعد نحو 10.4 سنة ضوئية. واليوم قاسته مهمة «غايا» التابعة لوكالة الفضاء الأوروبية بدقة أعلى بكثير، ومعه أكثر من مليار نجم آخر."),
+        el("p",null,"أول من نجح في هذا القياس الفلكي الألماني فريدريش بيسل سنة 1838، مع نجم اسمه «61 الدجاجة»: وجد أنه يبعد نحو 10.4 سنة ضوئية. واليوم قاسته مهمة «غايا» التابعة لوكالة الفضاء الأوروبية بدقة أعلى بكثير، وكان هدفها أن تقيس بُعد مليار نجم على الأقل."),
         row(btn("افتح ملف نجمك ←","btn-accent",()=>go(3))));
       c.append(box);later(()=>{if(box.scrollIntoView)box.scrollIntoView({behavior:still?"auto":"smooth",block:"nearest"});},60);}
   }
