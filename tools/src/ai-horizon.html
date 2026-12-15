@@ -6592,9 +6592,9 @@ function renderMT(){
     const shake=btn("أدِر العمود","btn-accent",()=>{t0=performance.now();shakes++;shake.disabled=true;if(!raf)raf=requestAnimationFrame(loop);});
     c.append(cv,tgPlace,tgBar,row(shake),say);stageBox.append(c);
     const F=fitWatch(cv,w=>Math.round(Math.min(300,w*.74)),paint);
-    const tau=()=>air?.45:2.2;
+    const tau=()=>air?.35:1.4;
     function amp(now){if(!t0)return 0;const t=(now-t0)/1000;return still?0:Math.exp(-t/tau())*Math.sin(t*7);}
-    function loop(now){paint(now);const t=(now-t0)/1000;if(t<tau()*4){raf=requestAnimationFrame(loop);return;}raf=0;t0=0;shake.disabled=false;paint();done();}
+    function loop(now){paint(now);const t=(now-t0)/1000;if(t<tau()*3){raf=requestAnimationFrame(loop);return;}raf=0;t0=0;shake.disabled=false;paint();done();}
     stops.push(()=>{cancelAnimationFrame(raf);raf=0;});
     function paint(now){const {g,w,h}=F(),y0=h*.8,A=amp(now||performance.now());
       g.fillStyle=air?"#9cc7ff":"#000";g.fillRect(0,0,w,h);
