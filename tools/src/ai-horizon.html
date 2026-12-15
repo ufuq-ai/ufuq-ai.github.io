@@ -309,6 +309,9 @@ button{cursor:pointer}
 /* assistant */
 .fab{position:fixed;z-index:25;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 20px 12px 18px;background:var(--sky-2);color:var(--sky-fg);font-weight:600;box-shadow:0 12px 30px rgba(20,10,60,.35),0 0 0 1px var(--sky-line)}
 .fab:hover{background:#21194a}
+.fab{transition:transform .25s ease,opacity .25s ease}
+.fab.away{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+.fab.away:focus-visible{transform:none;opacity:1;pointer-events:auto}
 .fab .dot,.drawer .dot{width:9px;height:9px;border-radius:50%;background:#6ee7a8;box-shadow:0 0 10px #6ee7a8;flex:none}
 .dot.kb{background:#ffcd7a!important;box-shadow:0 0 10px #ffcd7a!important}
 .drawer{position:fixed;z-index:26;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--sky);color:var(--sky-fg);display:flex;flex-direction:column;gap:12px;
@@ -1885,7 +1888,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.7.1 · آخر تحديث 15 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.7.2 · آخر تحديث 15 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2951,7 +2954,7 @@ function navFade(){const L=document.querySelector(".links");if(!L)return;const m
 
 /* حدث الأسبوع: يحدّثه التحديث الأسبوعي. date يوم الحدث بتوقيت السعودية (YYYY-MM-DD) بلا ساعة ما لم تعلنها الجهة الرسمية،
    until آخر يوم يظهر فيه، entry رقم المعلومة في الموسوعة أو ""، after جملة تظهر بعد موعده ولا تدّعي نتيجة لم تتأكد. null يخفي الشريط. */
-const WEEK_EVENT={title:"ذروة شهب التوأميات",note:"تبلغ زخة التوأميات ذروتها ليلة 13 إلى 14 ديسمبر، والقمر هلال يغيب مبكرًا فتكون السماء مظلمة، فارصدها بعد منتصف الليل بعيدًا عن أضواء المدينة.",date:"2026-12-13",until:"2026-12-15",entry:"K63",after:"كانت ذروة التوأميات ليلة 13 إلى 14 ديسمبر، وتبقى الزخة نشطة حتى 17 ديسمبر تقريبًا."};
+const WEEK_EVENT={title:"البدر العملاق: أقرب بدر في السنة",note:"آخر بدر في السنة وأقربها إلى الأرض، فيبدو أكبر وأسطع قليلًا. انظر إليه في الشرق بعد غروب الشمس ليلة 23 ديسمبر، ويكتمل قبيل فجر الخميس 24 ديسمبر. يُرى بالعين.",date:"2026-12-24",until:"2026-12-25",entry:"K212",after:"اكتمل البدر العملاق قبيل فجر 24 ديسمبر، وما زال القمر يبدو شبه مكتمل الليلة."};
 function weekEvent(){
   const box=$("#wk-ev");if(!box)return;
   const E=WEEK_EVENT,day=v=>{const [y,m,d]=String(v).split("-").map(Number);return new Date(y,m-1,d);};
@@ -3145,9 +3148,9 @@ function renderHome(){
       <div class="hero-stats" id="hero-stats"></div>
     </div>
   </section>
+  <div id="sg-home"></div>
   <section class="sec qd-sec"><div class="wrap"><div class="card qd" id="fact"></div></div></section>
   <div id="start-sec"></div>
-  <div id="sg-home"></div>
   <div id="poll-home"></div>
   <div id="ecl-home"></div>
   <div id="sea-home"></div>
@@ -3185,6 +3188,8 @@ function renderHome(){
   const quick=$("#quick");
   ["الثقوب السوداء","الذكاء الاصطناعي","كسوف 2027","المريخ"].forEach(t=>{const b=el("button",null,t);b.type="button";b.onclick=t==="كسوف 2027"?()=>{location.hash="eclipse";}:()=>{$("#q").value=t;showResults(t);};quick.append(b);});
   const q=$("#q");q.addEventListener("input",()=>showResults(q.value));
+  /* 2.7.2: النص الكامل ينقطع في خانة البحث على الجوال */
+  if(matchMedia("(max-width:480px)").matches)q.placeholder="مثل: لماذا المريخ أحمر؟";
 
   const done=readSet.size?KQ.filter(e=>readSet.has(rk(e))).length:0;
   $("#prog-txt").textContent=done?`استكشفت ${done} من ${KN} سؤالًا`:`${KN} سؤالًا تنتظرك`;
@@ -4168,7 +4173,7 @@ function renderQuiz(){
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
  {v:"2.7",date:"2026-12-13",title:"أسرار أعمق",items:[
-   "في أفق أسرار جديدة مخفية، أعمق من المفاجآت السبع. بعضها في أماكن لم تفكر فيها، وبعضها لا يظهر إلا في ليالٍ معينة من السنة… ابحث عنها."],fixes:[{v:"2.7.1",date:"2026-12-15",text:"في المظهر الفاتح صار الشريط العلوي، الذي فيه الشعار والقائمة، فاتحًا مثل بقية الصفحة."}]},
+   "في أفق أسرار جديدة مخفية، أعمق من المفاجآت السبع. بعضها في أماكن لم تفكر فيها، وبعضها لا يظهر إلا في ليالٍ معينة من السنة… ابحث عنها."],fixes:[{v:"2.7.2",date:"2026-12-15",text:"شريط «حدث الأسبوع» في الرئيسية صار عن البدر العملاق فجر 24 ديسمبر، أقرب بدر في 2026. وإذا فتحت أفق من داخل تطبيق مثل سناب شات، يخبرك كيف تفتحه في متصفح جوالك لتثبّته. ونص خانة البحث لم يعد ينقطع على الجوال. وصارت بطاقة «إشارة أفق» في أول الرئيسية، وخرجت منها بطاقة الاستطلاع بعد انتهائه، وزر «اسأل أفق» على الجوال يختفي وأنت تنزل في الصفحة فلا يغطي النص، ويرجع إذا صعدت."},{v:"2.7.1",date:"2026-12-15",text:"في المظهر الفاتح صار الشريط العلوي، الذي فيه الشعار والقائمة، فاتحًا مثل بقية الصفحة."}]},
  {v:"2.6",date:"2026-12-13",title:"أفق الذكي",items:[
    "«اسأل أفق» صار يفهم أكثر: إذا لم يجد جواب سؤالك بالكلمات، يعرض عليك «فكّر أعمق»، فيفكّر «مخه الصغير» في معنى سؤالك، ويختار جوابه من معلومات الموسوعة الموثقة وحدها. وفي اختبارنا الذي فيه 303 أسئلة، صار يجيب عن 264 سؤالًا جوابًا صحيحًا بدل 249.",
    "«المخ الصغير» نموذج ذكاء اصطناعي مفتوح المصدر، يحمّله جهازك مرة واحدة (31 ميغابايت) ثم يعمل دون تحميل، وسؤالك لا يخرج من جهازك. ويريك «كيف فكّر أفق؟» ماذا فهم من سؤالك.",
@@ -4881,7 +4886,8 @@ const pollOpt=k=>POLL.opts.find(o=>o.k===k);
 function pollCount(k,n){try{const g=window.goatcounter,o=pollOpt(k);if(g&&typeof g.count==="function")g.count({path:"poll-"+POLL.id+"-"+k,title:"استطلاع التحديث الجاي: "+o.t,event:true});
   else if((n||0)<5)setTimeout(()=>pollCount(k,(n||0)+1),2000);}catch(_){}}
 function pollPut(sel,inCl){const ph=$(sel);if(!ph)return;const now=Date.now();
-  if(document.documentElement.lang==="en"||now>=POLL.end+POLL.shut){ph.remove();return;}
+  /* 2.7.2: بعد انتهاء التصويت لا مكان له في الرئيسية، ويبقى في «سجل التحديثات» أسبوعًا */
+  if(document.documentElement.lang==="en"||now>=POLL.end+POLL.shut||!inCl&&now>=POLL.end){ph.remove();return;}
   const box=el("div","card poll");box.setAttribute("role","group");box.setAttribute("aria-labelledby","poll-h-"+(inCl?"cl":"home"));
   box.innerHTML=`<span class="kick">استطلاع 🗳️</span><h3 id="poll-h-${inCl?"cl":"home"}">اختر تحديث أفق الجاي</h3><div class="poll-body"></div>`;
   const body=box.querySelector(".poll-body"),mine=pollOpt(pollMine());
@@ -8061,6 +8067,11 @@ function askCount(what){try{const g=window.goatcounter;if(ASK_EV[what]&&g&&typeo
 function openDrawer(q){askCount("open");drawer.hidden=false;fab.hidden=true;chatMode();if(q)ask(q);else if(fullMQ.matches){const h=drawer.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true});}else input.focus();}
 function closeDrawer(){drawer.hidden=true;fab.hidden=false;drawer.classList.remove("typing");chatMode();fab.focus();}
 fab.onclick=()=>openDrawer();
+/* 2.7.2: على الجوال كان الزر يغطي النص وقت القراءة، فيختفي مع النزول ويرجع مع أي صعود */
+{let fy=scrollY;const narrow=matchMedia("(max-width:560px)");
+ addEventListener("scroll",()=>{const y=scrollY;
+  if(narrow.matches&&y>fy+8&&y>160)fab.classList.add("away");else if(y<fy-8||y<=160||!narrow.matches)fab.classList.remove("away");
+  if(Math.abs(y-fy)>8||y<=160)fy=y;},{passive:true});}
 $("#d-close").onclick=closeDrawer;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden&&!document.querySelector("dialog[open]")){e.preventDefault();closeDrawer();}});
 
@@ -9046,7 +9057,9 @@ function appSync(){
   btn.hidden=false;btn.textContent=installEvt?"ثبّت":"كيف؟";note.textContent="يعمل بعدها دون إنترنت، حتى وأنت ترصد في البر.";
   btn.onclick=async()=>{
     if(installEvt){const e=installEvt;installEvt=null;e.prompt();try{await e.userChoice;}catch(_){}appSync();return;}
-    note.textContent=ios?"في سفاري: افتح زر المشاركة (قد يكون داخل زر «…»)، ثم اختر «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».";
+    /* 2.7.2: متصفح داخل تطبيق (سناب وأمثاله) لا يثبّت المواقع، فيُفتح أفق في متصفح الجوال أولًا */
+    const inApp=/Snapchat|Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
+    note.textContent=inApp?"أنت تتصفح أفق من داخل تطبيق. افتحه أولًا في "+(ios?"سفاري":"كروم أو متصفح جوالك")+" من زر «…» أو «فتح في المتصفح»، ثم ثبّته من هناك.":ios?"في سفاري: افتح زر المشاركة (قد يكون داخل زر «…»)، ثم اختر «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح اختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية».";
   };
 }
 /* ===== «أفق يكلمك» (1.14 «كسر الجدار الرابع»، فكرة خالد، 6 ديسمبر 2026) =====
