@@ -100,6 +100,9 @@ const K90_ODD={dip:193.3,txt:"غريب 👀 انخفاض قصير حدث مرة 
 function k90Get(){const v=store.get("ufuq-k90",{});return v&&typeof v==="object"?v:{};}
 function k90Set(o){store.set("ufuq-k90",Object.assign(k90Get(),o));}
 function k90Stage(){return Math.max(0,Math.min(4,+k90Get().s||0));}
+/* مثل fitCanvas، لكن بعرض المحتوى داخل البطاقة (بلا الحشو) */
+function k90W(cv){const p=cv.parentElement,cs=getComputedStyle(p);return Math.max(240,Math.floor(p.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)));}
+function k90Fit(cv,h){const w=k90W(cv),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+"px";cv.style.height=h+"px";const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.font="11px 'IBM Plex Mono',ui-monospace,monospace";return {g,w,h};}
 let k90Mem=null;
 function k90Data(){
   if(k90Mem)return k90Mem;
@@ -130,7 +133,7 @@ function k90At(f,P){const t=k90Data().t,N=t.length,bw=K90_DT;let S=0;for(let i=0
 function k90Who(P){const p=K90_PL.find(q=>Math.abs(q[1]-P)/q[1]<.02);return p?p[0]:"";}
 /* منحنى الضوء: صفوف (3 على الجوال)، نقاط باهتة ومتوسط كل 4 ساعات خط */
 function k90Curve(cv,f,o){
-  const W=cv.parentElement.clientWidth,rows=W<520?3:W<900?2:1,rh=rows>1?104:150,{g,w}=fitCanvas(cv,rows*rh),span=K90_DAYS/rows,L=8,R=w-8,t=k90Data().t;
+  const W=k90W(cv),rows=W<520?3:W<900?2:1,rh=rows>1?104:150,{g,w}=k90Fit(cv,rows*rh),span=K90_DAYS/rows,L=8,R=w-8,t=k90Data().t;
   const X=d=>L+(d-K90_T0-o.r*span)/span*(R-L),Y=v=>6+(o.hi-v)/(o.hi-o.lo)*(rh-24);
   for(let r=0;r<rows;r++){o.r=r;g.save();g.translate(0,r*rh);
     if(r){g.strokeStyle=LC.grid;g.beginPath();g.moveTo(0,.5);g.lineTo(w,.5);g.stroke();}
@@ -149,7 +152,7 @@ function k90Curve(cv,f,o){
 function k90Tap(cv,o,e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,r=Math.max(0,Math.min(o.rows-1,Math.floor(y/o.rh)));
   return {T:K90_T0+r*o.span+(x-8)/(o.W-16)*o.span,tol:Math.max(1.2,18/(o.W-16)*o.span)};}
 /* رسم الطي: كل العبورات فوق بعض، بالساعات حول منتصف العبور */
-function k90Fold(cv,f,B,h,col){const {g,w}=fitCanvas(cv,h),t=k90Data().t,H=Math.max(8,B.D*24*3),lo=-Math.max(160,B.dep*1e6*1.9),hi=Math.max(110,B.dep*1e6*.9);
+function k90Fold(cv,f,B,h,col){const {g,w}=k90Fit(cv,h),t=k90Data().t,H=Math.max(8,B.D*24*3),lo=-Math.max(160,B.dep*1e6*1.9),hi=Math.max(110,B.dep*1e6*.9);
   const X=x=>8+(x+H)/(2*H)*(w-16),Y=v=>6+(hi-v)/(hi-lo)*(h-22),bins=new Float64Array(30),bc=new Int32Array(30);
   g.fillStyle=LC.band;g.fillRect(X(-B.D*12),4,X(B.D*12)-X(-B.D*12),h-18);
   g.strokeStyle=LC.grid;g.beginPath();g.moveTo(8,Y(0));g.lineTo(w-8,Y(0));g.stroke();
@@ -161,11 +164,11 @@ function k90Fold(cv,f,B,h,col){const {g,w}=fitCanvas(cv,h),t=k90Data().t,H=Math.
   g.stroke();g.fillStyle=LC.txt;g.textAlign="center";g.font="10px ui-monospace,Menlo,Consolas,monospace";
   g.fillText("−"+Math.round(H)+" س",22,h-4);g.fillText("العبور",w/2,h-4);g.fillText("+"+Math.round(H)+" س",w-24,h-4);}
 /* أعمدة: عمق كل عبور على حدة */
-function k90Bars(cv,B,h){const {g,w}=fitCanvas(cv,h),n=B.deps.length,mx=Math.max(200e-6,...B.deps.map(Math.abs)),z=h*.72,bw=(w-16)/n;
+function k90Bars(cv,B,h){const {g,w}=k90Fit(cv,h),n=B.deps.length,mx=Math.max(200e-6,...B.deps.map(Math.abs)),z=h*.72,bw=(w-16)/n;
   g.strokeStyle=LC.grid;g.beginPath();g.moveTo(8,z);g.lineTo(w-8,z);g.stroke();
   B.deps.forEach((d,i)=>{const bh=d/mx*(z-6);g.fillStyle=d<0?LC.miss:LC.line;g.fillRect(8+i*bw+bw*.18,bh>=0?z-bh:z,bw*.64,Math.max(1.5,Math.abs(bh)));});}
 /* مخطط القوة: كل دورة جربتها الخوارزمية وكم قوة إشارتها */
-function k90Pgram(cv,st,o){const {g,w,h}=fitCanvas(cv,150),P0=1.5,P1=15,mx=14,X=p=>10+(p-P0)/(P1-P0)*(w-20),Y=s=>8+(1-Math.min(s,mx)/mx)*(h-30);
+function k90Pgram(cv,st,o){const {g,w,h}=k90Fit(cv,150),P0=1.5,P1=15,mx=14,X=p=>10+(p-P0)/(P1-P0)*(w-20),Y=s=>8+(1-Math.min(s,mx)/mx)*(h-30);
   g.strokeStyle=LC.grid;g.beginPath();g.moveTo(10,Y(0));g.lineTo(w-10,Y(0));g.stroke();
   const line=(s,t,c)=>{g.strokeStyle=c;g.setLineDash([5,4]);g.beginPath();g.moveTo(10,Y(s));g.lineTo(w-10,Y(s));g.stroke();g.setLineDash([]);g.fillStyle=c;g.textAlign="right";g.fillText(t,w-12,Y(s)-4);};
   line(7.1,"عتبة كبلر 7.1",LC.mark);if(o.five)line(5,"العتبة الجديدة 5",LC.edge);
