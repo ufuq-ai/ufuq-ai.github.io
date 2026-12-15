@@ -148,8 +148,8 @@ function renderMT(){
       const N=28,M=7;
       if(bar){const ext=.84;g.strokeStyle="#ddd";g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(px+fw*ext,py+A*3);g.stroke();
         for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,xx=u=>px+u*fw*ext,dz=u=>Math.sin(u*Math.PI*5.5)*fw*.05*(.3+u)+A*14*u*Math.sin(u*6-((now||0)/90)),sh=Math.cos(u0*Math.PI*5.5)*.5+.5;
-          for(let j=0;j<M;j++){const v0=j/M,v1=(j+1)/M;g.fillStyle=stripe(u0,v0);g.beginPath();g.moveTo(xx(u0),py+v0*fh+dz(u0)*.4*v0);g.lineTo(xx(u1),py+v0*fh+dz(u1)*.4*v0);g.lineTo(xx(u1),py+v1*fh+dz(u1)*.4*v1);g.lineTo(xx(u0),py+v1*fh+dz(u0)*.4*v1);g.fill();}
-          g.fillStyle=sh>.6?`rgba(255,255,255,${.22*(sh-.6)})`:`rgba(0,0,0,${.5*(.6-sh)})`;g.fillRect(xx(u0),py,xx(u1)-xx(u0)+.5,fh+Math.abs(dz(u0))*.4);}}
+          for(let j=0;j<M;j++){const v0=j/M,v1=(j+1)/M;g.fillStyle=stripe(u0,v0);g.beginPath();g.moveTo(xx(u0),py+v0*fh+dz(u0)*.4*v0);g.lineTo(xx(u1)+.7,py+v0*fh+dz(u1)*.4*v0);g.lineTo(xx(u1)+.7,py+v1*fh+dz(u1)*.4*v1+.7);g.lineTo(xx(u0),py+v1*fh+dz(u0)*.4*v1+.7);g.fill();}
+          g.fillStyle=sh>.6?`rgba(255,255,255,${.6*(sh-.6)})`:`rgba(0,0,0,${.85*(.6-sh)})`;g.fillRect(xx(u0),py,xx(u1)-xx(u0)+.5,fh+Math.abs(dz(u0))*.4);}}
       else{for(let i=0;i<M*2;i++){const v0=i/(M*2),v1=(i+1)/(M*2),sw=A*10*v0;g.fillStyle=i%2?"#f4f4f4":"#c9353d";g.fillRect(px+2+sw,py+v0*fh*1.6,fw*.16,(v1-v0)*fh*1.6+.5);}
         g.fillStyle="#3b5bb5";g.fillRect(px+2,py,fw*.16,fh*.35);}
       g.fillStyle=air?"#20303f":"#9aa";g.font="11px system-ui,sans-serif";g.textAlign="center";g.fillText(air?"على الأرض":"على القمر",w-44,18);}
