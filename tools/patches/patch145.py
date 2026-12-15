@@ -124,7 +124,7 @@ function renderSH(){
     function turn(){
       pages.innerHTML="";if(seq.length>=SH_LEN){end();return;}
       const w=seq[seq.length-1],occ=(M.pos.get(w)||[]).filter(([di,p])=>{const t=M.docs[di].toks;return p+1<t.length&&!LM_PUNCT.has(t[p+1]);});
-      if(!occ.length){end();return;}
+      if(!occ.length){end(w);return;}
       for(let i=occ.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[occ[i],occ[j]]=[occ[j],occ[i]];}
       const pick=[],docs=new Set();for(const o of occ){if(pick.length>=3)break;if(!docs.has(o[0])||occ.length<6){pick.push(o);docs.add(o[0]);}}
       say.className="k90-say";say.textContent=`فتحنا الموسوعة على ${pick.length===1?"صفحة فيها":pick.length+" صفحات فيها"} «${w}». اختر صفحة لتكشف الكلمة التالية (${seq.length} من ${SH_LEN}).`;
@@ -133,8 +133,8 @@ function renderSH(){
         b.append(el("small",null,"صفحة من «"+d.title+"»"));const line=el("span","sh-line");line.append(pre?pre+" ":"",el("mark",null,t[p])," ");const hid=el("b","sh-hid","؟");line.append(hid);b.append(line);
         b.onclick=()=>{pages.querySelectorAll("button").forEach(x=>x.disabled=true);hid.textContent=t[p+1];b.classList.add("on");seq.push(t[p+1]);paint();later(turn,700);};
         pages.append(b);});}
-    function end(){pages.innerHTML="";
-      say.className="k90-say hit";say.textContent="هذه جملتك. كل كلمتين متجاورتين فيها جاءتا من نص حقيقي، لكن الجملة كلها؟ اقرأها مرة ثانية 😄";
+    function end(stuck){pages.innerHTML="";
+      say.className="k90-say hit";say.textContent=(stuck?`لم تأتِ بعد «${stuck}» أي كلمة في الموسوعة، فتوقفت الجملة هنا. `:"")+"هذه جملتك. كل كلمتين متجاورتين فيها جاءتا من نص حقيقي، لكن الجملة كلها؟ اقرأها مرة ثانية 😄";
       const box2=el("div","k90-card sh-orig");box2.append(el("div","k90-lbl","وهذه جملة شانون نفسه، صنعها بالطريقة ذاتها ونشرها سنة 1948:"),el("p","sh-en","THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT IS THEREFORE ANOTHER METHOD FOR THE LETTERS THAT THE TIME OF WHO EVER TOLD THE PROBLEM FOR AN UNEXPECTED"),el("p","muted","ترجمتها الحرفية تقريبًا: «الرأس وفي هجوم أمامي على كاتب إنجليزي أن طابع هذه النقطة هو إذن طريقة أخرى…». ومع ذلك كتب شانون أن عشر كلمات منها متتالية «ليست غير معقولة أبدًا»: attack on an English writer that the character of this."));
       c.append(box2);const r=el("div","k90-row"),a=el("button","btn btn-ghost","جملة أخرى");a.type="button";a.onclick=()=>draw();r.append(a);c.append(r);
       r.append(Object.assign(el("button","btn btn-accent","التالي: آلة العدّ ←"),{type:"button",onclick:()=>go(1)}));}}
