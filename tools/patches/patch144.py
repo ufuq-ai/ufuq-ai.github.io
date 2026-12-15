@@ -70,7 +70,7 @@ function vwOdd(){
   c.fillStyle="#000";c.fillRect(0,0,GZ,GZ);c.drawImage(base,-18,-20);
   c.globalCompositeOperation="lighter";const R=mulberry32(99);
   for(let i=0;i<9;i++){const x=72+R()*26,y=78+R()*22,r=9+R()*12,gr=c.createRadialGradient(x,y,0,x,y,r);
-    gr.addColorStop(0,"rgba(70,235,170,.42)");gr.addColorStop(.6,"rgba(40,190,150,.16)");gr.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+    gr.addColorStop(0,"rgba(70,235,170,.32)");gr.addColorStop(.6,"rgba(40,190,150,.12)");gr.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
   c.globalCompositeOperation="source-over";c.fillStyle="#000";c.beginPath();c.ellipse(86,90,4,3,.5,0,7);c.globalAlpha=.55;c.fill();c.globalAlpha=1;
   return {t:"x",cv,url:cv.toDataURL(),f:galFeatures(cv)};}
 function vwData(){
@@ -87,7 +87,7 @@ function vwMap(cv,m,o){
     g.fillStyle=r.label==="s"?"rgba(79,216,255,.20)":"rgba(255,200,87,.18)";g.fillRect(x0,y0,Math.round(pad+(i+1)*cw)-x0,Math.round(pad+(j+1)*chh)-y0);}
   g.strokeStyle="rgba(200,190,255,.25)";g.lineWidth=1;g.strokeRect(pad,pad,pw,ph);
   for(const t of m){g.fillStyle=GZ_COL[t.label];g.globalAlpha=.85;g.beginPath();g.arc(X(t.f.x),Y(t.f.y),2.6,0,7);g.fill();}g.globalAlpha=1;
-  if(o.odd){const x=X(o.odd.f.x),y=Y(o.odd.f.y),R=w<500?12:15;g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();g.drawImage(o.odd.cv,x-R*1.3,y-R*1.3,2.6*R,2.6*R);g.restore();
+  if(o.odd){const R=w<500?12:15,x=Math.max(pad+R+2,Math.min(w-pad-R-2,X(o.odd.f.x))),y=Math.max(pad+R+2,Math.min(h-pad-R-2,Y(o.odd.f.y)));g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();g.drawImage(o.odd.cv,x-R*1.3,y-R*1.3,2.6*R,2.6*R);g.restore();
     g.strokeStyle="#7dffb0";g.lineWidth=2.5;g.beginPath();g.arc(x,y,R+2,0,7);g.stroke();g.fillStyle="#7dffb0";g.textAlign=x>w/2?"right":"left";g.fillText("الغريبة",x+(x>w/2?-R-6:R+6),y+4);}
 }
 /* صدى الكوازار: القلب يضيء ثم ينطفئ، والضوء يصل الغيمة متأخرًا */
