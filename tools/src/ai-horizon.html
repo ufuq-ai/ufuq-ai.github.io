@@ -6302,7 +6302,9 @@ function mdSet(o){store.set("ufuq-md",Object.assign(mdGet(),o));}
 function mdStage(){return Math.max(0,Math.min(3,+mdGet().s||0));}
 /* بعد المريخ والمشتري الآن، من حسابات صفحة «المجموعة الشمسية الآن» */
 function mdNow(){const s=solState(Date.now()),km=p=>s[p].earth*SOL_AU,sec=p=>s[p].earth*SOL_LT;return {mars:{km:km("mars"),s:sec("mars")},jup:{km:km("jupiter"),s:sec("jupiter")}};}
-function mdDur(s){if(s<60)return s.toFixed(1).replace(/\.0$/,"")+" ثانية";const m=Math.floor(s/60),r=Math.round(s%60);return m+" دقيقة"+(r?" و"+r+" ثانية":"");}
+const mdN=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+" "+few:n+" "+many;
+const mdSec=n=>mdN(n,"ثانية واحدة","ثانيتان","ثوانٍ","ثانية"),mdMin=n=>mdN(n,"دقيقة واحدة","دقيقتان","دقائق","دقيقة");
+function mdDur(s){if(s<10)return s.toFixed(1).replace(/\.0$/,"")+" ثانية";if(s<60)return mdSec(Math.round(s));let m=Math.floor(s/60),r=Math.round(s%60);if(r===60){m++;r=0;}return mdMin(m)+(r?" و"+mdSec(r):"");}
 const mdMkm=km=>Math.round(km/1e6).toLocaleString("en-US");
 /* ريشة المريخ: أرض حمراء وحصى، ثابتة لكل خريطة */
 function mdGround(g,w,h,seed){
@@ -6366,7 +6368,7 @@ function renderMD(){
   /* المرحلة 2: قيادة مباشرة بتأخير */
   function stageLive(){
     const c=el("div","k90-card"),dly=Math.max(2,Math.min(11,Math.round(M/2)));
-    c.append(el("h2",null,"المرحلة 2: قُدها مباشرة"),el("p",null,`أوصل المركبة إلى الصخرة التي يريد العلماء فحصها (العلم الأخضر). لكن كل أمر تضغطه يصل بعد ${mdDur(N.mars.s)}، فاختصرنا الزمن: كل ثانية هنا تمثل دقيقتين، فأمرك يصل بعد ${dly} ثوانٍ.`));
+    c.append(el("h2",null,"المرحلة 2: قُدها مباشرة"),el("p",null,`أوصل المركبة إلى الصخرة التي يريد العلماء فحصها (العلم الأخضر). لكن كل أمر تضغطه يصل بعد ${mdDur(N.mars.s)}، فاختصرنا الزمن: كل ثانية هنا تمثل دقيقتين، فأمرك يصل بعد ${mdSec(dly)}.`));
     const cv=el("canvas","k90-cv md-cv");cv.setAttribute("role","img");cv.setAttribute("aria-label","خريطة من أعلى: المركبة في الأسفل، وصخور في الطريق، والعلم الأخضر في الأعلى");
     const pad=el("div","md-pad"),q=el("div","md-q"),say=el("p","k90-say");say.setAttribute("role","status");
     const B=[["left","↰ انعطف يسارًا"],["fwd","▲ تقدّم"],["right","انعطف يمينًا ↱"],["stop","■ قف"]];
@@ -6388,7 +6390,7 @@ function renderMD(){
       paint();paintQ();if(!end)raf=requestAnimationFrame(loop);}
     stops.push(()=>cancelAnimationFrame(raf));
     function finish(why){end=1;rv.v=0;pad.querySelectorAll("button").forEach(b=>b.disabled=true);
-      const m={crash:"💥 اصطدمت المركبة بصخرة! أمر «قف» كان ما زال في الطريق.",out:"خرجت المركبة من الخريطة قبل أن يصلها أمرك.",goal:"وصلت! لكن انظر كم ثانية قضيت تنتظر كل أمر، ونحن اختصرنا الدقائق إلى ثوانٍ.",time:"مرت 45 ثانية، أي قرابة ساعة ونصف على المريخ، والمركبة لم تصل بعد."}[why];
+      const m={crash:pend.length?"💥 اصطدمت المركبة بصخرة! وما زال في الطريق "+(pend.length>1?"أمران أو أكثر":"أمر")+" لم يصل بعد.":"💥 اصطدمت المركبة بصخرة! ولم يكن في الطريق أمر يغيّر مسارها.",out:"خرجت المركبة من الخريطة قبل أن يصلها أمرك.",goal:"وصلت! لكن انظر كم ثانية قضيت تنتظر كل أمر، ونحن اختصرنا الدقائق إلى ثوانٍ.",time:"مرت 45 ثانية، أي قرابة ساعة ونصف على المريخ، والمركبة لم تصل بعد."}[why];
       say.className="k90-say "+(why==="goal"?"hit":"miss");say.textContent=m;
       c.append(el("p",null,"في الحقيقة الأمر أصعب: الصورة التي تراها هنا متأخرة هي أيضًا. ولهذا لا يقود أحد مركبات المريخ بالمقود لحظة بلحظة. يخطط السائقون المسار كاملًا مسبقًا، ويرسلونه دفعة واحدة."),
         row(btn("حاول مرة أخرى","btn-ghost",()=>{clearAll();draw();}),btn("التالي: خطّط المسار ←","btn-accent",()=>go(2))));}
