@@ -109,8 +109,8 @@ function renderMT(){
       /* الرائد ببدلته البيضاء */
       const ax=w*.3,ay=y0+h*.17;g.fillStyle=L(.82);g.beginPath();g.arc(ax,ay-30*s,7*s,0,7);g.fill();g.fillRect(ax-7*s,ay-24*s,14*s,20*s);g.fillRect(ax-6*s,ay-4*s,5*s,14*s);g.fillRect(ax+1*s,ay-4*s,5*s,14*s);
       g.fillStyle=k>1.6?L(.6):"#d9a440";g.beginPath();g.arc(ax+1.5*s,ay-30*s,4.6*s,-.9,1.4);g.fill();
-      if(k>1){g.fillStyle=`rgba(255,255,255,${Math.min(.55,(Math.log10(k))*.22)})`;g.fillRect(0,0,w,h);}
-      lab.textContent=e<1?"1/"+Math.round(1/e)+" ثانية":e.toFixed(1)+" ثانية";
+      if(k>1){const bl=g.createLinearGradient(0,y0-h*.25,0,y0);bl.addColorStop(0,"rgba(255,255,255,0)");bl.addColorStop(1,`rgba(255,255,255,${Math.min(.6,Math.log10(k)*.25)})`);g.fillStyle=bl;g.fillRect(0,y0-h*.25,w,h*.25+2);}
+      lab.textContent=e<.75?"1/"+[500,250,125,60,30,15,8,4,2].reduce((a,b)=>Math.abs(b-1/e)<Math.abs(a-1/e)?b:a)+" ثانية":e<1.5?"ثانية واحدة":e.toFixed(1)+" ثانية";
       if(top>=.35&&!asked){asked=true;ask();}
       else if(!asked)say.textContent=k<1.4?"سطح القمر والمركبة واضحان، والسماء سوداء تمامًا.":"زاد الضوء، والسطح بدأ يبيضّ، ولم تظهر النجوم بعد.";}
     rg.addEventListener("input",paint);paint();
@@ -147,13 +147,13 @@ function renderMT(){
       const stripe=(u,v)=>{const band=Math.floor(v*7);return u<.4&&v<.5?"#3b5bb5":band%2?"#f4f4f4":"#c9353d";};
       const N=28,M=7;
       if(bar){const ext=.84;g.strokeStyle="#ddd";g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(px+fw*ext,py+A*3);g.stroke();
-        for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,xx=u=>px+u*fw*ext,dz=u=>Math.sin(u*Math.PI*5.5)*(1-ext)*fw*.35*u+A*14*u*Math.sin(u*6-((now||0)/90)),sh=Math.cos(u0*Math.PI*5.5)*.5+.5;
+        for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,xx=u=>px+u*fw*ext,dz=u=>Math.sin(u*Math.PI*5.5)*fw*.05*(.3+u)+A*14*u*Math.sin(u*6-((now||0)/90)),sh=Math.cos(u0*Math.PI*5.5)*.5+.5;
           for(let j=0;j<M;j++){const v0=j/M,v1=(j+1)/M;g.fillStyle=stripe(u0,v0);g.beginPath();g.moveTo(xx(u0),py+v0*fh+dz(u0)*.4*v0);g.lineTo(xx(u1),py+v0*fh+dz(u1)*.4*v0);g.lineTo(xx(u1),py+v1*fh+dz(u1)*.4*v1);g.lineTo(xx(u0),py+v1*fh+dz(u0)*.4*v1);g.fill();}
-          g.fillStyle=`rgba(0,0,0,${.28*(1-sh)})`;g.fillRect(xx(u0),py,xx(u1)-xx(u0)+.5,fh+Math.abs(dz(u0))*.4);}}
+          g.fillStyle=sh>.6?`rgba(255,255,255,${.22*(sh-.6)})`:`rgba(0,0,0,${.5*(.6-sh)})`;g.fillRect(xx(u0),py,xx(u1)-xx(u0)+.5,fh+Math.abs(dz(u0))*.4);}}
       else{for(let i=0;i<M*2;i++){const v0=i/(M*2),v1=(i+1)/(M*2),sw=A*10*v0;g.fillStyle=i%2?"#f4f4f4":"#c9353d";g.fillRect(px+2+sw,py+v0*fh*1.6,fw*.16,(v1-v0)*fh*1.6+.5);}
         g.fillStyle="#3b5bb5";g.fillRect(px+2,py,fw*.16,fh*.35);}
       g.fillStyle=air?"#20303f":"#9aa";g.font="11px system-ui,sans-serif";g.textAlign="center";g.fillText(air?"على الأرض":"على القمر",w-44,18);}
-    function done(){const m=!bar?"بلا قضيب يتدلى العلم على العمود مثل منشفة، ولا يراه أحد. ولهذا صُمّم القضيب الأفقي.":air?"في الهواء تهدأ الحركة بسرعة. والريح على الأرض تحرك العلم طوال الوقت، أما القمر فلا ريح فيه.":"في الفراغ لا هواء يبطئ الحركة، فظل العلم يتأرجح مدة أطول ثم سكن. لكن انظر: التجاعيد بقيت والعلم ساكن.";
+    function done(){const m=!bar?"بلا قضيب يتدلى العلم على العمود مثل منشفة، فلا يظهر منه شيء تقريبًا. ولهذا صُمّم القضيب الأفقي.":air?"في الهواء تهدأ الحركة بسرعة. والريح على الأرض تحرك العلم طوال الوقت، أما القمر فلا ريح فيه.":"في الفراغ لا هواء يبطئ الحركة، فظل العلم يتأرجح مدة أطول ثم سكن. لكن انظر: التجاعيد بقيت والعلم ساكن.";
       say.className="k90-say";say.textContent=m;if(!asked&&shakes>=1&&!air&&bar){asked=true;ask();}}
     paint();
     function ask(){verdict(c,"لماذا يبدو العلم في الصور كأنه يرفرف؟",[
@@ -183,7 +183,7 @@ function renderMT(){
       const ry=aim?y-8:y+12;g.fillStyle=aim?"#7dffb0":"#ff8a94";g.beginPath();g.arc(mx-21,ry,2.6,0,7);g.fill();
       g.fillStyle="#cfd6ff";g.font="11px system-ui,sans-serif";g.textAlign="center";g.fillText("الأرض",ex,y+36);g.fillText("القمر",mx,y+38);
       if(pulse){const k=pulse.k,x0=ex+20,x1=mx-21;
-        if(k<=1){const x=x0+(x1-x0)*k,spread=2+k*14;g.fillStyle="rgba(255,60,60,.22)";g.beginPath();g.moveTo(x0,y-1);g.lineTo(x,ry-spread);g.lineTo(x,ry+spread);g.lineTo(x0,y+1);g.fill();g.fillStyle="#ff6b6b";g.beginPath();g.arc(x,y+(ry-y)*k,3,0,7);g.fill();}
+        if(k<=1){const x=x0+(x1-x0)*k,spread=2+k*14;g.fillStyle="rgba(255,60,60,.3)";g.beginPath();g.moveTo(x0,y-1.5);g.lineTo(x,ry-spread);g.lineTo(x,ry+spread);g.lineTo(x0,y+1.5);g.fill();g.fillStyle="#ff6b6b";g.shadowColor="#ff6b6b";g.shadowBlur=10;g.beginPath();g.arc(x,y+(ry-y)*k,3.4,0,7);g.fill();g.shadowBlur=0;g.beginPath();g.fill();}
         else if(pulse.ret){const x=x1-(x1-x0)*(k-1);g.fillStyle="#7dffb0";g.shadowColor="#7dffb0";g.shadowBlur=10;g.beginPath();g.arc(x,ry+(y-ry)*(k-1),2.6,0,7);g.fill();g.shadowBlur=0;}
         g.fillStyle="#ffd796";g.textAlign="start";g.fillText((pulse.t).toFixed(2)+" ثانية",8,16);}}
     function shoot(){if(pulse)return;shots++;
@@ -336,7 +336,7 @@ function bsMission(host){
       g.fillStyle="rgba(200,195,230,.7)";g.font="11px system-ui,sans-serif";g.textAlign="start";g.fillText(mon?"يوليو":"يناير",8,16);}
     cv.addEventListener("click",ev=>{if(found)return;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,{w,h}=F(),[a,b]=myPos(w,h,mon);
       if(Math.hypot(x-a,y-b)<24){found=true;stopBlink();paintTg();paint();win();}
-      else{tries++;say.className="k90-say miss";say.textContent=tries<3?"هذا النجم بقي في مكانه بين الصورتين، فهو أبعد بكثير. بدّل الصورتين وراقب جيدًا.":"تلميح: النجم الذي تبحث عنه في يسار الصورة أو وسطها، ويقفز قفزة صغيرة عند التبديل.";}});
+      else{tries++;const onStar=bg.some(([u,v])=>Math.hypot(x-u*w,y-v*h)<16);say.className="k90-say miss";say.textContent=tries>=3?"تلميح: النجم الذي تبحث عنه قرب وسط الصورة، ويقفز قفزة صغيرة إلى الجانب عند التبديل.":onStar?"هذا النجم بقي في مكانه بين الصورتين، فهو أبعد بكثير. بدّل الصورتين وراقب جيدًا.":"لا نجم هنا. بدّل الصورتين، ثم المس النجم الذي يقفز.";}});
     paint();
     function win(){say.className="k90-say hit";say.textContent="وجدته! هذا هو «"+pick[0]+"».";
       const box=el("div","mt-q"),pc=p.toFixed(3),pcs=(d/3.2616).toFixed(2);
