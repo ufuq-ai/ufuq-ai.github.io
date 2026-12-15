@@ -44,7 +44,7 @@ CSS_NEW=r'''/* 2.9: مهمة «الكوكب الثامن» (#kepler90) */
 .k90-pl.star8 i{background:radial-gradient(circle at 35% 35%,#fff,#7dffb0 72%);box-shadow:0 0 16px #7dffb0}
 .k90-pl.star8 b{color:#7dffb0}
 @keyframes k90q{50%{box-shadow:0 0 14px rgba(255,215,150,.75)}}
-.k90-cv{display:block;width:100%;border-radius:12px;background:#07060f;border:1px solid var(--sky-line)}
+.k90-cv{display:block;width:100%;direction:ltr;border-radius:12px;background:#07060f;border:1px solid var(--sky-line)}
 .k90-cv.tap{cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .k90-lbl{font-size:.82rem;color:var(--sky-muted);margin:12px 0 6px}
 .k90-say{min-height:1.85em;margin:10px 0 0!important;font-size:.95rem}
@@ -170,13 +170,13 @@ function k90Bars(cv,B,h){const {g,w}=k90Fit(cv,h),n=B.deps.length,mx=Math.max(20
 /* مخطط القوة: كل دورة جربتها الخوارزمية وكم قوة إشارتها */
 function k90Pgram(cv,st,o){const {g,w,h}=k90Fit(cv,150),P0=1.5,P1=15,mx=14,X=p=>10+(p-P0)/(P1-P0)*(w-20),Y=s=>8+(1-Math.min(s,mx)/mx)*(h-30);
   g.strokeStyle=LC.grid;g.beginPath();g.moveTo(10,Y(0));g.lineTo(w-10,Y(0));g.stroke();
-  const line=(s,t,c)=>{g.strokeStyle=c;g.setLineDash([5,4]);g.beginPath();g.moveTo(10,Y(s));g.lineTo(w-10,Y(s));g.stroke();g.setLineDash([]);g.fillStyle=c;g.textAlign="right";g.fillText(t,w-12,Y(s)-4);};
+  const line=(s,t,c)=>{g.strokeStyle=c;g.setLineDash([5,4]);g.beginPath();g.moveTo(10,Y(s));g.lineTo(w-10,Y(s));g.stroke();g.setLineDash([]);g.fillStyle=c;g.textAlign="left";g.fillText(t,12,Y(s)-4);};
   line(7.1,"عتبة كبلر 7.1",LC.mark);if(o.five)line(5,"العتبة الجديدة 5",LC.edge);
   g.strokeStyle=LC.line;g.lineWidth=1.3;g.beginPath();for(let i=0;i<st.i;i++){const x=X(st.periods[i]),y=Y(st.power[i]);if(i)g.lineTo(x,y);else g.moveTo(x,y);}g.stroke();
   if(st.i<st.periods.length){g.fillStyle=LC.edge;g.fillRect(X(st.periods[st.i-1]||P0)-1,8,2,h-30);}
   (o.pk||[]).forEach(([p,s,lab,c])=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(X(p),Y(s),7,0,7);g.stroke();g.fillStyle=c;g.textAlign="center";g.font="600 11px ui-monospace,Menlo,Consolas,monospace";g.fillText(lab,X(p),Math.max(10,Y(s)-11));});
   g.fillStyle=LC.txt;g.font="10px ui-monospace,Menlo,Consolas,monospace";g.textAlign="center";
-  for(let p=2;p<=14;p+=2)g.fillText(String(p),X(p),h-8);g.textAlign="left";g.fillText("الدورة (يوم) ←",10,h-8);}
+  for(let p=4;p<=14;p+=2)g.fillText(String(p),X(p),h-8);g.textAlign="left";g.fillText("الدورة (يوم) →",10,h-8);}
 let k90Au=null;
 function k90Ping(up){if(!k90Au)return;try{const c=k90Au,o=c.createOscillator(),v=c.createGain(),n=c.currentTime;o.type="sine";
   o.frequency.setValueAtTime(up?660:300,n);o.frequency.exponentialRampToValueAtTime(up?1320:200,n+.18);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(.12,n+.02);v.gain.exponentialRampToValueAtTime(.0001,n+.35);
