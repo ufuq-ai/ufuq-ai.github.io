@@ -18,6 +18,7 @@ CSS_OLD='.lab-cta{display:grid;'
 CSS_NEW=r'''/* 2.12: مهمة «سائق على المريخ» (#marsdrive) */
 .tools .md-cta{grid-column:1/-1}
 .md .k90-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md .k90-card{scroll-margin-top:72px}
 .md-scale{display:block;margin-top:6px;font-size:.78rem}
 .md-list{margin-top:10px}
 .md-list .lrow{border-bottom-color:var(--sky-line);color:var(--sky-fg)}
@@ -185,7 +186,7 @@ function renderMD(){
   /* النهاية */
   function stageWin(){
     const g=mdGet(),c=el("div","k90-card k90-win");
-    c.append(el("p","kick","المرحلة الأخيرة · أنجزت المهمة"),el("p","k90-big","210 م · 246 م"),
+    c.append(el("p","kick","المرحلة الأخيرة · أنجزت المهمة"),(b=>(b.style.direction="rtl",b))(el("p","k90-big","456 مترًا")),
       el("p",null,"في 8 و10 ديسمبر 2025 قطعت المركبة بيرسيفيرانس 210 أمتار ثم 246 مترًا على مسارين خططهما ذكاء اصطناعي توليدي، في تجربة لمختبر الدفع النفاث استعملت نماذج «كلود» من شركة أنثروبيك. فعل الذكاء الاصطناعي تقريبًا ما فعلته أنت: نظر إلى صور من المدار، وحدد الصخور والكثبان، ورسم نقاط المسار. ثم اختبر المهندسون الأوامر على «توأم رقمي» للمركبة قبل إرسالها."));
     if(g.m)c.append(el("p","sh-final md-final",`مسارك: ${mdM(g.m)} على ${mdPt(g.n)}`));
     const file=el("div","k90-card k90-file");file.innerHTML=`<h2>ملف «سائق على المريخ»</h2><ul>
