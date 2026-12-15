@@ -1718,10 +1718,10 @@
   {
    "id": "K63",
    "t": "What are the best-known meteor showers, and when can we see them?",
-   "a": "Some of the best known are the Quadrantids in early January, the Perseids in August, from the debris of the comet Swift-Tuttle, and the Geminids in December, from the debris of the asteroid Phaethon. Under a very dark sky, some of them can reach about 100 meteors an hour at their peak, but observers usually see fewer than that.",
+   "a": "Some of the best known are the Quadrantids in early January, the Perseids in August, from the debris of the comet Swift-Tuttle, and the Geminids in December, from the debris of the asteroid Phaethon. Under a very dark sky, the Geminids can reach about 150 meteors an hour at their peak, and the Perseids about 100, but observers usually see fewer than that.",
    "ar": {
     "t": "ما أشهر زخات الشهب ومتى نراها؟",
-    "a": "من أشهرها: الربعيات مطلع يناير، والبرشاويات في أغسطس من بقايا المذنب سويفت-تتل، والتوأميات في ديسمبر من بقايا الكويكب فايثون. في سماء مظلمة جدًا قد يصل معدل بعضها في الذروة إلى نحو 100 شهاب في الساعة، لكن الراصد يرى عادة أقل من ذلك.",
+    "a": "من أشهرها: الربعيات مطلع يناير، والبرشاويات في أغسطس من بقايا المذنب سويفت-تتل، والتوأميات في ديسمبر من بقايا الكويكب فايثون. في سماء مظلمة جدًا قد يصل معدل التوأميات في الذروة إلى نحو 150 شهابًا في الساعة، والبرشاويات إلى نحو 100، لكن الراصد يرى عادة أقل من ذلك.",
     "tag": "تقدير"
    }
   },
@@ -1738,10 +1738,10 @@
   {
    "id": "K65",
    "t": "How did the dinosaurs die out?",
-   "a": "About 66 million years ago, an asteroid about 10 km across hit Earth near the Yucatán Peninsula in Mexico, leaving the Chicxulub crater. It caused severe changes in the climate that wiped out the non-flying dinosaurs and a large share of living things. This explanation is backed by strong evidence, though scientists still debate the role of huge volcanic eruptions at the same time.",
+   "a": "About 66 million years ago, an asteroid about 10 to 15 km across hit Earth near the Yucatán Peninsula in Mexico, leaving the Chicxulub crater. It caused severe changes in the climate that wiped out the non-flying dinosaurs and a large share of living things. This explanation is backed by strong evidence, though scientists still debate the role of huge volcanic eruptions at the same time.",
    "ar": {
     "t": "كيف انقرضت الديناصورات؟",
-    "a": "قبل نحو 66 مليون سنة اصطدم كويكب يقارب قطره 10 كم بالأرض قرب شبه جزيرة يوكاتان في المكسيك، تاركًا فوهة تشيكشولوب. وسبّب تغيرات مناخية حادة أدت إلى انقراض الديناصورات غير الطائرة ونسبة كبيرة من الكائنات. هذا التفسير مدعوم بأدلة قوية، مع نقاش حول دور البراكين الضخمة في الفترة نفسها.",
+    "a": "قبل نحو 66 مليون سنة اصطدم كويكب قطره نحو 10 إلى 15 كم بالأرض قرب شبه جزيرة يوكاتان في المكسيك، تاركًا فوهة تشيكشولوب. وسبّب تغيرات مناخية حادة أدت إلى انقراض الديناصورات غير الطائرة ونسبة كبيرة من الكائنات. هذا التفسير مدعوم بأدلة قوية، مع نقاش حول دور البراكين الضخمة في الفترة نفسها.",
     "tag": "استنتاج"
    }
   },
@@ -4414,6 +4414,7 @@
   "مؤسسة سيمونز": "Simons Foundation",
   "مؤسسة نوبل": "Nobel Foundation",
   "مبادرات Breakthrough": "Breakthrough Initiatives",
+  "متحف التاريخ الطبيعي في لندن": "Natural History Museum, London",
   "متحف المتروبوليتان": "The Metropolitan Museum of Art",
   "مجلة Astronomy": "Astronomy magazine",
   "مجلة Astronomy & Astrophysics": "Astronomy & Astrophysics",
