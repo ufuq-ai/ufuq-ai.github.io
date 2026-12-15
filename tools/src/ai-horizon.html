@@ -7135,7 +7135,7 @@ function solMission(host){
     function end(){phase=2;const v1=solHelio(q,solT(t0+365.25*864e5)),v0=solHelio(q,solT(t0)),th1=Math.atan2(v1[1],v1[0]),moved=Math.round(somW360(somDeg(th1-Math.atan2(v0[1],v0[0])))),err=Math.abs(solWrap(somDeg(guess-th1))),P=SOL_P[q].n;
       ok=err<=(q==="mars"?25:12);paint();
       const yrs=Math.pow(somA(q),1.5),avg=Math.round(360/yrs);
-      if(!ok){say.className="k90-say miss";say.textContent=`فات تخمينك بـ ${arN(Math.round(err),SOM_DEG)}. «${P}» قطع في سنتنا ${arN(moved,SOM_DEG)} فقط من دورته${q==="mars"?"، أي نحو نصفها":""}.`;
+      if(!ok){say.className="k90-say miss";say.textContent=`ابتعد تخمينك عن موقعه بـ ${arN(Math.round(err),SOM_DEG)}. «${P}» قطع في سنتنا ${arN(moved,SOM_DEG)} فقط من دورته${q==="mars"?"، أي نحو نصفها":""}.`;
         acts.replaceChildren(btn(q==="mars"?"جرّب مع المشتري":"جرّب مع المريخ","btn-accent",()=>setQ(q==="mars"?"jupiter":"mars")));return;}
       say.className="k90-say hit";say.textContent=`أصبت! «${P}» قطع في سنتنا ${arN(moved,SOM_DEG)} من دورته، والأرض دورة كاملة.`;acts.replaceChildren();
       const a=somA(q),v=x=>(29.78/Math.sqrt(x)).toFixed(1);
@@ -7171,7 +7171,7 @@ function solMission(host){
       label(g,"الأرض",ex,ey+(ey>cy?20:-11));label(g,"المريخ الآن",m0x,m0y+(m0y>cy?20:-11),"#ffb59a");
       label(g,"المريخ عند الوصول",m1x,m1y+(m1y>cy?22:-13),"#ffb59a");
       if(prog>=0){const f=prog,[sx,sy]=ell(Math.PI*f),mv=solHelio("mars",solT(pl.tL+(pl.tA-pl.tL)*f)),[mx,my]=X(mv);dot(g,mx,my,5,SOL_P.mars.c,1);dot(g,sx,sy,3.5,"#ffffff",1);}
-      g.font="11px system-ui,sans-serif";g.textAlign="start";g.fillStyle="rgba(200,195,230,.6)";g.fillText("✕ نقطة وصول المسبار",8,h-8);
+      g.font="11px system-ui,sans-serif";g.textAlign="start";g.fillStyle="rgba(200,195,230,.6)";g.fillText("✕ نقطة وصول المسبار",8,16);
       const when=d===0?"إطلاق اليوم":"إطلاق بعد "+arN(d,SOM_DAY),gap=Math.round(pl.gapKm),dd=Math.round(Math.abs(pl.miss));
       info.textContent=`${when} (${solDate(pl.tL)}): الرحلة ${arN(Math.round(pl.tof),SOM_DAY)}، والوصول ${solDate(pl.tA)}.`+(done?"":pl.miss>0?` لكن المريخ سيكون قد تجاوز نقطة اللقاء بـ ${arN(dd,SOM_DEG)}، فأخّر الإطلاق. المسافة بينك وبينه عند الوصول: ${gap} مليون كيلومتر.`:` لكن المريخ لن يكون قد بلغ نقطة اللقاء بعد، ينقصه ${arN(dd,SOM_DEG)}، فقدّم الإطلاق. المسافة بينك وبينه عند الوصول: ${gap} مليون كيلومتر.`);}
     paint();
@@ -7179,7 +7179,7 @@ function solMission(host){
       say.className="k90-say hit";say.textContent=`وجدت النافذة! أطلق يوم ${solDate(pl.tL)}، فيلتقي مسبارك بالمريخ يوم ${solDate(pl.tA)}.`;
       if(!still){const st=performance.now();const loop=n=>{prog=Math.min(1,(n-st)/3000);paint();if(prog<1)raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);stops.push(()=>cancelAnimationFrame(raf));}else{prog=1;paint();}
       const box=el("div","mt-q");box.append(el("h3",null,"لماذا لا نطلق متى شئنا؟"),
-        el("p",null,`أوفر طريق إلى المريخ نصف قطع ناقص يلمس مدار الأرض عند الإطلاق ومدار المريخ عند الوصول، ويسمى «مدار هوهمان». ويستغرق نحو ثمانية أشهر ونصف، فلا بد أن يكون المريخ يوم الإطلاق متقدمًا على الأرض بنحو 44 درجة، حتى يبلغ نقطة اللقاء مع المسبار في اللحظة نفسها. في نافذتك كان متقدمًا بـ ${arN(Math.round(pl.lead),SOM_DEG)}.`),
+        el("p",null,`أوفر طريق إلى المريخ نصف قطع ناقص يلمس مدار الأرض عند الإطلاق ومدار المريخ عند الوصول، ويسمى «مدار هوهمان». ويستغرق نحو ثمانية أشهر ونصف، فلا بد أن يكون المريخ يوم الإطلاق متقدمًا على الأرض بنحو 44 درجة، حتى يبلغ نقطة اللقاء مع المسبار في اللحظة نفسها. في نافذتك كان متقدمًا بـ ${arN(Math.round(pl.lead),SOM_DEG)}${Math.abs(pl.lead-44)>5?"، لأن مدار المريخ ليس دائرة تامة، فتتغير سرعته وبُعده من نافذة إلى أخرى":""}.`),
         el("p",null,"وهذا الترتيب لا يتكرر إلا كل 25 أو 26 شهرًا تقريبًا، فإذا فاتت النافذة انتظرت وكالات الفضاء النافذة التالية."),
         el("p",null,"مسبار الأمل الإماراتي انطلق في 20 يوليو 2020 بتوقيت الإمارات، في إحدى هذه النوافذ، وبلغ مدار المريخ في 9 فبراير 2021 بعد نحو سبعة أشهر قطع فيها 493 مليون كيلومتر. والمسبارات الحقيقية تختصر الرحلة عن مدار هوهمان بسرعة أكبر عند الإطلاق."),
         el("small","muted md-scale","حسابات أفق تقريبية: تفترض أن المدارين في مستوى واحد، والنوافذ الحقيقية أوسع منها بأسابيع."),
