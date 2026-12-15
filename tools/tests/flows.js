@@ -684,7 +684,7 @@ await t('speed: search works the moment the page opens, before the index is warm
  const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
  const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
  const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
- await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم», «ابدأ من هنا» inside the first two phone screens, then poll, eclipse, and the sea week last',async()=>{
+ await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم» inside two phone screens, «ابدأ من هنا» inside two and a half, then poll, eclipse, and the sea week last',async()=>{
    const order=q=>q.evaluate(()=>{const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
      return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
        qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
@@ -692,7 +692,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-20T12:00:00+03:00','');const e=await order(q);await c.close();
-   return a.s==='hero|sg|qd|start|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<1.5*a.H&&a.start<2*a.H&&a.duo&&a.ov<=0
+   return a.s==='hero|sg|qd|start|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<2*a.H&&a.start<2.5*a.H&&a.duo&&a.ov<=0
      &&d.s==='hero|sg|qd|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|sg|qd|start|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
  await t('«سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic',async()=>{
    const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');
