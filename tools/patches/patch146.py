@@ -76,7 +76,7 @@ function renderMD(){
   function draw(){stageBox.innerHTML="";[stageMsg,stageLive,stagePlan,stageWin][S()]();}
   const row=(...b)=>{const r=el("div","k90-row");r.append(...b);return r;};
   const btn=(t,cls,f)=>{const b=el("button","btn "+(cls||"btn-ghost"),t);b.type="button";b.onclick=f;return b;};
-  function fitWatch(cv,hf,paint){let F=null;const fit=()=>{F=k90Fit(cv,hf(k90W(cv)));paint(F);};fit();const ro=new ResizeObserver(()=>{const w=k90W(cv);if(!F||Math.abs(F.w-w)>2)fit();});ro.observe(cv.parentElement);stops.push(()=>ro.disconnect());return ()=>F;}
+  function fitWatch(cv,hf,paint){let F=null;const get=()=>F||(F=k90Fit(cv,hf(k90W(cv))));const ro=new ResizeObserver(()=>{if(F&&Math.abs(F.w-k90W(cv))>2){F=null;paint();}});ro.observe(cv.parentElement);stops.push(()=>ro.disconnect());return get;}
   /* المرحلة 1: رسالة بسرعة الضوء */
   function stageMsg(){
     const c=el("div","k90-card");
@@ -88,8 +88,8 @@ function renderMD(){
     c.append(cv,el("small","muted md-scale","المسافات هنا على مقياس يتضاعف عشر مرات كل خطوة، وإلا ما اتسعت الشاشة."),row(send),list,say);stageBox.append(c);
     const lg=s=>Math.log10(s+.1),L0=lg(.5),L1=lg(stops2[stops2.length-1][1]*1.6);
     let p=-1;
-    const F=fitWatch(cv,()=>150,paint);
-    function paint(){const {g,w,h}=F()||{};if(!g)return;g.fillStyle="#07060f";g.fillRect(0,0,w,h);
+    const F=fitWatch(cv,()=>150,paint);paint();
+    function paint(){const {g,w,h}=F();g.fillStyle="#07060f";g.fillRect(0,0,w,h);
       const X=s=>18+(w-36)*(lg(s)-L0)/(L1-L0),y=h*.5;
       g.strokeStyle="rgba(200,190,255,.25)";g.lineWidth=1;g.beginPath();g.moveTo(18,y);g.lineTo(w-18,y);g.stroke();
       const eg=g.createRadialGradient(18,y,0,18,y,10);eg.addColorStop(0,"#9fe8ff");eg.addColorStop(1,"#1d5bd8");g.fillStyle=eg;g.beginPath();g.arc(18,y,8,0,7);g.fill();
@@ -117,7 +117,7 @@ function renderMD(){
     const W=100,H=125,rocks=[[50,74,8],[31,54,7],[69,50,7.5],[45,33,5.5],[63,22,6],[22,26,6.5],[80,82,6],[18,88,6.5]],goal=[50,10];
     let rv={x:50,y:116,a:-Math.PI/2,v:0},pend=[],t=0,end=0,sent=0,raf=0,last=0;
     const F=fitWatch(cv,w=>Math.round(Math.min(440,w*1.25)),paint);
-    function paint(){const f=F();if(!f)return;const {g,w,h}=f,sx=w/W,sy=h/H;mdGround(g,w,h,77);
+    function paint(){const {g,w,h}=F(),sx=w/W,sy=h/H;mdGround(g,w,h,77);
       rocks.forEach(([x,y,r])=>mdRock(g,x*sx,y*sy,r*sx));mdFlag(g,goal[0]*sx,goal[1]*sy);mdRover(g,rv.x*sx,rv.y*sy,rv.a,Math.max(1,sx*.9));}
     function paintQ(){q.innerHTML="";if(!pend.length){q.append(el("small","muted",sent?"لا أوامر في الطريق الآن.":"لم ترسل أي أمر بعد."));return;}
       pend.forEach(p=>{const d=el("div","md-qi"),bar=el("i");bar.style.width=Math.min(100,100*(t-p.t0)/dly)+"%";d.append(el("span",null,B.find(b=>b[0]===p.k)[1]),el("small",null,"في الطريق إلى المريخ"),bar);q.append(d);});}
@@ -134,7 +134,7 @@ function renderMD(){
       say.className="k90-say "+(why==="goal"?"hit":"miss");say.textContent=m;
       c.append(el("p",null,"في الحقيقة الأمر أصعب: الصورة التي تراها هنا متأخرة هي أيضًا. ولهذا لا يقود أحد مركبات المريخ بالمقود لحظة بلحظة. يخطط السائقون المسار كاملًا مسبقًا، ويرسلونه دفعة واحدة."),
         row(btn("حاول مرة أخرى","btn-ghost",()=>{clearAll();draw();}),btn("التالي: خطّط المسار ←","btn-accent",()=>go(2))));}
-    paintQ();}
+    paint();paintQ();}
   /* المرحلة 3: خطّط المسار مثل سائقي ناسا */
   function stagePlan(){
     const c=el("div","k90-card");
@@ -149,7 +149,7 @@ function renderMD(){
     let pts=[],anim=null,okPath=false;
     const segBad=(a,b)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len>100)return "far";for(const [x,y,r] of hz){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,k=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L)),d=Math.hypot(a[0]+k*dx-x,a[1]+k*dy-y);if(d<r+6)return "hz";}return "";};
     const F=fitWatch(cv,w=>Math.round(Math.min(520,w*1.2)),paint);
-    function paint(){const f=F();if(!f)return;const {g,w,h}=f,sx=w/W,sy=h/H;mdGround(g,w,h,4242);
+    function paint(){const {g,w,h}=F(),sx=w/W,sy=h/H;mdGround(g,w,h,4242);
       hz.forEach(([x,y,r,k])=>{if(k==="s")mdSand(g,x*sx,y*sy,r*sx);else{const R=mulberry32(x*7+y);for(let i=0;i<6;i++){const a=R()*7,d=R()*r*.7;mdRock(g,(x+Math.cos(a)*d)*sx,(y+Math.sin(a)*d)*sy,(4+R()*6)*sx);}g.strokeStyle="rgba(255,138,148,.35)";g.setLineDash([3,4]);g.beginPath();g.arc(x*sx,y*sy,r*sx,0,7);g.stroke();g.setLineDash([]);}});
       g.strokeStyle="rgba(255,255,255,.5)";g.lineWidth=1;g.beginPath();g.moveTo(w-12-100*sx,h-10);g.lineTo(w-12,h-10);g.stroke();g.fillStyle="#fff";g.textAlign="center";g.font="10px system-ui,sans-serif";g.fillText("100 متر",w-12-50*sx,h-14);
       mdFlag(g,goal[0]*sx,goal[1]*sy);
