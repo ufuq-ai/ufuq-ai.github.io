@@ -20,6 +20,10 @@ function skyStart(){}
 function binOn(){return false;}
 function plutoEgg(){}
 function secBin(){}
+/* 2.8: the Wow! signal secret is Arabic too: the antenna does nothing, and #wow is not an English page */
+function wowAntenna(){}
+function wowFind(){}
+function wowAsk(){}
 /* Settings → Language → العربية */
 {const b=document.getElementById("set-lang-ar");if(b)b.onclick=()=>{location.href=enArabic(location.hash);};}
 
