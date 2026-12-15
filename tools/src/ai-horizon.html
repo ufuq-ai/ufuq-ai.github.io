@@ -6305,6 +6305,7 @@ function mdNow(){const s=solState(Date.now()),km=p=>s[p].earth*SOL_AU,sec=p=>s[p
 const mdN=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+" "+few:n+" "+many;
 const mdSec=n=>mdN(n,"ثانية واحدة","ثانيتان","ثوانٍ","ثانية"),mdMin=n=>mdN(n,"دقيقة واحدة","دقيقتان","دقائق","دقيقة");
 function mdDur(s){if(s<10)return s.toFixed(1).replace(/\.0$/,"")+" ثانية";if(s<60)return mdSec(Math.round(s));let m=Math.floor(s/60),r=Math.round(s%60);if(r===60){m++;r=0;}return mdMin(m)+(r?" و"+mdSec(r):"");}
+const mdPt=n=>mdN(n,"نقطة واحدة","نقطتان","نقاط","نقطة"),mdSeg=n=>mdN(n,"قطعة واحدة","قطعتان","قطع","قطعة"),mdM=n=>{const r=n%100;return n+(r>=3&&r<=10?" أمتار":r>=11?" مترًا":" متر");};
 const mdMkm=km=>Math.round(km/1e6).toLocaleString("en-US");
 /* ريشة المريخ: أرض حمراء وحصى، ثابتة لكل خريطة */
 function mdGround(g,w,h,seed){
@@ -6332,7 +6333,7 @@ function renderMD(){
   const later=(f,ms)=>timers.push(setTimeout(f,ms));
   function paintSteps(){const s=S();steps.querySelectorAll("li").forEach((li,i)=>{li.className=i<s?"ok":i===s?"on":"";});}
   function go(s){mdSet({s});paintSteps();clearAll();draw();
-    if(s>0)later(()=>{const h=stageBox.querySelector("h2");if(h&&h.scrollIntoView)h.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});},60);}
+    if(s>0)later(()=>{const h=stageBox.firstElementChild;if(h&&h.scrollIntoView)h.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});},60);}
   function draw(){stageBox.innerHTML="";[stageMsg,stageLive,stagePlan,stageWin][S()]();}
   const row=(...b)=>{const r=el("div","k90-row");r.append(...b);return r;};
   const btn=(t,cls,f)=>{const b=el("button","btn "+(cls||"btn-ghost"),t);b.type="button";b.onclick=f;return b;};
@@ -6420,31 +6421,31 @@ function renderMD(){
       else mdRover(g,start[0]*sx,start[1]*sy,-Math.PI/2,1.2);}
     const plen=()=>{let L=0,a=start;pts.forEach(p=>{L+=Math.hypot(p[0]-a[0],p[1]-a[1]);a=p;});return L;};
     function state(){okPath=false;snd.hidden=true;chk.hidden=false;say.className="k90-say";say.textContent="";
-      info.textContent=pts.length?`${pts.length} نقطة · طول المسار ${Math.round(plen())} مترًا`:"المس الخريطة لتضع أول نقطة.";paint();}
+      info.textContent=pts.length?`${mdPt(pts.length)} · طول المسار ${mdM(Math.round(plen()))}`:"المس الخريطة لتضع أول نقطة.";paint();}
     cv.addEventListener("click",e=>{if(anim)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(pts.length>=24)return;const sn=Math.hypot(x-goal[0],y-goal[1])<24;pts.push(sn?goal.slice():[Math.round(x),Math.round(y)]);state();});
     function check(){const path=[start,...pts];let far=0,hzN=0;for(let i=1;i<path.length;i++){const b=segBad(path[i-1],path[i]);if(b==="far")far++;if(b==="hz")hzN++;}
       const last=pts[pts.length-1],near=last&&Math.hypot(last[0]-goal[0],last[1]-goal[1])<=14;
       if(!pts.length){say.className="k90-say miss";say.textContent="لم تضع أي نقطة بعد.";return;}
-      if(far||hzN||!near){say.className="k90-say miss";say.textContent="التوأم الرقمي وجد مشكلات: "+[far?`${far} ${far>1?"قطع أطول":"قطعة أطول"} من 100 متر`:"",hzN?`${hzN} ${hzN>1?"قطع تمر":"قطعة تمر"} بخطر`:"",!near?"آخر نقطة لا تصل إلى العلم":""].filter(Boolean).join("، ")+". الخطوط الحمراء تريك أين.";if(!still){cv.classList.remove("k90-shake");void cv.offsetWidth;cv.classList.add("k90-shake");}return;}
-      okPath=true;chk.hidden=true;snd.hidden=false;say.className="k90-say hit";say.textContent=`التوأم الرقمي جرّب المسار كاملًا: ${pts.length} نقطة و${Math.round(plen())} مترًا بلا خطر. جاهز للإرسال.`;}
+      if(far||hzN||!near){say.className="k90-say miss";say.textContent="التوأم الرقمي وجد مشكلات: "+[far?`${mdSeg(far)} أطول من 100 متر`:"",hzN?`${mdSeg(hzN)} تمر بخطر`:"",!near?"آخر نقطة لا تصل إلى العلم":""].filter(Boolean).join("، ")+". الخطوط الحمراء تريك أين.";if(!still){cv.classList.remove("k90-shake");void cv.offsetWidth;cv.classList.add("k90-shake");}return;}
+      okPath=true;chk.hidden=true;snd.hidden=false;say.className="k90-say hit";say.textContent=`التوأم الرقمي جرّب المسار كاملًا: ${mdPt(pts.length)} و${mdM(Math.round(plen()))} بلا خطر. جاهز للإرسال.`;}
     function send(){if(!okPath)return;snd.disabled=true;undo.disabled=clr.disabled=true;
       say.className="k90-say";const T=still?300:4000,t0=performance.now();let raf=0;
       const up=now=>{const k=Math.min(1,(now-t0)/T);say.textContent=`الأوامر في الطريق إلى المريخ… ${Math.round(k*M)} من ${Math.round(M)} دقيقة`;if(k<1){raf=requestAnimationFrame(up);return;}drive();};
       raf=requestAnimationFrame(up);stops.push(()=>cancelAnimationFrame(raf));}
     function drive(){const path=[start,...pts],L=plen(),T=still?300:Math.max(3500,L*14),t0=performance.now();anim={x:start[0],y:start[1],a:-Math.PI/2,trail:[start.slice()]};let raf=0;
       const at=d=>{let a=path[0];for(let i=1;i<path.length;i++){const b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l){const k=l?d/l:0;return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])];}d-=l;a=b;}const n=path.length;return [a[0],a[1],Math.atan2(a[1]-path[n-2][1],a[0]-path[n-2][0])];};
-      const fr=now=>{const k=Math.min(1,(now-t0)/T),[x,y,a]=at(k*L);Object.assign(anim,{x,y,a});anim.trail.push([x,y]);paint();say.textContent=`المركبة تسير وحدها على مسارك… ${Math.round(k*L)} مترًا`;
+      const fr=now=>{const k=Math.min(1,(now-t0)/T),[x,y,a]=at(k*L);Object.assign(anim,{x,y,a});anim.trail.push([x,y]);paint();say.textContent=`المركبة تسير وحدها على مسارك… ${mdM(Math.round(k*L))}`;
         if(k<1){raf=requestAnimationFrame(fr);return;}mdSet({m:Math.round(L),n:pts.length});
-        say.className="k90-say hit";say.textContent=`وصلت المركبة إلى الصخرة! قطعت ${Math.round(L)} مترًا على ${pts.length} نقطة، من غير أن تلمس المقود.`;
+        say.className="k90-say hit";say.textContent=`وصلت المركبة إلى الصخرة! قطعت ${mdM(Math.round(L))} على ${mdPt(pts.length)}، من غير أن تلمس المقود.`;
         c.append(el("p",null,"هكذا يعمل سائقو مركبات المريخ منذ 28 عامًا. لكن في ديسمبر 2025 جرّبت ناسا شيئًا جديدًا: من رسم المسار هذه المرة لم يكن إنسانًا."),row(btn("افتح ملف المهمة ←","btn-accent",()=>go(3))));};
       raf=requestAnimationFrame(fr);stops.push(()=>cancelAnimationFrame(raf));}
     state();}
   /* النهاية */
   function stageWin(){
     const g=mdGet(),c=el("div","k90-card k90-win");
-    c.append(el("p","kick","المرحلة الأخيرة · أنجزت المهمة"),el("p","k90-big","Perseverance · 2025"),
-      el("p",null,"في 8 و10 ديسمبر 2025 قطعت المركبة بيرسيفيرانس 210 أمتار ثم 246 مترًا على مسارين خططهما ذكاء اصطناعي توليدي، هو نماذج Claude من شركة Anthropic، مع مختبر الدفع النفاث. فعل ما فعلته أنت تمامًا: نظر إلى صور من المدار، وحدد الصخور والكثبان، ورسم نقاط المسار. ثم اختبر المهندسون الأوامر على «توأم رقمي» للمركبة قبل إرسالها."));
-    if(g.m)c.append(el("p","sh-final md-final",`مسارك: ${g.m} مترًا على ${g.n} نقطة`));
+    c.append(el("p","kick","المرحلة الأخيرة · أنجزت المهمة"),el("p","k90-big","210 م · 246 م"),
+      el("p",null,"في 8 و10 ديسمبر 2025 قطعت المركبة بيرسيفيرانس 210 أمتار ثم 246 مترًا على مسارين خططهما ذكاء اصطناعي توليدي، في تجربة لمختبر الدفع النفاث استعملت نماذج «كلود» من شركة أنثروبيك. فعل الذكاء الاصطناعي تقريبًا ما فعلته أنت: نظر إلى صور من المدار، وحدد الصخور والكثبان، ورسم نقاط المسار. ثم اختبر المهندسون الأوامر على «توأم رقمي» للمركبة قبل إرسالها."));
+    if(g.m)c.append(el("p","sh-final md-final",`مسارك: ${mdM(g.m)} على ${mdPt(g.n)}`));
     const file=el("div","k90-card k90-file");file.innerHTML=`<h2>ملف «سائق على المريخ»</h2><ul>
 <li>يبعد المريخ عنا في المتوسط نحو <b>225</b> مليون كيلومتر، وتحتاج الأوامر من <b>3</b> إلى <b>22</b> دقيقة لتصل إلى المركبة، حسب موقع الكوكبين في مداريهما.</li>
 <li>لهذا لا يمكن قيادة المركبة لحظة بلحظة، فيخطط السائقون المسار مسبقًا بنقاط لا تزيد المسافة بينها عادةً عن نحو <b>100</b> متر.</li>
@@ -6454,7 +6455,7 @@ function renderMD(){
 <p class="muted k90-src">الخرائط هنا مرسومة بالحاسوب، والزمن مختصر. أما بعد المريخ في أول الصفحة فمحسوب الآن من مداري الأرض والمريخ.</p>
 <p class="k90-src">المصادر: <a href="https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars" target="_blank" rel="noopener">مختبر الدفع النفاث: أول قيادة خططها ذكاء اصطناعي على المريخ (2026)</a> · <a href="https://science.nasa.gov/missions/mars-2020-perseverance/speaking-percys-language-how-to-talk-so-perseverance-will-listen/" target="_blank" rel="noopener">ناسا: كيف نكلّم بيرسيفيرانس</a></p>`;
     const acts=el("div","k90-row"),sh=el("button","btn btn-accent","تحدَّ أصحابك");sh.type="button";
-    sh.onclick=async()=>{const text=g.m?`خطّطت مسارًا لمركبة على المريخ: ${g.m} مترًا بين الصخور والكثبان، وأوامري احتاجت دقائق لتصل 🚙🔴 جرّب تقودها أنت`:"جرّبت أقود مركبة على المريخ وأوامري تتأخر دقائق 🚙🔴 جرّبها",url=SITE+"#marsdrive";
+    sh.onclick=async()=>{const text=g.m?`خطّطت مسارًا لمركبة على المريخ: ${mdM(g.m)} بين الصخور والكثبان، وأوامري احتاجت دقائق لتصل 🚙🔴 جرّب تقودها أنت`:"جرّبت أقود مركبة على المريخ وأوامري تتأخر دقائق 🚙🔴 جرّبها",url=SITE+"#marsdrive";
       if(navigator.share){try{await navigator.share({title:"سائق على المريخ · أفق الذكاء",text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
       try{await navigator.clipboard.writeText(text+" "+url);toast("نسخنا التحدي، الصقه لأصحابك.");}catch(_){toast("تعذّر النسخ.");}};
     acts.append(sh);const e=KB_BY_ID.K183;if(e){const b=el("button","btn btn-ghost","القصة في الموسوعة ←");b.type="button";b.onclick=()=>goTo(e);acts.append(b);}
