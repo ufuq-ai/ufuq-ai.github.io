@@ -99,7 +99,7 @@ function shChoices(H,prev2,prev1,truth){
 }
 function renderSH(){
   setNav("lab");const still=eggStill();
-  view.innerHTML=`<section class="page-head" style="--h:${HUE.ai}"><div class="wrap"><div class="crumb"><a href="#lab">المختبر</a> / لعبة شانون</div><span class="kick">مهمة حقيقية · من مختبرات بِل 1948</span><h1>لعبة شانون</h1><p class="muted">قبل ChatGPT بأكثر من سبعين سنة، صنع المهندس كلود شانون جملًا بلا حاسوب، بكتاب ونرد فقط. هنا تصنع جملتك بطريقته، ثم تبني آلة تعدّ الكلمات، ثم تنافسها في لعبة اخترعها هو: خمّن الكلمة التالية.</p></div></section><section class="wrap narrow k90 sh" id="sh"></section>`;
+  view.innerHTML=`<section class="page-head" style="--h:${HUE.ai}"><div class="wrap"><div class="crumb"><a href="#lab">المختبر</a> / لعبة شانون</div><span class="kick">مهمة حقيقية · من مختبرات بِل 1948</span><h1>لعبة شانون</h1><p class="muted">قبل ChatGPT بأكثر من سبعين سنة، صنع المهندس كلود شانون جملًا بلا حاسوب، بكتاب وجداول أرقام عشوائية فقط. هنا تصنع جملتك بطريقته، ثم تبني آلة تعدّ الكلمات، ثم تنافسها في لعبة اخترعها هو: خمّن الكلمة التالية.</p></div></section><section class="wrap narrow k90 sh" id="sh"></section>`;
   const box=$("#sh"),S=()=>shStage();let timers=[];
   stopStars=()=>{timers.forEach(clearTimeout);};
   const steps=el("ol","k90-steps");["كتاب شانون","آلة العدّ","من يخمّن أفضل؟"].forEach(x=>steps.append(el("li",null,x)));
@@ -115,7 +115,7 @@ function renderSH(){
   /* المرحلة 1: بالكتاب، كما فعل شانون */
   function stageBook(){
     const c=el("div","k90-card");
-    c.append(el("h2",null,"المرحلة 1: كتاب شانون"),el("p",null,"في 1948 أراد شانون أن يرى: هل تصنع الصدفة جملًا تشبه جمل البشر؟ لم يكن عنده حاسوب، فكان يفتح كتابًا على صفحة عشوائية، ويبحث فيها عن آخر كلمة كتبها، ثم ينقل الكلمة التي بعدها. ثم يفتح صفحة أخرى، وهكذا."),el("p",null,"كتابك هنا هو موسوعة أفق. اختر كلمة تبدأ بها:"));
+    c.append(el("h2",null,"المرحلة 1: كتاب شانون"),el("p",null,"في 1948 أراد شانون أن يبيّن أن الصدفة وحدها، إذا اتبعت ما يأتي عادةً بعد كل كلمة، تصنع كلامًا يشبه كلام البشر. لم يكن عنده حاسوب، فكان يفتح كتابًا على صفحة عشوائية، ويبحث فيها عن آخر كلمة كتبها، ثم ينقل الكلمة التي بعدها. ثم يفتح صفحة أخرى، وهكذا."),el("p",null,"كتابك هنا هو موسوعة أفق. اختر كلمة تبدأ بها:"));
     const q=chips(w=>{q.remove();run(w);}),sent=el("p","m-sent sh-sent"),pages=el("div","sh-pages"),say=el("p","k90-say");say.setAttribute("role","status");
     c.append(q,sent,pages,say);stageBox.append(c);
     let seq=[];
@@ -135,7 +135,7 @@ function renderSH(){
         pages.append(b);});}
     function end(){pages.innerHTML="";
       say.className="k90-say hit";say.textContent="هذه جملتك. كل كلمتين متجاورتين فيها جاءتا من نص حقيقي، لكن الجملة كلها؟ اقرأها مرة ثانية 😄";
-      const box2=el("div","k90-card sh-orig");box2.append(el("div","k90-lbl","وهذه جملة شانون نفسه، صنعها بالطريقة ذاتها ونشرها سنة 1948:"),el("p","sh-en","THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT IS THEREFORE ANOTHER METHOD FOR THE LETTERS THAT THE TIME OF WHO EVER TOLD THE PROBLEM FOR AN UNEXPECTED"),el("p","muted","«الرأس وفي هجوم أمامي على كاتب إنجليزي أن طابع هذه النقطة هو إذن طريقة أخرى…». لاحظ شانون أن قطعًا منها تبدو سليمة، مع أنه لم يختر كلمة واحدة بنفسه."));
+      const box2=el("div","k90-card sh-orig");box2.append(el("div","k90-lbl","وهذه جملة شانون نفسه، صنعها بالطريقة ذاتها ونشرها سنة 1948:"),el("p","sh-en","THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT IS THEREFORE ANOTHER METHOD FOR THE LETTERS THAT THE TIME OF WHO EVER TOLD THE PROBLEM FOR AN UNEXPECTED"),el("p","muted","ترجمتها الحرفية تقريبًا: «الرأس وفي هجوم أمامي على كاتب إنجليزي أن طابع هذه النقطة هو إذن طريقة أخرى…». ومع ذلك كتب شانون أن عشر كلمات منها متتالية «ليست غير معقولة أبدًا»: attack on an English writer that the character of this."));
       c.append(box2);const r=el("div","k90-row"),a=el("button","btn btn-ghost","جملة أخرى");a.type="button";a.onclick=()=>draw();r.append(a);c.append(r);
       r.append(Object.assign(el("button","btn btn-accent","التالي: آلة العدّ ←"),{type:"button",onclick:()=>go(1)}));}}
   /* المرحلة 2: العدّ بدل فتح الكتاب */
@@ -146,11 +146,11 @@ function renderSH(){
     const bars=el("div","m-pred sh-bars"),q=chips((w,b)=>{q.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));w0=w;show();}),out=el("div","sh-gens");out.hidden=true;
     const say=el("p","k90-say");say.setAttribute("role","status");
     c.append(q,bars,out,say);stageBox.append(c);
-    function show(){bars.innerHTML="";const r=lmNext(M,[w0],1),top=r.list.slice(0,5),mx=top.length?top[0].p:1;
-      bars.append(el("div","k90-lbl",`بعد «${w0}» جاءت ${r.list.length} كلمة مختلفة، أكثرها:`));
+    function show(){bars.innerHTML="";const r=lmNext(M,[w0],1),top=r.list.filter(x=>!LM_PUNCT.has(x.w)).slice(0,5),mx=top.length?top[0].p:1;
+      bars.append(el("div","k90-lbl",`بعد «${w0}» جاءت ${r.list.filter(x=>!LM_PUNCT.has(x.w)).length} كلمة مختلفة، أكثرها:`));
       top.forEach(x=>{const d=el("div","m-opt sh-opt"),bar=el("span","m-bar"),i=el("i");i.style.width=Math.max(3,100*x.p/mx)+"%";bar.append(i);d.append(el("span",null,x.w),bar,el("b",null,Math.round(100*x.p)+"%"));bars.append(d);});
       out.hidden=false;paintGens();}
-    function gen(mem){let seq=[w0];for(let k=0;k<SH_GEN;k++){const r=lmNext(M,seq,mem);if(!r.list.length)break;const w=lmSample(r.list,1);seq.push(w);if(LM_END.has(w))break;}
+    function gen(mem){let seq=[w0];for(let k=0;k<SH_GEN;k++){const r=lmNext(M,seq,mem);if(!r.list.length)break;let L=r.list;if(seq.length<6){const nw=L.filter(x=>!LM_PUNCT.has(x.w));if(nw.length)L=nw;}const w=lmSample(L,1);seq.push(w);if(LM_END.has(w))break;}
       done[mem]={seq,segs:lmTrace(M,seq)};paintGens();}
     function paintGens(){out.innerHTML="";
       [[1,"آلة تتذكر كلمة واحدة"],[2,"آلة تتذكر كلمتين"]].forEach(([m,l])=>{const row=el("div","sh-gen"),h=el("div","sh-gh"),b=el("button","btn "+(done[m]?"btn-ghost":"btn-soft"),done[m]?"اكتب من جديد":"دعها تكتب");b.type="button";b.onclick=()=>gen(m);
