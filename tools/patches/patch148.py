@@ -37,6 +37,7 @@ const SKM_ORDER=["venus","jupiter","mars","saturn","mercury"];
 const SKM_KM={mercury:4879,venus:12104,mars:6792,jupiter:142984,saturn:120536};
 const SKM_SYN={mars:780,jupiter:399,saturn:378};
 const skmDays=n=>{const r=n%100;return n===1?"يوم واحد":n===2?"يومين":r>=3&&r<=10?n+" أيام":r>=11?n+" يومًا":n+" يوم";};
+const skmDeg=n=>{const r=n%100;return n+(r>=3&&r<=10?" درجات":" درجة");};
 const skmDate=t=>new Date(t).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 /* زاوية الكوكب عن الشمس على دائرة البروج كما نراها من الأرض: موجبة إذا كان شرق الشمس (يُرى مساءً) */
 function skmElong(p,ms){const T=(skJD(ms)-2451545)/36525,g=skHelio("earth",T),h=skHelio(p,T),lp=Math.atan2(h[1]-g[1],h[0]-g[0]),ls=Math.atan2(-g[1],-g[0]);let d=(lp-ls)/SK_D;d=((d%360)+540)%360-180;return d;}
@@ -70,7 +71,7 @@ function skMission(host){
     const map=(alt,az,w,h)=>{const k=(h-34)/vMax;let d=((az-az0+540)%360)-180;return [w/2+d*k,h-26-alt*k];};
     const bodies=[];
     for(const [n,ra,dec,s] of SK_STARS){const q=skHoriz({ra:ra*15*SK_D,dec:dec*SK_D},t,lat,lon);if(q.alt>1)bodies.push({k:"s",n,alt:q.alt,az:q.az,r:s*.62,c:"#fff",ph:R()*7,f1:4+R()*5,f2:6+R()*7});}
-    for(const p of Object.keys(SK_P)){const q=skAltAz(p,t,lat,lon);if(q.alt>1)bodies.push({k:"p",p,n:SK_P[p].n,alt:q.alt,az:q.az,r:2.2,c:SK_P[p].c});}
+    for(const p of Object.keys(SK_P)){const q=skAltAz(p,t,lat,lon);if(q.alt>1)bodies.push({k:"p",p,n:SK_P[p].n,alt:q.alt,az:q.az,r:1.9,c:SK_P[p].c});}
     const m=skAltAz("moon",t,lat,lon);if(m.alt>1)bodies.push({k:"m",n:"القمر",alt:m.alt,az:m.az,r:7,c:"#f1ead2"});
     return {t,az0,alt0,vMax,deco,map,bodies};
   }
@@ -109,12 +110,12 @@ function skMission(host){
       tries++;say.className="k90-say miss";
       if(near&&near[1]<24&&near[0].k==="m")say.textContent="هذا القمر. هو أيضًا لا يتلألأ لأنه قرص كبير، لكننا نبحث عن الكوكب.";
       else if(near&&near[1]<20)say.textContent=`هذا نجم «${near[0].n}». راقبه: ضوؤه يرتجف${air?"":" من الأرض"}. ابحث عن نقطة ضوؤها ثابت لا يتغير.`;
-      else say.textContent=tries>=3?`تلميح: الكوكب قرب وسط الصورة، على ارتفاع ${Math.round(sc.alt0)} درجة تقريبًا فوق الأفق.`:"لا شيء هنا. ابحث عن نقطة ضوؤها ثابت بين النقاط المرتجفة.";});
+      else say.textContent=tries>=3?`تلميح: الكوكب قرب وسط الصورة، على ارتفاع ${skmDeg(Math.round(sc.alt0))} تقريبًا فوق الأفق.`:"لا شيء هنا. ابحث عن نقطة ضوؤها ثابت بين النقاط المرتجفة.";});
     function win(){const p=found.p,P=SK_P[p],dist=skPlanet(p,sc.t).dist,ang=206265*SKM_KM[p]/(dist*1.495979e8);
-      say.className="k90-say hit";say.textContent=`وجدته! هذا «${P.n}»، في جهة ${skDir(found.az)} على ارتفاع ${Math.round(found.alt)} درجة.`;
+      say.className="k90-say hit";say.textContent=`${p==="venus"?"وجدتها! هذه":"وجدته! هذا"} «${P.n}»، في جهة ${skDir(found.az)} على ارتفاع ${skmDeg(Math.round(found.alt))}.`;
       const box=el("div","mt-q");box.append(el("h3",null,"لماذا لا يتلألأ؟"),
         el("p",null,"النجم بعيد جدًا، فيصلنا نوره من نقطة واحدة. وحين تحرف طبقات الهواء المتحركة هذا الشعاع الواحد بعيدًا عن عينك يختفي النجم لحظة، ثم يعود حين ينحرف الشعاع نحوك، فتراه يرتجف. وكلما اقترب النجم من الأفق مرّ نوره في هواء أكثر، فزاد ارتجافه."),
-        el("p",null,`أما الكوكب فقريب، فيبدو قرصًا صغيرًا يصلك منه ضوء من نقاط كثيرة، فإذا انحرف بعضه بقي غيره، فيبقى ضوؤه ثابتًا. قرص «${P.n}» الليلة يبدو بعرض ${ang<10?ang.toFixed(1):Math.round(ang)} ثانية قوسية تقريبًا، وتراه قرصًا بمنظار صغير، أما النجم فيبقى نقطة.`),
+        el("p",null,`أما الكوكب فقريب، فيبدو قرصًا صغيرًا يصلك منه ضوء من نقاط كثيرة، فإذا انحرف بعضه بقي غيره، فيبقى ضوؤه ثابتًا. قرص «${P.n}» الليلة يبدو بعرض ${ang<10?ang.toFixed(1)+" ثانية":Math.round(ang)+(Math.round(ang)%100>=3&&Math.round(ang)%100<=10?" ثوانٍ":" ثانية")} قوسية تقريبًا، وتراه قرصًا بمنظار صغير، أما النجم فيبقى نقطة.`),
         row(btn("التالي: قِس ارتفاعه بقبضتك ←","btn-accent",()=>go(1))));
       next.remove();c.append(box);later(()=>{if(box.scrollIntoView)box.scrollIntoView({behavior:still?"auto":"smooth",block:"nearest"});},60);}
   }
@@ -144,8 +145,8 @@ function skMission(host){
       for(let i=0;i<n;i++)fist(g,fx,h-26-i*10*k,10*k);
       if(ok){const [qx,qy]=sc.map(a,x.best.az,w,h);g.strokeStyle="#4fe3a1";g.lineWidth=1.5;g.beginPath();g.arc(qx,qy,9,0,7);g.stroke();}}
     upd();
-    function win(){const fs=`نحو ${String(Math.round(a))} درجة فوق الأفق، أي ${(a/10).toFixed(1).replace(/\.0$/,"")} قبضة تقريبًا`;
-      say.className="k90-say hit";say.textContent=`صحيح! «${P.n}» الساعة ${skTime(x.best.t)} يرتفع ${fs}، في جهة ${skDir(x.best.az)}.`;paint();
+    function win(){const fs=`نحو ${skmDeg(Math.round(a))} فوق الأفق، أي ${(a/10).toFixed(1).replace(/\.0$/,"")} قبضة تقريبًا`;
+      say.className="k90-say hit";say.textContent=`صحيح! «${P.n}» الساعة ${skTime(x.best.t)} ${x.p==="venus"?"ترتفع":"يرتفع"} ${fs}، في جهة ${skDir(x.best.az)}.`;paint();
       const box=el("div","mt-q");box.append(el("h3",null,"يدك مسطرة للسماء"),
         el("ul","skm-hand"),el("p",null,"جرّبها الليلة: قف في مكان مفتوح، وواجه الجهة، ثم ضع قبضاتك فوق بعضها من الأفق. الكوكب الذي تجده هناك بضوء ثابت لا يتلألأ هو ضيفك."),
         row(btn("التالي: يوم التقابل ←","btn-accent",()=>go(2))));
@@ -180,12 +181,12 @@ function skMission(host){
       g.font="11px system-ui,sans-serif";g.textAlign="center";g.fillStyle="#cfd6ff";g.fillText("الأرض",E[0],E[1]+(E[1]>cy?18:-11));g.fillStyle="#ffd796";g.fillText(P.n,Q[0],Q[1]+(Q[1]>cy?18:-11));g.fillStyle="rgba(255,215,150,.75)";g.fillText("الشمس",cx,cy+28);
       g.fillStyle="rgba(200,195,230,.6)";g.textAlign="start";g.fillText("↺ اتجاه دوران الكواكب",8,h-8);
       const e=skmElong(p,t),dist=skPlanet(p,t).dist*149.6;
-      info.textContent=`${d===0?"الليلة":"بعد "+skmDays(d)} (${skmDate(t)}): «${P.n}» يبعد عن الشمس في سمائنا ${Math.round(Math.abs(e))} درجة ${e>0?"إلى الشرق":"إلى الغرب"}، فهو ${skmWhen(e)}. وبُعده عن الأرض ${Math.round(dist)} مليون كيلومتر.`;}
+      info.textContent=`${d===0?"الليلة":"بعد "+skmDays(d)} (${skmDate(t)}): «${P.n}» يبعد عن الشمس في سمائنا ${skmDeg(Math.round(Math.abs(e)))} ${e>0?"إلى الشرق":"إلى الغرب"}، فهو ${skmWhen(e)}. وبُعده عن الأرض: ${Math.round(dist)} مليون كيلومتر.`;}
     paint();
     function win(){const t=t0+opp*864e5,d0=skPlanet(p,t0).dist*149.6,d1=skPlanet(p,t).dist*149.6;
       say.className="k90-say hit";say.textContent=`وجدته! «${P.n}» في التقابل يوم ${skmDate(t)}.`;
       const box=el("div","mt-q");box.append(el("h3",null,"ما «التقابل»؟"),
-        el("p",null,`في التقابل تقف الأرض بين الشمس والكوكب، فيقابل الكوكب الشمس في سمائنا: يشرق حين تغرب الشمس، ويغرب حين تشرق، فيبقى في السماء طوال الليل. وتكون الأرض قريبة منه، فيبدو أكبر وألمع: يومها يبعد عنا نحو ${Math.round(d1)} مليون كيلومتر، أما الليلة فيبعد ${Math.round(d0)} مليون كيلومتر.`),
+        el("p",null,`في التقابل تقف الأرض بين الشمس والكوكب، فيقابل الكوكب الشمس في سمائنا: يشرق حين تغرب الشمس، ويغرب حين تشرق، فيبقى في السماء طوال الليل. وتكون الأرض قريبة منه، فيبدو أكبر وألمع. بُعده عنا يوم التقابل: ${Math.round(d1)} مليون كيلومتر، وبُعده الليلة: ${Math.round(d0)} مليون كيلومتر.`),
         el("p",null,"والقاعدة التي رأيتها في المدارات: الكوكب الذي في سمائنا شرق الشمس يُرى في المساء، والذي غربها يُرى قبل الفجر. أما الزهرة وعطارد فلا يبلغان التقابل أبدًا، لأن مداريهما داخل مدار الأرض، فنراهما دائمًا قرب الشمس: في المساء أو قبل الفجر."),
         el("small","muted md-scale","التاريخ من حسابات أفق التقريبية، وقد يختلف عن التاريخ الدقيق بيوم أو يومين."),
         row(btn("افتح بطاقة رصد الليلة ←","btn-accent",()=>go(3))));
