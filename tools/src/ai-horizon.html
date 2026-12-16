@@ -2805,6 +2805,11 @@ html.red-mode .sheet-card{filter:url(#red-only-s)}
 .sheet-grid a:focus-visible,.sheet-set:focus-visible,.sheet-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.aw.on,.msg,.ai-up,.sheet[open] .sheet-card{animation:none}}
 @media print{.dock,.sheet{display:none!important}}
+/* 3.1: أقسام الصفحة تظهر بهدوء وأنت تنزل، ومع كل انتقال بين الصفحات */
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.2,1)}
+@media print{.rv{opacity:1!important;transform:none!important}}
+.msg .lead.near{color:#ffd796}
 </style>
 
 <script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
@@ -2840,7 +2845,7 @@ html.red-mode .sheet-card{filter:url(#red-only-s)}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.0 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.1 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3652,7 +3657,10 @@ function kfix(w,alts){
    وكانت عن الجرم الذي سألت عنه إن ذكرت جرمًا (2.6.1، kbOff)، وإلا اعتذر */
 const KCOV=.5,KSTR=.5,KWK=.4;
 function kbWeak(h){return !!h&&h.str<KSTR&&h.wk>=KWK;}
-function kbPick(hits){const h=hits[0];return h&&h.score>=2&&h.cov>=KCOV&&!kbWeak(h)&&!kbOff(hits)?h:null;}
+function kbPick(hits){const h=hits[0];return h&&h.score>=2&&h.cov>=KCOV&&!kbWeak(h)&&!kbOff(hits)?h:kbNear(hits)?h:null;}
+/* 3.1: المعلومة الأعلى لا تغطي نصف وزن كلماتك، لكنها قوية (4 فأكثر) وتغطي أكثر من ثلثه، وتتقدم على التي تليها بفارق واضح (30%)،
+   وليست عن جرم غير الذي سألت عنه ولا ضعيفة بمعنى kbWeak؛ فيعرضها أفق على أنها أقرب ما عنده، ويقول ذلك */
+function kbNear(hits){const h=hits[0],n=hits[1];return !!h&&h.score>=4&&h.cov>=.35&&h.cov<KCOV&&!kbWeak(h)&&!(hits.ents&&chatOff(h.e,hits.ents))&&h.rank>=1.3*(n?n.rank:0);}
 /* 2.6.1: المعلومة الأعلى قوية بالكلمات لكنها عن غير الجرم الذي في السؤال؟ */
 function kbOff(hits){const h=hits[0];return !!h&&!!hits.ents&&h.score>=2&&h.cov>=KCOV&&chatOff(h.e,hits.ents);}
 /* معلومات عن أجرام السؤال (في عنوانها) للاقتراح، من نتائج البحث أولًا ثم من الموسوعة */
@@ -5158,6 +5166,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.1",date:"2026-12-17",title:"أقرب وأنعم",items:["«اسأل أفق» صار يجيب عن أسئلة كان يعتذر عنها، مثل «أبغى أصير رائد فضاء، وش لازم أدرس؟» و«هل صحيح أن بعض النجوم اللي نشوفها ماتت من زمان؟»: إذا كانت معلومة واحدة في الموسوعة أقرب لسؤالك بوضوح من غيرها، يعرضها ويقول لك إنها أقرب ما عنده. وصار ينجح في 334 من أسئلة الاختبار الـ394 بدل 327.","أقسام الصفحات وبطاقاتها صارت تظهر بحركة هادئة وأنت تنزل، وأعلى كل صفحة يظهر متتابعًا عند فتحها. ومن يفضّل تقليل الحركة يراها ثابتة كما كانت."]},
  {v:"3.0",date:"2026-12-17",title:"أفق الجديد",items:["«اسأل أفق» صار يفكّر قدامك ثم يكتب جوابه كلمة كلمة، مثل النماذج المشهورة: كرة صغيرة تدور وتقول لك ماذا يفعل (يقرأ سؤالك، ثم يبحث في الموسوعة، ثم يرتّب ما وجد)، وبعدها ينساب الجواب ومؤشر ذهبي في آخره. تستعجل؟ المس الجواب أو زر الإيقاف ويظهر كاملًا.","شكل جديد للمحادثة: الرسائل تدخل بهدوء، ومربع الكتابة صار كبسولة واحدة، وزر الإرسال يضيء لما تكتب. ومن يفضّل تقليل الحركة يرى الجواب مباشرة كما كان.","في الجوال صار للتنقل شريط في أسفل الشاشة: الرئيسية وجرّب والمختبر بلمسة، و«اسأل أفق» في الوسط، و«المزيد» يفتح بقية الأقسام والإعدادات. كانت القائمة في الأعلى تنقطع على الشاشات الصغيرة.","رسالة «أفق يكلمك» لم تعد تغطي مربع الكتابة وقت المحادثة."]},
  {v:"2.27",date:"2026-12-16",title:"مهمات بطابعها 4",items:["لون عالم كل مهمة صار يمتد من لافتتها إلى بطاقاتها وشريط مراحلها: ذهبي كنجم كبلر-90، وأخضر كغيمة «هاني»، وورقي في «لعبة شانون»، وبرتقالي بلمسة زرقاء كغروب المريخ، وهكذا في المهمات العشر. والمرحلة التي أنت فيها صارت تضيء بلون مهمتها."]},
  {v:"2.26",date:"2026-12-16",title:"مهمات بطابعها 3",items:["صارت لـ«سماء الليلة» لافتة براصد وتلسكوب تحت الكواكب على دائرة البروج، تتلألأ فيها النجوم ويبقى ضوء الكواكب ثابتًا. وللمجموعة الشمسية مسبار يمر بالمشتري ليستعين بجاذبيته، ولـ«تشريح الصاروخ» صاروخ تحيط به الغيمة البيضاء عند أقصى ضغط.","وصار للمستقبِل في لغز «إشارة واو!» ورقة الطباعة الشهيرة من سنة 1977، تُرسم فيها الدائرة الحمراء حول 6EQUJ5 وتُكتب بجانبها «Wow!»."]},
@@ -11871,6 +11880,7 @@ function thinkBlock(bubble,q,hits,mode,deep){
   else if(deep&&deep.ok)l4.append(el("b",null,"اختار الجواب. "),(deep.cov<KCOV?`المعلومة الأعلى درجة لا تغطي إلا ${Math.round(deep.cov*100)}% من وزن كلماتك، والمطلوب النصف حتى يكتفي بالكلمات.`:deep.h.score>=2&&kbWeak(deep.h)?"كلمة مهمة في سؤالك ليست في عنوان المعلومة الأعلى درجة ولا في كلماتها المفتاحية، بل في نصها فقط أو بصيغة قريبة، وما طابق في عنوانها وكلماتها المفتاحية أقل من نصف وزن كلماتك. فلم يكتفِ بالكلمات.":"درجة المعلومة الأعلى أقل من 2، وهذا تطابق ضعيف لا يكتفي به.")+" فسأل «المخ الصغير» عن معنى سؤالك:");
   else{const pc=hits[0]?Math.round(hits[0].cov*100)+"%":"";
     if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),`سؤالك عن ${chatAnd(hits.ents)}، والمعلومة الأعلى درجة («${hits[0].e.t}») عن شيء آخر. فاعتذر بدل أن يعرض جوابًا عن غير ما سألت عنه، واقترح معلومات عن ${chatAnd(hits.ents)}.`);
+    else if(kbNear(hits))l4.append(el("b",null,"اختار الجواب. "),`المعلومة الأعلى درجة غطّت ${pc} من وزن كلماتك، أقل من النصف، لكنها تتقدم بوضوح على التي تليها. فعرض نصها كما هو على أنه أقرب ما في الموسوعة لسؤالك، ونبّهك إلى ذلك.`);
     else l4.append(el("b",null,"اختار الجواب. "),kbPick(hits)?`تأكد أن المعلومة الأعلى درجة تغطي نصف وزن كلماتك على الأقل (غطّت ${pc})، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`
       :n&&hits[0].score>=2&&hits[0].cov>=KCOV&&kbWeak(hits[0])?"كلمة مهمة في سؤالك ليست في عنوان المعلومة الأعلى درجة ولا في كلماتها المفتاحية، بل في نصها فقط أو بصيغة قريبة، وما طابق في عنوانها وكلماتها المفتاحية أقل من نصف وزن كلماتك. فاعتذر بدل أن يعرض معلومة قد لا تخص سؤالك، ثم اقترح أقرب المعلومات لكلماتك دون أن يقول إنها الجواب."
       :n?`المعلومة الأعلى درجة لا تغطي إلا ${pc} من وزن كلماتك، والمطلوب النصف على الأقل. والكلمة النادرة في الموسوعة أثقل، والكلمة غير الموجودة فيها أثقل شيء. فاعتذر بدل أن يعرض معلومة لا تخص سؤالك، ثم اقترح أقرب المعلومات لكلماتك دون أن يقول إنها الجواب.`
@@ -11897,6 +11907,7 @@ function answerLocal(bubble,hits,q,deep,lead){
   else{
     const e=pick.e;
     if(deep)bubble.append(el("p","lead","🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:"));
+    else if(kbNear(hits))bubble.append(el("p","lead near","هذا أقرب ما وجدته في الموسوعة لسؤالك، وقد يجيب عن جزء منه:"));
     const h=el("p");h.append(el("strong",null,e.t));
     bubble.append(h,el("p",null,e.a),metaFor(e));
     {const fx=funFor(e);if(fx)bubble.append(fx);}
@@ -13122,6 +13133,15 @@ async function askReveal(bubble,fill,q){
  $("#more-x").onclick=()=>sheet.close();
  sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest("a"))sheet.close();});
  $("#more-set").onclick=()=>{sheet.close();$("#set-open").click();};}
+
+/* ===== 3.1: أقسام الصفحة تظهر بهدوء =====
+   كل قسم أو بطاقة تحت مستوى النظر يظهر بحركة خفيفة حين يقترب منها الزائر، وما في أعلى الصفحة يظهر متتابعًا عند فتحها.
+   عرض فقط: لا يخفي شيئًا عن قارئ الشاشة، ويتوقف عند تقليل الحركة وفي الاختبارات الآلية. */
+{const seen=new WeakSet(),SEL="#view>section.page-head .wrap>*,#view>.hero .wrap>*,#view>section.sec>.wrap>*,#view>section.sec>.wrap.duo>*,#view .tools>*,#view .lab>*,#view>article>*,#view>.qs>h2,#view .topics>*";
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>{let k=0;es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);
+   t.style.transitionDelay=Math.min(k++,6)*70+"ms";t.classList.add("in");setTimeout(()=>{t.classList.remove("rv","in");t.style.transitionDelay="";},1100);});},{rootMargin:"0px 0px -6% 0px"}):null;
+ const scan=()=>{if(!io||!ASK_ANIM())return;document.querySelectorAll(SEL).forEach(t=>{if(seen.has(t)||t.hidden)return;seen.add(t);t.classList.add("rv");io.observe(t);});};
+ addEventListener("hashchange",()=>requestAnimationFrame(scan));requestAnimationFrame(scan);}
 
 route();
 </script>
