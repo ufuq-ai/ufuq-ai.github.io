@@ -6210,9 +6210,9 @@ function pwWorld(g,w,h,gy,n){
   else{sk.addColorStop(0,"#04030b");sk.addColorStop(1,"#141029");}
   g.fillStyle=sk;g.fillRect(0,0,w,h);
   if(n!=="الزهرة")plStars(g,w,gy,n.charCodeAt(0)+n.length,Math.round(w*gy/(n==="المريخ"?900:420)),n==="المريخ"?.5:.9);
-  if(n==="القمر"){const ex=w*.72,ey=gy*.3,er=Math.max(10,gy*.09),eg=g.createRadialGradient(ex-er*.3,ey-er*.3,1,ex,ey,er);eg.addColorStop(0,"#bfeaff");eg.addColorStop(.6,"#3f86e0");eg.addColorStop(1,"#1a3f9a");g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
+  if(n==="القمر"){const ex=w*.27,ey=gy*.2,er=Math.max(10,gy*.09),eg=g.createRadialGradient(ex-er*.3,ey-er*.3,1,ex,ey,er);eg.addColorStop(0,"#bfeaff");eg.addColorStop(.6,"#3f86e0");eg.addColorStop(1,"#1a3f9a");g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
     g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.ellipse(ex-er*.2,ey-er*.25,er*.45,er*.16,.3,0,7);g.fill();g.fillStyle="rgba(4,3,11,.55)";g.beginPath();g.arc(ex,ey,er,Math.PI*.5,Math.PI*1.5);g.fill();}
-  if(n==="بلوتو"||n==="عطارد"){const sx=w*.74,sy=gy*.24,sr=n==="عطارد"?gy*.2:1.6,sg=g.createRadialGradient(sx,sy,0,sx,sy,sr*(n==="عطارد"?2.2:9));sg.addColorStop(0,"rgba(255,248,225,1)");sg.addColorStop(.25,"rgba(255,226,160,.6)");sg.addColorStop(1,"rgba(255,200,120,0)");g.fillStyle=sg;g.beginPath();g.arc(sx,sy,sr*(n==="عطارد"?2.2:9),0,7);g.fill();}
+  if(n==="بلوتو"||n==="عطارد"){const sx=w*.3,sy=gy*.18,sr=n==="عطارد"?gy*.2:1.6,sg=g.createRadialGradient(sx,sy,0,sx,sy,sr*(n==="عطارد"?2.2:9));sg.addColorStop(0,"rgba(255,248,225,1)");sg.addColorStop(.25,"rgba(255,226,160,.6)");sg.addColorStop(1,"rgba(255,200,120,0)");g.fillStyle=sg;g.beginPath();g.arc(sx,sy,sr*(n==="عطارد"?2.2:9),0,7);g.fill();}
   if(n==="زحل"){g.save();g.strokeStyle="rgba(245,230,180,.55)";g.lineWidth=3;g.beginPath();g.ellipse(w*.55,gy*.95,w*.9,gy*.32,-.12,Math.PI*1.08,Math.PI*1.92);g.stroke();g.strokeStyle="rgba(245,230,180,.25)";g.lineWidth=7;g.beginPath();g.ellipse(w*.55,gy*.95,w*.84,gy*.29,-.12,Math.PI*1.1,Math.PI*1.9);g.stroke();g.restore();}
   if(gas){
     const bh=(h-gy)/5;for(let i=0;i<6;i++){g.fillStyle=i%2?c2:c1;g.globalAlpha=.9-i*.08;g.beginPath();const y0=gy+i*bh-2;g.moveTo(0,h);g.lineTo(0,y0);for(let x=0;x<=w;x+=8)g.lineTo(x,y0+Math.sin(x/23+i*1.7)*2.2);g.lineTo(w,h);g.fill();}
@@ -6233,7 +6233,7 @@ function pwTool(){
   let raf=0,F=null,last=[0,1,1,0];
   const W=()=>Math.min(500,Math.max(0,parseFloat(wi.value)||0)),gOf=()=>BODIES.find(b=>b[0]===sel)[1];
   const fit=()=>F=k90Fit(cv,210);
-  function paint(y,sq,peak,k){last=[y,sq,peak,k];const {g,w,h}=F||fit(),gv=gOf(),H=.5*9.8/gv,top=Math.max(3.5,H+2.3),gy=h-30,ppm=(gy-16)/top,Y=m=>gy-m*ppm;
+  function paint(y,sq,peak,k){last=[y,sq,peak,k];const {g,w,h}=F||fit(),gv=gOf(),H=.5*9.8/gv,top=Math.max(3.5,H+3.4),gy=h-30,ppm=(gy-16)/top,Y=m=>gy-m*ppm;
     pwWorld(g,w,h,gy,sel);
     g.font="500 10px 'IBM Plex Mono',ui-monospace,monospace";g.textAlign="left";
     const step=top>9?2:1;for(let m=step;m<top;m+=step){const yy=Y(m);g.strokeStyle="rgba(255,255,255,.22)";g.lineWidth=1;g.beginPath();g.moveTo(8,yy);g.lineTo(15,yy);g.stroke();g.fillStyle="rgba(255,255,255,.55)";g.fillText(String(m),18,yy+3.5);}
@@ -6299,7 +6299,7 @@ function paTool(){
       if(on){g.fillStyle="rgba(255,215,150,.25)";g.beginPath();g.arc(o.x,o.y,r+6,0,7);g.fill();}
       const pg=g.createRadialGradient(o.x-r*.35,o.y-r*.35,.5,o.x,o.y,r);pg.addColorStop(0,c1);pg.addColorStop(1,c2);g.fillStyle=pg;g.beginPath();g.arc(o.x,o.y,r,0,7);g.fill();
       if(o.n==="زحل"){g.strokeStyle="rgba(245,230,180,.8)";g.lineWidth=1.2;g.beginPath();g.ellipse(o.x,o.y,r*2,r*.6,-.35,0,7);g.stroke();}
-      if(on||o.n==="الأرض"){g.font="600 11px 'IBM Plex Sans Arabic',system-ui,sans-serif";g.textAlign="center";g.fillStyle=on?"#ffd796":"#9fd0ff";g.fillText(o.n,o.x,o.y-r-6);}});
+      if(on||(o.n==="الأرض"&&!sel)){g.font="600 11px 'IBM Plex Sans Arabic',system-ui,sans-serif";g.textAlign="center";g.fillStyle=on?"#ffd796":"#9fd0ff";g.fillText(o.n,o.x,o.y-r-6);}});
   }
   function line(){const a=A();if(!a){say.textContent="";return;}
     if(sel){const o=PA_ORB.find(x=>x[0]===sel),v=a/o[1],laps=Math.floor(v),fem=sel==="الزهرة";
@@ -6342,6 +6342,13 @@ function mnOrb(f){
   <circle cx="78" cy="70" r="12" fill="url(#mnE)"/><path d="M78 58 A12 12 0 0 0 78 82 Z" fill="rgba(4,3,18,.58)"/>
   <circle cx="${mx}" cy="${my}" r="11" fill="#f1ead2" opacity=".1"/><circle cx="${mx}" cy="${my}" r="7" fill="#2c2650"/><path d="M${mx} ${(my-7).toFixed(1)} A7 7 0 0 1 ${mx} ${(+my+7).toFixed(1)} Z" fill="#f4ecd4"/>`;
 }
+/* موعد الطور k (عدد صحيح للمحاق، ونصف للبدر) من أشهر حدود «ميوس» (الفصل 49)، وخطؤه دقائق */
+function mnPhaseAt(k){const T=k/1236.85,r=Math.PI/180,E=1-.002516*T,fl=Math.abs(k%1)>.25,s=Math.sin,
+  M=(2.5534+29.1053567*k)*r,Mp=(201.5643+385.81693528*k)*r,F=(160.7108+390.67050284*k)*r,O=(124.7746-1.56375588*k)*r;
+  let jd=2451550.09766+29.530588861*k+.00015437*T*T;
+  jd+=(fl?-.40614:-.4072)*s(Mp)+(fl?.17302:.17241)*E*s(M)+(fl?.01614:.01608)*s(2*Mp)+(fl?.01043:.01039)*s(2*F)+(fl?.00734:.00739)*E*s(Mp-M)-(fl?.00515:.00514)*E*s(Mp+M)+(fl?.00209:.00208)*E*E*s(2*M)-.00111*s(Mp-2*F)-.00057*s(Mp+2*F)+.00056*E*s(2*Mp+M)-.00042*s(3*Mp)+.00042*E*s(M+2*F)+.00038*E*s(M-2*F)-.00024*E*s(2*Mp-M)-.00017*s(O);
+  return (jd-2440587.5)*864e5-69e3;}
+function mnNext(t,now){let k=Math.floor((now-Date.UTC(2000,0,6,18,14))/(29.530588861*864e5))+t;for(let i=0;i<4;i++,k++){const ms=mnPhaseAt(k);if(ms>now)return ms;}return now;}
 const MN_PH=[["محاق",0],["هلال متزايد",.125],["تربيع أول",.25],["أحدب متزايد",.375],["بدر",.5],["أحدب متناقص",.625],["تربيع أخير",.75],["هلال متناقص",.875]];
 function mnWhen(d){if(!d)return "الليلة";if(d===1)return "غدًا";if(d===-1)return "أمس";const n=Math.abs(d);return (d>0?"بعد ":"قبل ")+(n===2?"يومين":n<=10?n+" أيام":n+" يومًا");}
 function mnTool(tm){
@@ -6365,7 +6372,7 @@ function mnTool(tm){
     strip.querySelectorAll(".mn-ph").forEach(b=>b.setAttribute("aria-pressed",String(b.title===m.name)));
     rng.style.setProperty("--p",((d+15)/30*100).toFixed(1)+"%");}
   rng.addEventListener("input",show);back.onclick=()=>{rng.value="0";show();};
-  const f0=moonNow().f,nx=$("#mn-next");[["البدر القادم",.5],["المحاق القادم",0]].forEach(([k,t])=>{let dd=((t-f0)%1+1)%1*SYN;if(dd<.3)dd+=SYN;const dt=new Date(Date.now()+dd*864e5),c=el("div");c.append(el("small",null,k),el("b",null,daysText(dt)),el("span",null,dateText(dt)));nx.append(c);});
+  const nx=$("#mn-next");[["البدر القادم",.5],["المحاق القادم",0]].forEach(([k,t])=>{const dt=new Date(mnNext(t,Date.now())),c=el("div");c.append(el("small",null,k),el("b",null,daysText(dt)),el("span",null,dateText(dt)));nx.append(c);});
   show();
 }
 
