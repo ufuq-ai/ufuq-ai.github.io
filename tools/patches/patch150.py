@@ -29,7 +29,7 @@ const rkmQ=t=>.5*rkmRho(t)*rkmV(t)*rkmV(t);
 const rkmClock=s=>{s=Math.max(0,Math.round(s));return "T+"+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
 const rkmN=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
 /* الهبوط: مرحلة فارغة تسقط بسرعتها الحدية، ومحرك واحد نسبة دفعه إلى وزنها 2.87 بكامل قوته. يضبط الحاسوب القوة بين 60% و85% */
-const RKM_L={h0:6000,vt:220,tw:2.87,lo:.6,hi:.85,g:9.81,fast:3};
+const RKM_L={h0:6000,vt:220,tw:2.87,lo:.6,hi:.85,g:9.81,fast:4};
 const rkmAcc=f=>(RKM_L.tw*f-1)*RKM_L.g;
 /* مدفع نيوتن: جبل خيالي ارتفاعه 300 كم */
 const RKM_MU=398600,RKM_RE=6371,RKM_R0=RKM_RE+300;
@@ -146,12 +146,12 @@ function rkMission(host){
     const kmh=v=>rkmN(Math.round(v*3.6));
     function start(){if(st&&st.run)return;say.className="k90-say";say.textContent="";drop.disabled=true;fire.disabled=false;
       st={h:L.h0,v:L.vt,ph:"fall",run:true};let last=0;
-      loop(ts=>{const dt=last?Math.min(.05,(ts-last)/1000)*L.fast:0;last=ts;
+      loop(ts=>{const dt=(last?Math.min(.05,(ts-last)/1000)*L.fast:0)*(st.ph==="drop"?3:1);last=ts;
         if(st.ph==="burn"||st.ph==="rise"){st.v-=st.a*dt;}
         if(st.ph==="drop")st.v+=L.g*dt;
         st.h-=st.v*dt;
         if(st.ph==="burn"&&st.v<=0){if(st.res==="ok"||st.h<2){st.h=0;st.v=0;land();return false;}st.ph="rise";st.tr=0;st.hs=st.h;}
-        if(st.ph==="rise"){st.tr+=dt;if(st.tr>2.4){st.ph="drop";st.burn=false;}}
+        if(st.ph==="rise"){st.tr+=dt;if(st.tr>1.6){st.ph="drop";st.burn=false;}}
         if(st.burn&&st.h<450)st.legs=true;
         if(st.h<=0){st.h=0;if(st.ph==="burn"&&st.res==="ok"&&st.v<3){st.v=0;land();return false;}crash();return false;}
         cnt.textContent=`الارتفاع ${rkmN(Math.round(st.h))} م · السرعة ${rkmN(Math.round(Math.abs(st.v)))} م/ث${st.v<0?" صعودًا":""}${st.burn?` · المحرك ${Math.round(st.f*100)}%`:""}`;
