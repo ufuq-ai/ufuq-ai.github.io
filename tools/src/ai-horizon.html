@@ -782,7 +782,7 @@ html:has(.set[open]){overflow:hidden}
 .egx-stars{flex:none;overflow:visible}
 .egx .wow-again{margin-top:2px}
 .egx-board{border-radius:12px;padding:10px;border:1px solid rgba(125,255,176,.25);background:repeating-linear-gradient(0deg,rgba(125,255,176,.045) 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,rgba(125,255,176,.045) 0 1px,transparent 1px 16px),linear-gradient(160deg,#0f2a22,#07140e);box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
-.egx-bl{display:block;font-family:var(--f-mono);font-size:.7rem;color:rgba(125,255,176,.75);margin-bottom:8px;direction:ltr;text-align:left}
+.egx-bl{display:block;font-size:.74rem;font-weight:600;color:rgba(125,255,176,.8);margin-bottom:8px}
 .egx-mem{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .egx-cell{appearance:none;min-height:44px;border-radius:8px;border:1px solid rgba(125,255,176,.18);background:rgba(125,255,176,.06);color:rgba(190,255,215,.45);font-family:var(--f-mono);font-size:.72rem;padding:0;cursor:default;transition:background .25s,border-color .25s,box-shadow .25s}
 .egx-cell:disabled{opacity:1}
@@ -814,9 +814,9 @@ html:has(.set[open]){overflow:hidden}
 .egx-rng{width:100%;height:44px;margin:0;accent-color:#ffd796;cursor:pointer;touch-action:pan-y}
 .egg-card .egx-rl{font-size:.9rem;color:#efeaff;font-variant-numeric:tabular-nums}
 .egx-meter{position:relative;height:10px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
-.egx-meter i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:999px;background:linear-gradient(270deg,#ff8a94,#ffd796);transition:width .25s,box-shadow .3s}
-.egx-meter.up i{background:linear-gradient(270deg,#ffd796,#7dffb0);box-shadow:0 0 12px rgba(125,255,176,.5)}
-.egx-meter b{position:absolute;inset-inline-start:50%;top:-22px;transform:translateX(50%);font-family:var(--f-mono);font-size:.7rem;font-weight:600;color:#fff}
+.egx-meter i{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8a94,#ffd796);transition:width .25s,box-shadow .3s}
+.egx-meter.up i{background:linear-gradient(90deg,#ffd796,#7dffb0);box-shadow:0 0 12px rgba(125,255,176,.5)}
+.egx-meter b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-family:var(--f-mono);font-size:.7rem;font-weight:600;color:#fff}
 .egx-meter b::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:18px;margin-left:-1px;background:rgba(255,255,255,.85);border-radius:2px}
 .egx-acts{display:flex;gap:8px;flex-wrap:wrap}
 .egx-acts .btn{flex:1;min-width:130px;min-height:48px;justify-content:center;font:inherit;font-weight:700;cursor:pointer}
@@ -5703,7 +5703,7 @@ function eggxMark(k){const s=eggxGet();if(!s.has(k)){s.add(k);store.set("ufuq-eg
 function eggxCount(){const n=eggxGet().size,N=EGGX_ALL.length;return n>=N?"حللت التحديات الست كلها!":`حللت ${n} من ${N} تحديات`;}
 const eggxFont=(px,wt)=>`${wt||400} ${px}px `+getComputedStyle(document.body).fontFamily;
 /* كوكبة التقدم: ست نجوم، تضيء نجمة لكل تحدٍّ محلول، ويضيء الخط بين نجمتين مضيئتين */
-function eggxStars(big){const f=eggxGet(),P=[[10,26],[34,10],[58,22],[82,8],[104,24],[126,14]],W=136,H=34;
+function eggxStars(big){const f=eggxGet(),W=136,H=34,P=[[10,26],[34,10],[58,22],[82,8],[104,24],[126,14]].map(([x,y])=>[W-x,y]); /* من اليمين، مثل القراءة */
   let s=`<svg class="egx-stars${big?" big":""}" viewBox="0 0 ${W} ${H}" width="${big?W*1.6:W}" height="${big?H*1.6:H}" aria-hidden="true">`;
   for(let i=1;i<P.length;i++){const on=f.has(EGGX_ALL[i-1][0])&&f.has(EGGX_ALL[i][0]);s+=`<line x1="${P[i-1][0]}" y1="${P[i-1][1]}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="${on?EGGX_C.gold:"rgba(239,234,255,.18)"}" stroke-width="${on?1.3:1}"${on?"":' stroke-dasharray="2 3"'}/>`;}
   P.forEach(([x,y],i)=>{const on=f.has(EGGX_ALL[i][0]);s+=on?`<circle cx="${x}" cy="${y}" r="6" fill="${EGGX_C.gold}" opacity=".22"/><path d="M${x} ${y-4.6}L${x+1.3} ${y-1.3}L${x+4.6} ${y}L${x+1.3} ${y+1.3}L${x} ${y+4.6}L${x-1.3} ${y+1.3}L${x-4.6} ${y}L${x-1.3} ${y-1.3}Z" fill="${EGGX_C.gold}"/>`:`<circle cx="${x}" cy="${y}" r="2" fill="rgba(239,234,255,.35)"/>`;});
@@ -5758,7 +5758,7 @@ const EGGX={
  glitch(box,done){
   box.append(el("p",null,"رقاقة في ذاكرة حاسوب البيانات في فوييجر 1 تعطلت، وعليها جزء من برنامجه. ولا توجد في الذاكرة مساحة فارغة واحدة تتسعه كله. انقل أجزاءه الأربعة إلى الخانات الفارغة: اضغط جزءًا، ثم خانة فارغة."));
   const C=6,L=["أ","ب","ج","د"],chip=[13,14,15,16],free=[1,5,9,20,24,27,29],board=el("div","egx-board"),grid=el("div","egx-mem"),cells=[],at={},say=el("p","egx-say");let sel=null,placed=0;
-  say.setAttribute("role","status");board.append(el("span","egx-bl","ذاكرة حاسوب البيانات · FDS"),grid);
+  say.setAttribute("role","status");board.append(el("span","egx-bl","ذاكرة حاسوب البيانات (FDS)"),grid);
   const hex="0123456789ABCDEF";
   for(let i=0;i<C*5;i++){const b=el("button","egx-cell");b.type="button";cells.push(b);grid.append(b);
     if(chip.includes(i)){const p=L[chip.indexOf(i)];b.classList.add("bad","piece");b.textContent=p;at[p]=i;b.setAttribute("aria-label","الجزء "+p+" على الرقاقة المعطلة");}
@@ -5790,14 +5790,14 @@ const EGGX={
   const P={mars:{n:"المريخ",H:2400,s1:"#3b2230",s2:"#c98a5a",g1:"#a5532f",g2:"#5e2a17",hill:"#7a3b22"},earth:{n:"الأرض",H:390,s1:"#1c3f78",s2:"#8cc3ee",g1:"#5c9a4f",g2:"#2c5a2c",hill:"#3e7444"}};
   let pl="mars",rpm=0,y=0,vy=0,ang=0,raf=0,ok=false,dust=[];
   const tabs=el("div","egx-tabs");box.append(tabs);const {cv,g,w,h}=eggxCv(box,190),meter=el("div","egx-meter"),fill=el("i"),rl=el("p","egx-rl"),rng=el("input"),out=el("p","egx-say");
-  meter.append(fill,el("b",null,"100%"));out.setAttribute("role","status");
+  meter.append(fill,el("b",null,"100%"));meter.dir="ltr"; /* مع المنزلقة: من اليسار */out.setAttribute("role","status");
   Object.entries(P).forEach(([k,p])=>{const b=el("button","egx-tab"+(k===pl?" on":""),p.n);b.type="button";b.setAttribute("aria-pressed",String(k===pl));b.onclick=()=>{pl=k;tabs.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b));});y=0;vy=0;tell();};tabs.append(b);});
   rng.type="range";rng.min=0;rng.max=3000;rng.step=50;rng.value=0;rng.dir="ltr";rng.className="egx-rng";rng.setAttribute("aria-label","سرعة دوران المراوح");
   box.append(meter,rl,rng,out);
   const lift=()=>Math.pow(rpm/P[pl].H,2);
   const tell=()=>{const Lf=lift(),pc=Math.round(Lf*100);rl.textContent=`سرعة المراوح: ${rpm.toLocaleString("en-US")} دورة في الدقيقة`;
     fill.style.width=Math.min(100,Lf*50)+"%";meter.classList.toggle("up",Lf>=1);
-    eggxSay(out,Lf>=1?`ترتفع! قوة الرفع ${pc.toLocaleString("en-US")}% من وزنها على ${P[pl].n}.`:`قوة الرفع ${pc}% من وزنها على ${P[pl].n}. تحتاج 100% على الأقل.`,Lf>=1?"hit":"");
+    eggxSay(out,Lf>=1?`ترتفع! قوة الرفع ${Lf>=10?"أكبر من وزنها بعشر مرات":pc+"% من وزنها"} على ${P[pl].n}.`:`قوة الرفع ${pc}% من وزنها على ${P[pl].n}. تحتاج 100% على الأقل.`,Lf>=1?"hit":"");
     if(Lf>=1&&pl==="mars"&&!ok){ok=true;eggxWin(box,"طارت! تقول ناسا إن مراوح إنجينيويتي تدور نحو 2,400 دورة في الدقيقة، لأن كثافة جو المريخ نحو 1% من كثافة جو الأرض، مع أن جاذبيته 38% منها فقط. جرّب الأرض: هواؤها الكثيف يرفعها بسرعة أقل بكثير، نحو 390 دورة في هذا الحساب التقريبي.","المصدر: مختبر الدفع النفاث في ناسا","https://www.jpl.nasa.gov/news/press_kits/ingenuity/landing/quick_facts/");done();}};
   rng.oninput=()=>{rpm=+rng.value;tell();};
   const draw=()=>{if(!cv.isConnected){cancelAnimationFrame(raf);return;}const p=P[pl],Lf=lift(),gy=h-34,still=eggStill();
@@ -5809,13 +5809,14 @@ const EGGX={
     g.fillStyle="rgba(0,0,0,.28)";g.beginPath();g.ellipse(x,gy+4,Math.max(8,26-y*.18),4,0,0,Math.PI*2);g.fill();
     if(!still&&y<30&&sp>.3&&dust.length<60)for(let i=0;i<3;i++)dust.push({x:x+(Math.random()-.5)*20,y:gy,vx:(Math.random()<.5?-1:1)*(1+Math.random()*2.4)*sp,vy:-Math.random()*.9,l:1});
     dust=dust.filter(d=>(d.l-=.025)>0);dust.forEach(d=>{d.x+=d.vx;d.y+=d.vy;g.fillStyle=`rgba(${pl==="mars"?"230,170,120":"230,230,210"},${d.l*.5})`;g.beginPath();g.arc(d.x,d.y,2.2,0,Math.PI*2);g.fill();});
-    /* المروحية: جسم وأرجل ولوح شمسي ومحور ومروحتان */
+    /* المروحية: جسم وأرجل ولوح شمسي ومحور ومروحتان، مكبَّرة قليلًا حول قدميها */
+    g.save();g.translate(x,by+10);g.scale(1.35,1.35);g.translate(-x,-(by+10));
     g.strokeStyle="#d7dbe4";g.lineWidth=2;g.beginPath();[[-1,1],[1,1]].forEach(([sx])=>{g.moveTo(x+sx*9,by-2);g.lineTo(x+sx*20,by+10);});g.stroke();
     g.fillStyle="#e9ecf2";g.beginPath();g.roundRect?g.roundRect(x-11,by-14,22,14,4):g.rect(x-11,by-14,22,14);g.fill();g.fillStyle="#c9a44a";g.fillRect(x-7,by-10,14,3);
     g.fillStyle="#2b3f72";g.fillRect(x-15,by-46,30,5);g.strokeStyle="#d7dbe4";g.beginPath();g.moveTo(x,by-14);g.lineTo(x,by-46);g.stroke();
     [by-24,by-34].forEach((ry,i)=>{const c=Math.cos(ang*(i?1:-1)*3);if(sp>.55&&!still){g.fillStyle="rgba(255,215,150,.22)";g.beginPath();g.ellipse(x,ry,40,3.2,0,0,Math.PI*2);g.fill();}
       g.strokeStyle="rgba(255,226,170,"+(sp>.55&&!still?.45:.95)+")";g.lineWidth=3;g.beginPath();g.moveTo(x-40*c,ry);g.lineTo(x+40*c,ry);g.stroke();});
-    eggxTag(g,p.n,12,18,EGGX_C.fg,"left");eggxTag(g,Math.round(y/4)+" م",w-12,18,EGGX_C.gold,"right");
+    g.restore();eggxTag(g,p.n,12,18,EGGX_C.fg,"left");eggxTag(g,Math.round(y/4)+" م",w-12,18,EGGX_C.gold,"right");
     raf=requestAnimationFrame(draw);};
   tell();raf=requestAnimationFrame(draw);},
  /* السرك الرقمي: الكون بلا حافة. ناسا (Imagine the Universe): تشبيه البالون، وقانون هابل v = H × r */
@@ -5853,7 +5854,7 @@ const EGGX={
     فيزياء اللعبة مبسطة ومسرَّعة، وليست أرقام «في-2» الحقيقية */
  hk(box,done){
   box.append(el("p",null,"اضغط مطولًا لتشغيل المحرك، وأوصل حاوية الذباب إلى ارتفاع رحلتها الحقيقية، ثم افتح المظلة وهي تهبط لتعود سالمة."));
-  const {cv,g,w,h}=eggxCv(box,250),hold=el("button","btn btn-accent egx-hold","اضغط مطولًا: شغّل المحرك"),chute=el("button","btn btn-ghost","افتح المظلة"),say=el("p","egx-say"),S=eggxStarfield(w,h*.55,50,5);
+  const {cv,g,w,h}=eggxCv(box,250),hold=el("button","btn btn-accent egx-hold","اضغط مطولًا للإطلاق"),chute=el("button","btn btn-ghost","افتح المظلة"),say=el("p","egx-say"),S=eggxStarfield(w,h*.55,50,5);
   hold.type="button";chute.type="button";chute.disabled=true;say.setAttribute("role","status");const r=el("div","egx-acts");r.append(hold,chute);box.append(r,say);
   const TOP=240,GOAL=171,A=75,G=40,BURN=2.5;let st="pad",fuel=BURN,alt=0,v=0,peak=0,on=false,open=false,last=0,raf=0,trail=[];
   const yOf=a=>h-24-(a/TOP)*(h-44);
@@ -5880,7 +5881,7 @@ const EGGX={
       chute.disabled=open||v>=0;if(fuel<=0){hold.disabled=true;hold.classList.remove("on");}
       if(alt<=0){alt=0;trail=[];if(peak<GOAL)end(`بلغت الحاوية ${Math.round(peak)} كم فقط. أبقِ المحرك يعمل مدة أطول.`,"miss");else if(!open)end("بلغت الارتفاع، لكن المظلة لم تُفتح فتحطمت الحاوية. افتحها وهي تهبط.","miss");else end(`وصلت ${Math.round(peak)} كم وعادت بالمظلة سالمة!`,"hit",true);return;}}
     draw();raf=requestAnimationFrame(step);};
-  const go=e=>{if(e)e.preventDefault();if(st==="end"||st==="pad"){st="fly";fuel=BURN;alt=0;v=0;peak=0;open=false;trail=[];eggxSay(say,"المحرك يعمل… أبقِ إصبعك.");hold.textContent="اضغط مطولًا: شغّل المحرك";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);}
+  const go=e=>{if(e)e.preventDefault();if(st==="end"||st==="pad"){st="fly";fuel=BURN;alt=0;v=0;peak=0;open=false;trail=[];eggxSay(say,"المحرك يعمل… أبقِ إصبعك.");hold.textContent="اضغط مطولًا للإطلاق";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);}
     if(fuel>0){on=true;hold.classList.add("on");}};
   const stop=()=>{on=false;hold.classList.remove("on");if(st==="fly"&&fuel>0&&v>0)eggxSay(say,"أوقفت المحرك. افتح المظلة حين تبدأ الحاوية بالهبوط.");};
   hold.addEventListener("pointerdown",go);["pointerup","pointerleave","pointercancel"].forEach(e=>hold.addEventListener(e,stop));
