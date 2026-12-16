@@ -819,14 +819,14 @@ html:has(.set[open]){overflow:hidden}
 .egx-meter b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-family:var(--f-mono);font-size:.7rem;font-weight:600;color:#fff}
 .egx-meter b::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:18px;margin-left:-1px;background:rgba(255,255,255,.85);border-radius:2px}
 .egx-acts{display:flex;gap:8px;flex-wrap:wrap}
-.egx-acts .btn{flex:1;min-width:130px;min-height:48px;justify-content:center;font:inherit;font-weight:700;cursor:pointer}
-.egx-acts .egx-hold{flex:1.6;font-size:.95rem}
+.egx-acts .btn{flex:1 1 0;min-width:0;min-height:48px;padding-inline:12px;justify-content:center;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.egx-acts .egx-hold{flex-grow:1.8}
 .egx-hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .2s,transform .15s}
 .egx-hold.on{box-shadow:0 0 0 4px rgba(255,180,90,.25),0 0 26px rgba(255,160,80,.6);transform:scale(.98)}
 .egx-vault{gap:14px}
 .egx-vtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .egx-vtop p{margin:0;color:#ffd796;font-weight:600}
-.egx-vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.egx-vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .egx-vi{appearance:none;text-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--sky-line);background:rgba(255,255,255,.04);color:var(--sky-fg);font:inherit;cursor:pointer;min-height:64px;transition:background .2s,border-color .2s,transform .15s}
 .egx-vi:hover{background:rgba(255,255,255,.08);border-color:rgba(255,215,150,.45)}
 .egx-vi:active{transform:scale(.98)}
@@ -5696,7 +5696,7 @@ function eggGlitch(){const go=()=>{const ex=el("p"),a=el("a",null,"سبب الع
    (الأولى، إشارة المشتري، في «اسأل أفق» ولها لوحتها). التحديات اختيارية ولا تغيّر عدّ المفاجآت ولا القبو.
    ما حُلّ منها يُحفظ في جهاز الزائر فقط (ufuq-eggx)، والقبو يعرضها كوكبةً من ست نجوم ويعيد فتحها.
    البطاقة داكنة في الوضعين (--sky-2)، فألوان الرسم ثابتة. */
-const EGGX_ALL=[["dash","قِس الأرض بعصا","إراتوستينس"],["glitch","أصلِح فوييجر 1","قليتش"],["drone","طيّر إنجينيويتي","آليات القتل"],["exit","انفخ الكون","السرك الرقمي"],["hk","أطلِق الذباب","هولو نايت"],["silk","نسيج بلا وزن","سلكسونغ"]];
+const EGGX_ALL=[["dash","قِس الأرض بعصا","جيومتري داش"],["glitch","أصلِح فوييجر 1","قليتش"],["drone","طيّر إنجينيويتي","آليات القتل"],["exit","انفخ الكون","السرك الرقمي"],["hk","أطلِق الذباب","هولو نايت"],["silk","نسيج بلا وزن","سلكسونغ"]];
 const EGGX_NAME=Object.fromEntries(EGGX_ALL.map(([k,n])=>[k,n]));
 const EGGX_C={gold:"#ffd796",mint:"#7dffb0",coral:"#ff8a94",ice:"#8fb2ff",fg:"#efeaff",dim:"rgba(239,234,255,.55)"};
 function eggxGet(){const v=store.get("ufuq-eggx",[]);return new Set(Array.isArray(v)?v.filter(k=>EGGX_NAME[k]):[]);}
