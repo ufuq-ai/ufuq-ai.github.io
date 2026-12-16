@@ -72,6 +72,8 @@ PAIRS = [
     ('<div class="set-row"><div><b id="set-fun-l">', '<div class="set-row" hidden><div><b id="set-fun-l">'),
     ('<div class="set-row"><div><label for="set-city">', '<div class="set-row" hidden><div><label for="set-city">'),
     ('<div class="set-row"><div><b>جولة «ابدأ من هنا»</b>', '<div class="set-row" hidden><div><b>جولة «ابدأ من هنا»</b>'),
+    # 3.2: the look switch is for the Arabic page's two looks
+    ('<div class="set-row" id="set-look-row">', '<div class="set-row" id="set-look-row" hidden>'),
     # «AI Horizon talks to you» (1.14): on in English too
     ('<b id="set-talk-l">أفق يكلمك 💬</b><small>جمل قصيرة يقولها لك أفق في مواقف معيّنة، ولا تمس المعلومات.</small>',
      '<b id="set-talk-l">AI Horizon talks to you 💬</b><small>Short lines AI Horizon says to you at certain moments. They never touch the facts.</small>'),
