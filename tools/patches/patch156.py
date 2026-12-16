@@ -107,7 +107,7 @@ CSS_NEW=r"""/* 2.22: إشارة من المشتري: شاشة تسجيل فوق 
 .egg-fx-vault::before{display:none}
 .fx-vlight{grid-area:1/1;width:min(80vw,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffb800 55%,rgba(255,184,0,0) 72%);opacity:0;transform:scale(.6);animation:fx-vlight .8s cubic-bezier(.2,.8,.2,1) 1.45s forwards}
 @keyframes fx-vlight{to{opacity:1;transform:scale(1.25)}}
-.fx-vrays{grid-area:1/1;width:150vmax;aspect-ratio:1;background:repeating-conic-gradient(rgba(255,215,150,.22) 0 6deg,rgba(255,215,150,0) 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);opacity:0;animation:fx-vrays 2.7s linear forwards}
+.fx-vrays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,215,150,.22) 0 6deg,rgba(255,215,150,0) 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);opacity:0;animation:fx-vrays 2.7s linear forwards}
 @keyframes fx-vrays{0%,52%{opacity:0;transform:rotate(0)}70%{opacity:1}100%{opacity:1;transform:rotate(40deg)}}
 .fx-vdoor{--s:min(72vw,300px);width:var(--s);background:radial-gradient(circle at 35% 30%,#e2ddf6,#7a7399 52%,#2e2850);border:12px solid #8d84b8;box-shadow:0 0 0 6px #241f42,0 0 0 9px rgba(255,215,150,.25),0 24px 70px rgba(0,0,0,.7),inset 0 0 30px rgba(0,0,0,.45);animation:fx-vopen .8s cubic-bezier(.55,0,.3,1) 1.5s forwards}
 .fx-vbolts{inset:12%;border:2px dashed rgba(255,255,255,.22)}
@@ -125,6 +125,7 @@ edit('src/ai-horizon.html',[
  (JS_OLD,JS_NEW),(CSS_OLD,CSS_NEW),
  ("الإصدار 2.21 · آخر تحديث 16 ديسمبر 2026","الإصدار 2.22 · آخر تحديث 16 ديسمبر 2026"),
  (' {v:"2.21",date:"2026-12-16",title:"أسرار بطابعها 2",items:[',CL_NEW+' {v:"2.21",date:"2026-12-16",title:"أسرار بطابعها 2",items:['),
+ ('if(isJupiterEgg(q)){jupiterEgg(addMsg("bot egg"));refocus();log.scrollTop=log.scrollHeight;return;}','if(isJupiterEgg(q)){const eb=addMsg("bot egg");jupiterEgg(eb);refocus();log.scrollTop+=eb.getBoundingClientRect().top-log.getBoundingClientRect().top-8;return;} /* 2.22: يبدأ العرض من أول البث */'),
  ("  bubble.append(tx,eggCrew(),real);","  bubble.append(eggJupScene(),tx,eggCrew(),real);"),
  ('<section class="page-head" style="--h:38"><div class="wrap"><span class="kick">سرّي</span><h1>قبو أفق الذكاء 🔐</h1>','<section class="page-head v-head" style="--h:38"><div class="wrap">${vaultArt(found,open)}<span class="kick">سرّي</span><h1>قبو أفق الذكاء</h1>'),
 ])
