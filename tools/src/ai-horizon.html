@@ -2107,7 +2107,8 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 .fx-vl em{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3a3460;box-shadow:inset 0 1px 2px rgba(0,0,0,.5);transform:rotate(var(--a)) translateY(calc(var(--s) * -.33));animation:fx-vlamp .25s ease-out var(--d) forwards}
 @keyframes fx-vlamp{to{background:#ffd796;box-shadow:0 0 12px 3px rgba(255,184,0,.85)}}
 .fx-vwheel{inset:30%;border-color:#ffd796;box-shadow:0 0 14px rgba(255,215,150,.5);animation:fx-vspin .7s cubic-bezier(.5,0,.3,1) .85s both}
-.fx-vn{position:absolute;left:0;right:0;bottom:16%;text-align:center;direction:ltr;font-family:var(--f-display);font-weight:800;font-size:1rem;color:#ffd796;text-shadow:0 0 10px rgba(255,184,0,.7);opacity:0;animation:fx-in .3s .9s forwards}
+.fx-vn{position:absolute;left:0;right:0;top:calc(50% + min(36vw,150px) + 26px);margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:#e9dcff;font-size:.95rem;opacity:0;animation:fx-in .35s .95s forwards}
+.fx-vn b{direction:ltr;font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:#ffd796;text-shadow:0 0 14px rgba(255,184,0,.75)}
 @keyframes fx-vopen{to{transform:rotateY(-100deg);opacity:.12}}
 /* قبو أفق الذكاء */
 .vault h2{font-size:clamp(1.2rem,3.6vw,1.45rem);margin-bottom:6px}
@@ -5895,7 +5896,7 @@ function eggJupScene(){let st="",w="";const r=mulberry32(2011);
   let d="M12 56";for(let k=0;k<2;k++)seg.forEach(([x,y],i)=>{if(k&&!i)return;d+=`L${(12+k*150+x).toFixed(1)} ${(56+y).toFixed(1)}`;});
   const bands=[[4,"#e9d2a8"],[14,"#b8764a"],[24,"#efdcb8"],[36,"#c48b5c"],[48,"#f3e3c4"],[58,"#a8643c"],[70,"#e6c69a"],[84,"#b98052"],[96,"#efd9b2"],[108,"#9d5e38"]];
   const bd=bands.map(([y,c],i)=>`<path d="M196 ${y}Q262 ${y+(i%2?4:-3)} 328 ${y}V${y+(i%3?9:7)}Q262 ${y+(i%2?11:6)} 196 ${y+9}Z" fill="${c}"/>`).join("");
-  return `<svg class="egg-jsc" viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice" style="direction:ltr" aria-hidden="true"><defs>
+  const t=document.createElement("template");t.innerHTML=`<svg class="egg-jsc" viewBox="0 0 320 92" preserveAspectRatio="xMidYMid slice" style="direction:ltr" aria-hidden="true"><defs>
 <clipPath id="ejc"><circle cx="262" cy="62" r="60"/></clipPath><clipPath id="ejw"><rect x="12" y="24" width="150" height="64"/></clipPath>
 <radialGradient id="ejg" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#f6e3c0"/><stop offset=".7" stop-color="#c98a58"/><stop offset="1" stop-color="#6b3c22"/></radialGradient>
 <radialGradient id="ejt" cx=".28" cy=".25" r=".95"><stop offset=".45" stop-color="#05040c" stop-opacity="0"/><stop offset="1" stop-color="#05040c" stop-opacity=".78"/></radialGradient>
@@ -5909,7 +5910,7 @@ function eggJupScene(){let st="",w="";const r=mulberry32(2011);
 <path d="M12 56H162" stroke="#7dffb0" stroke-opacity=".14" stroke-width="1"/>
 <g clip-path="url(#ejw)"><g class="ej-scroll"><path d="${d}" fill="none" stroke="#7dffb0" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/></g></g>
 <circle class="ej-rec" cx="17" cy="14" r="3.6" fill="#ff4b3e"/><text x="25" y="17.5" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="#ff8d80">REC</text>
-<text x="56" y="17.5" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#8f87b3">JUPITER ORBIT · CH 7</text></svg>`;}
+<text x="56" y="17.5" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#8f87b3">JUPITER ORBIT · CH 7</text></svg>`;return t.content.firstElementChild;}
 
 /* القبو: رسم الباب في رأس الصفحة. مصابيحه السبعة تضيء بعدد ما وجده الزائر، ويُفتح الباب حين يكتمل العدد */
 function vaultArt(found,open){let l="",b="";
@@ -5927,7 +5928,7 @@ function vaultArt(found,open){let l="",b="";
 EGG_FX.vault=fx=>{let w="",bo="",la="";for(let i=0;i<3;i++)w+=`<i style="--r:${i*60}deg"></i>`;
   for(let i=0;i<12;i++)bo+=`<b style="--a:${i*30}deg"></b>`;
   for(let i=0;i<7;i++)la+=`<em style="--a:${(i/7*360).toFixed(1)}deg;--d:${(.15+i*.1).toFixed(2)}s"></em>`;
-  fx.innerHTML=`<span class="fx-vrays"></span><span class="fx-vlight"></span><div class="fx-vdoor"><span class="fx-vb">${bo}</span><span class="fx-vbolts"></span><span class="fx-vl">${la}</span><span class="fx-vwheel">${w}</span><span class="fx-vn">7 / 7</span></div>`;};
+  fx.innerHTML=`<span class="fx-vrays"></span><span class="fx-vlight"></span><div class="fx-vdoor"><span class="fx-vb">${bo}</span><span class="fx-vbolts"></span><span class="fx-vl">${la}</span><span class="fx-vwheel">${w}</span></div><p class="fx-vn"><b>7 / 7</b>وجدت المفاجآت كلها</p>`;};
 
 /* المفاجآت السبع: تُحفظ في جهاز الزائر فقط (ufuq-eggs)، ومن يجدها كلها يُفتح له «قبو أفق الذكاء» */
 const EGG_ALL=[["jupiter","إشارة من المشتري"],["hk","هولو نايت"],["silk","سلكسونغ"],["drone","آليات القتل"],["exit","السرك الرقمي"],["dash","جيومتري داش"],["glitch","قليتش"]];
