@@ -2192,6 +2192,21 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 @keyframes mbCloud{50%{transform:scale(1.05);opacity:.8}}
 @keyframes mbStamp{0%{opacity:0;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
 @keyframes mbBlink{50%{opacity:.2}}
+/* 2.25: ألوان رؤوس الدفعة الثانية وحركة لافتاتها */
+.msn-head[data-msn=mt]{--m-a:#f3d690;--m-bg1:#0d0d12;--m-bg2:#050507;--m-glow:rgba(243,214,144,.12);--m-line:rgba(243,214,144,.26)}
+.msn-head[data-msn=bs]{--m-a:#9fd0ff;--m-bg1:#0f1533;--m-bg2:#070816;--m-glow:rgba(159,208,255,.16);--m-line:rgba(159,208,255,.28)}
+.msn-head[data-msn=ai]{--m-a:#7dffb0;--m-bg1:#0c1a15;--m-bg2:#060b09;--m-glow:rgba(125,255,176,.13);--m-line:rgba(125,255,176,.26)}
+.page-head.msn-head .muted a{color:var(--m-a)}
+@media (prefers-reduced-motion:no-preference){
+.msn-ban .mb-flash{animation:mbFlash 6s ease-out 1.2s infinite}
+.msn-ban .mb-pk{animation:mbPk 7s linear infinite}
+.msn-ban .mb-fl{stroke-dasharray:14 260;stroke-dashoffset:14;animation:mbFl 2.1s ease-in infinite}
+.msn-ban .mb-hot{animation:mbGlow 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@media (prefers-reduced-motion:reduce){.msn-ban .mb-fl{display:none}}
+@keyframes mbFlash{0%,90%{opacity:0}91%{opacity:.32}100%{opacity:0}}
+@keyframes mbPk{0%{transform:translateX(0);opacity:0}6%{opacity:1}92%{opacity:1}100%{transform:translateX(262px);opacity:0}}
+@keyframes mbFl{to{stroke-dashoffset:-110}}
 /* قبو أفق الذكاء */
 .vault h2{font-size:clamp(1.2rem,3.6vw,1.45rem);margin-bottom:6px}
 .vault .lab-card p{line-height:1.9}
@@ -2710,7 +2725,7 @@ html.fun-on .fun-offx{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.24 · آخر تحديث 16 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 2.25 · آخر تحديث 16 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4661,7 +4676,7 @@ function renderBirth(){
   setNav("tools");
   const now=Date.now();
   view.innerHTML=`
-  <section class="page-head" style="--h:38"><div class="wrap">
+  <section class="page-head msn-head" data-msn="bs"><div class="wrap">${msnBan("bs")}
     <div class="crumb"><a href="#tools">جرّب</a> / نجم يوم ميلادك</div>
     <h1>نجم يوم ميلادك</h1>
     <p class="muted">الضوء أسرع شيء في الكون، ومع ذلك يحتاج سنوات ليصلنا من النجوم. فالنور الذي يصلنا الليلة من نجم يبعد 16 سنة ضوئية خرج منه قبل 16 سنة. اكتب تاريخ ميلادك لتعرف أي نجم خرج نوره الذي يصلنا اليوم قرب يوم ميلادك.</p>
@@ -5004,6 +5019,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"2.25",date:"2026-12-16",title:"مهمات بطابعها 2",items:["صار لـ«محكمة القمر» رأس بلافتة من سطح القمر: المركبة القمرية والعلم بعارضته الأفقية وآثار الأقدام، والأرض في سماء سوداء بلا نجوم، وعلامات «+» التي تظهر في صور كاميرات أبولو.","وصار لـ«نجم يوم ميلادك» مشهد نور يخرج من نجم ويقطع السنين الضوئية إلى الأرض، ولـ«اصنع ذكاءك بنفسك» شبكة عصبية تسري فيها الإشارات من حروف «القم» حتى تختار الحرف التالي."]},
  {v:"2.24",date:"2026-12-16",title:"مهمات بطابعها 1",items:["صار لكل من «الكوكب الثامن» و«شيء هاني» و«لعبة شانون» و«سائق على المريخ» رأس بلون عالمها ولافتة بمشهد متحرك منه: كواكب كبلر-90 الثمانية تدور بمداراتها الحقيقية، والمجرة IC 2497 بجانب غيمة «هاني» الخضراء، وورقة شانون تُكتب عليها جملة صنعتها الاحتمالات سنة 1948.","وفي «سائق على المريخ» سماء مريخية بغروبها الأزرق الحقيقي، وإشارة تعبر من الأرض إلى المركبة ببطء، كما تتأخر أوامرك في المهمة."]},
  {v:"2.23",date:"2026-12-16",title:"أسرار بطابعها 4",items:["صارت لأسرار «أسرار أعمق» مشاهد من عوالمها: بلوتو بقلبه الذي صوّرته «نيو هورايزنز» وقمره شارون، وصف الكواكب الثمانية وخانة تاسعة فارغة. وتلسكوب أريسيبو يرسل رسالته نبضةً نبضة نحو العنقود M13.","وبطاقة «ليلة في السماء» تتغير مع الحدث: شهب تعبر السماء، أو قمر أحمر داخل ظل الأرض، أو هالة الشمس حول القمر في الكسوف. والجواب السري في «اسأل أفق» صار بإطار ذهبي، ولحظة التقاط «إشارة واو!» صارت شاشة رادار تمسح السماء حتى تظهر الإشارة."]},
  {v:"2.22",date:"2026-12-16",title:"أسرار بطابعها 3",items:["صار لبث «إشارة من المشتري» في «اسأل أفق» شاشة تسجيل: المشتري بأحزمته وبقعته الحمراء وقمره «آيو» يدور حوله، وموجة إشارة تتحرك، ولوحة الطاقم صارت بمصابيح حالة: أخضر لمن لا يزال يعمل، وأحمر لمن انتهت رحلته.","وللقبو لحظة فتح جديدة: سبعة مصابيح تضيء بعدد المفاجآت، ثم تنسحب المزاليج ويدور المقبض وينفتح الباب على ضوء ذهبي. ورأس صفحته صار بلون القبو، وفيه باب تضيء مصابيحه بعدد ما وجدت."]},
@@ -6114,6 +6130,22 @@ const MSN_BAN={
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mbm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d0a"/><stop offset=".55" stop-color="#6b3420"/><stop offset="1" stop-color="#c47a4c"/></linearGradient><radialGradient id="mbm-sun" cx="338" cy="104" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eaf6ff"/><stop offset=".12" stop-color="#9fd0ff" stop-opacity=".9"/><stop offset=".5" stop-color="#5fb8ff" stop-opacity=".28"/><stop offset="1" stop-color="#5fb8ff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="150" fill="url(#mbm-sky)"/>${msnStars(31,22,0,400,0,60)}<circle cx="338" cy="104" r="60" fill="url(#mbm-sun)"/><circle cx="338" cy="104" r="3.4" fill="#fff"/><circle cx="58" cy="30" r="2.6" fill="#7fc3ff"/><circle class="mb-earth" cx="58" cy="30" r="6" fill="none" stroke="#7fc3ff" stroke-opacity=".5"/><text x="66" y="22" fill="#cfe6ff" fill-opacity=".75" font-size="8" font-family="ui-monospace,monospace">EARTH</text><path d="${arc}" fill="none" stroke="#ffd27a" stroke-opacity=".35" stroke-dasharray="2 4"/>${RM?"":`<circle r="2.6" fill="#ffe3a0"><animateMotion dur="5.5s" repeatCount="indefinite" path="${arc}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="5.5s" repeatCount="indefinite"/></circle>`}<path d="M0,112 C60,100 120,108 180,104 C240,100 300,110 400,102 L400,150 L0,150Z" fill="#8a4426"/><path d="M0,124 C70,116 140,128 220,120 C290,113 340,126 400,118 L400,150 L0,150Z" fill="#6a321c"/><path d="M0,138 C90,132 170,142 260,136 C320,132 370,140 400,136 L400,150 L0,150Z" fill="#4a2213"/><g fill="#3b1a0e" opacity=".55"><circle cx="196" cy="121" r="1.2"/><circle cx="206" cy="120.5" r="1.2"/><circle cx="216" cy="120" r="1.2"/><circle cx="226" cy="119.6" r="1.2"/><circle cx="236" cy="119.2" r="1.2"/></g><g transform="translate(262 104)"><rect x="-13" y="-3" width="26" height="9" rx="2" fill="#e8dccb"/><rect x="-11" y="-6" width="14" height="4" rx="1" fill="#cfc0aa"/><line x1="8" y1="-3" x2="8" y2="-17" stroke="#e8dccb" stroke-width="1.6"/><rect x="4.5" y="-21" width="8" height="5" rx="1" fill="#e8dccb"/><circle cx="10" cy="-18.5" r="1" fill="#2a1410"/><g fill="#2a1410"><circle cx="-10" cy="9" r="3.2"/><circle cx="0" cy="9" r="3.2"/><circle cx="10" cy="9" r="3.2"/></g><circle class="mb-led" cx="-8" cy="-8.5" r="1.3" fill="#7dffb0"/></g></svg><span class="msn-tag">على المريخ · كل أمر يصل بعد دقائق</span>`;}
 };
 function msnBan(k){return `<div class="msn-ban" data-msn="${k}">${MSN_BAN[k]()}</div>`;}
+/* 2.25: لافتات الدفعة الثانية: محكمة القمر، ونجم يوم ميلادك، واصنع ذكاءك بنفسك. */
+Object.assign(MSN_BAN,{
+ mt(){let res="";for(let r=0;r<3;r++)for(let c=0;c<5;c++){const x=40+c*80,y=26+r*48;res+=`<path d="M${x-5},${y}H${x+5}M${x},${y-5}V${y+5}" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>`;}
+  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mbt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9a49b"/><stop offset="1" stop-color="#3e3c38"/></linearGradient><radialGradient id="mbt-e" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".55" stop-color="#3f8fe0"/><stop offset="1" stop-color="#123a6b"/></radialGradient><linearGradient id="mbt-lm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".45" stop-color="#f3d690"/><stop offset="1" stop-color="#b07a1e"/></linearGradient></defs><rect width="400" height="150" fill="#040406"/><g class="mb-glow"><circle cx="322" cy="36" r="13" fill="#5fb8ff" opacity=".18"/></g><circle cx="322" cy="36" r="10" fill="url(#mbt-e)"/><path d="M322,26 A10,10 0 0,0 322,46 A5,10 0 0,1 322,26Z" fill="#000" opacity=".55"/><path d="M0,96 C60,90 120,98 200,93 C270,89 330,97 400,92 L400,150 L0,150Z" fill="url(#mbt-g)"/><g fill="#2c2a27" opacity=".45"><ellipse cx="70" cy="124" rx="26" ry="5"/><ellipse cx="300" cy="134" rx="34" ry="6"/><ellipse cx="352" cy="108" rx="12" ry="2.6"/></g><g fill="#2c2a27" opacity=".6"><ellipse cx="232" cy="112" rx="2.2" ry="1"/><ellipse cx="240" cy="116" rx="2.2" ry="1"/><ellipse cx="249" cy="113" rx="2.2" ry="1"/><ellipse cx="257" cy="118" rx="2.2" ry="1"/><ellipse cx="266" cy="115" rx="2.2" ry="1"/></g><g transform="translate(150 98)"><g stroke="#cfc8b8" stroke-width="1.4" fill="none"><path d="M-20,-4 L-32,12 M20,-4 L32,12 M-12,-2 L-17,13 M12,-2 L17,13"/></g><g fill="#cfc8b8"><ellipse cx="-32" cy="12.5" rx="4" ry="1.4"/><ellipse cx="32" cy="12.5" rx="4" ry="1.4"/><ellipse cx="-17" cy="13.5" rx="3.4" ry="1.2"/><ellipse cx="17" cy="13.5" rx="3.4" ry="1.2"/></g><path d="M-22,-16 L22,-16 L26,-4 L-26,-4Z" fill="url(#mbt-lm)"/><path d="M-26,-4 L26,-4" stroke="#6b450d" stroke-width="1"/><path d="M-8,-16 V-4 M8,-16 V-4" stroke="#6b450d" stroke-opacity=".6" stroke-width=".8"/></g><g transform="translate(202 100)"><line x1="0" y1="0" x2="0" y2="-40" stroke="#d9d4c8" stroke-width="1.3"/><line x1="0" y1="-40" x2="24" y2="-40" stroke="#d9d4c8" stroke-width="1.1"/><path d="M0,-40 H24 V-25 C16,-23 8,-27 0,-25Z" fill="#e9e4da"/><g stroke="#c8463b" stroke-width="1.6" opacity=".9"><path d="M9,-37 H24 M9,-33.5 H24 M0,-30 H24 M0,-26.5 C8,-28.5 16,-24.5 24,-26.5"/></g><rect x="0" y="-40" width="9" height="7.5" fill="#2f4f8f"/></g>${res}<rect class="mb-flash" width="400" height="150" fill="#fff" opacity="0"/><text x="22" y="140" fill="#fff" fill-opacity=".55" font-size="8" font-family="ui-monospace,monospace" letter-spacing="1.3">AS11-40-5875</text></svg><span class="msn-tag">أبولو · سماء سوداء بلا نجوم، وعلامات «+» من الكاميرا</span>`;},
+ bs(){const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let pk="";for(let i=0;i<5;i++){const x=RM?70+i*56:70;pk+=`<g class="mb-pk" style="animation-delay:${(-i*1.4).toFixed(1)}s"><rect x="${x}" y="73.6" width="22" height="2.8" rx="1.4" fill="url(#mbb-pk)"/></g>`;}
+  let tk="";for(let i=0;i<=10;i++){const x=(60+i*28.6).toFixed(1);tk+=`<line x1="${x}" y1="96" x2="${x}" y2="${i%5?99:102}" stroke="#9fd0ff" stroke-opacity=".45"/>`;}
+  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mbb-bg" cx=".15" cy=".5" r=".95"><stop offset="0" stop-color="#1c2450"/><stop offset="1" stop-color="#060714"/></radialGradient><radialGradient id="mbb-st"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#cfe6ff"/><stop offset="1" stop-color="#5fb8ff" stop-opacity="0"/></radialGradient><linearGradient id="mbb-pk"><stop offset="0" stop-color="#9fd0ff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="mbb-e" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#3f8fe0"/><stop offset="1" stop-color="#123a6b"/></radialGradient></defs><rect width="400" height="150" fill="url(#mbb-bg)"/>${msnStars(43,60,0,400,0,150)}<line x1="60" y1="75" x2="346" y2="75" stroke="#9fd0ff" stroke-opacity=".22" stroke-dasharray="2 5"/>${pk}<g class="mb-glow"><circle cx="52" cy="75" r="30" fill="url(#mbb-st)"/></g><path d="M52,49V101M26,75H78" stroke="#eaf6ff" stroke-opacity=".7" stroke-width=".9"/><circle cx="52" cy="75" r="4.5" fill="#fff"/><circle cx="352" cy="75" r="14" fill="#5fb8ff" opacity=".12"/><circle cx="352" cy="75" r="7.5" fill="url(#mbb-e)"/>${tk}<text x="60" y="114" fill="#9fd0ff" fill-opacity=".7" font-size="8" font-family="ui-monospace,monospace">0</text><text x="346" y="114" text-anchor="end" fill="#9fd0ff" fill-opacity=".7" font-size="8" font-family="ui-monospace,monospace">YOUR AGE · LIGHT-YEARS</text><text x="378" y="22" text-anchor="end" fill="#cfe6ff" fill-opacity=".7" font-size="8.5" font-family="ui-monospace,monospace" letter-spacing="1.2">c = 299,792 km/s</text></svg><span class="msn-tag">النور الذي يصلك الليلة خرج من نجمه سنة ميلادك</span>`;},
+ ai(){const L=[[70,[38,62,86,110]],[160,[30,52,74,96,118]],[240,[30,52,74,96,118]],[322,[42,66,90,114]]];let ed="",nd="",fl="";
+  const flows=[[0,1,1,2],[1,2,2,1],[2,1,3,0],[0,3,1,3],[1,4,2,3],[2,3,3,0]];
+  for(let l=0;l<3;l++)L[l][1].forEach((y,a)=>L[l+1][1].forEach((y2,b)=>{ed+=`<line x1="${L[l][0]}" y1="${y}" x2="${L[l+1][0]}" y2="${y2}" stroke="#c3a6ff" stroke-opacity=".13" stroke-width=".7"/>`;}));
+  flows.forEach(([l,a,ll,b],i)=>{const x1=L[l][0],y1=L[l][1][a],x2=L[l+1][0],y2=L[l+1][1][b<L[l+1][1].length?b:0];fl+=`<line class="mb-fl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7dffb0" stroke-width="1.4" stroke-linecap="round" style="animation-delay:${(i*.35).toFixed(2)}s"/>`;});
+  L.forEach(([x,ys],l)=>ys.forEach((y,i)=>{const hot=l===3&&i===0;nd+=`<circle${hot?' class="mb-hot"':""} cx="${x}" cy="${y}" r="${hot?6:4.6}" fill="${hot?"#7dffb0":"#1a2a26"}" stroke="${l===0||l===3?"#7dffb0":"#c3a6ff"}" stroke-opacity="${hot?1:.7}" stroke-width="1.2"/>`;}));
+  const inL=["ا","ل","ق","م"],out=[["ر",34],["ص",12],["ل",7],["ط",4]];
+  const tx=inL.map((c,i)=>`<text x="46" y="${L[0][1][i]+4.5}" text-anchor="middle" fill="#efeaf6" font-size="13" font-weight="700">${c}</text>`).join("")+out.map(([c,w],i)=>`<text x="342" y="${L[3][1][i]+4.5}" text-anchor="middle" fill="${i?"#cdc6dd":"#7dffb0"}" font-size="13" font-weight="700">${c}</text><rect x="352" y="${L[3][1][i]-2}" width="${w}" height="4" rx="2" fill="${i?"#c3a6ff":"#7dffb0"}" fill-opacity="${i?.45:.9}"/>`).join("");
+  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="mba-bg" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#16241f"/><stop offset="1" stop-color="#070b0a"/></radialGradient></defs><rect width="400" height="150" fill="url(#mba-bg)"/>${msnStars(57,24,0,400,0,150)}${ed}${fl}${nd}${tx}<text x="200" y="16" text-anchor="middle" fill="#7dffb0" fill-opacity=".7" font-size="8" font-family="ui-monospace,monospace" letter-spacing="1.4">NEXT LETTER ?</text></svg><span class="msn-tag">شبكة عصبية صغيرة تتعلم من الموسوعة حرفًا بعد حرف</span>`;}
+});
 /* المفاجآت السبع: تُحفظ في جهاز الزائر فقط (ufuq-eggs)، ومن يجدها كلها يُفتح له «قبو أفق الذكاء» */
 const EGG_ALL=[["jupiter","إشارة من المشتري"],["hk","هولو نايت"],["silk","سلكسونغ"],["drone","آليات القتل"],["exit","السرك الرقمي"],["dash","جيومتري داش"],["glitch","قليتش"]];
 function eggFound(){const s=new Set(store.get("ufuq-eggs",[]));return new Set(EGG_ALL.map(e=>e[0]).filter(k=>s.has(k)));}
@@ -7779,7 +7811,7 @@ function mtMoonKm(ms){const T=(ms-Date.UTC(2000,0,1,12))/864e5/36525,r=Math.PI/1
 const MT_C=299792.458;
 function renderMT(){
   setNav("quiz");const still=eggStill();
-  view.innerHTML=`<section class="page-head" style="--h:220"><div class="wrap"><div class="crumb"><a href="#quiz">اختبر نفسك</a> / <a href="#myths">حقيقة أم خرافة؟</a> / محكمة القمر</div><span class="kick">تحقيق علمي · رحلات أبولو من 1969 إلى 1972</span><h1>محكمة القمر</h1><p class="muted">يقول بعض الناس إن هبوط الإنسان على القمر كان تمثيلًا في استوديو، ويستدلون بثلاثة «أدلة». أنت المحقق: افحص كل دليل بنفسك، ثم أصدر الحكم.</p></div></section><section class="wrap narrow k90 mt" id="mt"></section>`;
+  view.innerHTML=`<section class="page-head msn-head" data-msn="mt"><div class="wrap">${msnBan("mt")}<div class="crumb"><a href="#quiz">اختبر نفسك</a> / <a href="#myths">حقيقة أم خرافة؟</a> / محكمة القمر</div><span class="kick">تحقيق علمي · رحلات أبولو من 1969 إلى 1972</span><h1>محكمة القمر</h1><p class="muted">يقول بعض الناس إن هبوط الإنسان على القمر كان تمثيلًا في استوديو، ويستدلون بثلاثة «أدلة». أنت المحقق: افحص كل دليل بنفسك، ثم أصدر الحكم.</p></div></section><section class="wrap narrow k90 mt" id="mt"></section>`;
   const box=$("#mt"),S=()=>mtStage();let timers=[],stops=[];
   const clearAll=()=>{timers.forEach(clearTimeout);timers=[];stops.forEach(f=>f());stops=[];};
   stopStars=clearAll;
@@ -11358,7 +11390,7 @@ function renderMyAI(){
   const ur=myRng(97);
   const src=Object.keys(MYSRC).filter(k=>k!=="rg"||MINI_URL).map(k=>`<a class="src-link" href="${MYSRC[k][0]}" target="_blank" rel="noopener noreferrer">${MYSRC[k][1]}</a>`).join("، ");
   view.innerHTML=`
-  <section class="page-head my-head" style="--h:${HUE.ai}"><div class="wrap">
+  <section class="page-head my-head msn-head" data-msn="ai"><div class="wrap">${msnBan("ai")}
     <span class="kick">تجربة جديدة</span>
     <h1>اصنع ذكاءك بنفسك</h1>
     <p class="muted">درّب <a href="#k-G19">شبكة عصبية</a> صغيرة من الصفر على أسئلة هذه الموسوعة، وشاهدها تتعلم الكتابة حرفًا حرفًا. كل شيء يجري داخل جهازك، ولا يُرسل شيء إلى أي مكان. ثم اختبر ما تعلّمه في «مهمة المدرّب».</p>
