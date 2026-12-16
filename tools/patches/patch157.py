@@ -1,6 +1,6 @@
 # 2.23 «أسرار بطابعها 4» (16 ديسمبر 2026): الدفعة الرابعة من تطوير المفاجآت بصريًا: أسرار «أسرار أعمق».
 # مشاهد متحركة وألوان لبطاقات المظلوم (EGG_SCENE.pluto) وإشارة النجوم (bin) وليلة في السماء (sky، بثلاثة مشاهد بحسب الحدث)،
-# وإطار ذهبي للجواب السري في «اسأل أفق». الأبواب كما هي. يُطبَّق بعد patch156 (2.22).
+# وإطار ذهبي للجواب السري في «اسأل أفق»، ولحظة التقاط جديدة لإشارة «واو!» (EGG_FX.wow). الأبواب كما هي. يُطبَّق بعد patch156 (2.22).
 import os
 D=os.path.dirname(os.path.abspath(__file__))
 def edit(rel,pairs):
@@ -79,6 +79,9 @@ ${dunes}</svg><span class="es-tag">القمر داخل ظل الأرض</span>`;
 <g transform="translate(200 66)"><g class="es-cor">${ray}</g><circle r="58" fill="url(#ess-e)"/><circle r="27" fill="#03040b"/>
 <g class="es-dia"><circle cx="19" cy="-19" r="3.4" fill="#fff"/><circle cx="19" cy="-19" r="10" fill="#fff6dc" opacity=".35"/></g></g>
 ${sky}<path d="M0 132H400V150H0Z" fill="#04050c"/></svg><span class="es-tag">${s.tot?"كسوف كلي فوق "+(s.city||"مدينتك"):"كسوف الشمس"}</span>`;};
+/* إشارة «واو!»: شاشة رادار تمسح السماء، فتظهر نقطة الإشارة، وترتفع قمتها على خط الاستقبال */
+EGG_FX.wow=fx=>{let d="M0 34";const r=mulberry32(1977);for(let x=4;x<=240;x+=4){const p=Math.exp(-Math.pow((x-120)/16,2));d+=`L${x} ${(34-p*30+(r()-.5)*(4-p*3)).toFixed(1)}`;}
+  fx.innerHTML=`<div class="fx-wscope"><span class="fx-wsweep"></span><i class="fx-wblip"></i></div><svg class="fx-wwave" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" pathLength="1"/></svg><b>الهوائي يلتقط شيئًا…</b>`;};
 /* المفاجآت السبع: تُحفظ في جهاز الزائر فقط"""
 CSS_OLD="/* قبو أفق الذكاء */"
 CSS_NEW=r"""/* 2.23: أسرار «أسرار أعمق» بطابعها.
@@ -129,8 +132,19 @@ CSS_NEW=r"""/* 2.23: أسرار «أسرار أعمق» بطابعها.
 .es-fire{transform-box:fill-box;transform-origin:center;animation:es-fire .9s ease-in-out infinite alternate}
 @keyframes es-dia{0%,100%{opacity:.4;transform:scale(.8)}45%{opacity:1;transform:scale(1.25)}}
 }
+/* إشارة «واو!»: لحظة الالتقاط */
+.egg-fx-wow{flex-direction:column;gap:16px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px),radial-gradient(circle at 50% 42%,rgba(20,60,40,.6),rgba(3,8,6,.96) 70%)}
+.egg-fx-wow b{letter-spacing:normal;font-size:1.3rem}
+.fx-wscope{position:relative;width:min(62vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid rgba(125,255,176,.55);box-shadow:0 0 30px rgba(125,255,176,.25),inset 0 0 40px rgba(0,0,0,.6);background:linear-gradient(rgba(125,255,176,.22),rgba(125,255,176,.22)) center/100% 1px no-repeat,linear-gradient(90deg,rgba(125,255,176,.22),rgba(125,255,176,.22)) center/1px 100% no-repeat,repeating-radial-gradient(circle,transparent 0 17%,rgba(125,255,176,.22) 17% calc(17% + 1px)),radial-gradient(circle,#0b2418,#030a06)}
+.fx-wsweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(125,255,176,.55),rgba(125,255,176,0) 75deg,transparent);animation:fx-wsw 1.05s linear infinite}
+@keyframes fx-wsw{to{transform:rotate(360deg)}}
+.fx-wblip{position:absolute;left:64%;top:30%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#c8ffe0;box-shadow:0 0 12px 4px rgba(125,255,176,.85);opacity:0;animation:fx-in .2s .6s forwards,fx-wbl .7s ease-out .65s infinite}
+@keyframes fx-wbl{0%{box-shadow:0 0 12px 4px rgba(125,255,176,.85),0 0 0 0 rgba(125,255,176,.6)}100%{box-shadow:0 0 12px 4px rgba(125,255,176,.85),0 0 0 26px rgba(125,255,176,0)}}
+.fx-wwave{width:min(70vw,260px);height:46px;overflow:visible}
+.fx-wwave path{fill:none;stroke:#7dffb0;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(125,255,176,.8));stroke-dasharray:1;stroke-dashoffset:1;animation:fx-wdraw 1s ease-out .35s forwards}
+@keyframes fx-wdraw{to{stroke-dashoffset:0}}
 /* قبو أفق الذكاء */"""
-CL_NEW=r""" {v:"2.23",date:"2026-12-16",title:"أسرار بطابعها 4",items:["صارت لأسرار «أسرار أعمق» مشاهد من عوالمها: بلوتو بقلبه الذي صوّرته «نيو هورايزنز» وقمره شارون، وصف الكواكب الثمانية وخانة تاسعة فارغة. وتلسكوب أريسيبو يرسل رسالته نبضةً نبضة نحو العنقود M13.","وبطاقة «ليلة في السماء» تتغير مع الحدث: شهب تعبر السماء، أو قمر أحمر داخل ظل الأرض، أو هالة الشمس حول القمر في الكسوف. والجواب السري في «اسأل أفق» صار بإطار ذهبي."]},
+CL_NEW=r""" {v:"2.23",date:"2026-12-16",title:"أسرار بطابعها 4",items:["صارت لأسرار «أسرار أعمق» مشاهد من عوالمها: بلوتو بقلبه الذي صوّرته «نيو هورايزنز» وقمره شارون، وصف الكواكب الثمانية وخانة تاسعة فارغة. وتلسكوب أريسيبو يرسل رسالته نبضةً نبضة نحو العنقود M13.","وبطاقة «ليلة في السماء» تتغير مع الحدث: شهب تعبر السماء، أو قمر أحمر داخل ظل الأرض، أو هالة الشمس حول القمر في الكسوف. والجواب السري في «اسأل أفق» صار بإطار ذهبي، ولحظة التقاط «إشارة واو!» صارت شاشة رادار تمسح السماء حتى تظهر الإشارة."]},
 """
 edit('src/ai-horizon.html',[
  (' {v:"2.22",date:"2026-12-16",title:"أسرار بطابعها 3",items:[',CL_NEW+' {v:"2.22",date:"2026-12-16",title:"أسرار بطابعها 3",items:['),
