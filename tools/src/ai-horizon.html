@@ -1879,7 +1879,7 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 .es-scan{opacity:0}
 .es-wave path{opacity:.85}
 /* لحظات الظهور */
-.egg-fx-glitch{background:radial-gradient(circle at 50% 45%,rgba(20,10,40,.6),rgba(4,3,10,.9))}
+.egg-fx-glitch{background:radial-gradient(circle at 50% 45%,rgba(20,10,40,.78),rgba(4,3,10,.96))}
 .egg-fx-glitch i{background:var(--c);opacity:.5}
 .fx-hexd{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;padding:10px 14px;font-family:var(--f-mono,"IBM Plex Mono",monospace);font-size:clamp(.7rem,3.2vw,.95rem);color:rgba(0,229,255,.32);white-space:nowrap;overflow:hidden}
 .fx-hexd span:nth-child(5n+2){color:rgba(255,45,85,.55)}
@@ -5666,10 +5666,10 @@ EGG_FX.silk=fx=>{let w="",d="";for(let a=0;a<12;a++){const t=a*Math.PI/6;w+=`<li
   fx.innerHTML=`<svg class="fx-web" viewBox="0 0 400 400">${w}${d}</svg><svg class="fx-stitch" viewBox="0 0 400 800" preserveAspectRatio="none"><path pathLength="1" d="M430 190C300 240 360 360 220 410S80 540 -30 650"/><path class="b" pathLength="1" d="M430 190C300 240 360 360 220 410S80 540 -30 650"/></svg><span class="fx-needle"></span>`;};
 
 EGG_SCENE.glitch=()=>{const r=mulberry32(1977);let t="";
-  for(let k=0;k<9;k++){const y=14+k*16;t+=k===5?`<text class="es-bad" x="34" y="${y}">${egHex(r,5).replace(/[0-9A-F]{4}/g,m=>r()<.5?"!?#%":m)}</text><text class="es-fix" x="34" y="${y}">${egHex(r,5)}</text>`:`<text x="34" y="${y}" style="--d:${(k*.05).toFixed(2)}s">${egHex(r,5)}</text>`;}
+  for(let k=0;k<9;k++){const y=22+k*15;t+=k===5?`<text class="es-bad" x="34" y="${y}">${egHex(r,5).replace(/[0-9A-F]{4}/g,m=>r()<.5?"!?#%":m)}</text><text class="es-fix" x="34" y="${y}">${egHex(r,5)}</text>`:`<text x="34" y="${y}" style="--d:${(k*.05).toFixed(2)}s">${egHex(r,5)}</text>`;}
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><rect width="400" height="150" fill="#07060d"/>
 <g class="es-hex" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#26314d">${t}</g>
-<circle cx="342" cy="70" r="15" fill="#3b82f6" opacity=".16"/><circle cx="342" cy="70" r="6.5" fill="#4f8ff7"/><path d="M338 66q3 1 2 4t3 3" fill="none" stroke="#7dffb0" stroke-width="1.4" opacity=".8"/>
+<g fill="#f4f1ff" opacity=".75"><circle cx="300" cy="18" r=".9"/><circle cx="356" cy="34" r="1.2"/><circle cx="318" cy="118" r=".8"/><circle cx="268" cy="128" r="1"/><circle cx="364" cy="104" r=".7"/><circle cx="244" cy="24" r=".7"/></g><circle cx="342" cy="70" r="15" fill="#3b82f6" opacity=".16"/><circle cx="342" cy="70" r="6.5" fill="#4f8ff7"/><path d="M338 66q3 1 2 4t3 3" fill="none" stroke="#7dffb0" stroke-width="1.4" opacity=".8"/>
 <g class="es-wave" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round"><path d="M248 58q9 12 0 24" style="--d:0s"/><path d="M262 50q15 20 0 40" style="--d:.3s"/><path d="M276 42q21 28 0 56" style="--d:.6s"/></g>
 <g transform="translate(222 70)"><g class="es-voy">
 <path d="M-12 0L-66 -30M-8 6L-44 32M-10 -6L-36 -34" stroke="#8b92b2" stroke-width="1.4"/>
