@@ -820,6 +820,7 @@ html:has(.set[open]){overflow:hidden}
 .egx-meter b::after{content:"";position:absolute;left:50%;top:18px;width:2px;height:18px;margin-left:-1px;background:rgba(255,255,255,.85);border-radius:2px}
 .egx-acts{display:flex;gap:8px;flex-wrap:wrap}
 .egx-acts .btn{flex:1;min-width:130px;min-height:48px;justify-content:center;font:inherit;font-weight:700;cursor:pointer}
+.egx-acts .egx-hold{flex:1.6;font-size:.95rem}
 .egx-hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .2s,transform .15s}
 .egx-hold.on{box-shadow:0 0 0 4px rgba(255,180,90,.25),0 0 26px rgba(255,160,80,.6);transform:scale(.98)}
 .egx-vault{gap:14px}
@@ -5801,7 +5802,7 @@ const EGGX={
     if(Lf>=1&&pl==="mars"&&!ok){ok=true;eggxWin(box,"طارت! تقول ناسا إن مراوح إنجينيويتي تدور نحو 2,400 دورة في الدقيقة، لأن كثافة جو المريخ نحو 1% من كثافة جو الأرض، مع أن جاذبيته 38% منها فقط. جرّب الأرض: هواؤها الكثيف يرفعها بسرعة أقل بكثير، نحو 390 دورة في هذا الحساب التقريبي.","المصدر: مختبر الدفع النفاث في ناسا","https://www.jpl.nasa.gov/news/press_kits/ingenuity/landing/quick_facts/");done();}};
   rng.oninput=()=>{rpm=+rng.value;tell();};
   const draw=()=>{if(!cv.isConnected){cancelAnimationFrame(raf);return;}const p=P[pl],Lf=lift(),gy=h-34,still=eggStill();
-    vy+=(Lf>=1?Math.min(2.4,(Lf-1)*1.5+.5):-1.4)*.06;vy=Math.max(-2.6,Math.min(2.2,vy));y=Math.max(0,Math.min(gy-78,y+vy));if(y===0)vy=Math.max(0,vy);
+    vy+=(Lf>=1?Math.min(2.4,(Lf-1)*1.5+.5):-1.4)*.06;vy=Math.max(-2.6,Math.min(2.2,vy));y=Math.max(0,Math.min(gy-104,y+vy));if(y===0)vy=Math.max(0,vy);
     const sk=g.createLinearGradient(0,0,0,gy);sk.addColorStop(0,p.s1);sk.addColorStop(1,p.s2);g.fillStyle=sk;g.fillRect(0,0,w,gy);
     g.fillStyle=p.hill;g.beginPath();g.moveTo(0,gy);for(let x=0;x<=w;x+=w/8)g.lineTo(x,gy-14-10*Math.sin(x*.03)-6*Math.cos(x*.071));g.lineTo(w,gy);g.fill();
     const gg=g.createLinearGradient(0,gy,0,h);gg.addColorStop(0,p.g1);gg.addColorStop(1,p.g2);g.fillStyle=gg;g.fillRect(0,gy,w,h-gy);
@@ -5864,7 +5865,7 @@ const EGGX={
     g.font=eggxFont(10);g.fillStyle="rgba(239,234,255,.55)";g.textAlign="right";[50,100,150,200].forEach(a=>{const yy=yOf(a);g.fillRect(w-6,yy,6,1);g.fillText(a+"",w-10,yy+3);});
     const gy=yOf(GOAL);g.strokeStyle=EGGX_C.gold;g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(0,gy);g.lineTo(w-34,gy);g.stroke();g.setLineDash([]);
     eggxTag(g,"171 كم: الرحلة الحقيقية",12,gy-14,EGGX_C.gold,"left");
-    const x=w/2-20,y=yOf(alt);
+    const x=Math.round(w*.64),y=yOf(alt);
     trail.forEach((t,i)=>{g.fillStyle=`rgba(220,220,235,${.04+.18*i/trail.length})`;g.beginPath();g.arc(x+Math.sin(i)*2,yOf(t),3+(trail.length-i)*.12,0,Math.PI*2);g.fill();});
     if(open){g.fillStyle="#ff8a5c";g.beginPath();g.arc(x,y-26,16,Math.PI,0);g.fill();g.fillStyle="#ffd796";g.beginPath();g.arc(x,y-26,16,Math.PI*1.33,Math.PI*1.66);g.lineTo(x,y-26);g.fill();
       g.strokeStyle="rgba(239,234,255,.8)";g.lineWidth=1;g.beginPath();g.moveTo(x-16,y-26);g.lineTo(x,y-6);g.lineTo(x+16,y-26);g.stroke();}
@@ -5935,7 +5936,7 @@ function eggxOpen(k){
   const p=el("div","egg-pop"),c=el("div","egg-card");p.id="egg-pop";p.setAttribute("role","dialog");p.setAttribute("aria-modal","true");p.setAttribute("aria-label",EGGX_NAME[k]);
   const close=()=>{p.remove();document.removeEventListener("keydown",esc);const v=document.querySelector(".egx-vault");if(v)v.replaceWith(eggxVault());},esc=e=>{if(e.key==="Escape")close();};
   const x=el("button","btn btn-accent","تم");x.type="button";x.onclick=close;const r=el("div","egg-acts");r.append(x);
-  c.append(el("span","kick","تحديات المفاجآت"),el("h3",null,EGGX_NAME[k]));p.append(c);document.body.append(p);
+  const from=(EGGX_ALL.find(e=>e[0]===k)||[])[2];c.append(el("span","kick","تحديات المفاجآت · من مفاجأة "+from));p.append(c);document.body.append(p);
   const bx=eggxBox(k);c.append(bx,r);bx.egxStart();p.onclick=e=>{if(e.target===p)close();};document.addEventListener("keydown",esc);x.focus({preventScroll:true});}
 /* بطاقة القبو: الكوكبة كبيرة، وتحت كل نجمة تحديها */
 function eggxVault(){const c=el("div","lab-card egx-vault"),f=eggxGet(),top=el("div","egx-vtop");c.append(el("h2",null,"تحديات المفاجآت"));
