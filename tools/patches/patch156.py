@@ -119,6 +119,7 @@ CSS_NEW=r"""/* 2.22: إشارة من المشتري: شاشة تسجيل فوق 
 .fx-vn{position:absolute;left:0;right:0;top:calc(50% + min(36vw,150px) + 26px);margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:#e9dcff;font-size:.95rem;opacity:0;animation:fx-in .35s .95s forwards}
 .fx-vn b{direction:ltr;font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:#ffd796;text-shadow:0 0 14px rgba(255,184,0,.75)}
 @keyframes fx-vopen{to{transform:rotateY(-100deg);opacity:.12}}
+.vault .lab-card .muted{color:var(--sky-muted)}
 /* قبو أفق الذكاء */"""
 CL_NEW=r""" {v:"2.22",date:"2026-12-16",title:"أسرار بطابعها 3",items:["صار لبث «إشارة من المشتري» في «اسأل أفق» شاشة تسجيل: المشتري بأحزمته وبقعته الحمراء وقمره «آيو» يدور حوله، وموجة إشارة تتحرك، ولوحة الطاقم صارت بمصابيح حالة: أخضر لمن لا يزال يعمل، وأحمر لمن انتهت رحلته.","وللقبو لحظة فتح جديدة: سبعة مصابيح تضيء بعدد المفاجآت، ثم تنسحب المزاليج ويدور المقبض وينفتح الباب على ضوء ذهبي. ورأس صفحته صار بلون القبو، وفيه باب تضيء مصابيحه بعدد ما وجدت."]},
 """
