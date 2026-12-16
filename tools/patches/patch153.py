@@ -94,7 +94,7 @@ function pwTool(){
     g.font="600 11px 'IBM Plex Sans Arabic',system-ui,sans-serif";g.textAlign="left";g.fillStyle="#8fb2ff";g.fillText("الأرض",x1+34,Y(.5)+4);
     const fx=k==null?x0:x0+(x1-x0)*k;
     if(peak){g.setLineDash([2,4]);g.strokeStyle="rgba(255,215,150,.85)";g.lineWidth=1.3;g.beginPath();g.moveTo(x0-26,Y(H));g.lineTo(x1+30,Y(H));g.stroke();g.setLineDash([]);
-      g.font="600 11px 'IBM Plex Mono',ui-monospace,monospace";g.fillStyle="#ffd796";g.fillText(pwN(H)+" م",x1+34,Y(H)+4);}
+      g.font="600 11px 'IBM Plex Mono',ui-monospace,monospace";g.fillStyle="#ffd796";g.fillText(pwN(H),x1+34,Y(H)+4);}
     const s=Math.max(26,Math.min(84,1.75*ppm)),sh=Math.max(.25,1-y/(H+.6));
     if(k!=null&&k>0){g.fillStyle="rgba(255,215,150,.6)";const T=2*PW_V0/gv;for(let j=0;j<=24;j++){const kk=k*j/24,tt=kk*T,yy=PW_V0*tt-.5*gv*tt*tt;g.beginPath();g.arc(x0+(x1-x0)*kk,Y(Math.max(0,yy))-s*.45,1.1,0,7);g.fill();}}
     g.fillStyle=`rgba(0,0,0,${(.38*sh).toFixed(2)})`;g.beginPath();g.ellipse(fx+2,gy+1,s*.28*sh+3,3*sh+1,0,0,7);g.fill();
@@ -283,7 +283,7 @@ CSS_NEW=r"""/* 2.19: «وزنك على الكواكب» و«عمرك على ال
 .mn-rng::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbef,#e6dcbc 70%,#bdb08a);border:2px solid #ffd796;box-shadow:0 0 14px rgba(255,215,150,.6)}
 .mn-rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbef,#e6dcbc 70%,#bdb08a);border:2px solid #ffd796;box-shadow:0 0 14px rgba(255,215,150,.6)}
 .mn-ends{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--muted);margin-top:-6px}
-.mn-ends .wow-again{min-height:32px}
+.mn-ends .wow-again{min-height:32px;color:var(--accent);opacity:1}
 .mn-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:4px}
 .mn-ph{appearance:none;display:grid;place-items:center;min-height:44px;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .mn-ph svg{width:26px;height:26px;display:block}
@@ -325,7 +325,7 @@ TPL_NEW=r"""    <div class="card tl-card" id="t-weight">
       <label class="field" for="w-in">كم يقرأ الميزان على الأرض؟ (كجم)</label>
       <div class="tl-in"><input class="num" id="w-in" type="number" inputmode="decimal" min="1" max="500" value="50"><button type="button" class="tl-go" id="w-jump">اقفز ↑</button></div>
       <div class="out-grid tl-grid" id="w-out"></div>
-      <p class="legend">كتلتك لا تتغير، لكن الجاذبية تختلف من جرم إلى آخر فيتغير ما يقرؤه الميزان. الكواكب الغازية بلا سطح صلب، والقيمة عند قمة سحبها. وفي المشهد تقفز بالقوة التي ترفعك نصف متر على الأرض (الخط الأزرق)، والسلة على ارتفاع سلة كرة السلة (3.05 م)، والأرقام على اليسار بالأمتار.</p>
+      <p class="legend">كتلتك لا تتغير، لكن الجاذبية تختلف من جرم إلى آخر فيتغير ما يقرؤه الميزان. الكواكب الغازية بلا سطح صلب، والقيمة عند قمة سحبها. وفي المشهد تقفز بالقوة التي ترفعك نصف متر على الأرض (الخط الأزرق)، والخط الذهبي أعلى قفزتك هناك، والسلة على ارتفاع سلة كرة السلة (3.05 م)، والأرقام على اليسار بالأمتار.</p>
     </div>
     <div class="card tl-card" id="t-age">
       <span class="kick">عمرك على الكواكب</span>
