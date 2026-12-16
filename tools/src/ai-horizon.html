@@ -2724,8 +2724,8 @@ html.fun-on .fun-offx{display:none!important}
 .msg{animation:msg-in .38s cubic-bezier(.2,.75,.2,1) both}
 .msg.user{transform-origin:0 100%}
 @keyframes msg-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.msg.bot{border-radius:6px 18px 18px 18px}
-.msg.user{border-radius:18px 6px 18px 18px;box-shadow:0 10px 24px -14px rgba(193,63,192,.8)}
+html:not(.classic) .msg.bot{border-radius:6px 18px 18px 18px}
+html:not(.classic) .msg.user{border-radius:18px 6px 18px 18px;box-shadow:0 10px 24px -14px rgba(193,63,192,.8)}
 .msg.ai-wait{padding:11px 16px}
 .ai-think{display:flex;align-items:center;gap:12px;min-height:26px}
 .ai-orb{position:relative;flex:none;width:26px;height:26px}
@@ -2746,24 +2746,24 @@ html.fun-on .fun-offx{display:none!important}
 @keyframes ai-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ai-stream{cursor:default}
 /* مربع الكتابة: كبسولة واحدة، وزر الإرسال يضيء لما تكتب */
-.d-form{gap:6px;padding:5px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid var(--sky-line);transition:border-color .2s,box-shadow .2s}
-.d-form:focus-within{border-color:var(--sky-accent);box-shadow:0 0 0 3px rgba(168,136,255,.2)}
-.d-form textarea,.d-form textarea:focus{background:transparent;border:0;border-radius:20px;padding:10px 12px}
-.d-form .ibtn{width:44px;height:44px;border-radius:50%;transition:transform .18s ease,opacity .2s ease,filter .2s ease}
-.d-form:not(.has) #send-btn{opacity:.5;filter:saturate(.4)}
+html:not(.classic) .d-form{gap:6px;padding:5px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid var(--sky-line);transition:border-color .2s,box-shadow .2s}
+html:not(.classic) .d-form:focus-within{border-color:var(--sky-accent);box-shadow:0 0 0 3px rgba(168,136,255,.2)}
+html:not(.classic) .d-form textarea,html:not(.classic) .d-form textarea:focus{background:transparent;border:0;border-radius:20px;padding:10px 12px}
+html:not(.classic) .d-form .ibtn{width:44px;height:44px;border-radius:50%;transition:transform .18s ease,opacity .2s ease,filter .2s ease}
+html:not(.classic) .d-form:not(.has) #send-btn{opacity:.5;filter:saturate(.4)}
 .d-form .ibtn:active{transform:scale(.9)}
 .d-form .ibtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#starter .schip{transition:border-color .2s,background .2s}
-#starter .schip:hover{background:rgba(255,255,255,.06)}
-.d-head h2{font-size:1.25rem}
+html:not(.classic) #starter .schip{transition:border-color .2s,background .2s}
+html:not(.classic) #starter .schip:hover{background:rgba(255,255,255,.06)}
+html:not(.classic) .d-head h2{font-size:1.25rem}
 /* «أفق يكلمك» لا يغطي مربع الكتابة وقت المحادثة */
 html.chat-on .fw{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
 /* شريط التنقل السفلي في الجوال، و«المزيد» */
 .dock{display:none}
 @media (max-width:560px){
-  html[lang=ar] header.top .links{display:none}
-  html[lang=ar] .dock{position:fixed;z-index:24;left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;height:66px;padding:5px;border-radius:24px;background:var(--surface);background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);box-shadow:0 16px 36px -16px rgba(27,18,66,.55),0 2px 8px -4px rgba(27,18,66,.25);transition:transform .32s cubic-bezier(.2,.75,.2,1),opacity .32s}
-  html[lang=ar] .dock.away{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+  html[lang=ar]:not(.classic) header.top .links{display:none}
+  html[lang=ar]:not(.classic) .dock{position:fixed;z-index:24;left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;height:66px;padding:5px;border-radius:24px;background:var(--surface);background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--line);box-shadow:0 16px 36px -16px rgba(27,18,66,.55),0 2px 8px -4px rgba(27,18,66,.25);transition:transform .32s cubic-bezier(.2,.75,.2,1),opacity .32s}
+  html[lang=ar]:not(.classic) .dock.away{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
   html.chat-on .dock{display:none}
   .dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:0;border:0;border-radius:18px;background:none;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;line-height:1.3;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .dock .di{display:grid;place-items:center;width:50px;height:30px;border-radius:999px;transition:background .25s,color .25s,transform .2s}
@@ -2773,12 +2773,12 @@ html.chat-on .fw{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
   .dock [aria-current=page] .di,.dock .on .di{background:var(--accent-soft)}
   .dock a:focus-visible,.dock button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .dock-gap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:.72rem;font-weight:700;color:var(--fg);white-space:nowrap}
-  html[lang=ar] .fab{left:calc(50% - 31px);right:auto;bottom:calc(37px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 12px 26px -8px rgba(139,92,255,.75),0 0 0 4px var(--bg),0 0 0 5px rgba(139,92,255,.35)}
-  html[lang=ar] .fab svg{width:26px;height:26px}
-  html[lang=ar] .fab .dot{position:absolute;top:11px;inset-inline-end:12px;width:10px;height:10px;box-shadow:0 0 0 2px #7b45ff,0 0 10px #6ee7a8}
-  html[lang=ar] footer.foot{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
-  html[lang=ar] .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
-  html[lang=ar]:not(.chat-on) .fw{bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+  html[lang=ar]:not(.classic) .fab{left:calc(50% - 31px);right:auto;bottom:calc(37px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 12px 26px -8px rgba(139,92,255,.75),0 0 0 4px var(--bg),0 0 0 5px rgba(139,92,255,.35)}
+  html[lang=ar]:not(.classic) .fab svg{width:26px;height:26px}
+  html[lang=ar]:not(.classic) .fab .dot{position:absolute;top:11px;inset-inline-end:12px;width:10px;height:10px;box-shadow:0 0 0 2px #7b45ff,0 0 10px #6ee7a8}
+  html[lang=ar]:not(.classic) footer.foot{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  html[lang=ar]:not(.classic) .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  html[lang=ar]:not(.chat-on):not(.classic) .fw{bottom:calc(106px + env(safe-area-inset-bottom,0px))}
 }
 .sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;background:transparent;color:var(--fg);overflow:visible}
 .sheet::backdrop{background:rgba(10,6,30,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -2806,13 +2806,13 @@ html.red-mode .sheet-card{filter:url(#red-only-s)}
 @media (prefers-reduced-motion:reduce){.aw.on,.msg,.ai-up,.sheet[open] .sheet-card{animation:none}}
 @media print{.dock,.sheet{display:none!important}}
 /* 3.1: أقسام الصفحة تظهر بهدوء وأنت تنزل، ومع كل انتقال بين الصفحات */
-.rv{opacity:0;transform:translateY(16px)}
-.rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.2,1)}
+html:not(.classic) .rv{opacity:0;transform:translateY(16px)}
+html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.2,1)}
 @media print{.rv{opacity:1!important;transform:none!important}}
 .msg .lead.near{color:#ffd796}
 </style>
 
-<script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
+<script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.look==="classic")r.classList.add("classic");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home">
@@ -2845,7 +2845,7 @@ html.red-mode .sheet-card{filter:url(#red-only-s)}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.1.1 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.2 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -2914,6 +2914,7 @@ html.red-mode .sheet-card{filter:url(#red-only-s)}
     <section class="set-sec" aria-labelledby="set-h-read">
       <h3 id="set-h-read">القراءة</h3>
       <div class="set-row"><div><b id="set-theme-l">المظهر</b><small>«تلقائي» يتبع إعداد جهازك.</small></div><div class="seg" id="set-theme" role="group" aria-labelledby="set-theme-l"></div></div>
+      <div class="set-row" id="set-look-row"><div><b id="set-look-l">شكل أفق</b><small>«الكلاسيكي» يرجّع شكل أفق قبل الإصدار 3.0. المعلومات والأسرار و«اسأل أفق» نفسها في الشكلين.</small></div><div class="seg" id="set-look" role="group" aria-labelledby="set-look-l"><button type="button" data-v="new">الجديد</button><button type="button" data-v="classic">الكلاسيكي</button></div></div>
       <div class="set-row"><div><b id="set-fs-l">حجم الخط</b></div><div class="seg" id="set-fs" role="group" aria-labelledby="set-fs-l"></div></div>
       <div class="set-row"><div><b id="set-lv-l">مستوى الشرح</b><small>في صفحات المواضيع.</small></div><div class="seg" id="set-lv" role="group" aria-labelledby="set-lv-l"><button type="button" data-v="easy">مبسّط</button><button type="button" data-v="deep">متعمق</button></div></div>
       <div class="set-row"><div><b id="set-fun-l">وضع المزح 😄</b><small>تعليقات خفيفة على المعلومات، ولا تمس دقتها.</small></div><button class="sw" id="set-fun" type="button" role="switch" aria-checked="false" aria-labelledby="set-fun-l"></button></div>
@@ -5170,6 +5171,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.2",date:"2026-12-17",title:"شكلان لأفق",items:["في «الإعدادات» صار فيه «شكل أفق»: «الجديد» أو «الكلاسيكي»، والكلاسيكي هو شكل أفق قبل الإصدار 3.0. الزر يغيّر الشكل فقط: المعلومات والأسرار والمهمات و«اسأل أفق» بحركة الكتابة نفسها في الشكلين، ويتذكر متصفحك اختيارك."]},
  {v:"3.1",date:"2026-12-17",title:"أقرب وأنعم",fixes:[{v:"3.1.1",date:"2026-12-17",text:"سؤال «ما الفرق بين الفيزياء الفلكية وعلوم الفضاء؟ وأين تُدرّس؟» صار له جواب حقيقي بدل بطاقة «كيف أصبح رائد فضاء؟»: معلومتان جديدتان موثقتان، واحدة عن الفرق بين المجالين من ناسا، وواحدة عن قسم الفلك وعلوم الفضاء في جامعة الملك عبدالعزيز."}],items:["«اسأل أفق» صار يجيب عن أسئلة كان يعتذر عنها، مثل «أبغى أصير رائد فضاء، وش لازم أدرس؟» و«هل صحيح أن بعض النجوم اللي نشوفها ماتت من زمان؟»: إذا كانت معلومة واحدة في الموسوعة أقرب لسؤالك بوضوح من غيرها، يعرضها ويقول لك إنها أقرب ما عنده. وصار ينجح في 334 من أسئلة الاختبار الـ394 بدل 327.","أقسام الصفحات وبطاقاتها صارت تظهر بحركة هادئة وأنت تنزل، وأعلى كل صفحة يظهر متتابعًا عند فتحها. ومن يفضّل تقليل الحركة يراها ثابتة كما كانت."]},
  {v:"3.0",date:"2026-12-17",title:"أفق الجديد",items:["«اسأل أفق» صار يفكّر قدامك ثم يكتب جوابه كلمة كلمة، مثل النماذج المشهورة: كرة صغيرة تدور وتقول لك ماذا يفعل (يقرأ سؤالك، ثم يبحث في الموسوعة، ثم يرتّب ما وجد)، وبعدها ينساب الجواب ومؤشر ذهبي في آخره. تستعجل؟ المس الجواب أو زر الإيقاف ويظهر كاملًا.","شكل جديد للمحادثة: الرسائل تدخل بهدوء، ومربع الكتابة صار كبسولة واحدة، وزر الإرسال يضيء لما تكتب. ومن يفضّل تقليل الحركة يرى الجواب مباشرة كما كان.","في الجوال صار للتنقل شريط في أسفل الشاشة: الرئيسية وجرّب والمختبر بلمسة، و«اسأل أفق» في الوسط، و«المزيد» يفتح بقية الأقسام والإعدادات. كانت القائمة في الأعلى تنقطع على الشاشات الصغيرة.","رسالة «أفق يكلمك» لم تعد تغطي مربع الكتابة وقت المحادثة."]},
  {v:"2.27",date:"2026-12-16",title:"مهمات بطابعها 4",items:["لون عالم كل مهمة صار يمتد من لافتتها إلى بطاقاتها وشريط مراحلها: ذهبي كنجم كبلر-90، وأخضر كغيمة «هاني»، وورقي في «لعبة شانون»، وبرتقالي بلمسة زرقاء كغروب المريخ، وهكذا في المهمات العشر. والمرحلة التي أنت فيها صارت تضيء بلون مهمتها."]},
@@ -12780,12 +12782,12 @@ function themeEff(){const t=themeNow();return t!=="auto"?t:(themeMQ.matches?"dar
 function applySet(){const H=document.documentElement,fs=setFsNow(),t=themeNow();
   if(fs===1)H.style.removeProperty("--fs");else H.style.setProperty("--fs",fs);
   if(t==="auto")H.removeAttribute("data-theme");else H.setAttribute("data-theme",t);
-  H.classList.toggle("red-mode",!!setGet().red);H.classList.toggle("fun-on",!!setGet().fun);H.classList.toggle("sea-on",seaWeek()&&setGet().sea!==false);}
+  H.classList.toggle("red-mode",!!setGet().red);H.classList.toggle("fun-on",!!setGet().fun);H.classList.toggle("classic",setGet().look==="classic");H.classList.toggle("sea-on",seaWeek()&&setGet().sea!==false);}
 function setSync(){const fs=setFsNow(),th=themeNow();
   [...$("#set-theme").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===th)));
   [...setFs.children].forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===fs)));
   [...setLv.children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===topicLevel)));
-  setRed.setAttribute("aria-checked",String(!!setGet().red));$("#set-fun").setAttribute("aria-checked",String(!!setGet().fun));$("#set-talk").setAttribute("aria-checked",String(fwOn()));
+  setRed.setAttribute("aria-checked",String(!!setGet().red));$("#set-fun").setAttribute("aria-checked",String(!!setGet().fun));[...$("#set-look").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(setGet().look==="classic"?"classic":"new"))));$("#set-talk").setAttribute("aria-checked",String(fwOn()));
   $("#set-nc").setAttribute("aria-checked",String(!!setGet().nocount));$("#set-nc-row").hidden=!setGet().nocount;$("#set-red-tip").hidden=!setGet().red;
   $("#set-sea").setAttribute("aria-checked",String(seaWeek()&&setGet().sea!==false));$("#set-sea-row").hidden=!seaWeek();
   const ci=+store.get("ufuq-sky-city",0);setCity.value=SK_CITIES[ci]?ci:0;}
@@ -12802,6 +12804,9 @@ setRed.onclick=()=>setPut({red:!setGet().red});
 function ncSet(on){setPut({nocount:on});const g=window.goatcounter;if(on&&g&&typeof g.count==="function")g.count=function(){};
   toast(on?"تمام، لن تُحسب زياراتك من هذا الجهاز.":"رجع العدّ في هذا الجهاز من زيارتك القادمة.");}
 $("#set-nc").onclick=()=>ncSet(!setGet().nocount);
+$("#set-look").querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v,cur=setGet().look==="classic"?"classic":"new";if(v===cur)return;
+  setPut({look:v==="classic"?"classic":"new"});funGC("look-"+v,"شكل أفق: "+(v==="classic"?"الكلاسيكي":"الجديد"));
+  toast(v==="classic"?"رجع أفق لشكله الكلاسيكي. تقدر ترجع للجديد من هنا متى ما بغيت.":"هذا شكل أفق الجديد.");});
 $("#set-fun").onclick=()=>{const on=!setGet().fun;setPut({fun:on});if(on)funModeCount();};
 skCityOpts(setCity);
 setCity.onchange=()=>{store.set("ufuq-sky-city",setCity.value);const sk=$("#sk-city");if(sk&&sk.value!==setCity.value){sk.value=setCity.value;sk.dispatchEvent(new Event("change"));}};
@@ -13144,7 +13149,7 @@ async function askReveal(bubble,fill,q){
 {const seen=new WeakSet(),SEL="#view>section.page-head .wrap>*,#view>.hero .wrap>*,#view>section.sec>.wrap>*,#view>section.sec>.wrap.duo>*,#view .tools>*,#view .lab>*,#view>article>*,#view>.qs>h2,#view .topics>*";
  const io="IntersectionObserver" in window?new IntersectionObserver(es=>{let k=0;es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);
    t.style.transitionDelay=Math.min(k++,6)*70+"ms";t.classList.add("in");setTimeout(()=>{t.classList.remove("rv","in");t.style.transitionDelay="";},1100);});},{rootMargin:"0px 0px -6% 0px"}):null;
- const scan=()=>{if(!io||!ASK_ANIM())return;document.querySelectorAll(SEL).forEach(t=>{if(seen.has(t)||t.hidden)return;seen.add(t);t.classList.add("rv");io.observe(t);});};
+ const scan=()=>{if(!io||!ASK_ANIM()||document.documentElement.classList.contains("classic"))return;document.querySelectorAll(SEL).forEach(t=>{if(seen.has(t)||t.hidden)return;seen.add(t);t.classList.add("rv");io.observe(t);});};
  addEventListener("hashchange",()=>requestAnimationFrame(scan));requestAnimationFrame(scan);}
 
 route();
