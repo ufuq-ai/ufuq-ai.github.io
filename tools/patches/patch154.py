@@ -21,7 +21,7 @@ const egHex=(r,n)=>{let s="";for(let j=0;j<n;j++)s+=Math.floor(r()*65536).toStri
 /* قليتش: الشاشة تتشقق ألوانًا، وذاكرة تتدفق، والكلمة نفسها تتكسر */
 EGG_FX.glitch=fx=>{const r=mulberry32(Date.now()&65535),C=["#ff2d55","#00e5ff","#f4f1ff"];let s="",h="";
   for(let i=0;i<7;i++)s+=`<i style="top:${(r()*92).toFixed(1)}%;height:${(2+r()*7).toFixed(1)}%;--x:${Math.round(r()*60-30)}px;--d:${(r()*.4).toFixed(2)}s;--c:${C[i%3]}"></i>`;
-  for(let k=0;k<14;k++)h+=`<span style="--d:${(k*.04).toFixed(2)}s">${egHex(r,6)}</span>`;
+  for(let k=0;k<14;k++)h+=`<span style="--d:${(k*.018).toFixed(3)}s">${egHex(r,6)}</span>`;
   fx.innerHTML=`<div class="fx-hexd" dir="ltr">${h}</div>${s}<b class="fx-gl" data-t="خلل">خلل</b><span class="fx-lines"></span><span class="fx-tear"></span><small class="fx-gcode" dir="ltr">FDS · 0x3F00 · CHECKSUM ERR</small>`;};
 /* هولو نايت: حبر يسيل من أعلى الشاشة، وأرواح باهتة تصعد، وضربتان بالسيف، ثم وميض */
 EGG_FX.hk=fx=>{let p="";for(let i=0;i<22;i++)p+=`<i style="left:${(3+Math.random()*94).toFixed(1)}%;--t:${(1.2+Math.random()*.8).toFixed(2)}s;--d:${(Math.random()*.7).toFixed(2)}s;--x:${Math.round(Math.random()*90-45)}px;--s:${(.5+Math.random()*.9).toFixed(2)}"></i>`;
@@ -29,15 +29,15 @@ EGG_FX.hk=fx=>{let p="";for(let i=0;i<22;i++)p+=`<i style="left:${(3+Math.random
 /* سلكسونغ: شبكة تُنسج، وقطرات ندى تلمع عليها، ثم إبرة تخيط الشاشة بخيط أحمر */
 EGG_FX.silk=fx=>{let w="",d="";for(let a=0;a<12;a++){const t=a*Math.PI/6;w+=`<line pathLength="1" x1="200" y1="200" x2="${(200+190*Math.cos(t)).toFixed(1)}" y2="${(200+190*Math.sin(t)).toFixed(1)}" style="--d:${(a*.05).toFixed(2)}s"/>`;}
   [40,80,120,160].forEach((R,k)=>{const p=[];for(let a=0;a<12;a++){const t=a*Math.PI/6,x=(200+R*Math.cos(t)).toFixed(1),y=(200+R*Math.sin(t)).toFixed(1);p.push(x+","+y);if(k>1&&(a+k)%3===0)d+=`<circle class="fx-dew" cx="${x}" cy="${y}" r="3.2" style="--d:${(1+a*.06).toFixed(2)}s"/>`;}w+=`<polygon pathLength="1" points="${p.join(" ")}" style="--d:${(.6+k*.18).toFixed(2)}s"/>`;});
-  fx.innerHTML=`<svg class="fx-web" viewBox="0 0 400 400">${w}${d}</svg><svg class="fx-stitch" viewBox="0 0 400 800" preserveAspectRatio="none"><path pathLength="1" d="M430 210 L310 260 L350 300 L230 360 L270 400 L150 460 L190 500 L70 560 L110 600 L-30 660"/></svg><span class="fx-needle"></span>`;};
+  fx.innerHTML=`<svg class="fx-web" viewBox="0 0 400 400">${w}${d}</svg><svg class="fx-stitch" viewBox="0 0 400 800" preserveAspectRatio="none"><path pathLength="1" d="M430 190C300 240 360 360 220 410S80 540 -30 650"/><path class="b" pathLength="1" d="M430 190C300 240 360 360 220 410S80 540 -30 650"/></svg><span class="fx-needle"></span>`;};
 
 EGG_SCENE.glitch=()=>{const r=mulberry32(1977);let t="";
-  for(let k=0;k<9;k++){const y=14+k*16;t+=k===5?`<text class="es-bad" x="10" y="${y}">${egHex(r,6).replace(/[0-9A-F]{4}/g,m=>r()<.5?"!?#%":m)}</text><text class="es-fix" x="10" y="${y}">${egHex(r,6)}</text>`:`<text x="10" y="${y}" style="--d:${(k*.05).toFixed(2)}s">${egHex(r,6)}</text>`;}
+  for(let k=0;k<9;k++){const y=14+k*16;t+=k===5?`<text class="es-bad" x="34" y="${y}">${egHex(r,5).replace(/[0-9A-F]{4}/g,m=>r()<.5?"!?#%":m)}</text><text class="es-fix" x="34" y="${y}">${egHex(r,5)}</text>`:`<text x="34" y="${y}" style="--d:${(k*.05).toFixed(2)}s">${egHex(r,5)}</text>`;}
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><rect width="400" height="150" fill="#07060d"/>
 <g class="es-hex" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#26314d">${t}</g>
-<circle cx="372" cy="70" r="15" fill="#3b82f6" opacity=".16"/><circle cx="372" cy="70" r="6.5" fill="#4f8ff7"/><path d="M368 66q3 1 2 4t3 3" fill="none" stroke="#7dffb0" stroke-width="1.4" opacity=".8"/>
-<g class="es-wave" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round"><path d="M268 58q9 12 0 24" style="--d:0s"/><path d="M284 50q15 20 0 40" style="--d:.3s"/><path d="M300 42q21 28 0 56" style="--d:.6s"/></g>
-<g transform="translate(240 70)"><g class="es-voy">
+<circle cx="342" cy="70" r="15" fill="#3b82f6" opacity=".16"/><circle cx="342" cy="70" r="6.5" fill="#4f8ff7"/><path d="M338 66q3 1 2 4t3 3" fill="none" stroke="#7dffb0" stroke-width="1.4" opacity=".8"/>
+<g class="es-wave" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round"><path d="M248 58q9 12 0 24" style="--d:0s"/><path d="M262 50q15 20 0 40" style="--d:.3s"/><path d="M276 42q21 28 0 56" style="--d:.6s"/></g>
+<g transform="translate(222 70)"><g class="es-voy">
 <path d="M-12 0L-66 -30M-8 6L-44 32M-10 -6L-36 -34" stroke="#8b92b2" stroke-width="1.4"/>
 <rect x="-50" y="22" width="9" height="6" rx="1.5" fill="#6d7493" transform="rotate(36 -45 25)"/><rect x="-40" y="-36" width="8" height="7" rx="1" fill="#6d7493"/>
 <rect x="-16" y="-9" width="14" height="18" rx="2" fill="#5d6380"/>
@@ -54,10 +54,10 @@ EGG_SCENE.hk=()=>{let m="";const r=mulberry32(1947);for(let i=0;i<16;i++)m+=`<ci
 <path fill="#04060b" d="M0 0H400V22L388 30L380 18L366 44L354 16L338 26L326 12L312 34L298 14L284 22L270 10L256 30L240 12L226 20L214 8L200 16L186 8L172 24L160 12L146 36L132 14L118 26L104 10L92 40L78 16L64 26L50 12L38 32L24 14L12 28L0 18Z"/>
 <path fill="#04060b" d="M0 150V132Q30 120 60 128T120 124Q150 116 176 126L188 130H212L224 126Q250 116 280 124T340 128Q370 120 400 130V150Z"/></svg><span class="es-tag">صاروخ «في-2» · 1947</span>`;};
 
-EGG_SCENE.silk=()=>{const cx=118,cy=76;let sp="",dw="",s="";
-  for(let a=0;a<12;a++){const t=a*Math.PI/6;sp+=`<line pathLength="1" x1="${cx}" y1="${cy}" x2="${(cx+64*Math.cos(t)).toFixed(1)}" y2="${(cy+64*Math.sin(t)).toFixed(1)}" style="--d:${(.15+a*.04).toFixed(2)}s"/>`;}
-  for(let i=0;i<=120;i++){const t=i/120*Math.PI*9,R=8+50*i/120;s+=(i?"L":"M")+(cx+R*Math.cos(t)).toFixed(1)+" "+(cy+R*Math.sin(t)).toFixed(1);}
-  [[3,30],[7,44],[1,52],[10,38],[5,58],[9,22]].forEach(([a,R],i)=>{const t=a*Math.PI/6;dw+=`<circle class="es-dew" cx="${(cx+R*Math.cos(t)).toFixed(1)}" cy="${(cy+R*Math.sin(t)).toFixed(1)}" r="2" style="--d:${(i*.4).toFixed(1)}s"/>`;});
+EGG_SCENE.silk=()=>{const cx=140,cy=80;let sp="",dw="",s="";
+  for(let a=0;a<12;a++){const t=a*Math.PI/6;sp+=`<line pathLength="1" x1="${cx}" y1="${cy}" x2="${(cx+58*Math.cos(t)).toFixed(1)}" y2="${(cy+58*Math.sin(t)).toFixed(1)}" style="--d:${(.15+a*.04).toFixed(2)}s"/>`;}
+  for(let i=0;i<=120;i++){const t=i/120*Math.PI*9,R=7+45*i/120;s+=(i?"L":"M")+(cx+R*Math.cos(t)).toFixed(1)+" "+(cy+R*Math.sin(t)).toFixed(1);}
+  [[3,28],[7,40],[1,47],[10,34],[5,52],[9,20]].forEach(([a,R],i)=>{const t=a*Math.PI/6;dw+=`<circle class="es-dew" cx="${(cx+R*Math.cos(t)).toFixed(1)}" cy="${(cy+R*Math.sin(t)).toFixed(1)}" r="2" style="--d:${(i*.4).toFixed(1)}s"/>`;});
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><defs><linearGradient id="ess-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c0d24"/><stop offset="1" stop-color="#0b0513"/></linearGradient><linearGradient id="ess-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".1" stop-color="#2a63c4"/><stop offset="1" stop-color="#0e2350"/></linearGradient></defs>
 <rect width="400" height="150" fill="url(#ess-g)"/><g fill="#f3eefe" opacity=".7"><circle cx="250" cy="22" r="1"/><circle cx="312" cy="48" r=".8"/><circle cx="360" cy="18" r="1.2"/><circle cx="214" cy="60" r=".7"/><circle cx="386" cy="70" r=".8"/></g>
 <circle cx="330" cy="372" r="250" fill="url(#ess-e)"/><circle cx="330" cy="372" r="252" fill="none" stroke="#9fd6ff" stroke-width="2" opacity=".35"/>
@@ -65,8 +65,8 @@ EGG_SCENE.silk=()=>{const cx=118,cy=76;let sp="",dw="",s="";
 <g fill="#eaf6ff">${dw}</g>
 <path class="es-drag" d="M${cx} 0V${cy-6}" stroke="#f3eefe" stroke-width=".8" opacity=".6"/>
 <g transform="translate(${cx} ${cy})"><g class="es-spd"><g stroke="#e9e2f7" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M-2 -2L-9 -9L-12 -4M-2 0L-11 -2L-14 3M-2 2L-10 6L-12 12M-1 4L-6 11L-6 16M2 -2L9 -9L12 -4M2 0L11 -2L14 3M2 2L10 6L12 12M1 4L6 11L6 16"/></g><circle cx="0" cy="-3.5" r="3" fill="#e9e2f7"/><ellipse cx="0" cy="4" rx="4.6" ry="6" fill="#e9e2f7"/><path d="M0 1V7M-2 4H2" stroke="#c8283f" stroke-width="1.2"/></g></g>
-<path class="es-thr" pathLength="1" d="M410 26C356 6 330 62 284 44S232 24 214 36" fill="none" stroke="#e23b4f" stroke-width="1.8" stroke-linecap="round"/>
-<g class="es-ndl"><path d="M214 36L184 47" stroke="#e8e6f2" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="211" cy="37" rx="2.6" ry="1.1" fill="none" stroke="#2c0d24" stroke-width=".9" transform="rotate(-20 211 37)"/></g></svg><span class="es-tag">سكايلاب 3 · 1973</span>`;};
+<path class="es-thr" pathLength="1" d="M410 26C356 6 330 62 284 44S250 24 232 36" fill="none" stroke="#e23b4f" stroke-width="1.8" stroke-linecap="round"/>
+<g class="es-ndl"><path d="M232 36L202 47" stroke="#e8e6f2" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="229" cy="37" rx="2.6" ry="1.1" fill="none" stroke="#2c0d24" stroke-width=".9" transform="rotate(-20 229 37)"/></g></svg><span class="es-tag">سكايلاب 3 · 1973</span>`;};
 /* المفاجآت السبع: تُحفظ في جهاز الزائر فقط"""
 CSS_OLD="/* قبو أفق الذكاء */"
 CSS_NEW=r"""/* 2.20: أسرار بطابعها. البطاقة داكنة في الوضعين، ولكل سر ألوانه:
@@ -119,6 +119,7 @@ CSS_NEW=r"""/* 2.20: أسرار بطابعها. البطاقة داكنة في �
 .fx-flash{position:absolute;inset:0;background:#eaf6ff;opacity:0}
 .fx-dew{fill:#eaf6ff;opacity:0}
 .fx-stitch{position:absolute;inset:0;width:100%;height:100%}
+.fx-stitch path.b{stroke:#ffd2d8;stroke-width:1;stroke-dasharray:.012 .02;stroke-dashoffset:0;filter:none;opacity:0;animation:fx-in .3s 1.85s forwards}
 .fx-stitch path{fill:none;stroke:#e23b4f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(226,59,79,.8));animation:fxdraw .55s ease-in 1.3s forwards}
 @media (prefers-reduced-motion:no-preference){
 .egg-th .egg-card{animation:eg-rise .6s cubic-bezier(.2,1.1,.3,1) both}
