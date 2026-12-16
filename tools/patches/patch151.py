@@ -122,7 +122,9 @@ function myMission(host,api){
     for(const k of keys){const a=idx.get(k);if(a.length<2)continue;const [t1,i1]=a[0];const o=a.find(([t,i])=>t.slice(0,i)!==t1.slice(0,i1)&&t.slice(0,i-MY.C).length>0);if(!o)continue;same.push([t1.slice(0,i1),o[0].slice(0,o[1])]);if(same.length>=6)break;}
     /* بدايتان تتشابهان في آخرهما، لكن حروفهما الثمانية الأخيرة مختلفة */
     const by4=new Map();for(const k of keys){const e=k.slice(-4);if(!by4.has(e))by4.set(e,[]);by4.get(e).push(k);}
-    for(const g of by4.values()){if(g.length<2)continue;const o=g.find(k2=>k2.slice(-5,-4)!==g[0].slice(-5,-4));if(!o)continue;const a=idx.get(g[0])[0],b=idx.get(o)[0];diff.push([a[0].slice(0,a[1]),b[0].slice(0,b[1])]);if(diff.length>=6)break;}
+    for(const g of by4.values()){if(g.length<2)continue;const o=g.find(k2=>k2.slice(-5,-4)!==g[0].slice(-5,-4));if(!o)continue;const a=idx.get(g[0])[0],b=idx.get(o)[0];diff.push([a[0].slice(0,a[1]),b[0].slice(0,b[1])]);if(diff.length>=30)break;}
+    /* نقدّم الأزواج التي يختلف فيها توقع النموذج الأول، ليظهر الفرق بوضوح */
+    const top=t=>myProbs(api.net(),D,t,1)[0].c;diff.sort((x,y)=>(top(y[0])!==top(y[1]))-(top(x[0])!==top(x[1])));
     const out=[...same.slice(0,2).map(p=>[...p,1]),...diff.slice(0,2).map(p=>[...p,0])];return shuf(out);}
   function stageWin8(){
     const c=el("div","k90-card");c.append(el("h2",null,"المرحلة 3: ثمانية حروف فقط"));stageBox.append(c);
