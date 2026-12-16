@@ -136,7 +136,7 @@ WJ_NEW=r"""/* إشارة «واو!»: شاشة رادار تمسح السماء�
 EGG_FX.wow=fx=>{let d="M0 34";const r=mulberry32(1977);for(let x=4;x<=240;x+=4){const p=Math.exp(-Math.pow((x-120)/16,2));d+=`L${x} ${(34-p*30+(r()-.5)*(4-p*3)).toFixed(1)}`;}
   fx.innerHTML=`<div class="fx-wscope"><span class="fx-wsweep"></span><i class="fx-wblip"></i></div><svg class="fx-wwave" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" pathLength="1"/></svg><b>الهوائي يلتقط شيئًا…</b>`;};"""
 WC_NEW=r"""/* إشارة «واو!»: لحظة الالتقاط */
-.egg-fx-wow{flex-direction:column;gap:16px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px),radial-gradient(circle at 50% 42%,rgba(20,60,40,.6),rgba(3,8,6,.96) 70%)}
+.egg-fx-wow{flex-direction:column;gap:16px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px),radial-gradient(circle at 50% 42%,rgba(10,34,22,.93),rgba(3,8,6,.98) 70%)}
 .egg-fx-wow b{letter-spacing:normal;font-size:1.3rem}
 .fx-wscope{position:relative;width:min(62vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid rgba(125,255,176,.55);box-shadow:0 0 30px rgba(125,255,176,.25),inset 0 0 40px rgba(0,0,0,.6);background:linear-gradient(rgba(125,255,176,.22),rgba(125,255,176,.22)) center/100% 1px no-repeat,linear-gradient(90deg,rgba(125,255,176,.22),rgba(125,255,176,.22)) center/1px 100% no-repeat,repeating-radial-gradient(circle,transparent 0 17%,rgba(125,255,176,.22) 17% calc(17% + 1px)),radial-gradient(circle,#0b2418,#030a06)}
 .fx-wsweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(125,255,176,.55),rgba(125,255,176,0) 75deg,transparent);animation:fx-wsw 1.05s linear infinite}
