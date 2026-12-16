@@ -7241,7 +7241,7 @@ function rkmShot(v){
     if(r<=RKM_RE){const k=RKM_RE/r;pts.push([x*k,y*k]);break;}
     pts.push([x,y]);
     if(kind==="orbit"&&sw>=2*Math.PI)break;
-    if(r>RKM_RE*4.2)break;
+    if(r>RKM_RE*3)break;
   }
   return {v,kind,a,e,rp,T,pts,dist:Math.round(sw*RKM_RE)};
 }
@@ -7279,7 +7279,7 @@ function rkMission(host){
     function curve(g,G,f,col,w){g.strokeStyle=col;g.lineWidth=w||2.2;g.beginPath();for(let i=0;i<=150;i++){const s=i*RKM_T/150,X=G.x(s),Y=G.y(f(s));i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();}
     function paint(){const {g,w,h}=F(),G=geo(w,h);
       g.fillStyle="#07060f";g.fillRect(0,0,w,h);
-      for(let s=0;s<=RKM_T;s+=30){const X=G.x(s);g.strokeStyle="rgba(200,190,255,.13)";g.lineWidth=1;g.beginPath();g.moveTo(X,G.T);g.lineTo(X,G.B);g.stroke();label(g,rkmClock(s),X,G.B+16,"#8f88b8",s===0?"end":s===RKM_T?"start":"center");}
+      for(let s=0;s<=RKM_T;s+=30){const X=G.x(s);g.strokeStyle="rgba(200,190,255,.13)";g.lineWidth=1;g.beginPath();g.moveTo(X,G.T);g.lineTo(X,G.B);g.stroke();label(g,s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):"T+0",X,G.B+16,"#8f88b8",s===0?"right":s===RKM_T?"left":"center");}
       g.strokeStyle="rgba(200,190,255,.35)";g.beginPath();g.moveTo(G.L,G.B);g.lineTo(G.R,G.B);g.stroke();
       curve(g,G,s=>rkmRho(s)/1.225,"#c3a6ff");curve(g,G,s=>rkmV(s)/vMax,"#4fd8ff");
       label(g,"السرعة",G.x(RKM_T)+4,G.y(1)+14,"#4fd8ff","start");label(g,"كثافة الهواء",G.x(0)-4,G.y(1)-4,"#c3a6ff","end");
@@ -7392,7 +7392,7 @@ function rkMission(host){
     const F=fitWatch(cv,w=>Math.min(w,380),paint);
     const setLab=()=>{const v=+sl.value;lab.textContent=`سرعة القذيفة الأفقية: ${v.toFixed(1)} كم/ث (${rkmN(Math.round(v*3600/100)*100)} كم/س)`;};
     sl.addEventListener("input",setLab);setLab();
-    function paint(){const {g,w,h}=F(),cx=w/2,cy=h/2,k=Math.min(w,h)/2/(RKM_RE*4),P=([x,y])=>[cx+x*k,cy-y*k];
+    function paint(){const {g,w,h}=F(),cx=w/2,cy=h/2,k=Math.min(w,h)/2/(RKM_RE*2.8),P=([x,y])=>[cx+x*k,cy-y*k];
       g.fillStyle="#07060f";g.fillRect(0,0,w,h);
       let a=7;const r=()=>(a=(a*16807)%2147483647)/2147483647;g.fillStyle="#fff";for(let i=0;i<40;i++){g.globalAlpha=r()*.5+.15;g.fillRect(r()*w,r()*h,1,1);}g.globalAlpha=1;
       const R=RKM_RE*k,eg=g.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);eg.addColorStop(0,"#5fb0ff");eg.addColorStop(1,"#1d4f91");g.fillStyle=eg;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
@@ -7402,7 +7402,7 @@ function rkMission(host){
       const path=(s,frac,col,wid)=>{const n=Math.max(2,Math.floor(s.pts.length*frac));g.strokeStyle=col;g.lineWidth=wid;g.beginPath();for(let i=0;i<n;i++){const [X,Y]=P(s.pts[i]);i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();return P(s.pts[n-1]);};
       const col=s=>s.kind==="orbit"?"#4fe3a1":s.kind==="esc"?"#ffc857":"#ff8a94";
       shots.forEach(s=>{g.globalAlpha=.3;path(s,1,col(s),1.5);g.globalAlpha=1;});
-      if(cur){const [X,Y]=path(cur,prog,col(cur),2.4);g.fillStyle="#fff";g.beginPath();g.arc(X,Y,3.2,0,7);g.fill();}
+      if(cur){const [X,Y]=path(cur,prog,col(cur),cur.kind==="orbit"?3:2.4);g.fillStyle="#fff";g.beginPath();g.arc(X,Y,3.2,0,7);g.fill();}
       label(g,"الجبل مكبّر في الرسم",8,h-10,"#8f88b8","start");
     }
     paint();
@@ -7433,7 +7433,7 @@ function rkMission(host){
     c.append(el("p","kick","أنجزت المهمة"),rkmBig("إلى المدار"),el("p",null,"قدت صاروخك من المنصة إلى المدار: عبر لحظة أقصى ضغط، وعادت مرحلته الأولى سالمة إلى المنصة، ودارت مرحلته الثانية حول الأرض."));
     const file=el("div","k90-card k90-file"),ul=el("ul");file.append(el("h2",null,"بطاقة الإطلاق"),ul);
     const li=(k,v)=>{const x=el("li");x.append(el("b",null,k+": "),v);ul.append(x);};
-    li("أقصى ضغط",`عند ${rkmClock(RKM_TQ)}، كما في أكسيوم 2${d.q!=null?`، واخترت ${rkmClock(d.q)}`:""}.`);
+    li("أقصى ضغط",`بعد ${RKM_TQ} ثانية من الإطلاق، كما في أكسيوم 2${d.q!=null?`، واخترت أنت الثانية ${d.q}`:""}.`);
     if(d.l)li("الهبوط",`أشعلت المحرك على ارتفاع ${rkmN(d.l.h)} م، بقوة ${d.l.f}%.`);
     if(d.o)li("المدار",`${d.o.v} كم/ث، ودورة كل ${arN(d.o.m,RKM_MIN)}.`);
     file.append(el("p","muted k90-src","نماذج اللعبة مبسطة وأرقامها تقريبية، ومواعيد الرحلة من تغطية رحلة أكسيوم 2."));
