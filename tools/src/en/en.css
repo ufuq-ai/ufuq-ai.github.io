@@ -16,7 +16,7 @@ body{direction:ltr;line-height:1.75}
 .links.more-s{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem);mask-image:linear-gradient(to right,transparent,#000 2.5rem)}
 .links.more-e{-webkit-mask-image:linear-gradient(to left,transparent,#000 2.5rem);mask-image:linear-gradient(to left,transparent,#000 2.5rem)}
 /* not in English yet: the assistant, and its «Ask Ufuq more about this» link under each answer */
-#fab,#drawer,.ai-only{display:none!important}
+#fab,#drawer,.ai-only,.dock,#more-sheet{display:none!important}
 /* the preview note on the home page */
 .en-pv{max-width:56ch;margin:22px auto 0;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,215,150,.4);background:rgba(255,215,150,.1);color:#ffe7c2;font-size:.9rem;line-height:1.65;text-align:center}
 .en-pv b{color:#ffd796}
