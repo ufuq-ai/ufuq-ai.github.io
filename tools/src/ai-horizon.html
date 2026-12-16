@@ -2155,6 +2155,8 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 .es-cor{animation:es-cor 40s linear infinite}
 @keyframes es-cor{to{transform:rotate(360deg)}}
 .es-dia{transform-box:fill-box;transform-origin:center;animation:es-dia 3s ease-in-out infinite}
+@keyframes es-fire{to{transform:scale(1.4);opacity:.15}}
+.es-fire{transform-box:fill-box;transform-origin:center;animation:es-fire .9s ease-in-out infinite alternate}
 @keyframes es-dia{0%,100%{opacity:.4;transform:scale(.8)}45%{opacity:1;transform:scale(1.25)}}
 }
 /* قبو أفق الذكاء */
@@ -6006,7 +6008,7 @@ EGG_SCENE.bin=()=>{const r=mulberry32(1974);let cl="",bits="";
   return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><defs>
 <linearGradient id="esb-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05040f"/><stop offset="1" stop-color="#170d33"/></linearGradient>
 <radialGradient id="esb-d" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#cfd6e6"/><stop offset="1" stop-color="#4b5266"/></radialGradient></defs>
-<rect width="400" height="150" fill="url(#esb-s)"/>${esStars(1974,26,30,370,6,96)}
+<rect width="400" height="150" fill="url(#esb-s)"/>${esStars(1974,40,30,370,6,96)}
 <circle cx="330" cy="36" r="24" fill="#ffe6b0" opacity=".08"/><circle class="es-m13" cx="330" cy="36" r="12" fill="#ffe6b0" opacity=".14"/>${cl}
 <path d="M150 80L318 40" stroke="#c9a6ff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>${bits}
 <path d="M0 112Q40 92 70 98Q96 104 108 120H192Q204 104 230 98Q262 92 290 104Q340 96 400 108V150H0Z" fill="#0b1a16"/>
@@ -6020,12 +6022,16 @@ EGG_SCENE.bin=()=>{const r=mulberry32(1974);let cl="",bits="";
 /* ليلة في السماء: مشهد بحسب الحدث الجاري: شهب، أو قمر أحمر، أو كسوف */
 EGG_SCENE.sky=()=>{const s=skyCur||{k:"m"};queueMicrotask(()=>{const w=document.getElementById("egg-pop");if(w&&w.dataset.egg==="sky")w.dataset.sk=s.k==="m"||s.k==="r"?s.k:"e";});
   const dunes='<path d="M0 124Q60 110 120 120T250 116Q320 106 400 120V150H0Z" fill="#05070f"/>';
-  if(s.k==="m"){let m="";const r=mulberry32(1214);for(let i=0;i<7;i++){const a=(150+r()*60),x=(296+Math.cos(a*Math.PI/180)*(30+r()*90)).toFixed(0),y=(30-Math.sin(a*Math.PI/180)*(10+r()*60)+r()*40).toFixed(0);
-      m+=`<g transform="translate(${x} ${y}) rotate(${(a-180).toFixed(0)})"><g class="es-met" style="--d:${(i*.55+r()*.3).toFixed(2)}s"><path d="M0 0L-${(34+r()*26).toFixed(0)} 0" stroke="url(#ess-m)" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#fff"/></g></g>`;}
+  if(s.k==="m"){let m="";const r=mulberry32(1214);for(let i=0;i<11;i++){const a=(150+r()*60),x=(296+Math.cos(a*Math.PI/180)*(30+r()*90)).toFixed(0),y=(30-Math.sin(a*Math.PI/180)*(10+r()*60)+r()*40).toFixed(0);
+      m+=`<g transform="translate(${x} ${y}) rotate(${(a-180).toFixed(0)})"><g class="es-met" style="--d:${(i*.38+r()*.3).toFixed(2)}s"><path d="M0 0L-${(34+r()*26).toFixed(0)} 0" stroke="url(#ess-m)" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#fff"/></g></g>`;}
     return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><defs>
 <linearGradient id="ess-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040f"/><stop offset=".75" stop-color="#0c1a3c"/><stop offset="1" stop-color="#1b2a52"/></linearGradient>
+<radialGradient id="ess-mw"><stop offset="0" stop-color="#b9c8ff" stop-opacity=".16"/><stop offset="1" stop-color="#b9c8ff" stop-opacity="0"/></radialGradient>
 <linearGradient id="ess-m" x1="0" y1="0" x2="-60" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b9dcff"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></linearGradient></defs>
-<rect width="400" height="150" fill="url(#ess-s)"/>${esStars(2026,44,20,380,4,116)}<circle cx="300" cy="30" r="9" fill="#9fd0ff" opacity=".1"/>${m}${dunes}</svg><span class="es-tag">زخة شهب في سماء الليلة</span>`;}
+<rect width="400" height="150" fill="url(#ess-s)"/><ellipse cx="190" cy="70" rx="230" ry="22" transform="rotate(-24 190 70)" fill="url(#ess-mw)"/>${esStars(2026,56,20,380,4,116)}
+<circle cx="300" cy="30" r="16" fill="#9fd0ff" opacity=".08"/><circle cx="300" cy="30" r="5" fill="#cfe6ff" opacity=".25"/>${m}${dunes}
+<path d="M84 126L98 106L112 126Z" fill="#0b1020" stroke="#2a3558" stroke-width=".8"/><path d="M98 106L98 126" stroke="#2a3558" stroke-width=".6"/>
+<circle class="es-fire" cx="124" cy="124" r="6" fill="#ffb04a" opacity=".35"/><circle cx="124" cy="125" r="1.8" fill="#ffd796"/></svg><span class="es-tag">زخة شهب في سماء الليلة</span>`;}
   if(s.k==="r")return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" style="direction:ltr"><defs>
 <linearGradient id="ess-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06030a"/><stop offset="1" stop-color="#240c12"/></linearGradient>
 <radialGradient id="ess-mn" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#e5784a"/><stop offset=".7" stop-color="#9a2e18"/><stop offset="1" stop-color="#4a120a"/></radialGradient></defs>
