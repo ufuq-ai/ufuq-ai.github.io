@@ -4377,6 +4377,26 @@
     "a": "ينام رواد الفضاء في أكياس نوم يربطونها بالجدار أو السقف، ويمكنهم النوم في أي مكان ما داموا لا يطفون فيصطدمون بشيء. ويُخصَّص لهم عادة ثماني ساعات نوم في نهاية كل يوم عمل. وفي القسم الأمريكي من محطة الفضاء الدولية حجرات خاصة عازلة للصوت. ولأن المحطة تشهد 16 شروقًا وغروبًا كل 24 ساعة، قد يلبس الرواد أغطية للعينين أو يُنزلون ستائر النوافذ ليحجبوا ضوء الشمس. وقال بعضهم إنهم رأوا أحلامًا بل وكوابيس في الفضاء.",
     "tag": ""
    }
+  },
+  {
+   "id": "K326",
+   "t": "What is the difference between astrophysics and space science?",
+   "a": "Astrophysics is one part of space science. It uses the laws of physics to study the universe itself, from the search for planets around other stars to the origin, evolution, structure and fate of the universe. Space science is broader. NASA, for example, divides its science research into astrophysics; planetary science, which explores the solar system and its origins; heliophysics, which studies the Sun, its effects on Earth and space weather; Earth science, which observes our planet from space; and biological and physical sciences in the space environment.",
+   "ar": {
+    "t": "ما الفرق بين الفيزياء الفلكية وعلوم الفضاء؟",
+    "a": "الفيزياء الفلكية جزء من علوم الفضاء. فهي تدرس الكون نفسه بقوانين الفيزياء: من البحث عن الكواكب حول النجوم إلى نشأة الكون وتطوره وبنيته ومصيره. أما علوم الفضاء فأوسع منها، فناسا مثلًا تقسم أبحاثها العلمية إلى: الفيزياء الفلكية، وعلوم الكواكب التي تستكشف المجموعة الشمسية وأصلها، وفيزياء الشمس التي تدرس الشمس وأثرها على الأرض وطقس الفضاء، وعلوم الأرض التي ترصد كوكبنا من الفضاء، وعلوم الأحياء والفيزياء في بيئة الفضاء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K327",
+   "t": "Which Saudi universities teach astronomy and space science?",
+   "a": "The Faculty of Science at King Abdulaziz University in Jeddah has an Astronomy and Space Sciences department. It awards a bachelor's degree in physics and astronomy, and it also has master's and PhD programmes. Students there study celestial bodies, black holes, gravitational waves and space research. Admission rules change from year to year, so check them on the university's website before you apply.",
+   "ar": {
+    "t": "ما الجامعات السعودية التي تدرّس الفلك وعلوم الفضاء؟",
+    "a": "في كلية العلوم بجامعة الملك عبدالعزيز في جدة قسم اسمه «الفلك وعلوم الفضاء»، يمنح درجة البكالوريوس في الفيزياء والفلك، وفيه برنامجا ماجستير ودكتوراه. ويدرس فيه الطلاب الأجرام السماوية والثقوب السوداء والموجات الثقالية وأبحاث الفضاء. وتختلف شروط القبول من سنة لأخرى، فراجعها في موقع الجامعة قبل التقديم.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -4452,6 +4472,7 @@
   "يورونيوز": "Euronews",
   "وكالة شينخوا (عن إدارة الفضاء الوطنية الصينية)": "Xinhua News Agency (citing the China National Space Administration)",
   "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)",
-  "arXiv (ورقة لويس وزملائه 2020)": "arXiv (Lewis et al. 2020)"
+  "arXiv (ورقة لويس وزملائه 2020)": "arXiv (Lewis et al. 2020)",
+  "جامعة الملك عبدالعزيز": "King Abdulaziz University"
  }
 }
