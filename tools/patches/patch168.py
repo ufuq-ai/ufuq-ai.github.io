@@ -66,9 +66,9 @@ function ansHit(a,q){
   const qt=[...new Set(ktoks(pqRew(q)))].filter(w=>!pqLow(w));if(!qt.length)return null;
   const wt=w=>(PQ&&PQ.idf.get(w))||1;
   const has=(t,w)=>t.has(w)||kalts(w).some(x=>t.has(x))||(w.length>=3&&[...t].some(x=>x.length>=3&&(x.startsWith(w)||w.startsWith(x))));
-  /* نوع السؤال يرجّح: «كم» و«متى» جملة فيها رقم، و«ليش» جملة فيها سبب */
-  const it=pqInt(q),bon=s=>it==="@many"&&/\d/.test(s)||it==="@when"&&/\d|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|صيف|شتاء|ربيع|خريف/.test(s)?1.5:it==="@why"&&/لأن|لان|بسبب|سببه|يعود|ولهذا|لذلك/.test(s)?1.5:0;
-  const sc=parts.map(s=>{const t=new Set(ktoks(s));let v=0;for(const w of qt)if(has(t,w))v+=wt(w);return v?v+bon(s):0;});
+  /* نوع السؤال يرجّح: «كم» جملة فيها رقم، و«متى» جملة فيها شهر أو سنة، و«ليش» جملة فيها سبب، ولو لم تتكرر فيها كلمات السؤال */
+  const it=pqInt(q),B=1.5*Math.max(...qt.map(wt)),bon=s=>B*(it==="@many"&&/\d/.test(s)||it==="@when"&&/\d{4}|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|صيف|شتاء|ربيع|خريف|فجر|غروب|ليل|نهار|عام|سنه|سنة/.test(s)?1:it==="@why"&&/لأن|لان|بسبب|سببه|يعود|ولهذا|لذلك/.test(s)?1:0);
+  const sc=parts.map(s=>{const t=new Set(ktoks(s));let v=0;for(const w of qt)if(has(t,w))v+=wt(w);return v+bon(s);});
   let bi=0;sc.forEach((v,i)=>{if(v>sc[bi])bi=i;});
   const s2=sc.filter((_,i)=>i!==bi).reduce((x,y)=>Math.max(x,y),0);
   return sc[bi]>0&&s2<sc[bi]*.75?{parts,bi}:null;}
