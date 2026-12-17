@@ -5,7 +5,7 @@
 name: ختم زمني لكل إصدار
 on:
   push:
-    branches: [main, protect-3.5]
+    branches: [main]
     paths-ignore: ['proofs/**']
   schedule:
     - cron: '23 */6 * * *'
