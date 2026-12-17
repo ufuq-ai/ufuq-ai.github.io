@@ -328,6 +328,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
 {const fwCtx=async(o={})=>{const c=await b.newContext({viewport:o.viewport||{width:400,height:860},colorScheme:'light',timezoneId:'Asia/Riyadh',...(o.mobile?{isMobile:true,hasTouch:true}:{}),...(o.ctx||{})});
    const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
    if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('fw-init')){sessionStorage.setItem('fw-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
+   if(o.rnd!==undefined)await q.addInitScript(v=>{Math.random=()=>v;},o.rnd);
    await q.clock.install({time:new Date(o.time||'2026-12-07T12:00:00+03:00')});
    await q.goto(base+(o.hash||''));await q.waitForTimeout(300);return [c,q];};
  const bub=q=>q.evaluate(()=>{const e=document.querySelector('.fw-bub p');return e?e.textContent:'';});
@@ -369,11 +370,14 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const tabVis=(q,v)=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
  /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح */
  const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<120;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
- await t('tab: whole for the first five seconds, then it types itself, with four things in turn and the name whole between them (3.6)',async()=>{const [c,q]=await fwCtx();await tabLog(q);
+ await t('tab: whole for the first five seconds, then it types itself, with the moon, 3: and tonight’s moon in turn, then a countdown (3.6, 3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await tabLog(q);
    const early=await tabSeen(q,4500),a=await tabSeen(q,72000);const moon=await q.evaluate(()=>({'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'}[moonNow(moonTonight()).name]));await c.close();
-   const N='أفق الذكاء',want=['\u200f🌑🌒🌓🌔🌝','قمر الليلة '+moon,'ارفع رأسك ✨','\u200f🌚'],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
-   return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_'].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
-     &&whole.slice(0,8).join('|')===want.map(x=>N+'|'+x).join('|')||{early,whole,a:a.slice(0,40)};});
+   const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
+   const cd=a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)),sec=cd.map(x=>x.slice(1,-1).split(':').reduce((t,v,i)=>t+v*[86400,3600,60,1][i],0));
+   /* 7 ديسمبر الساعة 12:01 ظهرًا بتوقيت السعودية، والبدر 24 ديسمبر 01:28 بالتوقيت العالمي: نحو 16 يومًا و16 ساعة */
+   return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_',L+'3_'+L,L+'3:_'+L].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
+     &&whole.slice(0,6).join('|')===want.map(x=>N+'|'+x).join('|')&&cd.length===6&&sec.every((x,i)=>!i||sec[i-1]-x===1)&&Math.abs(sec[0]-(Date.UTC(2026,11,24,1,28)-Date.parse('2026-12-07T12:01:00+03:00'))/1e3)<300
+     ||{early,whole,cd,a:a.slice(0,40)};});
  await t('tab: leave while it is half typed, and the whole name comes back (3.6)',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});const n=await q.title(),mid=await tabMid(q,n);
    await tabVis(q,'hidden');const a=await q.title();await later(q,30000);const a2=await q.title();await tabVis(q,'visible');const r=await q.title();await later(q,2600);const e=await q.title();await tabLog(q);const on=(await tabSeen(q,5000)).includes(n+'_');await c.close();
    return n==='قاموس المصطلحات · أفق الذكاء'&&!!mid&&a==='🌙 أفق ينتظرك…'&&a2===a&&r==='🚀 رجعت!'&&e===n&&on||{n,mid,a,a2,r,e,on};});
@@ -394,6 +398,45 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return !!mid&&off==='أفق الذكاء'&&off2===off&&on||{mid,off,off2,on};});
  await t('tab: the moon it shows is the phase the site names, every night of a month (3.6)',async()=>{const [c,q]=await fwCtx();const bad=await q.evaluate(()=>{const E={'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'},r=[],got=new Set();
      for(let h=0;h<30*24;h+=3){const t=Date.now()+h*36e5,e=tabMoon(t),n=moonNow(t).name;got.add(e);if(E[n]!==e)r.push([h,n,e]);}if(got.size!==8)r.push([...got]);return r;});await c.close();return bad.length===0||bad.slice(0,5);});
+ // 3.7: وجوه خالد وأشياء غامضة في التبويب، وحماية الاسم من الحفظ ناقصًا. كل اسم كامل من دورة بلا مؤشر، بترتيبه
+ const tabWhole=a=>a.filter(x=>x&&!x.endsWith('_')&&!x.endsWith('_\u200e')&&!x.endsWith('\u200b')&&!/^\u200e\d\d:/.test(x)).filter((x,i,l)=>x!==l[i-1]);
+ await t('tab: all seven in turn, each face exactly as written, left to right (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);
+   const a=await tabSeen(q,130000);await c.close();const L='\u200e',w=tabWhole(a).filter(x=>x!=='أفق الذكاء');
+   const want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة',L+':)'+L,'ارفع رأسك ✨',L+':('+L,'\u200f🌚'];
+   return want.every((x,i)=>w[i]&&w[i].startsWith(x))&&a.filter(x=>x.startsWith(L)).every(x=>x.endsWith(L))||{w,a:a.slice(0,30)};});
+ await t('tab: «i see you :)» only after a quiet minute, once, and again after you move and go quiet (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});
+   await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
+   const t0=await q.evaluate(()=>Date.now()),S='\u200ei see you :)\u200e';await later(q,140000);await q.mouse.move(100,300);await q.mouse.move(120,320);await later(q,100000);
+   const a=await q.evaluate(()=>__tt);await c.close();const hit=a.filter((x,i)=>x[0]===S&&(!i||a[i-1][0]!==S+'_'&&!a[i-1][0].startsWith(S)));
+   const firsts=a.filter((x,i)=>x[0]===S&&!a.slice(Math.max(0,i-12),i).some(y=>y[0]===S));
+   return firsts.length===2&&firsts[0][1]-t0>=60000&&firsts[0][1]-t0<100000&&firsts[1][1]-t0>140000+60000||{t0,firsts:firsts.map(x=>x[1]-t0),n:hit.length};});
+ await t('tab: after midnight on the visitor’s clock it asks «ليش صاحي؟ :)», and never by day (3.7)',async()=>{
+   const run=async time=>{const [c,q]=await fwCtx({rnd:.99,time});await tabLog(q);const a=await tabSeen(q,40000);await c.close();return tabWhole(a);};
+   const n=await run('2026-12-08T01:30:00+03:00'),d=await run('2026-12-08T13:30:00+03:00');
+   return n[3]==='ليش صاحي؟ :)'&&!d.includes('ليش صاحي؟ :)')||{n,d};});
+ await t('tab: the rare ones, >:3 and 📡 6EQUJ5 and the countdown, never in the first round (3.7)',async()=>{const r={};
+   for(const [k,v] of Object.entries({cat:.01,cd:.12,wow:.2})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
+     r[k]=[tabWhole(a).slice(0,4),a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)).length];}
+   const L='\u200e',N='أفق الذكاء';
+   return r.cat[0].join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N,L+'>:3'+L].join('|')&&r.wow[0][3]===L+'📡 6EQUJ5'+L&&r.cd[0][2]===N&&r.cd[1]===6&&r.cat[1]===0||r;});
+ await t('tab: the countdown counts to the real full moon, to the minute (3.7)',async()=>{const [c,q]=await fwCtx();
+   /* أوقات البدر بالتوقيت العالمي: من جداول أطوار القمر في ناسا (فريد إسبيناك)، والأخير من وولفرام ألفا (12:17) */
+   const r=await q.evaluate(()=>[['2025-01-01T00:00Z','2025-01-13T22:27Z'],['2026-02-20T00:00Z','2026-03-03T11:38Z'],['2026-12-07T09:00Z','2026-12-24T01:28Z'],['2026-12-24T01:30Z','2027-01-22T12:17Z']]
+     .map(([f,w])=>[w,Math.round((tabFull(Date.parse(f))-Date.parse(w))/1000)]));await c.close();return r.every(x=>Math.abs(x[1])<=90)||r;});
+ await t('tab: whole name at once when the mouse goes up to the browser’s bar, the page loses focus, Ctrl+D or a right click, and it carries on after (3.7)',async()=>{
+   const [c,q]=await fwCtx({rnd:.99}),N='أفق الذكاء',r={};
+   const ev=(k)=>q.evaluate(k=>{const h=document.documentElement;({up:()=>h.dispatchEvent(new MouseEvent('mouseleave',{clientY:-3})),down:()=>h.dispatchEvent(new MouseEvent('mouseenter',{clientY:5})),
+     blur:()=>dispatchEvent(new Event('blur')),focus:()=>dispatchEvent(new Event('focus')),menu:()=>dispatchEvent(new MouseEvent('contextmenu',{bubbles:true}))})[k]();},k);
+   for(const [k,on,off] of [['up','up','down'],['blur','blur','focus']]){const mid=await tabMid(q,N);await ev(on);const a=await q.title();await tabLog(q);const still=(await tabSeen(q,30000)).length;
+     await ev(off);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,still,back];}
+   for(const k of ['ctrl','menu']){const mid=await tabMid(q,N);if(k==='ctrl')await q.keyboard.press('Control+d');else await ev('menu');const a=await q.title();await tabLog(q);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,0,back];}
+   await c.close();return Object.values(r).every(x=>x[0]&&x[1]===N&&x[2]===0&&x[3])||r;});
+ await t('tab: on a phone the name rests whole for twenty seconds between rounds, and the page fits the screen (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
+   await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
+   const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(t0=>__tt.map(x=>[x[0],x[1]-t0]),t0);
+   const fit=await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);await c.close();
+   const end=a.findIndex((x,i)=>i>3&&x[0]==='أفق الذكاء'&&a[i-1][0].endsWith('_')&&a[i-1][0]!=='أفق الذكاء_'),gap=end>=0&&a[end+1]?a[end+1][1]-a[end][1]:0;
+   return end>0&&gap>=20000&&gap<21500&&fit||{end,gap,fit,a:a.slice(0,5)};});
  await t('talk: AI Horizon’s birthday, 27 November 2027 on Saudi time',async()=>{const [c,q]=await fwCtx({time:'2027-11-26T22:30:00+00:00'});await later(q,3000);const x=await bub(q);await c.close();
    return x.includes('عيد ميلاد أفق')&&x.includes('دورة كاملة')||x;});
  await t('talk: a greeting in the console for developers',async()=>{const c=await b.newContext();const q=await c.newPage();const m=[];q.on('console',x=>m.push(x.text()));

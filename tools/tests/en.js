@@ -173,13 +173,15 @@ await t('talk: the tenth visit, said in English, and the tab title when you leav
   const x=await q.evaluate(()=>(document.querySelector('.fw')||{}).textContent||'');
   await q.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
   const tt=await q.title();await c.close();return x==='AI Horizon: Your tenth visit! We’re starting to think you love space more than we do.'&&tt==='🌙 AI Horizon is waiting…'||{x,tt};});
-// 3.6: the living tab title: every name the tab takes in four rounds, all in English
-await t('tab: the living title is in English (3.6)',async()=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
-  await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (tab): '+e.message));
-  await q.clock.install({time:new Date('2026-12-07T12:00:00+03:00')});await q.goto(base);await q.waitForTimeout(300);
+// 3.6: the living tab title: every name the tab takes in all its rounds, all in English; 3.7: its faces, its secrets and the after-midnight line too
+await t('tab: the living title is in English (3.6, 3.7)',async()=>{const run=async(time,ms)=>{const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
+  await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (tab): '+e.message));await q.addInitScript(()=>{Math.random=()=>.99;});
+  await q.clock.install({time:new Date(time)});await q.goto(base);await q.waitForTimeout(300);
   await q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
-  await q.clock.runFor(75000);await q.waitForTimeout(60);const a=await q.evaluate(()=>__tab);await c.close();
-  return ['AI Horizon_','AI H_','🌑🌒🌓🌔🌝','Look up ✨','🌚'].every(x=>a.includes(x))&&a.some(x=>/^Tonight’s moon \S+$/.test(x)&&!x.endsWith('_'))&&!a.some(x=>/[؀-ۿ\u200f]/.test(x))||a.slice(0,40);});
+  await q.clock.runFor(ms);await q.waitForTimeout(60);const a=await q.evaluate(()=>__tab);await c.close();return a;};
+  const a=await run('2026-12-07T12:00:00+03:00',165000),n=await run('2026-12-08T01:30:00+03:00',40000),L='\u200e';
+  return ['AI Horizon_','AI H_',L+'🌑🌒🌓🌔🌝'+L,L+'3:'+L,L+':)'+L,L+'Look up ✨'+L,L+':('+L,L+'🌚'+L,L+'i see you :)'+L].every(x=>a.includes(x))&&a.some(x=>/^\u200eTonight’s moon \S+\u200e$/.test(x)&&!x.endsWith('_'))
+    &&a.some(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x))&&n.includes(L+'why are you up? :)'+L)&&![...a,...n].some(x=>/[؀-ۿ\u200f]/.test(x))||{a:a.slice(0,40),n:n.slice(0,30)};});
 // 1.15: a topic line and the long-absence line in English; no «on this day» line in English (its events are Arabic only), even on 17 June
 await t('talk: a topic line and the long-absence line in English, and no «on this day» line',async()=>{const fw=async(time,hash,last)=>{
     const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
