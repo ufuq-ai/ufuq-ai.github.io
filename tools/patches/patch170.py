@@ -15,6 +15,14 @@ edit('src/ai-horizon.html',[
  ('    else if(d.veto)res.pqVeto=1;}catch(_){}\n  return res;\n}','    else if(d.veto)res.pqVeto=1;}catch(_){}\n  try{pmDecide(q,res);}catch(_){}\n  return res;\n}'),
  ('const stripCites = t =>',JS+'const stripCites = t =>'),
 ])
+edit('src/ai-horizon.html',[
+ ('    if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),',
+  '    /* 3.4: حين اختار الجوابَ بنكُ الصيغ أو طبقة القرار، يشرح ذلك بدل قاعدة «نصف وزن كلماتك» */\n'
+  '    if(hits[0]&&hits[0].pq&&kbPick(hits)===hits[0])l4.append(el("b",null,"اختار الجواب. "),hits[0].pq.ml'
+  '?`سؤالك طويل أو ملتف، فقارنه بآلاف الأسئلة التي تعلّم منها متى يجيب ومتى يعتذر، وقدّر أن «${hits[0].e.t}» تجيبه باحتمال ${Math.round(hits[0].pq.ml*100)}%، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`'
+  ':`طابق سؤالك صيغة من آلاف صيغ الأسئلة المحفوظة لمعلومة «${hits[0].e.t}» (التشابه ${Math.round(hits[0].pq.sim0*100)}%)، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`);\n'
+  '    else if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),'),
+])
 edit('build_public.py',[
  ("    print('build_public: تنبيه: ai/askq.txt غير موجود، فـ«اسأل أفق» بلا بنك الصيغ')\n",
   "    print('build_public: تنبيه: ai/askq.txt غير موجود، فـ«اسأل أفق» بلا بنك الصيغ')\n"
