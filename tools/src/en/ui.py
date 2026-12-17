@@ -51,6 +51,8 @@ PAIRS = [
      '<p class="copy">© 2026 ' + NAMES + '. All rights reserved. <a href="#about" id="rights-link">Terms of use</a></p>'),
     ('<p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>',
      '<p class="copy">Built with Claude by Anthropic; the idea and the planning are the team’s. <a href="#about" id="built-link">How was the site built?</a></p>'),
+    # 3.5.1: the menu's link to the changelog; the English edition has no changelog page, so the link goes
+    ('<a class="sheet-set" href="#changelog" data-d="changelog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3.5 3.8v4.4h4.4"/><path d="M12 7.6V12l3 1.9"/></svg></i><span><b>سجل التحديثات</b><small>كل جديد أضفناه إلى أفق</small></span></a>', ''),
     ('<p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>',
      '<p class="copy">Everything new on AI Horizon is right here on this site.</p>'),
     ('<small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>',
