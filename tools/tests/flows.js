@@ -431,12 +431,23 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
      await ev(off);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,still,back];}
    for(const k of ['ctrl','menu']){const mid=await tabMid(q,N);if(k==='ctrl')await q.keyboard.press('Control+d');else await ev('menu');const a=await q.title();await tabLog(q);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,0,back];}
    await c.close();return Object.values(r).every(x=>x[0]&&x[1]===N&&x[2]===0&&x[3])||r;});
- await t('tab: on a phone the name rests whole for four seconds between rounds, and the page fits the screen (3.7, 3.7.1)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
+ await t('tab: on a phone the name rests whole for a second and a half between rounds, and blinks only four times, and the page fits the screen (3.7, 3.7.1, 3.7.2)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
    await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
    const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(t0=>__tt.map(x=>[x[0],x[1]-t0]),t0);
    const fit=await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);await c.close();
    const end=a.findIndex((x,i)=>i>3&&x[0]==='أفق الذكاء'&&a[i-1][0].endsWith('_')&&a[i-1][0]!=='أفق الذكاء_'),gap=end>=0&&a[end+1]?a[end+1][1]-a[end][1]:0;
-   return end>0&&gap>=4000&&gap<5500&&fit||{end,gap,fit,a:a.slice(0,5)};});
+   const st=a.findIndex(x=>x[0]==='أفق الذكاء\u200b'),bl=st>=0?a.slice(st+1).findIndex(x=>x[0]!=='أفق الذكاء'&&x[0]!=='أفق الذكاء_'):-1,dur=bl>0?a[st+1+bl][1]-a[st][1]:0;
+   return end>0&&gap>=1500&&gap<2500&&bl===8&&dur>=3000&&dur<3700&&fit||{end,gap,bl,dur,fit,a:a.slice(0,5)};});
+ // 3.7.2: سفاري الآيفون يحذف علامات الاتجاه ويعرض الاسم باتجاه لغة الجهاز، فعلى جهاز بالعربي يُكتب الوجه مقلوبًا بعلامة من اليمين
+ await t('tab: on a device in Arabic each face is written for right to left, so it still shows as written (3.7.2)',async()=>{const [c,q]=await fwCtx({rnd:.99,ctx:{locale:'ar-SA'}});
+   await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);const a=await tabSeen(q,100000);await c.close();const R='\u200f',L='\u200e',w=tabWhole(a);
+   return [R+':3'+R,R+'(:'+R,R+'):'+R].every(x=>w.includes(x))&&a.includes(R+':_'+R)&&!a.some(x=>x.startsWith(L))&&w.includes('ارفع رأسك ✨')||{w,a:a.slice(0,30)};});
+ await t('tab: five new rare ones, never in the first round, and the kilometres count up with the Earth (3.7.2)',async()=>{const r={};
+   for(const [k,v] of Object.entries({gold:.25,km:.30,sirius:.33,fermi:.37,dot:.40})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
+     r[k]=[tabWhole(a).slice(0,4),a.filter(x=>/^🌍 قطعنا [\d,]+ كم$/.test(x)).map(x=>+x.replace(/\D/g,''))];}
+   const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
+   return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
+     &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
  // 3.7.1: سفاري الآيفون لا يُظهر الاسم إلا في قائمة التبويبات، ولا يخبر الصفحة حين تُفتح، وقد تفقد فيها التركيز
  await t('tab: on a phone it keeps going when the page loses focus, and while hidden it plays from «أفق ينتظرك…» for five minutes, then rests on it (3.7.1)',async()=>{
    const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}}),N='أفق الذكاء',W='🌙 أفق ينتظرك…',L='\u200e';await tabLog(q);await later(q,7000);

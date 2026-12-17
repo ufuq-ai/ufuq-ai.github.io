@@ -2859,7 +2859,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.1 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.2 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -5473,6 +5473,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.7.2",date:"2026-12-17",title:"شطحات جديدة في التبويب",items:["صار اسم «أفق الذكاء» يقف في التبويب وقتًا أقصر، فتظهر الوجوه والأسرار أكثر.","على الأجهزة التي لغتها العربية صار وجه القطوة يظهر \u20663:\u2069 كما هو، ومعه \u2066:)\u2069 و\u2066:(\u2069.","وفي التبويب خمسة أسرار جديدة، كلها من الفضاء وكلها حقيقية. لن نقول ما هي 👀"]},
  {v:"3.7.1",date:"2026-12-17",title:"التبويب يتحرك على الآيفون",items:["على الآيفون لا يظهر اسم الصفحة إلا في قائمة التبويبات، فصار تبويب «أفق» يتحرك فيها أغلب الوقت بدل أن يرتاح عشرين ثانية بين كل مرة وأخرى.","وإذا انتقلت إلى تبويب آخر في الجوال يكتب «🌙 أفق ينتظرك…» ويتحرك منه خمس دقائق، ثم يقف عليه."]},
  {v:"3.7",date:"2026-12-17",title:"تبويب بأسرار",items:["صار تبويب «أفق» يكتب لك وجوهًا صغيرة بين مرة وأخرى، مثل \u20663:\u2069 و\u2066:)\u2069 و\u2066:(\u2069، وفيه أشياء غامضة لا تظهر إلا نادرًا أو في وقتها. لن نقول أين ولا متى، راقب التبويب 👀","وإذا ذهبت بالفأرة إلى أعلى النافذة، أو ضغطت اختصارًا لحفظ الصفحة في المفضلة، أو تركت الصفحة إلى شيء آخر، يقف التبويب ويرجع اسم الصفحة كاملًا، فيُحفظ ويُشارك كاملًا.","وعلى الجوال يرتاح الاسم كاملًا عشرين ثانية بين كل مرة وأخرى."]},
  {v:"3.6",date:"2026-12-17",title:"تبويب حيّ",items:["اسم «أفق» في تبويب المتصفح صار حيًّا: يُكتب ويُمسح حرفًا حرفًا ومؤشره يرمش، وبين مرة وأخرى يكتب لك شيئًا قصيرًا من السماء، مثل وجه قمر الليلة.","ومن يفضّل تقليل الحركة يراه ثابتًا كما كان، وإن أردته ثابتًا فأطفئ «أفق يكلمك» من الإعدادات."]},
@@ -13316,9 +13317,21 @@ setRed.addEventListener("click",()=>{if(setGet().red){fwNext=null;fwBox.replaceC
    ولا يعمل مع «تقليل الحركة» ولا الوضع الأحمر ولا إطفاء «أفق يكلمك»، ولا في أفق المثبّت (لا تبويب فيه)، ولا لمحركات البحث.
    وعلى الأجهزة باللمس (3.7.1): لا يُرى اسم الصفحة إلا في قائمة التبويبات، وسفاري الآيفون لا يخبر الصفحة حين تُفتح (علة WebKit 205942)،
    فيدور فيها بلا توقف طويل (أربع ثوانٍ بالاسم كاملًا بين الدورات)، ولا يقف حين تفقد الصفحة التركيز، وإن أُخفيت الصفحة
-   دار خمس دقائق من «🌙 أفق ينتظرك…» بدل الاسم ثم وقف عليه */
+   دار خمس دقائق من «🌙 أفق ينتظرك…» بدل الاسم ثم وقف عليه.
+   3.7.2: يرمش الاسم أربع مرات أسرع (كان ثماني)، ويرتاح على اللمس ثانية ونصفًا (كان أربعًا)، فلا يطول أكثر من الوجوه.
+   وخمس شطحات نادرة أخرى في TAB_SP (تحية العربية في أسطوانة فوياجر الذهبية، وكم قطعت الأرض حول الشمس منذ فتحت الصفحة،
+   وسنة الأرض كما تراها الشعرى الآن، وسؤال فيرمي، و«أنت هنا» من صورة النقطة الزرقاء الباهتة) */
 const TAB_FX=["\u200f🌑🌒🌓🌔🌝","3:","قمر الليلة {m}",":)","ارفع رأسك ✨",":(","\u200f🌚"];
-const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5"};
+/* الشطحات الخمس الجديدة (3.7.2) بترتيب tabPick. gold: الجملة الثانية من التحية العربية في أسطوانة فوياجر الذهبية 1977
+   («تحياتنا لأصدقائنا في النجوم. ونتمنى أن نلتقي بكم يومًا ما»). km: سرعة الأرض في مدارها 29.78 كم/ث في المتوسط، منذ فتح الصفحة.
+   sirius: الشعرى على 8.6 سنة ضوئية، فالضوء الذي يصلها الآن غادر الأرض قبل 8.6 سنة */
+const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5",gold:"📀 ونتمنى أن نلتقي بكم يومًا ما",km:"🌍 قطعنا {k} كم",sirius:"الشعرى ترانا في {y}",fermi:"أين الجميع؟",dot:"أنت هنا ·"};
+const TAB_NEW=["gold","{km}","sirius","fermi","dot"],TAB_T0=Date.now();
+/* الوجه بلا حروف (3: و:) و:( و>:3): سفاري الآيفون يحذف علامات الاتجاه من اسم التبويب ويعرضه باتجاه لغة الجهاز، فيظهر «3:» على جهاز بالعربي «:3».
+   فعلى جهاز لغته من اليمين إلى اليسار يُكتب الوجه مقلوبًا وأقواسه معكوسة (tabMir) ويُحاط بعلامة اتجاه من اليمين (\u200f)،
+   فيظهر كما كتبه خالد بالعلامات أو بدونها */
+const tabRtl=/^(ar|he|fa|ur)\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"");
+const tabMir=s=>[...s].reverse().map(c=>({"(":")",")":"(","<":">",">":"<","[":"]","]":"[","{":"}","}":"{"})[c]||c).join("");
 const TAB_BOT=/bot|crawl|spider|slurp|google-|lighthouse/i.test(navigator.userAgent);
 /* tabT: الاسم كاملًا ما دام التأثير يعمل. tabC: الدورات كلها، وtabN: دورات TAB_FX وحدها فيبقى ترتيبها.
    tabP: سبب التوقف المؤقت (1 الصفحة بلا تركيز، 2 الفأرة خرجت من أعلى النافذة) */
@@ -13348,30 +13361,33 @@ function tabPick(){const c=tabC++,now=Date.now();
   if(c){if(now-tabAct>=60000&&!tabSaw){tabSaw=1;return TAB_SP.see;}
     if(new Date(now).getHours()<4&&(!tabNight||c%12===0)){tabNight=1;return TAB_SP.night;}
     if(c===3)return "{cd}";
-    const r=Math.random();if(r<.07)return TAB_SP.cat;if(r<.17)return "{cd}";if(r<.24)return TAB_SP.wow;}
+    const r=Math.random();if(r<.07)return TAB_SP.cat;if(r<.17)return "{cd}";if(r<.24)return TAB_SP.wow;
+    if(r<.42){const k=TAB_NEW[Math.min(4,Math.floor((r-.24)/.036))];return k==="sirius"?TAB_SP.sirius.replace("{y}",Math.floor(1970+now/315576e5-8.6)):TAB_SP[k]||k;}}
   return TAB_FX[tabN++%TAB_FX.length].replace("{m}",tabMoon());}
 /* دورة واحدة: [الاسم، مدته بالملّي ثانية]. الاسم الطويل يُكتب بأكثر من حرف في المرة، فلا تزيد الكتابة على 16 خطوة.
    وأول إطار هو الاسم وبعده حرف لا يُرى: كروم يحفظ في سجل التصفح أول عشرة أسماء بعد كل انتقال بين الصفحات، فيقع عاشرها على الاسم كاملًا بلا مؤشر.
    وما ليس فيه حرف عربي (الوجوه و«i see you :)» والعدّاد) يُحاط بعلامة اتجاه من اليسار (\u200e) فيظهر كما كتبه خالد: «3:» لا «3:»، والمؤشر بعد آخره.
-   والعدّاد يُكتب ثم يعدّ ست ثوانٍ أمامك، وكل إطار محسوب للحظة ظهوره */
+   والعدّاد يُكتب ثم يعدّ ست ثوانٍ أمامك، وكل إطار محسوب للحظة ظهوره، ومثله كيلومترات الأرض (3.7.2) */
 function tabFrames(name,fx,t0){
   const F=[[name+"\u200b",500]],cut=s=>{const a=[...s],k=Math.ceil(a.length/16),r=[];for(let i=0;i<a.length;i+=k)r.push(a.slice(0,i).join(""));return r;},
-    ltr=!/[\u0600-\u06ff\u200f]/.test(fx),w=x=>ltr?"\u200e"+x+"\u200e":x,
+    tk={"{cd}":tabCount,"{km}":t=>TAB_SP.km.replace("{k}",Math.round(Math.max(0,t-TAB_T0)/1e3*29.78).toLocaleString("en-US"))}[fx],
+    rtl=tabRtl&&!tk&&/^[!-~]+$/.test(fx)&&!/[A-Za-z]/.test(fx),
+    ltr=!rtl&&!/[\u0600-\u06ff\u200f]/.test(tk?tk(t0||Date.now()):fx),w=x=>rtl?"\u200f"+x+"\u200f":ltr?"\u200e"+x+"\u200e":x,
     type=(s,v)=>{const r=cut(s).slice(1);r.forEach(x=>F.push([v?w(x+"_"):x+"_",Math.max(100,Math.round(1200/r.length))]));},
     wipe=(s,v)=>cut(s).reverse().forEach(x=>F.push([v?w(x+"_"):x+"_",x?85:600])),
-    blink=(s,n,v)=>{while(n--)F.push([v?w(s+"_"):s+"_",500],[v?w(s):s,500]);},
+    blink=(s,n,v,d=500)=>{while(n--)F.push([v?w(s+"_"):s+"_",d],[v?w(s):s,d]);},
     at=()=>(t0||Date.now())+F.reduce((a,f)=>a+f[1],0);
-  blink(name,8);wipe(name);
-  if(fx==="{cd}"){type(tabCount(at()),1);for(let n=6;n--;)F.push([w(tabCount(at())),1000]);wipe(tabCount(at()),1);}
-  else{type(fx,1);blink(fx,3,1);wipe(fx,1);}
+  blink(name,4,0,350);wipe(name);
+  if(tk){type(tk(at()),1);for(let n=6;n--;)F.push([w(tk(at())),1000]);wipe(tk(at()),1);}
+  else{const s=rtl?tabMir(fx):fx;type(s,1);blink(s,3,1);wipe(s,1);}
   type(name);return F;}
 function tabStop(){clearTimeout(tabTm);if(tabT){document.title=tabT;tabT="";}}
 function tabGo(){clearTimeout(tabTm);tabT="";tabTm=setTimeout(tabRun,6000);}
-/* على الجوال (اللمس) يبقى الاسم كاملًا أربع ثوانٍ بين الدورات (كانت عشرين في 3.7، فلا يُرى شيء في قائمة التبويبات أغلب الوقت) */
+/* على الجوال (اللمس) يبقى الاسم كاملًا ثانية ونصفًا بين الدورات (كانت عشرين في 3.7 وأربعًا في 3.7.1، فلا يُرى شيء في قائمة التبويبات أغلب الوقت) */
 function tabRun(){
   if(!tabOk()||document.readyState!=="complete")return;
   tabT=document.title;const F=tabFrames(tabT,tabPick());let i=0;
-  const step=()=>{if(i===F.length){tabStop();if(tabTouch())tabTm=setTimeout(tabRun,4000);else tabRun();return;}document.title=F[i][0];tabTm=setTimeout(step,F[i++][1]);};step();}
+  const step=()=>{if(i===F.length){tabStop();if(tabTouch())tabTm=setTimeout(tabRun,1500);else tabRun();return;}document.title=F[i][0];tabTm=setTimeout(step,F[i++][1]);};step();}
 const tabAgain=()=>{tabStop();tabGo();};
 /* قبل «أفق ينتظرك…» تحته، فيجد الاسم كاملًا. وعلى اللمس يدور بعد ثانية ونصف من «أفق ينتظرك…» نفسه، ويرجع إليه كاملًا قبل «رجعت!» */
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){tabStop();tabHid=Date.now();if(tabTouch())tabTm=setTimeout(tabRun,1500);}else tabAgain();});

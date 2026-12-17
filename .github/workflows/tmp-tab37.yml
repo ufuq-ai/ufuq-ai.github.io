@@ -1,0 +1,58 @@
+# مؤقت (3.7): يشغّل كل الاختبارات على main وعلى الفرع ويقارن. يُحذف قبل الدمج.
+name: tmp tests 3.7.1
+on:
+  push:
+    branches: [claude/tab-3-7-2]
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [main, claude/tab-3-7-2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: tests
+        run: |
+          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
+          cd tools/tests; export NODE_PATH=$GITHUB_WORKSPACE/node_modules
+          mkdir -p /tmp/out
+          set +e
+          for s in data flows ask coverage en audit; do timeout 2400 node $s.js > /tmp/out/$s.txt 2>&1; echo "exit $?" >> /tmp/out/$s.txt; done
+          tail -3 /tmp/out/*.txt; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ strategy.job-index }}
+          path: /tmp/out
+  compare:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: res
+      - run: |
+          cat > cmp.js <<'JS'
+          const fs=require('fs'),n=s=>s.replace(/ -> .*/,'').replace(/^(ok|FAIL|EXC)\s+/,'').trim();
+          for(const s of ['data','flows','ask','coverage','en','audit']){
+            const m=fs.readFileSync('res/out-0/'+s+'.txt','utf8').split('\n'),b=fs.readFileSync('res/out-1/'+s+'.txt','utf8').split('\n');
+            const bad=x=>/^(FAIL|EXC|JS ERROR)/.test(x),mb=new Set(m.filter(bad).map(n));
+            const cnt=a=>[a.filter(x=>/^ok/.test(x)).length,a.filter(bad).length];
+            console.log(`::notice title=${s}::main ok ${cnt(m)} | branch ok ${cnt(b)} | main tail: ${m.slice(-4).join(' / ').slice(0,300)} | branch tail: ${b.slice(-4).join(' / ').slice(0,300)}`);
+            b.filter(bad).filter(x=>!mb.has(n(x))).slice(0,8).forEach(x=>console.log(`::warning title=NEW ${s}::${x.slice(0,900)}`));
+          }
+          JS
+          node cmp.js
