@@ -458,7 +458,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const bad=want.filter(([v,x,y])=>{const [w,a]=r[v];return w.slice(0,3).join('|')!==[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')||w[3]!==x||y&&!a.includes(y)||a.some(z=>z.includes('__'));});
    return bad.length===0||bad.map(([v])=>[v,r[v][0]]);});
  await t('tab: on a device in Arabic >:) is written for right to left too, and >:D stays left to right (3.7.3)',async()=>{const r={},R='\u200f',L='\u200e';
-   for(const v of [.43,.55]){const [c,q]=await fwCtx({rnd:v,ctx:{locale:'ar-SA'}});await tabLog(q);const a=await tabSeen(q,40000);await c.close();r[v]=tabWhole(a).slice(0,4);}
+   for(const v of [.43,.55]){const [c,q]=await fwCtx({rnd:v,ctx:{locale:'ar-SA'}});await tabLog(q);const a=await tabSeen(q,40000);await c.close();r[v]=tabWhole(a).filter(x=>!x.endsWith('_\u200f')).slice(0,4);}
    return r[.43][3]===R+'(:<'+R&&r[.55][3]===L+'>:D'+L||r;});
  // 3.7.1: سفاري الآيفون لا يُظهر الاسم إلا في قائمة التبويبات، ولا يخبر الصفحة حين تُفتح، وقد تفقد فيها التركيز
  await t('tab: on a phone it keeps going when the page loses focus, and while hidden it plays from «أفق ينتظرك…» for five minutes, then rests on it (3.7.1)',async()=>{
