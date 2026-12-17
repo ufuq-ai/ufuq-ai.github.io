@@ -375,7 +375,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
    const cd=a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)),sec=cd.map(x=>x.slice(1,-1).split(':').reduce((t,v,i)=>t+v*[86400,3600,60,1][i],0));
    /* 7 ديسمبر الساعة 12:01 ظهرًا بتوقيت السعودية، والبدر 24 ديسمبر 01:28 بالتوقيت العالمي: نحو 16 يومًا و16 ساعة */
-   return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_',L+':_'+L].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
+   return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_',L+'3_'+L,L+'3:_'+L].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
      &&whole.slice(0,6).join('|')===want.map(x=>N+'|'+x).join('|')&&cd.length===6&&sec.every((x,i)=>!i||sec[i-1]-x===1)&&Math.abs(sec[0]-(Date.UTC(2026,11,24,1,28)-Date.parse('2026-12-07T12:01:00+03:00'))/1e3)<300
      ||{early,whole,cd,a:a.slice(0,40)};});
  await t('tab: leave while it is half typed, and the whole name comes back (3.6)',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});const n=await q.title(),mid=await tabMid(q,n);
