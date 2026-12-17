@@ -43,7 +43,7 @@ function pmDecide(q,res){
   const pr=c.map((t,i)=>lin(M.w1,M.b1,f1(t,i))),ri=pr.map((_,i)=>i).sort((a,b)=>pr[b]-pr[a]||a-b);
   const t=c[ri[0]],p=pr[ri[0]],p2=ri.length>1?pr[ri[1]]:0,u=UM.get(t.id);
   const pa=lin(M.w2,M.b2,[p,p-p2,u[0],u[1]/10,unk,Math.min(nq,12)/12,t.sim0,t.cq,t.tc,cmax,cp.get(t.id)||0,t.blk?1:0,got===t.id?1:0,got==="none"?1:0,dom]);
-  res.pm={id:t.id,pa,dom};
+  res.pm={id:t.id,pa,dom,blk:t.blk};
   let pick=null;
   if(got==="none"){if(pa>=M.tf&&dom>=M.dm&&!t.blk)pick=t;}
   else if(t.id!==got&&pa>=M.tk&&dom>=M.dm&&!t.blk&&!(got[0]=="K"&&t.id[0]=="G"))pick=t;

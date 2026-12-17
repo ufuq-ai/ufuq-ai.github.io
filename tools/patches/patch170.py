@@ -34,4 +34,19 @@ edit('build_public.py',[
   "else:\n"
   "    print('build_public: تنبيه: ai/askm.json غير موجود، فـ«اسأل أفق» بمطابقة 3.3 وحدها')\n"),
 ])
+edit('src/ai-horizon.html',[
+ ('function kbSuggest(hits){return hits.filter(h=>h.score>=2).slice(0,3);}',
+  '/* 3.4: حين يعتذر أفق، تأتي أولًا المعلومة التي رجّحتها طبقة القرار إذا كان احتمالها 50% فأكثر (دون حدّ الجواب)، فهي الصحيحة في أغلب هذه الحالات */\n'
+  'function kbSuggest(hits){const s=hits.filter(h=>h.score>=2),m=hits.pm,e=m&&m.pa>=.5&&m.dom>=.5&&!m.blk&&KB_BY_ID[m.id];\n'
+  '  if(e){const i=s.findIndex(h=>h.e===e);s.unshift(i<0?{e,score:2}:s.splice(i,1)[0]);}\n'
+  '  return s.slice(0,3);}'),
+])
+edit('src/ai-horizon.html',[
+ ('      :"لم يجد معلومة قوية، فاعتذر بدل أن يخمّن.");}\n  ol.append(l1,l2,l3,l4);',
+  '      :"لم يجد معلومة قوية، فاعتذر بدل أن يخمّن.");\n'
+  '    /* 3.4: إن جاء أول اقتراح من طبقة القرار، يقول ذلك */\n'
+  '    const pm=hits.pm,pe=!kbPick(hits)&&!kbOff(hits)&&pm&&pm.pa>=.5&&pm.dom>=.5&&!pm.blk&&KB_BY_ID[pm.id];\n'
+  '    if(pe)l4.append(el("small",null,`وقارن سؤالك بآلاف الأسئلة التي تعلّم منها، فقدّر أن «${pe.t}» قد تجيبه باحتمال ${Math.round(pm.pa*100)}%. وهذا أقل من ${Math.round((ASKM?ASKM.tf:.95)*100)}% التي يجيب عندها، فجعلها أول اقتراح ولم يعرضها جوابًا.`));}\n'
+  '  ol.append(l1,l2,l3,l4);'),
+])
 print('patch170 ok')
