@@ -368,8 +368,8 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const tabLog=q=>q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
  const tabSeen=async(q,ms)=>{await later(q,ms);return q.evaluate(()=>__tab.splice(0));};
  const tabVis=(q,v)=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
- /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح */
- const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<120;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
+ /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح. حتى 14 ثانية (3.7.2): دورة عدّ نادرة قد تؤخره */
+ const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<240;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
  await t('tab: whole for the first five seconds, then it types itself, with the moon, 3: and tonight’s moon in turn, then a countdown (3.6, 3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await tabLog(q);
    const early=await tabSeen(q,4500),a=await tabSeen(q,72000);const moon=await q.evaluate(()=>({'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'}[moonNow(moonTonight()).name]));await c.close();
    const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
