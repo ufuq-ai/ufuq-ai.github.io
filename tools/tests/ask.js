@@ -519,6 +519,7 @@ const file=process.argv.slice(2).find(a=>!a.startsWith('-'))||'site.html';
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
+{const fs=require('fs'),f=path.join(__dirname,'..','..','ai','askq.txt');if(fs.existsSync(f))await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),fs.readFileSync(f,'utf8'));} // 3.3: بنك الصيغ ملف مستقل تجلبه الصفحة عند فتح «اسأل أفق»
 const all=GROUPS.flatMap(([g,cs])=>cs.map(c=>[...c,g]));
 const res=await p.evaluate(cases=>cases.map(([type,q,exp,group])=>{
   const hits=searchKB(q),good=hits.filter(h=>h.score>=2);
