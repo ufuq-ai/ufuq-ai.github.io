@@ -431,12 +431,24 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
      await ev(off);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,still,back];}
    for(const k of ['ctrl','menu']){const mid=await tabMid(q,N);if(k==='ctrl')await q.keyboard.press('Control+d');else await ev('menu');const a=await q.title();await tabLog(q);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,0,back];}
    await c.close();return Object.values(r).every(x=>x[0]&&x[1]===N&&x[2]===0&&x[3])||r;});
- await t('tab: on a phone the name rests whole for twenty seconds between rounds, and the page fits the screen (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
+ await t('tab: on a phone the name rests whole for four seconds between rounds, and the page fits the screen (3.7, 3.7.1)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
    await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
    const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(t0=>__tt.map(x=>[x[0],x[1]-t0]),t0);
    const fit=await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);await c.close();
    const end=a.findIndex((x,i)=>i>3&&x[0]==='أفق الذكاء'&&a[i-1][0].endsWith('_')&&a[i-1][0]!=='أفق الذكاء_'),gap=end>=0&&a[end+1]?a[end+1][1]-a[end][1]:0;
-   return end>0&&gap>=20000&&gap<21500&&fit||{end,gap,fit,a:a.slice(0,5)};});
+   return end>0&&gap>=4000&&gap<5500&&fit||{end,gap,fit,a:a.slice(0,5)};});
+ // 3.7.1: سفاري الآيفون لا يُظهر الاسم إلا في قائمة التبويبات، ولا يخبر الصفحة حين تُفتح، وقد تفقد فيها التركيز
+ await t('tab: on a phone it keeps going when the page loses focus, and while hidden it plays from «أفق ينتظرك…» for five minutes, then rests on it (3.7.1)',async()=>{
+   const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}}),N='أفق الذكاء',W='🌙 أفق ينتظرك…',L='\u200e';await tabLog(q);await later(q,7000);
+   await q.evaluate(()=>dispatchEvent(new Event('blur')));const fb=await tabSeen(q,10000);await q.evaluate(()=>dispatchEvent(new Event('focus')));await later(q,40000);
+   await tabVis(q,'hidden');const a=await q.title();await tabLog(q);const h=await tabSeen(q,60000);
+   await tabVis(q,'visible');const r=await q.title();await later(q,2600);const e=await q.title();
+   await tabVis(q,'hidden');await later(q,330000);const z=await q.title();await tabLog(q);const z2=await tabSeen(q,60000);await c.close();
+   return fb.length>10&&a===W&&h.includes(W+'_')&&h.includes('🌙 أفق_')&&h.some(x=>x.startsWith(L))&&h.every(x=>x!==N&&!x.startsWith('أفق الذ'))
+     &&r==='🚀 رجعت!'&&e===N&&z===W&&z2.length===0||{fb:fb.length,a,h:h.slice(0,30),r,e,z,z2};});
+ await t('tab: on a computer a hidden page still rests on «أفق ينتظرك…» and a lost focus still stops it (3.7.1)',async()=>{
+   const [c,q]=await fwCtx({rnd:.99}),W='🌙 أفق ينتظرك…';await later(q,8000);await tabVis(q,'hidden');await tabLog(q);const h=await tabSeen(q,60000);const a=await q.title();await c.close();
+   return h.length===0&&a===W||{h,a};});
  await t('talk: AI Horizon’s birthday, 27 November 2027 on Saudi time',async()=>{const [c,q]=await fwCtx({time:'2027-11-26T22:30:00+00:00'});await later(q,3000);const x=await bub(q);await c.close();
    return x.includes('عيد ميلاد أفق')&&x.includes('دورة كاملة')||x;});
  await t('talk: a greeting in the console for developers',async()=>{const c=await b.newContext();const q=await c.newPage();const m=[];q.on('console',x=>m.push(x.text()));
