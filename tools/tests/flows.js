@@ -368,8 +368,8 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const tabLog=q=>q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
  const tabSeen=async(q,ms)=>{await later(q,ms);return q.evaluate(()=>__tab.splice(0));};
  const tabVis=(q,v)=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
- /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح */
- const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<120;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
+ /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح. حتى 14 ثانية (3.7.2): دورة عدّ نادرة قد تؤخره */
+ const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<240;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
  await t('tab: whole for the first five seconds, then it types itself, with the moon, 3: and tonight’s moon in turn, then a countdown (3.6, 3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await tabLog(q);
    const early=await tabSeen(q,4500),a=await tabSeen(q,72000);const moon=await q.evaluate(()=>({'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'}[moonNow(moonTonight()).name]));await c.close();
    const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
@@ -399,6 +399,8 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('tab: the moon it shows is the phase the site names, every night of a month (3.6)',async()=>{const [c,q]=await fwCtx();const bad=await q.evaluate(()=>{const E={'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'},r=[],got=new Set();
      for(let h=0;h<30*24;h+=3){const t=Date.now()+h*36e5,e=tabMoon(t),n=moonNow(t).name;got.add(e);if(E[n]!==e)r.push([h,n,e]);}if(got.size!==8)r.push([...got]);return r;});await c.close();return bad.length===0||bad.slice(0,5);});
  // 3.7: وجوه خالد وأشياء غامضة في التبويب، وحماية الاسم من الحفظ ناقصًا. كل اسم كامل من دورة بلا مؤشر، بترتيبه
+ /* أول تتابع من إطارات العدّ (العدّاد أو الكيلومترات): الدورات صارت أقصر في 3.7.2، فقد تبدأ دورة عدّ ثانية في وقت الاختبار */
+ const tabRun1=(a,re)=>{const i=a.findIndex(x=>re.test(x));let j=i;while(j>=0&&j<a.length&&re.test(a[j]))j++;return i<0?[]:a.slice(i,j);};
  const tabWhole=a=>a.filter(x=>x&&!x.endsWith('_')&&!x.endsWith('_\u200e')&&!x.endsWith('\u200b')&&!/^\u200e\d\d:/.test(x)).filter((x,i,l)=>x!==l[i-1]);
  await t('tab: all seven in turn, each face exactly as written, left to right (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);
    const a=await tabSeen(q,130000);await c.close();const L='\u200e',w=tabWhole(a).filter(x=>x!=='أفق الذكاء');
@@ -416,7 +418,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return n[3]==='ليش صاحي؟ :)'&&!d.includes('ليش صاحي؟ :)')||{n,d};});
  await t('tab: the rare ones, >:3 and 📡 6EQUJ5 and the countdown, never in the first round (3.7)',async()=>{const r={};
    for(const [k,v] of Object.entries({cat:.01,cd:.12,wow:.2})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
-     r[k]=[tabWhole(a).slice(0,4),a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)).length];}
+     r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/).length];}
    const L='\u200e',N='أفق الذكاء';
    return r.cat[0].join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N,L+'>:3'+L].join('|')&&r.wow[0][3]===L+'📡 6EQUJ5'+L&&r.cd[0][2]===N&&r.cd[1]===6&&r.cat[1]===0||r;});
  await t('tab: the countdown counts to the real full moon, to the minute (3.7)',async()=>{const [c,q]=await fwCtx();
@@ -431,12 +433,23 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
      await ev(off);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,still,back];}
    for(const k of ['ctrl','menu']){const mid=await tabMid(q,N);if(k==='ctrl')await q.keyboard.press('Control+d');else await ev('menu');const a=await q.title();await tabLog(q);const back=(await tabSeen(q,8000)).includes(N+'_');r[k]=[!!mid,a,0,back];}
    await c.close();return Object.values(r).every(x=>x[0]&&x[1]===N&&x[2]===0&&x[3])||r;});
- await t('tab: on a phone the name rests whole for four seconds between rounds, and the page fits the screen (3.7, 3.7.1)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
+ await t('tab: on a phone the name rests whole for a second and a half between rounds, and blinks only four times, and the page fits the screen (3.7, 3.7.1, 3.7.2)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
    await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
    const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(t0=>__tt.map(x=>[x[0],x[1]-t0]),t0);
    const fit=await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);await c.close();
    const end=a.findIndex((x,i)=>i>3&&x[0]==='أفق الذكاء'&&a[i-1][0].endsWith('_')&&a[i-1][0]!=='أفق الذكاء_'),gap=end>=0&&a[end+1]?a[end+1][1]-a[end][1]:0;
-   return end>0&&gap>=4000&&gap<5500&&fit||{end,gap,fit,a:a.slice(0,5)};});
+   const st=a.findIndex(x=>x[0]==='أفق الذكاء\u200b'),bl=st>=0?a.slice(st+1).findIndex(x=>x[0]!=='أفق الذكاء'&&x[0]!=='أفق الذكاء_'):-1,dur=bl>0?a[st+1+bl][1]-a[st][1]:0;
+   return end>0&&gap>=1500&&gap<2500&&bl===8&&dur>=3000&&dur<3700&&fit||{end,gap,bl,dur,fit,a:a.slice(0,5)};});
+ // 3.7.2: سفاري الآيفون يحذف علامات الاتجاه ويعرض الاسم باتجاه لغة الجهاز، فعلى جهاز بالعربي يُكتب الوجه مقلوبًا بعلامة من اليمين
+ await t('tab: on a device in Arabic each face is written for right to left, so it still shows as written (3.7.2)',async()=>{const [c,q]=await fwCtx({rnd:.99,ctx:{locale:'ar-SA'}});
+   await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);const a=await tabSeen(q,100000);await c.close();const R='\u200f',L='\u200e',w=tabWhole(a);
+   return [R+':3'+R,R+'(:'+R,R+'):'+R].every(x=>w.includes(x))&&a.includes(R+':_'+R)&&!a.some(x=>x.startsWith(L))&&w.includes('ارفع رأسك ✨')||{w,a:a.slice(0,30)};});
+ await t('tab: five new rare ones, never in the first round, and the kilometres count up with the Earth (3.7.2)',async()=>{const r={};
+   for(const [k,v] of Object.entries({gold:.25,km:.30,sirius:.33,fermi:.37,dot:.40})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
+     r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^🌍 قطعنا [\d,]+ كم$/).map(x=>+x.replace(/\D/g,''))];}
+   const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
+   return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
+     &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
  // 3.7.1: سفاري الآيفون لا يُظهر الاسم إلا في قائمة التبويبات، ولا يخبر الصفحة حين تُفتح، وقد تفقد فيها التركيز
  await t('tab: on a phone it keeps going when the page loses focus, and while hidden it plays from «أفق ينتظرك…» for five minutes, then rests on it (3.7.1)',async()=>{
    const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}}),N='أفق الذكاء',W='🌙 أفق ينتظرك…',L='\u200e';await tabLog(q);await later(q,7000);

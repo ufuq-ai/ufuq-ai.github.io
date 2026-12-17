@@ -182,6 +182,13 @@ await t('tab: the living title is in English (3.6, 3.7)',async()=>{const run=asy
   const a=await run('2026-12-07T12:00:00+03:00',165000),n=await run('2026-12-08T01:30:00+03:00',40000),L='\u200e';
   return ['AI Horizon_','AI H_',L+'🌑🌒🌓🌔🌝'+L,L+'3:'+L,L+':)'+L,L+'Look up ✨'+L,L+':('+L,L+'🌚'+L,L+'i see you :)'+L].every(x=>a.includes(x))&&a.some(x=>/^\u200eTonight’s moon \S+\u200e$/.test(x)&&!x.endsWith('_'))
     &&a.some(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x))&&n.includes(L+'why are you up? :)'+L)&&![...a,...n].some(x=>/[؀-ۿ\u200f]/.test(x))||{a:a.slice(0,40),n:n.slice(0,30)};});
+// 3.7.2: the five new rare ones, in English
+await t('tab: the five new rare ones are in English (3.7.2)',async()=>{const r=[];for(const v of [.25,.30,.33,.37,.40]){const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
+  await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.addInitScript(v=>{Math.random=()=>v;},v);await q.clock.install({time:new Date('2026-12-07T12:00:00+03:00')});await q.goto(base);await q.waitForTimeout(300);
+  await q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
+  await q.clock.runFor(40000);await q.waitForTimeout(60);r.push(await q.evaluate(()=>__tab));await c.close();}
+  const L='\u200e';return r[0].includes(L+'📀 hello from the children of planet Earth'+L)&&r[1].some(x=>/^\u200e🌍 we’ve moved [\d,]+ km\u200e$/.test(x))&&r[2].includes(L+'Sirius sees us in 2018'+L)
+    &&r[3].includes(L+'where is everybody?'+L)&&r[4].includes(L+'you are here ·'+L)&&!r.flat().some(x=>/[؀-ۿ\u200f]/.test(x))||r.map(a=>a.slice(20,32));});
 // 1.15: a topic line and the long-absence line in English; no «on this day» line in English (its events are Arabic only), even on 17 June
 await t('talk: a topic line and the long-absence line in English, and no «on this day» line',async()=>{const fw=async(time,hash,last)=>{
     const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
