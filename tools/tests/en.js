@@ -189,6 +189,13 @@ await t('tab: the five new rare ones are in English (3.7.2)',async()=>{const r=[
   await q.clock.runFor(40000);await q.waitForTimeout(60);r.push(await q.evaluate(()=>__tab));await c.close();}
   const L='\u200e';return r[0].includes(L+'📀 hello from the children of planet Earth'+L)&&r[1].some(x=>/^\u200e🌍 we’ve moved [\d,]+ km\u200e$/.test(x))&&r[2].includes(L+'Sirius sees us in 2018'+L)
     &&r[3].includes(L+'where is everybody?'+L)&&r[4].includes(L+'you are here ·'+L)&&!r.flat().some(x=>/[؀-ۿ\u200f]/.test(x))||r.map(a=>a.slice(20,32));});
+// 3.7.3: the Murder Drones signals, in English
+await t('tab: the Murder Drones signals in English (3.7.3)',async()=>{const r=[];for(const v of [.43,.45,.57]){const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
+  await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());await q.addInitScript(v=>{Math.random=()=>v;},v);await q.clock.install({time:new Date('2026-12-07T12:00:00+03:00')});await q.goto(base);await q.waitForTimeout(300);
+  await q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
+  await q.clock.runFor(40000);await q.waitForTimeout(60);r.push(await q.evaluate(()=>__tab));await c.close();}
+  const L='\u200e';return r[0].includes(L+'>:)'+L)&&r[1].includes(L+'callback complete_'+L)&&!r[1].some(x=>x.includes('__'))&&r[2].includes(L+'📡 a signal from Copper-9'+L)
+    &&!r.flat().some(x=>/[؀-ۿ\u200f]/.test(x))||r.map(a=>a.slice(20,32));});
 // 1.15: a topic line and the long-absence line in English; no «on this day» line in English (its events are Arabic only), even on 17 June
 await t('talk: a topic line and the long-absence line in English, and no «on this day» line',async()=>{const fw=async(time,hash,last)=>{
     const c=await b.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Riyadh'});const q=await c.newPage();
