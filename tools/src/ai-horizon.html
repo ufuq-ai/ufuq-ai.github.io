@@ -2859,7 +2859,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.5.1 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.6 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -5473,6 +5473,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.6",date:"2026-12-17",title:"تبويب حيّ",items:["اسم «أفق» في تبويب المتصفح صار حيًّا: يُكتب ويُمسح حرفًا حرفًا ومؤشره يرمش، وبين مرة وأخرى يكتب لك شيئًا قصيرًا من السماء، مثل وجه قمر الليلة.","ومن يفضّل تقليل الحركة يراه ثابتًا كما كان، وإن أردته ثابتًا فأطفئ «أفق يكلمك» من الإعدادات."]},
  {v:"3.5",date:"2026-12-17",title:"أفق يحمي نفسه",items:["إذا نسخ أحد أفق ورفعه على رابط آخر، صارت النسخة المنقولة تخبرنا باسم ذلك الرابط وحده، فنعرف أين انتقل الموقع. ولا تُرسل معه أي شيء عن زائر تلك النسخة.","ولكل إصدار من أفق من الآن ختم زمني عام في سجل «أوبن تايم ستامبس» المربوط بسلسلة «بيتكوين»: بصمة رقمية لملفات الإصدار لا يستطيع أحد تعديلها ولا تزوير تاريخها، فتثبت أن محتوى أفق كان عندنا في ذلك اليوم.","وفي النسخة المنقولة يقول «أفق يكلمك» لزائرها مازحًا إنه ليس في بيته، ويدلّه على الموقع الأصلي."],fixes:[{v:"3.5.1",date:"2026-12-17",text:"تصليحات من تجربة أفق كما يراه الزائر: نتائج البحث صارت تظهر أمامك على الجوال، وقائمة «كل أقسام أفق» صارت فيها كل الصفحات، وزر لها في أعلى الصفحة على الشاشات الأكبر، وفقاعة «أفق يكلمك» تختفي حين تلمس الصفحة أو تنزل فيها. وصارت الكتابة داخل الرسوم والأرقام بالعربية، ونسبة إضاءة القمر واحدة في كل الصفحات، وصُحّحت أخطاء لغوية صغيرة، وثبتت الصفحة في «أكمل الجملة» بالمختبر. و«اسأل أفق» صار يفهم أسئلة أكثر عن الشهب، ولا يقترح عليك معلومات بعيدة حين يكون سؤالك خارج الموسوعة."}]},
  {v:"3.4",date:"2026-12-17",title:"«اسأل أفق» يفهم الأسئلة الطويلة",items:["«اسأل أفق» صار يفهم السؤال الطويل الذي تحكي فيه قصة قبل أن تسأل، أو تسأل فيه أكثر من شيء، فيجد المعلومة التي تجيبه بدل أن يعتذر.","تعلّم متى يجيب ومتى يعتذر من آلاف الأسئلة، فزادت أجوبته الصحيحة دون أن تزيد أجوبته الخاطئة، وما زال يعتذر عن الأسئلة التي ليست في الموسوعة.","الجواب نفسه نص الموسوعة كما هو مع مصدره، وإن كان أقرب ما عنده لا جوابًا كاملًا يقول ذلك.","وحين لا يتأكد بما يكفي ليجيب، يجعل المعلومة التي يرجّحها أول اقتراح، فتجد جوابك بلمسة واحدة غالبًا.","كل هذا في ملف صغير لا يُحمَّل إلا حين تفتح «اسأل أفق»."]},
  {v:"3.3",date:"2026-12-17",title:"«اسأل أفق» يعرف الموسوعة كلها",items:["«اسأل أفق» صار يفهم سؤالك عن أي معلومة أو مصطلح في الموسوعة بأكثر من 12 ألف صيغة: بالفصحى وباللهجة، وبالأخطاء الإملائية الشائعة، وبالاختصار، وبالوصف بدل الاسم مثل «الكوكب الرابع» و«بلاك هول». في اختبار بنحو 1,700 سؤال عن معلومات الموسوعة صار يجيب 93% منها صح، وكان يجيب 73%.","يبرز لك الجملة التي فيها جواب سؤالك داخل نص المعلومة، والنص نفسه كما هو في الموسوعة مع مصدره.","إذا لم يكن الجواب في الموسوعة يقول ذلك بصراحة ويقترح أقرب معلوماتها، بدل أن يخمّن.","الصيغ في ملف مستقل لا يُحمَّل إلا حين تفتح «اسأل أفق»، فلم تثقل الصفحة على الجوال."]},
@@ -12101,6 +12102,7 @@ function route(){
   else if(h==="myai") renderMyAI();
   else{if(h&&h!=="home"){h="home";history.replaceState(null,"","#home");}renderHome();} /* رابط غير معروف: الرئيسية باسمها (2.6.5) */
   const h1=view.querySelector("h1"),nm=h1?h1.textContent.trim():"";document.title=nm&&nm!=="أفق الذكاء"&&h&&h!=="home"?nm+" · أفق الذكاء":"أفق الذكاء";
+  tabGo();
   if(!kept) window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
@@ -13302,6 +13304,35 @@ addEventListener("hashchange",fwTopic);fwTopic();
 /* أكبر حجم خط (1.15)، ويسكت أفق في الوضع الأحمر حتى لا يضيء شيء فجأة على من يرصد (والفقاعة الظاهرة تختفي فورًا) */
 setFs.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&+b.dataset.v===FS[FS.length-1][0])fwSay("fs",FW_T.fs,1);});
 setRed.addEventListener("click",()=>{if(setGet().red){fwNext=null;fwBox.replaceChildren();fwBusy=0;}});
+/* ===== تبويب حيّ (3.6، فكرة خالد) =====
+   اسم الصفحة في التبويب يُكتب ويُمسح حرفًا حرفًا ومؤشره «_» يرمش، وبين كل دورة وأخرى شيء من TAB_FX بالتناوب ({m} وجه قمر الليلة).
+   يبدأ بعد ست ثوانٍ من اكتمال التحميل: كروم يحفظ الاسم في سجل التصفح في أول خمس ثوانٍ بعده، وعدّاد الزيارات يقرؤه أثناءه،
+   فيصل إليهما كاملًا. ويرجع الاسم كاملًا حين يترك الزائر التبويب أو يطبع الصفحة. ولا يعمل مع «تقليل الحركة» ولا الوضع الأحمر ولا
+   إطفاء «أفق يكلمك»، ولا في أفق المثبّت (لا تبويب فيه)، ولا لمحركات البحث حتى لا تحفظ اسمًا ناقصًا */
+const TAB_FX=["\u200f🌑🌒🌓🌔🌝","قمر الليلة {m}","ارفع رأسك ✨","\u200f🌚"];
+const TAB_BOT=/bot|crawl|spider|slurp|google-|lighthouse/i.test(navigator.userAgent);
+let tabT="",tabTm=0,tabN=0; /* tabT: الاسم كاملًا ما دام التأثير يعمل */
+const tabOk=()=>!TAB_BOT&&document.visibilityState!=="hidden"&&fwOn()&&!setGet().red&&!eggStill()&&!matchMedia("(display-mode: standalone)").matches;
+/* بحدود أسماء الأوجه نفسها في moonNow */
+function tabMoon(t){const f=moonNow(t||moonTonight()).f,i=[.03,.22,.28,.47,.53,.72,.78,.97].findIndex(x=>f<x);return [..."🌑🌒🌓🌔🌕🌖🌗🌘"][i<0?0:i];}
+/* دورة واحدة: [الاسم، مدته بالملّي ثانية]. الاسم الطويل يُكتب بأكثر من حرف في المرة، فلا تزيد الكتابة على 16 خطوة.
+   وأول إطار هو الاسم وبعده حرف لا يُرى: كروم يحفظ في سجل التصفح أول عشرة أسماء بعد كل انتقال بين الصفحات، فيقع عاشرها على الاسم كاملًا بلا مؤشر */
+function tabFrames(name,fx){
+  const F=[[name+"\u200b",500]],cut=s=>{const a=[...s],k=Math.ceil(a.length/16),r=[];for(let i=0;i<a.length;i+=k)r.push(a.slice(0,i).join(""));return r;},
+    type=s=>{const r=cut(s).slice(1);r.forEach(x=>F.push([x+"_",Math.max(100,Math.round(1200/r.length))]));},
+    wipe=s=>cut(s).reverse().forEach(x=>F.push([x+"_",x?85:600])),
+    blink=(s,n)=>{while(n--)F.push([s+"_",500],[s,500]);};
+  blink(name,8);wipe(name);type(fx);blink(fx,3);wipe(fx);type(name);return F;}
+function tabStop(){clearTimeout(tabTm);if(tabT){document.title=tabT;tabT="";}}
+function tabGo(){clearTimeout(tabTm);tabT="";tabTm=setTimeout(tabRun,6000);}
+function tabRun(){
+  if(!tabOk()||document.readyState!=="complete")return;
+  tabT=document.title;const F=tabFrames(tabT,TAB_FX[tabN++%TAB_FX.length].replace("{m}",tabMoon()));let i=0;
+  const step=()=>{if(i===F.length){tabStop();tabRun();return;}document.title=F[i][0];tabTm=setTimeout(step,F[i++][1]);};step();}
+const tabAgain=()=>{tabStop();tabGo();};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")tabStop();else tabAgain();}); /* قبل «أفق ينتظرك…» تحته، فيجد الاسم كاملًا */
+[setRed,$("#set-talk")].forEach(b=>b.addEventListener("click",tabAgain));
+addEventListener("load",tabAgain);addEventListener("beforeprint",tabStop);addEventListener("afterprint",tabAgain);
 /* اسم التبويب حين يتركه الزائر، ثم «رجعت!» لثانيتين ونصف */
 let fwTi="",fwTr="";
 document.addEventListener("visibilitychange",()=>{if(!fwOn())return;

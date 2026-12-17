@@ -325,7 +325,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
      await go('https://ufuq-ai.github.io/#k-G9','https://ufuq-ai.github.io/en/#glossary'),await go('https://copy.example/x/#about','https://ufuq-ai.github.io/en/#about')];
    await c.close();return r.every(x=>x===true)||r;});}
 // «أفق يكلمك» (1.14): every moment in its own fresh visit, on Saudi time, with a fake clock where time matters
-{const fwCtx=async(o={})=>{const c=await b.newContext({viewport:o.viewport||{width:400,height:860},colorScheme:'light',timezoneId:'Asia/Riyadh',...(o.mobile?{isMobile:true,hasTouch:true}:{})});
+{const fwCtx=async(o={})=>{const c=await b.newContext({viewport:o.viewport||{width:400,height:860},colorScheme:'light',timezoneId:'Asia/Riyadh',...(o.mobile?{isMobile:true,hasTouch:true}:{}),...(o.ctx||{})});
    const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (talk): '+e.message));
    if(o.store)await q.addInitScript(s=>{if(!sessionStorage.getItem('fw-init')){sessionStorage.setItem('fw-init','1');for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]));}},o.store);
    await q.clock.install({time:new Date(o.time||'2026-12-07T12:00:00+03:00')});
@@ -363,6 +363,37 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const vis=v=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
    await vis('hidden');const a=await q.title();await vis('visible');const r=await q.title();await later(q,2600);const e=await q.title();await c.close();
    return a==='🌙 أفق ينتظرك…'&&r==='🚀 رجعت!'&&e===t0||{t0,a,r,e};});
+ // 3.6 «تبويب حيّ»: كل اسم يأخذه التبويب، بالترتيب، في وقت من الساعة المزيفة
+ const tabLog=q=>q.evaluate(()=>{window.__tab=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>__tab.push(n.data)))).observe(document.querySelector('title'),{childList:true});});
+ const tabSeen=async(q,ms)=>{await later(q,ms);return q.evaluate(()=>__tab.splice(0));};
+ const tabVis=(q,v)=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
+ /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح */
+ const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<120;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
+ await t('tab: whole for the first five seconds, then it types itself, with four things in turn and the name whole between them (3.6)',async()=>{const [c,q]=await fwCtx();await tabLog(q);
+   const early=await tabSeen(q,4500),a=await tabSeen(q,72000);const moon=await q.evaluate(()=>({'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'}[moonNow(moonTonight()).name]));await c.close();
+   const N='أفق الذكاء',want=['\u200f🌑🌒🌓🌔🌝','قمر الليلة '+moon,'ارفع رأسك ✨','\u200f🌚'],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
+   return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_'].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
+     &&whole.slice(0,8).join('|')===want.map(x=>N+'|'+x).join('|')||{early,whole,a:a.slice(0,40)};});
+ await t('tab: leave while it is half typed, and the whole name comes back (3.6)',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});const n=await q.title(),mid=await tabMid(q,n);
+   await tabVis(q,'hidden');const a=await q.title();await later(q,30000);const a2=await q.title();await tabVis(q,'visible');const r=await q.title();await later(q,2600);const e=await q.title();await tabLog(q);const on=(await tabSeen(q,5000)).includes(n+'_');await c.close();
+   return n==='قاموس المصطلحات · أفق الذكاء'&&!!mid&&a==='🌙 أفق ينتظرك…'&&a2===a&&r==='🚀 رجعت!'&&e===n&&on||{n,mid,a,a2,r,e,on};});
+ await t('tab: open another page while it is half typed, and print while it is half typed (3.6)',async()=>{const [c,q]=await fwCtx();const mid=await tabMid(q,'أفق الذكاء');
+   await q.evaluate(()=>{location.hash='#glossary';});await q.waitForTimeout(200);const g=await q.title(),mid2=await tabMid(q,g);
+   const pr=await q.evaluate(()=>{dispatchEvent(new Event('beforeprint'));const x=document.title;dispatchEvent(new Event('afterprint'));return x;});await tabLog(q);const on=(await tabSeen(q,7000)).includes(g+'_');await c.close();
+   return !!mid&&g==='قاموس المصطلحات · أفق الذكاء'&&!!mid2&&pr===g&&on||{mid,g,mid2,pr,on};});
+ await t('tab: still with reduced motion, red night mode, «أفق يكلمك» off, the installed app and search engines (3.6)',async()=>{const bad={};
+   for(const [k,o] of Object.entries({motion:{ctx:{reducedMotion:'reduce'}},red:{store:{'ufuq-set':{red:true}}},talk:{store:{'ufuq-set':{talk:false}}},
+     google:{ctx:{userAgent:'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'}},app:{app:1}})){
+     const [c,q]=await fwCtx(o);if(o.app)await q.evaluate(()=>{const m=window.matchMedia.bind(window);window.matchMedia=x=>/standalone/.test(x)?{matches:true}:m(x);});
+     await tabLog(q);const a=await tabSeen(q,25000);if(a.length)bad[k]=a.slice(0,5);await c.close();}
+   return !Object.keys(bad).length||bad;});
+ await t('tab: after moving to another page, the tenth name is whole, as Chrome keeps the first ten in its history (3.6)',async()=>{const [c,q]=await fwCtx();await later(q,9000);await tabLog(q);
+   await q.evaluate(()=>{location.hash='#glossary';});await q.waitForTimeout(200);const a=(await tabSeen(q,12000)),n='قاموس المصطلحات · أفق الذكاء',i=a.indexOf(n);await c.close();return i>=0&&a[i+9]===n||{i,a:a.slice(0,14)};});
+ await t('tab: its switch stops it at once with the whole name, and starts it again (3.6)',async()=>{const [c,q]=await fwCtx();await q.click('#set-open');await q.waitForTimeout(100);const mid=await tabMid(q,'أفق الذكاء');
+   await q.click('#set-talk');const off=await q.title();await later(q,20000);const off2=await q.title();await tabLog(q);await q.click('#set-talk');const on=(await tabSeen(q,7000)).includes('أفق الذكاء_');await c.close();
+   return !!mid&&off==='أفق الذكاء'&&off2===off&&on||{mid,off,off2,on};});
+ await t('tab: the moon it shows is the phase the site names, every night of a month (3.6)',async()=>{const [c,q]=await fwCtx();const bad=await q.evaluate(()=>{const E={'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'},r=[],got=new Set();
+     for(let h=0;h<30*24;h+=3){const t=Date.now()+h*36e5,e=tabMoon(t),n=moonNow(t).name;got.add(e);if(E[n]!==e)r.push([h,n,e]);}if(got.size!==8)r.push([...got]);return r;});await c.close();return bad.length===0||bad.slice(0,5);});
  await t('talk: AI Horizon’s birthday, 27 November 2027 on Saudi time',async()=>{const [c,q]=await fwCtx({time:'2027-11-26T22:30:00+00:00'});await later(q,3000);const x=await bub(q);await c.close();
    return x.includes('عيد ميلاد أفق')&&x.includes('دورة كاملة')||x;});
  await t('talk: a greeting in the console for developers',async()=>{const c=await b.newContext();const q=await c.newPage();const m=[];q.on('console',x=>m.push(x.text()));
