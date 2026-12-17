@@ -31,6 +31,13 @@ if os.path.exists(MINI_BIN):
     body=body.replace(MI,'const MINI_URL="ai/",MINI_VER="%s",MINI_MB=%d,'%(hashlib.sha1(open(MINI_BIN,'rb').read()).hexdigest()[:12],round(os.path.getsize(MINI_BIN)/1e6)))
 else:
     print('build_public: تنبيه: ai/mini.bin غير موجود، فالموقع بلا «مخ أفق الصغير»')
+# 3.3: بنك صيغ «اسأل أفق» في ai/askq.txt (يكتبه tools/ai/askq.py)، يُجلب عند فتح «اسأل أفق»، وبصمته في رابطه ليتجدد عند الزوار
+ASKQ_TXT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ai','askq.txt')
+AQ='const ASKQ_URL="";'
+if os.path.exists(ASKQ_TXT) and body.count(AQ)==1:
+    body=body.replace(AQ,'const ASKQ_URL="ai/askq.txt?v=%s";'%hashlib.sha1(open(ASKQ_TXT,'rb').read()).hexdigest()[:12])
+else:
+    print('build_public: تنبيه: ai/askq.txt غير موجود، فـ«اسأل أفق» بلا بنك الصيغ')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
