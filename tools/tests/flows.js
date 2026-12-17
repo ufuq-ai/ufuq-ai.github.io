@@ -450,6 +450,16 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
    return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
      &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
+ // 3.7.3: إشارات «آليات القتل»، كل واحدة بنصها، و«_» في آخرها هو المؤشر نفسه فلا يُكتب مرتين
+ await t('tab: the Murder Drones signals, each exactly as written, never in the first round (3.7.3)',async()=>{const r={},L='\u200e',N='أفق الذكاء';
+   const want=[[.43,L+'>:)'+L],[.45,L+'callback complete'+L,L+'callback complete_'+L],[.47,L+'admin override'+L,L+'admin override_'+L],[.49,L+'solve.'+L],[.51,L+'giggle.'+L],
+     [.53,L+'*giggle*'+L],[.55,L+'>:D'+L],[.57,'📡 إشارة من Copper-9'],[.59,L+'⚠ overheating'+L]];
+   for(const [v] of want){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();r[v]=[tabWhole(a).slice(0,4),a];}
+   const bad=want.filter(([v,x,y])=>{const [w,a]=r[v];return w.slice(0,3).join('|')!==[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')||w[3]!==x||y&&!a.includes(y)||a.some(z=>z.includes('__'));});
+   return bad.length===0||bad.map(([v])=>[v,r[v][0]]);});
+ await t('tab: on a device in Arabic >:) is written for right to left too, and >:D stays left to right (3.7.3)',async()=>{const r={},R='\u200f',L='\u200e';
+   for(const v of [.43,.55]){const [c,q]=await fwCtx({rnd:v,ctx:{locale:'ar-SA'}});await tabLog(q);const a=await tabSeen(q,40000);await c.close();r[v]=tabWhole(a).filter(x=>!x.endsWith('_\u200f')).slice(0,4);}
+   return r[.43][3]===R+'(:<'+R&&r[.55][3]===L+'>:D'+L||r;});
  // 3.7.1: سفاري الآيفون لا يُظهر الاسم إلا في قائمة التبويبات، ولا يخبر الصفحة حين تُفتح، وقد تفقد فيها التركيز
  await t('tab: on a phone it keeps going when the page loses focus, and while hidden it plays from «أفق ينتظرك…» for five minutes, then rests on it (3.7.1)',async()=>{
    const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}}),N='أفق الذكاء',W='🌙 أفق ينتظرك…',L='\u200e';await tabLog(q);await later(q,7000);
