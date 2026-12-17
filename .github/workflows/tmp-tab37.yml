@@ -28,14 +28,17 @@ jobs:
           cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
           cd tools/tests; export NODE_PATH=$GITHUB_WORKSPACE/node_modules
           mkdir -p /tmp/out
+          set +e
           for s in data flows ask coverage en audit; do timeout 2400 node $s.js > /tmp/out/$s.txt 2>&1; echo "exit $?" >> /tmp/out/$s.txt; done
-          tail -3 /tmp/out/*.txt
+          tail -3 /tmp/out/*.txt; true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: out-${{ strategy.job-index }}
           path: /tmp/out
   compare:
     needs: run
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
