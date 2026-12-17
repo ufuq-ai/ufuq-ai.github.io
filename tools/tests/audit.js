@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const b=await chromium.launch();const log=[];const base='file://'+process.cwd()+'/site.html';fs.mkdirSync('shots',{recursive:true});
 const t=async(name,fn)=>{try{const r=await fn();log.push((r===true?'ok   ':'FAIL ')+name+(r===true?'':' -> '+JSON.stringify(r)));}catch(e){log.push('EXC  '+name+' -> '+e.message.split('\n')[0]);}};
 const page=async(c,tag,w)=>{const q=await c.newPage({viewport:{width:w||390,height:844}});await q.route(/fonts\.(googleapis|gstatic)\.com|gc\.zgo\.at|goatcounter/,r=>r.abort());
-  q.on('pageerror',e=>log.push('JS ERROR ('+tag+'): '+e.message));q.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::|Failed to load resource/.test(m.text()))log.push('CONSOLE ERROR ('+tag+'): '+m.text().slice(0,200));});return q;};
+  q.on('pageerror',e=>log.push('JS ERROR ('+tag+'): '+e.message));q.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::|Failed to load resource|Access to font at 'file:/.test(m.text()))log.push('CONSOLE ERROR ('+tag+'): '+m.text().slice(0,200));});return q;};
 const ctx=async(w,init)=>{const c=await b.newContext({viewport:{width:w||390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,colorScheme:'dark'});if(init)await c.addInitScript(init);return c;};
 const quiet=()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({talk:false}));}catch(e){}};
 const ALLOW=/^(IC ?2497|AS11-40-5875|Wow!?|c|T[+−-]?\d[\d:]*|\d[\d.,:]*|[A-Z]{1,3}\d*|km|ID|AI|DNA|ISS|JWST|HD ?\d+|Kepler-\d+[a-z]?|\s*)$/;
@@ -21,7 +21,8 @@ for(const r of routes){await p.goto(base+'#'+r);await p.waitForTimeout(500);
     return {sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,4)};});
   if(o.sw>o.W+1)over.push(r+' scrollWidth '+o.sw);
   const words=await p.evaluate(()=>[...document.querySelectorAll('svg text,svg tspan')].filter(x=>x.getClientRects().length&&!x.children.length).map(x=>x.textContent.trim()));
-  words.filter(w=>/[A-Za-z]{2,}/.test(w)&&!w.split(/[\s·،,()]+/).every(x=>!/[A-Za-z]{2,}/.test(x)||/^(IC|AS11|Wow|JWST|ISS|HD|Kepler|NASA|SETI|LIGO|LHC|GPS|ID|AI|km|SpaceX|Starship|Falcon|Saturn|SLS)/.test(x))).forEach(w=>eng.push(r+': '+w));
+  /* «لعبة شانون» تعرض عمدًا جملًا إنجليزية من ورقة شانون الأصلية 1948 (هي موضوع اللعبة) */
+  if(r!=='shannon')words.filter(w=>/[A-Za-z]{2,}/.test(w)&&!w.split(/[\s·،,()]+/).every(x=>!/[A-Za-z]{2,}/.test(x)||/^(IC|AS11|Wow|JWST|ISS|HD|Kepler|NASA|SETI|LIGO|LHC|GPS|ID|AI|km|SpaceX|Starship|Falcon|Saturn|SLS)/.test(x))).forEach(w=>eng.push(r+': '+w));
   if(['home','tools','lab','rocket','sky','build','vault','wow','changelog'].includes(r))await p.screenshot({path:'shots/'+r+'.png'});}
 await t('routes visited ('+routes.length+')',async()=>routes.length>=25||routes);
 await t('no horizontal overflow at 390',async()=>over.length===0||over);
@@ -46,9 +47,9 @@ await c.close();
 {const c=await ctx(390,quiet);const q=await page(c,'lm');await q.goto(base+'#lab');await q.waitForTimeout(600);
  await t('complete-sentence keeps the page still',async()=>{await q.click('.lab-tab[data-x="lm"]');await q.waitForTimeout(400);const s=await q.$('#m-starts button');if(s)await s.click();await q.waitForTimeout(200);
    await q.evaluate(()=>{const b=document.querySelector('#m-auto');scrollTo(0,scrollY+b.getBoundingClientRect().top-innerHeight*.55);});await q.waitForTimeout(300);
-   const y0=await q.evaluate(()=>scrollY);const b0=await q.evaluate(()=>document.querySelector('#m-auto').getBoundingClientRect().top);await q.click('#m-auto');let mx=0,mb=0;
-   for(let i=0;i<24;i++){await q.waitForTimeout(150);const v=await q.evaluate(()=>[scrollY,document.querySelector('#m-auto').getBoundingClientRect().top]);mx=Math.max(mx,Math.abs(v[0]-y0));mb=Math.max(mb,Math.abs(v[1]-b0));}
-   await q.screenshot({path:'shots/lm.png'});return mx<4||{scroll:mx,button:mb};});
+   const y0=await q.evaluate(()=>scrollY);const b0=await q.evaluate(()=>document.querySelector('#m-sent').getBoundingClientRect().top);await q.click('#m-auto');let mx=0,mb=0;
+   for(let i=0;i<24;i++){await q.waitForTimeout(150);const v=await q.evaluate(()=>[scrollY,document.querySelector('#m-sent').getBoundingClientRect().top]);mx=Math.max(mx,Math.abs(v[0]-y0));mb=Math.max(mb,Math.abs(v[1]-b0));}
+   await q.screenshot({path:'shots/lm.png'});return mx<4&&mb<4||{scroll:mx,sentence:mb};});
  await c.close();}
 /* 6) الأسرار الـ13: سبع مفاجآت + خمسة أسرار + القبو */
 {const c=await ctx(390,()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({talk:false}));localStorage.setItem('ufuq-eggs',JSON.stringify(['jupiter','hk','silk','drone','exit','dash','glitch']));localStorage.setItem('ufuq-secrets',JSON.stringify(['ask','sky','pluto','bin','wow']));}catch(e){}});
@@ -58,7 +59,7 @@ await c.close();
  await t('vault flip cards turn',async()=>{await q.click('.v-flip');await q.waitForTimeout(300);return await q.getAttribute('.v-flip','aria-pressed')==='true';});
  const keys=await q.evaluate(()=>[...EGG_ALL.map(e=>[e[0],0]),...SEC_ALL.map(e=>[e[0],1])]);
  for(const [k,sec] of keys){await t('secret "'+k+'" popup opens and closes',async()=>{await q.goto(base+'#home');await q.waitForTimeout(250);
-   await q.evaluate(([k,sec])=>eggShow(k,{sec,kick:'فحص',title:'فحص السر '+k,wink:'تجربة',text:'نص تجربة للفحص.'}),[k,sec]);await q.waitForTimeout(700);
+   await q.evaluate(([k,sec])=>eggShow(k,{sec,ids:[],kick:'فحص',title:'فحص السر '+k,wink:'تجربة',text:'نص تجربة للفحص.'}),[k,sec]);await q.waitForTimeout(700);
    const r=await q.evaluate(()=>{const w=document.getElementById('egg-pop');if(!w)return null;const R=w.querySelector('.egg-card').getBoundingClientRect();return {l:Math.round(R.left),r:Math.round(R.right),W:innerWidth};});await q.screenshot({path:'shots/secret-'+k+'.png'});
    await q.keyboard.press('Escape');await q.waitForTimeout(500);const gone=await q.evaluate(()=>!document.getElementById('egg-pop'));return !!r&&r.l>=-1&&r.r<=r.W+1&&gone||{r,gone};});}
  for(const h of ['wow','sky','tools']){await t('secret page #'+h+' renders',async()=>{await q.goto(base+'#'+h);await q.waitForTimeout(500);return await q.evaluate(()=>!!document.querySelector('h1'));});}

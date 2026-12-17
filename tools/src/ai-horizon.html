@@ -1415,7 +1415,6 @@ button.wk-ev:hover{border-color:#ffd796;transform:translateY(-1px)}
 .m-ph{color:var(--sky-muted);font-size:1rem;font-family:var(--f-body)}
 .m-note:empty{display:none}
 .m-pred{display:flex;flex-direction:column;gap:6px}
-#lm{overflow-anchor:none}
 .m-opt{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) 52px;gap:10px;align-items:center;text-align:start;background:rgba(255,255,255,.05);border:1px solid var(--sky-line);border-radius:10px;padding:7px 12px;color:var(--sky-fg);font:inherit;cursor:pointer}
 .m-opt:hover:not(:disabled){border-color:#ffd796}
 .m-opt:disabled{opacity:.6;cursor:default}
@@ -10301,7 +10300,7 @@ function setupLM(){
     begin(w);};
   const seg=$("#m-mem");seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{mem=+b.dataset.m;seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint();});
   const tr=$("#m-temp");tr.oninput=()=>{temp=[.35,1,1.7][+tr.value];$("#m-temp-l").textContent=["حذر","متوازن","جريء"][+tr.value];};
-  function stop(){clearInterval(timer);timer=0;$("#m-auto").disabled=false;pred.style.minHeight="";}
+  function stop(){clearInterval(timer);timer=0;$("#m-auto").disabled=false;pred.style.minHeight="";document.documentElement.style.overflowAnchor="";}
   function begin(w){stop();seq=[w];done=false;chk.hidden=true;note.textContent="";paint();}
   function choices(){
     const n=lmNext(M,seq,mem);if(!n.list.length)return n;
@@ -10353,6 +10352,8 @@ function setupLM(){
   $("#m-step").onclick=()=>{const n=choices();if(n.list.length)push(lmSample(n.list,temp));};
   $("#m-undo").onclick=()=>{stop();if(seq.length>1){seq.pop();done=false;chk.hidden=true;paint();}};
   $("#m-auto").onclick=()=>{if(timer||!seq.length||done)return;$("#m-auto").disabled=true;
+    /* 3.5.1: الصفحة لا تتحرك وهو يكتب: يوقف «تثبيت التمرير» في المتصفح حتى يتوقف، فلا يقفز النص تحت عين القارئ */
+    document.documentElement.style.overflowAnchor="none";
     const tick=()=>{if(done){stop();return;}const n=choices();if(!n.list.length){stop();paint();return;}push(lmSample(n.list,temp));};
     if(still){while(!done){const n=choices();if(!n.list.length)break;push(lmSample(n.list,temp));}stop();return;}
     timer=setInterval(tick,180);paint();};
