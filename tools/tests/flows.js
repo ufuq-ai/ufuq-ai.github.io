@@ -167,14 +167,52 @@ await t('canonical link to the original site',async()=>await p.evaluate(()=>{con
 // الحارسان (1.8.1): على نطاق غريب يظهر الشريط مرة واحدة وسطر «النسخة الأصلية»، ويعود الشريط إن حُذف، ويعمل الحارس الثاني لو حُذف سكربت الأول
 {const fs=require('fs'),html=fs.readFileSync(process.cwd()+'/site.html','utf8');
  const noFirst=html.replace(/<script>\/\* أفق الذكاء · [\s\S]*?<\/script>/,'');
- const foreign=async(body)=>{const q=await b.newPage({viewport:{width:400,height:860}});
-   await q.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://copy.example/'))return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body});return r.abort();});
-   await q.goto('http://copy.example/');await q.waitForTimeout(1800);return q;};
+ // 3.5: كل طلب إلى العدّاد يُسجَّل في q.gc ويُرد عليه بصورة فارغة، ولا يخرج شيء إلى الإنترنت
+ const GIF=Buffer.from('R0lGODlhAQABAAAAACw=','base64');
+ const foreign=async(body,url='http://copy.example/',init)=>{const q=await b.newPage({viewport:{width:400,height:860}});q.gc=[];if(init)await q.addInitScript(init);
+   await q.route('**/*',r=>{const u=r.request().url();if(/goatcounter\.com\/count/.test(u)){q.gc.push({u,h:r.request().headers()});return r.fulfill({status:200,contentType:'image/gif',body:GIF});}
+     if(u.startsWith(new URL(url).href))return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body});return r.abort();});
+   await q.goto(url);await q.waitForTimeout(1800);return q;};
+ const copyHits=q=>q.gc.filter(x=>/[?&]p=copy-/.test(x.u));
  await t('copied site shows one strip and an original-site line',async()=>{const q=await foreign(html);const r=[await q.locator('.ufq-copy').count(),await q.locator('footer .ufq-orig').count()];
    await q.evaluate(()=>document.querySelector('.ufq-copy').remove());await q.evaluate(()=>{location.hash='glossary'});await q.waitForTimeout(300);r.push(await q.locator('.ufq-copy').count());await q.close();
    return r.join()==='1,1,1'||r});
  await t('second guard works without the first script',async()=>{if(noFirst===html)return 'first guard not found';const q=await foreign(noFirst);const n=await q.locator('.ufq-copy').count();await q.close();return n===1||n});
- await t('no strip on the real site files',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);return await p.locator('.ufq-copy, .ufq-orig').count()===0});}
+ await t('no strip on the real site files',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);return await p.locator('.ufq-copy, .ufq-orig').count()===0});
+ // «الموقع يبلّغ عن سارقه» (3.5): النسخة المنقولة ترسل إلى العدّاد اسم نطاقها فقط، مرة واحدة في كل فتح، من أي من الحارسين
+ await t('copied site reports only its host to the counter, once',async()=>{const q=await foreign(html);await q.evaluate(()=>{location.hash='glossary'});await q.waitForTimeout(400);
+   const h=copyHits(q);await q.close();if(h.length!==1)return {hits:h.length};const u=new URL(h[0].u),k=[...u.searchParams.keys()].sort().join();
+   return u.origin==='https://ufuq-ai.goatcounter.com'&&u.pathname==='/count'&&u.searchParams.get('p')==='copy-copy.example'&&u.searchParams.get('e')==='1'
+     &&u.searchParams.get('t')==='نسخة منقولة على copy.example'&&/^(b,)?e,p,rnd,t$/.test(k)&&!h[0].h.referer||{url:h[0].u,k,ref:h[0].h.referer}});
+ await t('second guard reports without the first script',async()=>{if(noFirst===html)return 'first guard not found';const q=await foreign(noFirst);await q.waitForTimeout(300);const n=copyHits(q).length;await q.close();return n===1||n});
+ await t('report keeps only host letters, and a machine browser is flagged as a bot',async()=>{const q=await foreign(html,'http://www.Stolen-Copy.example:8080/');const h=copyHits(q);await q.close();
+   const u=h.length&&new URL(h[0].u);return h.length===1&&u.searchParams.get('p')==='copy-www.stolen-copy.example'&&u.searchParams.get('b')==='153'||{hits:h.length,url:h[0]&&h[0].u}});
+ await t('no report when this device stopped counting',async()=>{const q=await foreign(html,'http://copy.example/',()=>localStorage.setItem('ufuq-set','{"nocount":true}'));const n=copyHits(q).length,s=await q.locator('.ufq-copy').count();await q.close();return n===0&&s===1||{n,s}});
+ await t('no report on the real site, Google Translate or the web archive',async()=>{const r=[];for(const u of ['https://ufuq-ai.github.io/','https://ufuq--ai-github-io.translate.goog/','https://web.archive.org/']){const q=await foreign(html,u);r.push(copyHits(q).length+await q.locator('.ufq-copy').count());await q.close();}
+   return r.join()==='0,0,0'||r});
+ await t('no report from the real site files',async()=>{let n=0;const f=r=>{if(/goatcounter\.com\/count/.test(r.url()))n++};p.on('request',f);await p.goto(base+'#about');await p.waitForTimeout(1800);p.off('request',f);return n===0||n});
+ // «أفق في بيت غريب» (3.5): في النسخة المنقولة يقول «أفق يكلمك» مازحًا إنه ليس في بيته ويدل على الأصل، من أربعة أماكن (tools/guard_home.py)
+ const homeKeys=q=>q.evaluate(()=>{try{return Object.keys((JSON.parse(sessionStorage.getItem('ufuq-fw-s'))||{}).k||{}).filter(k=>/^home/.test(k)).sort().join()}catch(_){return 'x'}});
+ const bub=async q=>{try{await q.waitForSelector('.fw-bub p',{timeout:6000});return await q.locator('.fw-bub p').innerText();}catch(_){return ''}};
+ const said=(k,n)=>JSON.stringify({n:n||1,k,v:1,t0:Date.now()});
+ await t('copied site: Ufuq says it is not home and names the original',async()=>{const q=await foreign(html);const x=await bub(q),k=await homeKeys(q);await q.close();
+   return /ufuq-ai\.github\.io/.test(x)&&/بيت|ساكن|نقلني/.test(x)&&k==='home'||{x,k}});
+ await t('copied site: another not-home line on page change',async()=>{const q=await foreign(html,'http://copy.example/',`sessionStorage.setItem('ufuq-fw-s',${JSON.stringify(said({home:1}))})`);
+   await q.evaluate(()=>{location.hash='glossary'});const x=await bub(q),k=await homeKeys(q);await q.close();return /ufuq-ai\.github\.io/.test(x)&&k==='home,home2'||{x,k}});
+ await t('copied site: copying a paragraph names the original',async()=>{const q=await foreign(html,'http://copy.example/',`sessionStorage.setItem('ufuq-fw-s',${JSON.stringify(said({home:1}))})`);
+   await q.evaluate(()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('main'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('copy'));});
+   const x=await bub(q),k=await homeKeys(q);await q.close();return /ufuq-ai\.github\.io/.test(x)&&/نسخة منقولة/.test(x)&&k==='home,home3'||{x,k}});
+ await t('not-home lines are in four places, with no plain site name',async()=>{const m=html.match(/fwSay\("home\d?"/g)||[],o=[...html.matchAll(/\{const o=\(\(o\)=>[\s\S]{0,400}?\}\)\(([^;]{0,200})\);/g)].map(x=>x[1]);
+   return m.length===4&&o.length===4&&new Set(o).size===4&&!o.some(x=>x.includes('ufuq-ai.github.io'))||{m:m.length,o}});
+ await t('English copy: Ufuq says it is not home and names the original',async()=>{const en=fs.readFileSync(process.cwd()+'/en.html','utf8');const q=await foreign(en,'http://copy.example/en/');
+   const x=await bub(q);await q.close();return /ufuq-ai\.github\.io\/en/.test(x)&&/home|moved me/.test(x)||x});
+ await t('no not-home line when talking is off',async()=>{const q=await foreign(html,'http://copy.example/',()=>localStorage.setItem('ufuq-set','{"talk":false}'));await q.waitForTimeout(1500);
+   const n=await q.locator('.fw-bub').count(),k=await homeKeys(q);await q.close();return n===0&&k===''||{n,k}});
+ await t('no not-home line on the real site, Google Translate or the web archive',async()=>{const r=[];for(const u of ['https://ufuq-ai.github.io/','https://ufuq--ai-github-io.translate.goog/','https://web.archive.org/']){
+   const q=await foreign(html,u);await q.waitForTimeout(1500);await q.evaluate(()=>{location.hash='glossary'});await q.waitForTimeout(1600);r.push(await homeKeys(q));await q.close();}
+   return r.join('|')==='||'||r});
+ await t('no not-home line from the real site files',async()=>{await p.goto(base+'#about');await p.waitForTimeout(3000);await p.evaluate(()=>{location.hash='glossary'});await p.waitForTimeout(1600);
+   const k=await homeKeys(p),x=await p.locator('.fw-bub p').allInnerTexts();return k===''&&!x.some(s=>/ufuq-ai\.github\.io/.test(s))||{k,x}});}
 // وضع المزح (1.9): مطفي من البداية، ويشغّله الزائر، ولا يغيّر البحث
 await t('fun mode off by default',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);const on=await p.evaluate(()=>document.documentElement.classList.contains('fun-on'));
   return !on&&await p.locator('#fun-teaser').isVisible()&&!(await p.locator('#fun-day').isVisible())||[on]});

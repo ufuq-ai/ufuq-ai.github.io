@@ -258,16 +258,23 @@ BANNER = ('var a="<a href=\\"https://ufuq-ai.github.io/en/\\" style=\\"color:#5a
           'if(!document.querySelector(".ufq-copy")){var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";'
           'b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 system-ui,sans-serif;padding:8px 14px;direction:ltr";'
           'b.innerHTML="This is a copy of AI Horizon. The original site: "+a;document.body.insertBefore(b,document.body.firstChild);}')
-GUARD = ('<script>/* AI Horizon · ' + bid + ' */(function(){try{' + OK_HOST +
+# 3.5: the same report as the Arabic site (guard_report.py): a copy on another host sends the counter one event with
+# that host's name only, path copy-en-<host>, from both guards.
+from guard_report import report
+REPORT = report('copy-en-', 'English copy at ')
+GUARD = ('<script>/* AI Horizon · ' + bid + ' */(function(){try{' + OK_HOST + REPORT +
          'console.log("%cAI Horizon","font:700 20px sans-serif;color:#7b45ff","\\n© 2026 the AI Horizon team. All rights reserved.\\nThe original site: https://ufuq-ai.github.io/en/\\nCopying the code or content without written permission is not allowed.\\nBuild: ' + bid + '");'
          + BANNER + '}catch(e){}})();</script>')
-GUARD2 = (';(function(){function g(){try{' + OK_HOST + BANNER +
+GUARD2 = (';(function(){function g(){try{' + OK_HOST + REPORT + BANNER +
           'var f=document.querySelector("footer.foot");if(f&&!f.querySelector(".ufq-orig")){var n=document.createElement("p");n.className="ufq-orig";'
           'n.style.cssText="margin:18px auto 0;display:inline-block;background:#ffd796;color:#2a1a00;border-radius:999px;padding:4px 14px;font-weight:700";'
           'n.innerHTML="The original site: "+a;f.appendChild(n);}}catch(e){}}'
           'addEventListener("hashchange",g);setTimeout(g,1500);setInterval(g,20000);})();')
 HC = 'addEventListener("hashchange",route);'
 body = rep(body, HC, HC + GUARD2)
+# 3.5: in a copy on another host, «AI Horizon talks to you» jokes that it isn't home, from four places (tools/guard_home.py)
+from guard_home import plant
+body = plant(body, 'en')
 # copying a long passage adds the source under it
 COPYSRC = ('<script>document.addEventListener("copy",function(e){try{'
            'var t=e.target,el=t&&(t.nodeType===1?t:t.parentElement);if(el&&el.closest&&el.closest("input,textarea,[contenteditable]"))return;'
