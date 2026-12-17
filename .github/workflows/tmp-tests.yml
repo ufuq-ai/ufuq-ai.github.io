@@ -24,6 +24,10 @@ jobs:
           (node data.js > r-data.txt 2>&1; node flows.js > r-flows.txt 2>&1; node gc.js > r-gc.txt 2>&1; node en.js > r-en.txt 2>&1; node ask.js > r-ask.txt 2>&1; node ask.js old.html > r-askold.txt 2>&1) || true
           for f in data flows gc en ask askold; do node ../../.github/tmp/note.js r-$f.txt $f; done
           NODE_PATH=$PWD/node_modules node ../../.github/tmp/shots.js || true
+          W=$PWD; git worktree add -q /tmp/main origin/main && cd /tmp/main/tools/tests && ln -s $W/node_modules node_modules
+          cp ../../index.html site.html; cp ../../index.html test.html; cp ../../en/index.html en.html
+          (node flows.js > $W/r-flows-main.txt 2>&1; node en.js > $W/r-en-main.txt 2>&1) || true
+          cd $W && for f in flows-main en-main; do node ../../.github/tmp/note.js r-$f.txt $f; done
           mkdir -p /tmp/out && cp -r shots r-*.txt /tmp/out/
       - name: results branch
         run: |

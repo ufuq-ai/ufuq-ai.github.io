@@ -106,6 +106,9 @@ GC=('<script>if(location.hostname==="ufuq-ai.github.io"&&location.hash!=="#no-co
 HC='addEventListener("hashchange",route);'  # الحارس الثاني يُزرع داخل كود الموقع نفسه
 assert body.count(HC)==1
 body=body.replace(HC,HC+GUARD2)
+# 3.5 «أفق في بيت غريب»: في نسخة منقولة يقول «أفق يكلمك» بمزاح إنه ليس في بيته، من أربعة أماكن في كوده (tools/guard_home.py)
+from guard_home import plant
+body=plant(body,'ar')
 # 2.2.5: أعلى الرئيسية (الشارة والعنوان والسطر الأول) مكتوب في الصفحة نفسها داخل <main id="view">، فيظهر على الجوال قبل أن
 # يُحمَّل الكود ويعمل (كان ينتظره كله). يُنسخ من قالب renderHome نفسه، ثم يزيله route() ويرسم الرئيسية مكانه بالنص والمكان نفسيهما.
 # وإن فُتحت صفحة أخرى (#about وغيرها) أخفاه سطر قبله (pre-off) حتى تُرسم، فلا تظهر الرئيسية لحظة. ألوانه في المصدر (#view:empty,.pre-home).

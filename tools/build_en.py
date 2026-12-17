@@ -272,6 +272,9 @@ GUARD2 = (';(function(){function g(){try{' + OK_HOST + REPORT + BANNER +
           'addEventListener("hashchange",g);setTimeout(g,1500);setInterval(g,20000);})();')
 HC = 'addEventListener("hashchange",route);'
 body = rep(body, HC, HC + GUARD2)
+# 3.5: in a copy on another host, «AI Horizon talks to you» jokes that it isn't home, from four places (tools/guard_home.py)
+from guard_home import plant
+body = plant(body, 'en')
 # copying a long passage adds the source under it
 COPYSRC = ('<script>document.addEventListener("copy",function(e){try{'
            'var t=e.target,el=t&&(t.nodeType===1?t:t.parentElement);if(el&&el.closest&&el.closest("input,textarea,[contenteditable]"))return;'
