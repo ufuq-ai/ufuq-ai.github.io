@@ -38,6 +38,13 @@ if os.path.exists(ASKQ_TXT) and body.count(AQ)==1:
     body=body.replace(AQ,'const ASKQ_URL="ai/askq.txt?v=%s";'%hashlib.sha1(open(ASKQ_TXT,'rb').read()).hexdigest()[:12])
 else:
     print('build_public: تنبيه: ai/askq.txt غير موجود، فـ«اسأل أفق» بلا بنك الصيغ')
+# 3.4: طبقة القرار المتعلَّمة لـ«اسأل أفق» في ai/askm.json (يكتبها tools/ai/askm/train.py)، تُجلب مع بنك الصيغ
+ASKM_JSON=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ai','askm.json')
+AM='const ASKM_URL="";'
+if os.path.exists(ASKM_JSON) and body.count(AM)==1:
+    body=body.replace(AM,'const ASKM_URL="ai/askm.json?v=%s";'%hashlib.sha1(open(ASKM_JSON,'rb').read()).hexdigest()[:12])
+else:
+    print('build_public: تنبيه: ai/askm.json غير موجود، فـ«اسأل أفق» بمطابقة 3.3 وحدها')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع

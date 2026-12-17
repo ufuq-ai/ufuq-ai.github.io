@@ -2847,7 +2847,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.3 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.4 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -3598,6 +3598,7 @@ function searchKB(q){
       if(i<0)h={e:d.pick.e,score:2,rank:0,cov:d.pick.cq,str:1,wk:0};else h=res.splice(i,1)[0];
       h.pq=d.pick;res.unshift(h);}
     else if(d.veto)res.pqVeto=1;}catch(_){}
+  try{pmDecide(q,res);}catch(_){}
   return res;
 }
 const GLOSS_TAIL=" بمثال بسيط من الحياة اليومية.";
@@ -3747,7 +3748,10 @@ function kbOff(hits){const h=hits[0];return !!h&&!!hits.ents&&h.score>=2&&h.cov>
 function kbAbout(hits){const E=hits.ents||[],on=e=>e.c!=="glossary"&&E.some(x=>chatHas(e.t,x));
   const a=hits.filter(h=>on(h.e)).map(h=>h.e);for(const e of KB)if(a.length<3&&on(e)&&!a.includes(e))a.push(e);return a.slice(0,3);}
 /* حين لا يجيب: أقرب ثلاث معلومات فيها كلمات من السؤال، تُعرض اقتراحات لا جوابًا */
-function kbSuggest(hits){return hits.filter(h=>h.score>=2).slice(0,3);}
+/* 3.4: حين يعتذر أفق، تأتي أولًا المعلومة التي رجّحتها طبقة القرار إذا كان احتمالها 50% فأكثر (دون حدّ الجواب)، فهي الصحيحة في أغلب هذه الحالات */
+function kbSuggest(hits){const s=hits.filter(h=>h.score>=2),m=hits.pm,e=m&&m.pa>=.5&&m.dom>=.5&&!m.blk&&KB_BY_ID[m.id];
+  if(e){const i=s.findIndex(h=>h.e===e);s.unshift(i<0?{e,score:2}:s.splice(i,1)[0]);}
+  return s.slice(0,3);}
 /* ===== 3.3 «اسأل أفق يجاوب كل معلومة»: بنك صيغ الأسئلة ومطابقتها =====
    ASKQ_RAW: سطر لكل معلومة: رقمها ثم صيغ أسئلة يكتبها الناس عنها، بينها |. مصدره tools/ai/ask_bank.json (ومعه جرد معلومات كل جواب)،
    ويكتبه tools/ai/askq.py في ملف مستقل ai/askq.txt (نحو 150 كيلوبايت مضغوطًا)، فلا يثقل الصفحة على من لا يفتح «اسأل أفق»:
@@ -3786,11 +3790,11 @@ function pqBuild(){
 }
 function pqWarm(){if(PQ)return;const go=()=>{try{pqBuild();}catch(_){}};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,60);}
-function pqLoad(){
+function pqLoad(){pmLoad();
   if(ASKQ_RAW||!ASKQ_URL)return Promise.resolve();
   return ASKQ_P||(ASKQ_P=fetch(ASKQ_URL).then(r=>{if(!r.ok)throw new Error("askq "+r.status);return r.text();})
     .then(t=>{ASKQ_RAW=t;PQ=null;pqWarm();}).catch(()=>{ASKQ_P=null;}));}
-const pqReady=ms=>Promise.race([pqLoad(),new Promise(r=>setTimeout(r,ms))]);
+const pqReady=ms=>Promise.race([Promise.all([pqLoad(),pmLoad()]),new Promise(r=>setTimeout(r,ms))]);
 /* 3.3: الجملة التي فيها جواب السؤال. يُقطّع نص المعلومة إلى جمل (نقطة أو علامة استفهام أو تعجب بعدها مسافة، فلا تنقسم 149.6)،
    وتُعطى كل جملة مجموع ندرة كلمات السؤال التي فيها. تُبرز الأولى إن تقدمت على الثانية بوضوح، وإلا يبقى النص بلا إبراز. النص نفسه لا يتغير حرفًا */
 function ansHit(a,q){
@@ -3823,7 +3827,7 @@ const PQ_REW=[[/(?:ال)?كوكب (?:ال)?اول|اقرب (?:ال)?كواكب|�
   [/مجرتنا|\bmilky way\b/,"درب التبانه"],[/بلاك ?هول|\bblack ?holes?\b/,"ثقب اسود"],[/سبيس ?ستيشن|\bspace station\b|\biss\b/,"محطه الفضاء الدوليه"],
   [/فاير ?بول|\bfireballs?\b/,"كره ناريه"],[/جي ?بي ?اس|\bgps\b/,"gps تحديد المواقع"],[/\bgalax(?:y|ies)\b/,"مجره"],[/\bplanets?\b/,"كوكب"],
   [/\bstars?\b/,"نجم"],[/\bmoons\b/,"اقمار"],[/\bcomets?\b/,"مذنب"],[/\basteroids?\b/,"كويكب"],[/\btelescopes?\b/,"تلسكوب"],[/\brockets?\b/,"صاروخ"]];
-let PQ_RX=new Set();
+let PQ_RX=new Set(),PQ_LAST=null;
 const pqRew=q=>{const n=knorm(q);let a="";for(const [rx,w] of PQ_REW)if(rx.test(n))a+=" "+w;PQ_RX=new Set(a?ktoks(a).filter(w=>!ktoks(q).includes(w)):[]);return a?q+a:q;};
 function pqTerms(q){
   q=pqRew(q);
@@ -3847,7 +3851,7 @@ function pqTerms(q){
 }
 function pqMatch(q){
   const P=pqBuild();if(!P)return null;
-  const T=pqTerms(q),tot=T.reduce((a,t)=>a+t.wt,0);
+  const T=pqTerms(q),tot=T.reduce((a,t)=>a+t.wt,0);PQ_LAST=[q,T];
   if(!T.length||!tot)return null;
   const res=[];
   for(const {e,ph,ts} of P.ents){
@@ -3890,6 +3894,60 @@ function pqDecide(pq,hits,old,ents,q){
   if(t&&t.sim0>=PQR.sim&&t.cq>=PQR.cq&&(t.z-(c[1]?c[1].z:0)>=PQR.gap||t.sim0>=PQR.hi))return pqBlocked(q,t.e)?{veto:true}:{pick:t};
   if(old&&(!pq.top.slice(0,PQR.k).some(x=>x.e===old.e)||pqBlocked(q,old.e)))return {veto:true};
   return {};
+}
+/* ===== 3.4 «اسأل أفق» للأسئلة الطويلة: طبقة قرار متعلَّمة فوق 3.3 =====
+   ASKM: ملف ai/askm.json (يكتبه tools/ai/askm/train.py)، يُجلب مع بنك الصيغ عند فتح «اسأل أفق». فيه ثلاثة نماذج خطية صغيرة:
+   (1) مصنِّف كلمات: من كلمات سؤالك (بعد مطابقتها بكلمات البنك كما في pqTerms) يعطي احتمال كل معلومة؛
+   (2) مرتِّب: يرتب أعلى الصيغ وأعلى ثلاث من المصنِّف بخصائص التطابق (التشابه، التغطية، اتفاق البحث القديم، الكلمات التي لم تجدها المعلومة…)؛
+   (3) قابِل: يقدّر احتمال أن أولى الترتيب هي الجواب، ومعه «هل السؤال من موضوع الموسوعة أصلًا» (dom).
+   القرار محافظ: جواب 3.3 يبقى كما هو، وحين يعتذر 3.3 يجيب أفق بأولى الترتيب إذا كان الاحتمال 0.95 فأكثر والسؤال من الموضوع،
+   ولا يغيّر جوابًا لـ3.3 إلا باحتمال 0.85 فأكثر، ولا يبدّل معلومة بمصطلح قاموس، ولا يتجاوز حارس الموضوع (pqBlocked).
+   الحدود اختيرت حتى لا يزيد عدد الأجوبة الغلط في أي اختبار (tools/tests/askfull.js). وإن تعذر جلب الملف بقي 3.3 كما هو */
+let ASKM=null,ASKM_P=null;const ASKM_URL="";
+function pmLoad(){
+  if(ASKM||!ASKM_URL)return Promise.resolve();
+  return ASKM_P||(ASKM_P=fetch(ASKM_URL).then(r=>{if(!r.ok)throw new Error("askm "+r.status);return r.json();})
+    .then(j=>{ASKM=pmPrep(j);}).catch(()=>{ASKM_P=null;}));}
+function pmPrep(j){j.ctm=new Map(Object.entries(j.ct));j.domm=new Map(Object.entries(j.dom));return j;}
+window.pmSetModel=j=>{ASKM=pmPrep(j);};
+const pmSig=z=>1/(1+Math.exp(-z));
+function pmEV(P){if(P.ev)return P.ev;const m=new Map();for(const {e,ph,ts} of P.ents){const s=new Set(ts);for(const p of ph)for(const x of p)s.add(x);m.set(e.id,s);}return P.ev=m;}
+function pmDecide(q,res){
+  const M=ASKM,P=PQ;if(!M||!P||!M.cls)return;
+  const T=PQ_LAST&&PQ_LAST[0]===q?PQ_LAST[1]:pqTerms(q),Qw=T.filter(t=>t.wt>0&&t.w[0]!="@"),tot=Qw.reduce((a,t)=>a+t.wt,0)||1;
+  /* المصنِّف */
+  const d=new Map();for(const t of T){if(t.wt<=0)continue;for(const [x,s] of t.m)if(M.ctm.has(x)){const v=s*t.wt;if(!(d.get(x)>=v))d.set(x,v);}}
+  let n=0;d.forEach(v=>{n+=v*v;});n=Math.sqrt(n)||1;
+  const z=M.b.map(b=>b/100);d.forEach((v,x)=>{const a=M.ctm.get(x);for(let i=0;i<a.length;i+=2)z[a[i]]+=a[i+1]/10*v/n;});
+  const zm=Math.max(...z);let se=0;const ex=z.map(v=>{const e=Math.exp(v-zm);se+=e;return e;});
+  const ord=ex.map((_,i)=>i).sort((a,b)=>ex[b]-ex[a]||a-b).slice(0,10);
+  const cp=new Map(ord.map(i=>[M.cls[i],ex[i]/se])),cps=[...cp.values()],cmax=cps[0];
+  /* «من موضوع الموسوعة؟» */
+  let dz=M.db;new Set(Qw.map(t=>t.w)).forEach(w=>{dz+=M.domm.get(w)||0;});const dom=pmSig(dz);
+  /* كلمات سؤالك التي لم تجدها المعلومة */
+  const EV=pmEV(P),VV=P.idf,has=(t,s)=>{for(const x of t.m.keys())if(s.has(x))return true;return false;};
+  let uk=0;for(const t of Qw)if(!has(t,VV))uk+=t.wt;const unk=uk/tot,nq=Qw.length;
+  const um=id=>{const v=EV.get(id)||new Set();let s=0,mx=0;for(const t of Qw)if(!has(t,v)){s+=t.wt;if(t.wt>mx)mx=t.wt;}return [s/tot,mx];};
+  const got=(kbPick(res)||{e:{id:"none"}}).e.id,o0=kbPick0(res),old=o0?o0.e.id:null,oh=res.slice(0,3).map(h=>h.e.id);
+  const c=(res.pq?res.pq.top:[]).map(x=>({id:x.e.id,e:x.e,sim:x.sim,sim0:x.sim0,cq:x.cq,cp:x.cp,tc:x.tc,blk:pqBlocked(q,x.e)}));
+  const have=new Set(c.map(x=>x.id));
+  for(const k of [...cp.keys()].slice(0,3))if(!have.has(k))c.push({id:k,e:KB_BY_ID[k],sim:0,sim0:0,cq:0,cp:0,tc:0,blk:false,miss:1});
+  if(!c.length)return;
+  const UM=new Map(c.map(x=>[x.id,um(x.id)])),s0=c.map(x=>x.sim0);
+  const f1=(t,i)=>{let oth=0;s0.forEach((v,j)=>{if(j!==i&&v>oth)oth=v;});const p=cp.get(t.id)||0,cpo=cps.length&&Math.abs(cps[0]-p)<1e-12?cps[1]:cps[0],u=UM.get(t.id);
+    return [t.sim,t.sim0,t.cq,t.cp,t.tc,Math.min(i,8)/8,t.sim0-oth,old===t.id?1:0,oh.includes(t.id)?1:0,t.blk?1:0,t.id[0]=="G"?1:0,got===t.id?1:0,u[0],u[1]/10,unk,p,Math.log(p+1e-4),p-cpo,t.miss?1:0];};
+  const lin=(w,b,f)=>pmSig(f.reduce((a,v,i)=>a+w[i]*v,b));
+  const pr=c.map((t,i)=>lin(M.w1,M.b1,f1(t,i))),ri=pr.map((_,i)=>i).sort((a,b)=>pr[b]-pr[a]||a-b);
+  const t=c[ri[0]],p=pr[ri[0]],p2=ri.length>1?pr[ri[1]]:0,u=UM.get(t.id);
+  const pa=lin(M.w2,M.b2,[p,p-p2,u[0],u[1]/10,unk,Math.min(nq,12)/12,t.sim0,t.cq,t.tc,cmax,cp.get(t.id)||0,t.blk?1:0,got===t.id?1:0,got==="none"?1:0,dom]);
+  res.pm={id:t.id,pa,dom,blk:t.blk};
+  let pick=null;
+  if(got==="none"){if(pa>=M.tf&&dom>=M.dm&&!t.blk)pick=t;}
+  else if(t.id!==got&&pa>=M.tk&&dom>=M.dm&&!t.blk&&!(got[0]=="K"&&t.id[0]=="G"))pick=t;
+  if(!pick||!pick.e)return;
+  let i=res.findIndex(h=>h.e===pick.e),h;
+  if(i<0)h={e:pick.e,score:2,rank:0,cov:pick.cq,str:1,wk:0};else h=res.splice(i,1)[0];
+  h.pq={...pick,ml:pa};res.unshift(h);delete res.pqVeto;
 }
 const stripCites = t => String(t).replace(/\s*\[(?:K|G|S|C)\d+\]/g,"");
 
@@ -5389,6 +5447,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.4",date:"2026-12-17",title:"«اسأل أفق» يفهم الأسئلة الطويلة",items:["«اسأل أفق» صار يفهم السؤال الطويل الذي تحكي فيه قصة قبل أن تسأل، أو تسأل فيه أكثر من شيء، فيجد المعلومة التي تجيبه بدل أن يعتذر.","تعلّم متى يجيب ومتى يعتذر من آلاف الأسئلة، فزادت أجوبته الصحيحة دون أن تزيد أجوبته الخاطئة، وما زال يعتذر عن الأسئلة التي ليست في الموسوعة.","الجواب نفسه نص الموسوعة كما هو مع مصدره، وإن كان أقرب ما عنده لا جوابًا كاملًا يقول ذلك.","وحين لا يتأكد بما يكفي ليجيب، يجعل المعلومة التي يرجّحها أول اقتراح، فتجد جوابك بلمسة واحدة غالبًا.","كل هذا في ملف صغير لا يُحمَّل إلا حين تفتح «اسأل أفق»."]},
  {v:"3.3",date:"2026-12-17",title:"«اسأل أفق» يعرف الموسوعة كلها",items:["«اسأل أفق» صار يفهم سؤالك عن أي معلومة أو مصطلح في الموسوعة بأكثر من 12 ألف صيغة: بالفصحى وباللهجة، وبالأخطاء الإملائية الشائعة، وبالاختصار، وبالوصف بدل الاسم مثل «الكوكب الرابع» و«بلاك هول». في اختبار بنحو 1,700 سؤال عن معلومات الموسوعة صار يجيب 93% منها صح، وكان يجيب 73%.","يبرز لك الجملة التي فيها جواب سؤالك داخل نص المعلومة، والنص نفسه كما هو في الموسوعة مع مصدره.","إذا لم يكن الجواب في الموسوعة يقول ذلك بصراحة ويقترح أقرب معلوماتها، بدل أن يخمّن.","الصيغ في ملف مستقل لا يُحمَّل إلا حين تفتح «اسأل أفق»، فلم تثقل الصفحة على الجوال."]},
  {v:"3.2",date:"2026-12-17",title:"شكلان لأفق",items:["في «الإعدادات» صار فيه «شكل أفق»: «الجديد» أو «الكلاسيكي»، والكلاسيكي هو شكل أفق قبل الإصدار 3.0. الزر يغيّر الشكل فقط: المعلومات والأسرار والمهمات و«اسأل أفق» بحركة الكتابة نفسها في الشكلين، ويتذكر متصفحك اختيارك."]},
  {v:"3.1",date:"2026-12-17",title:"أقرب وأنعم",fixes:[{v:"3.1.1",date:"2026-12-17",text:"سؤال «ما الفرق بين الفيزياء الفلكية وعلوم الفضاء؟ وأين تُدرّس؟» صار له جواب حقيقي بدل بطاقة «كيف أصبح رائد فضاء؟»: معلومتان جديدتان موثقتان، واحدة عن الفرق بين المجالين من ناسا، وواحدة عن قسم الفلك وعلوم الفضاء في جامعة الملك عبدالعزيز."}],items:["«اسأل أفق» صار يجيب عن أسئلة كان يعتذر عنها، مثل «أبغى أصير رائد فضاء، وش لازم أدرس؟» و«هل صحيح أن بعض النجوم اللي نشوفها ماتت من زمان؟»: إذا كانت معلومة واحدة في الموسوعة أقرب لسؤالك بوضوح من غيرها، يعرضها ويقول لك إنها أقرب ما عنده. وصار ينجح في 334 من أسئلة الاختبار الـ394 بدل 327.","أقسام الصفحات وبطاقاتها صارت تظهر بحركة هادئة وأنت تنزل، وأعلى كل صفحة يظهر متتابعًا عند فتحها. ومن يفضّل تقليل الحركة يراها ثابتة كما كانت."]},
@@ -12104,12 +12163,17 @@ function thinkBlock(bubble,q,hits,mode,deep){
   if(mode==="ai")l4.append(el("b",null,"كتب الجواب. "),n?`أرسل ${n===1?"أفضل معلومة":n===2?"أفضل معلومتين":"أفضل "+n+" معلومات"} إلى نموذج لغوي ليصوغ منها جوابًا بأسلوبه، ويذكر مصدر ما استخدمه.`:"لم يجد معلومة قوية، فطلب من النموذج اللغوي أن يجيب من معرفته العامة وأن ينبّهك إلى ذلك.");
   else if(deep&&deep.ok)l4.append(el("b",null,"اختار الجواب. "),(deep.cov<KCOV?`المعلومة الأعلى درجة لا تغطي إلا ${Math.round(deep.cov*100)}% من وزن كلماتك، والمطلوب النصف حتى يكتفي بالكلمات.`:deep.h.score>=2&&kbWeak(deep.h)?"كلمة مهمة في سؤالك ليست في عنوان المعلومة الأعلى درجة ولا في كلماتها المفتاحية، بل في نصها فقط أو بصيغة قريبة، وما طابق في عنوانها وكلماتها المفتاحية أقل من نصف وزن كلماتك. فلم يكتفِ بالكلمات.":"درجة المعلومة الأعلى أقل من 2، وهذا تطابق ضعيف لا يكتفي به.")+" فسأل «المخ الصغير» عن معنى سؤالك:");
   else{const pc=hits[0]?Math.round(hits[0].cov*100)+"%":"";
-    if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),`سؤالك عن ${chatAnd(hits.ents)}، والمعلومة الأعلى درجة («${hits[0].e.t}») عن شيء آخر. فاعتذر بدل أن يعرض جوابًا عن غير ما سألت عنه، واقترح معلومات عن ${chatAnd(hits.ents)}.`);
+    /* 3.4: حين اختار الجوابَ بنكُ الصيغ أو طبقة القرار، يشرح ذلك بدل قاعدة «نصف وزن كلماتك» */
+    if(hits[0]&&hits[0].pq&&kbPick(hits)===hits[0])l4.append(el("b",null,"اختار الجواب. "),hits[0].pq.ml?`سؤالك طويل أو ملتف، فقارنه بآلاف الأسئلة التي تعلّم منها متى يجيب ومتى يعتذر، وقدّر أن «${hits[0].e.t}» تجيبه باحتمال ${Math.round(hits[0].pq.ml*100)}%، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`:`طابق سؤالك صيغة من آلاف صيغ الأسئلة المحفوظة لمعلومة «${hits[0].e.t}» (التشابه ${Math.round(hits[0].pq.sim0*100)}%)، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`);
+    else if(kbOff(hits))l4.append(el("b",null,"اختار الجواب. "),`سؤالك عن ${chatAnd(hits.ents)}، والمعلومة الأعلى درجة («${hits[0].e.t}») عن شيء آخر. فاعتذر بدل أن يعرض جوابًا عن غير ما سألت عنه، واقترح معلومات عن ${chatAnd(hits.ents)}.`);
     else if(kbNear(hits))l4.append(el("b",null,"اختار الجواب. "),`المعلومة الأعلى درجة غطّت ${pc} من وزن كلماتك، أقل من النصف، لكنها تتقدم بوضوح على التي تليها. فعرض نصها كما هو على أنه أقرب ما في الموسوعة لسؤالك، ونبّهك إلى ذلك.`);
     else l4.append(el("b",null,"اختار الجواب. "),kbPick(hits)?`تأكد أن المعلومة الأعلى درجة تغطي نصف وزن كلماتك على الأقل (غطّت ${pc})، فعرض نصها كما هو، دون أن يؤلف شيئًا من عنده.`
       :n&&hits[0].score>=2&&hits[0].cov>=KCOV&&kbWeak(hits[0])?"كلمة مهمة في سؤالك ليست في عنوان المعلومة الأعلى درجة ولا في كلماتها المفتاحية، بل في نصها فقط أو بصيغة قريبة، وما طابق في عنوانها وكلماتها المفتاحية أقل من نصف وزن كلماتك. فاعتذر بدل أن يعرض معلومة قد لا تخص سؤالك، ثم اقترح أقرب المعلومات لكلماتك دون أن يقول إنها الجواب."
       :n?`المعلومة الأعلى درجة لا تغطي إلا ${pc} من وزن كلماتك، والمطلوب النصف على الأقل. والكلمة النادرة في الموسوعة أثقل، والكلمة غير الموجودة فيها أثقل شيء. فاعتذر بدل أن يعرض معلومة لا تخص سؤالك، ثم اقترح أقرب المعلومات لكلماتك دون أن يقول إنها الجواب.`
-      :"لم يجد معلومة قوية، فاعتذر بدل أن يخمّن.");}
+      :"لم يجد معلومة قوية، فاعتذر بدل أن يخمّن.");
+    /* 3.4: إن جاء أول اقتراح من طبقة القرار، يقول ذلك */
+    const pm=hits.pm,pe=!kbPick(hits)&&!kbOff(hits)&&pm&&pm.pa>=.5&&pm.dom>=.5&&!pm.blk&&KB_BY_ID[pm.id];
+    if(pe)l4.append(el("small",null,`وقارن سؤالك بآلاف الأسئلة التي تعلّم منها، فقدّر أن «${pe.t}» قد تجيبه باحتمال ${Math.round(pm.pa*100)}%. وهذا أقل من ${Math.round((ASKM?ASKM.tf:.95)*100)}% التي يجيب عندها، فجعلها أول اقتراح ولم يعرضها جوابًا.`));}
   ol.append(l1,l2,l3,l4);if(deep)ol.append(miniThink(deep));
   d.append(ol,el("p","think-foot","اسم هذه الطريقة «البحث المعزز بالاسترجاع» (RAG). تستخدمها مساعدات ذكية كثيرة ليستند جوابها إلى معلومات موثقة بدل التخمين."));
   bubble.append(d);
