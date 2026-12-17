@@ -1,0 +1,242 @@
+ok   quick chip fills search
+ok   quick chip top result relevant
+ok   clear search hides results
+ok   1-char search
+ok   nonsense search shows ask-ufuq
+ok   search with HTML chars safe
+ok   open result + jump to section
+ok   opened question marked read
+ok   progress text updated
+ok   level toggle deep
+ok   level persists
+ok   easy -> link to deep
+ok   listen hidden w/o runtime
+ok   report button hidden by design
+ok   no report box
+ok   ai-only hidden offline
+ok   pager next
+ok   scroll top on nav
+ok   planets filter
+ok   planets filter none
+ok   show all
+ok   back button
+ok   moon card
+ok   eclipse countdown
+ok   events list
+ok   weight input ""
+ok   weight input "0"
+ok   weight input "-5"
+ok   weight input "abc"
+ok   weight input "99999"
+ok   weight input "70.5"
+ok   age input ""
+ok   age input "0"
+ok   age input "-3"
+ok   age input "abc"
+ok   age input "1000"
+ok   age input "15"
+ok   age 0 asks for an age
+ok   quiz level 1 full run
+ok   quiz level 2 full run
+ok   quiz level 3 full run
+ok   quiz level 4 full run
+ok   quiz again/level buttons
+ok   quiz best saved
+ok   quiz options shuffled keep answer
+ok   quiz read-more link
+ok   glossary count
+ok   glossary filter arabic
+ok   glossary filter english
+ok   glossary none
+ok   glossary ask opens drawer
+ok   local answer for term
+ok   esc closes drawer
+ok   chat empty send ignored
+ok   chat follow-up chip
+ok   chat open section link
+ok   drawer closed on mobile after link
+EXC  note shown once -> page.click: Timeout 30000ms exceeded.
+ok   starter chips hidden after first q
+ok   about has team
+ok   about goals 7
+ok   panel -> home outside Claude
+ok   panel nav hidden
+ok   observatory -> home
+ok   home fact another
+ok   home sky card links tools
+ok   home progress text
+ok   topic card counts
+ok   nav current
+ok   topic page nav current cleared
+ok   myths page items
+ok   myths answer reveals fix and score
+ok   myths answered buttons disabled
+ok   myths reveal all
+ok   myths read more opens topic
+ok   quiz has myths mode
+ok   path page sections
+ok   path read opens topic
+ok   home teaser opens path
+ok   sky lists Arab cities by country
+ok   sky uses the city time zone
+ok   jupiter egg shows the truth, counts without text
+ok   page eggs open from their pages
+ok   vault locked, then opens with all eggs
+ok   settings: language row with the English button
+ok   search engines: hreflang to the English page, and both in sitemap.xml
+ok   theme set from settings and persists
+ok   birthstar ruler lists all stars
+ok   birthstar picks the nearest star
+ok   birthstar rejects a future date
+ok   tools card opens birthstar
+ok   ask counter events without question text
+ok   copy long text adds source
+ok   copy short text unchanged
+ok   copy inside a text box unchanged
+ok   canonical link to the original site
+ok   copied site shows one strip and an original-site line
+ok   second guard works without the first script
+ok   no strip on the real site files
+ok   copied site reports only its host to the counter, once
+ok   second guard reports without the first script
+ok   report keeps only host letters, and a machine browser is flagged as a bot
+ok   no report when this device stopped counting
+ok   no report on the real site, Google Translate or the web archive
+ok   no report from the real site files
+ok   copied site: Ufuq says it is not home and names the original
+ok   copied site: another not-home line on page change
+ok   copied site: copying a paragraph names the original
+ok   not-home lines are in four places, with no plain site name
+ok   English copy: Ufuq says it is not home and names the original
+ok   no not-home line when talking is off
+ok   no not-home line on the real site, Google Translate or the web archive
+ok   no not-home line from the real site files
+ok   fun mode off by default
+ok   fun comments hidden when off
+ok   fun switch in settings turns it on
+ok   history comment shows its own source
+ok   drum plays without errors
+ok   laugh counts once without personal data
+ok   share joke makes an image
+ok   joke of the day on home when on
+ok   another joke changes it
+EXC  ufuq jokes when it declines -> page.click: Timeout 30000ms exceeded.
+EXC  ask answer shows the fact comment -> page.click: Timeout 30000ms exceeded.
+ok   quiz comment after an answer
+ok   wink hidden behind a tap
+ok   fun mode does not change search
+ok   fun switch turns it off again
+ok   students and teachers in the menu
+ok   students search finds facts with sources
+ok   students copy includes the source and link
+ok   students research ideas
+ok   students empty search hint
+ok   teachers quiz with answer key
+ok   teachers quiz topic filter
+ok   teachers print only the sheet
+ok   teachers 15 questions
+ok   teachers cards
+ok   ten charts on existing facts
+ok   chart inside its fact with a table
+ok   charts only on their own facts
+ok   every chart fits a phone screen
+ok   chart colors follow the theme
+ok   chart in search results
+ok   newsletter removed: no card on home, no Substack link anywhere
+ok   footer line points to the changelog (1.15.2)
+ok   privacy line no longer names the newsletter, and names the poll (1.15.2, 2.1)
+ok   farewell letter removed: no card on home, #bye opens home, none of its text anywhere (2.2.4)
+ok   glitch egg plays its effect, then the studio card
+ok   no-count row hidden for visitors
+ok   secret link stops counting now
+ok   no-count row lets it come back
+ok   counter loads on the real site
+ok   counter not loaded with no-count
+ok   counter not loaded on the secret link
+ok   English button opens en/ on the same page
+ok   talk: on by default, and its switch turns it off and on
+ok   talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away
+ok   talk: the tenth visit is counted once, and said once
+ok   talk: the 25th fact read
+ok   talk: the end of a long page
+ok   talk: scrolling down fast by hand
+ok   talk: still there after three quiet minutes, and half an hour later
+ok   talk: copying a paragraph
+ok   talk: turning the phone
+ok   talk: the tab title when you leave, and when you come back
+ok   talk: AI Horizon’s birthday, 27 November 2027 on Saudi time
+ok   talk: a greeting in the console for developers
+ok   talk: three bubbles at most in one visit
+ok   talk: switched off, it says nothing and counts nothing
+ok   talk: in the privacy paragraph
+ok   talk: a line for each topic, after three seconds there, said once ever
+ok   talk: leaving a topic within three seconds, nothing is said about it
+ok   talk: back after 40 days (the Earth went about 103 million km), and the tenth visit waits its turn
+ok   talk: on this day (17 June) away from the home page, and not after the home page showed it
+ok   talk: the biggest text size, said once Settings is closed
+ok   talk: silent in red night mode, and turning it on hides the bubble at once
+ok   talk: lines that take turns, so the end of the page says something new next time
+ok   signal: before launch, a countdown to the first moment of 2027 and every stop with its time, Saudi time (2.0)
+ok   signal: after launch, the distance live, where it is now, and the stops passed (2.0)
+ok   signal: watching, the moment it leaves Earth and the moment it reaches the Sun are said out loud (2.0)
+ok   signal: Voyager 1 a day and three minutes later, then the nearest star on 31 March 2031 (2.0)
+ok   signal: the home card counts down, then follows the signal live, and opens its page; right after the top since 2.7.2 (2.0)
+ok   signal: Ufuq tells it once: the evening before, the launch and the big stops, never on home or its page, never a week late (2.0)
+ok   signal: the English edition has no signal page, card or bubble (2.0)
+ok   poll: home shows four ideas below the signal card, one vote per device counted as an event (2.1, 2.7.2)
+ok   poll: also at the top of the changelog, and voting there counts once (2.1)
+ok   poll: closes at the end of Saturday 12 December, leaves the home page at once, says so in the changelog for a week, then leaves (2.1, 2.7.2)
+ok   poll: the English edition has no poll (2.1)
+ok   sea week: nothing before Wednesday 9 December, Saudi time (2.2.2)
+ok   sea week: on from the first visit, sea colors (teal switches since 2.2.1) and the celebration card with Suhail, last of the home news cards since 2.4 (2.2)
+ok   sea week: the card button and the Settings switch bring the usual look back, and it stays on the next visit (2.2)
+ok   sea week: red observing mode keeps its red, and the week ends at the start of Friday 18 December (2.2)
+ok   sea week: Suhail moves pixel by pixel (waves, stars, meteor, lantern frames, bob, cloak, blink) and stays still with reduced motion (2.2.3)
+ok   sea week: the English edition stays as it is (2.2)
+ok   speed: the top of the home page is written in the page, the same as the drawn one, and gone once any page is drawn (2.2.5)
+ok   speed: before the code runs, the home top shows (hidden on other pages) and the footer waits below the screen, in English too (2.2.5)
+ok   speed: search works the moment the page opens, before the index is warmed up (2.2.5)
+ok   eclipse: Jeddah by default: total for 5 minutes 59 seconds, every time in Saudi time as hours and minutes (2.3.2), and a countdown to its start (2.3)
+ok   eclipse: Riyadh is partial, 75.8% at 1:32 pm, how far the path is and the nearest total city; the choice is remembered (2.3)
+ok   eclipse: every city, Saudi and Arab (2.5), has a result with no NaN, and Taif and Jazan are total but near the edge (2.3)
+ok   eclipse: «my location» works in the device, is never stored, and on iPhone says to pick a city for the calendar (2.3)
+ok   eclipse: the sky drawing: totality at mid-eclipse with corona and stars, the slider moves the Moon, the timeline plays, and stays still with reduced motion (2.3)
+ok   eclipse: on the day the drawing follows the real time, totality says when it ends and when glasses may come off, then the page says it passed without claiming what people saw (2.3)
+ok   eclipse: the home card counts down to it and opens the page (2.3)
+ok   eclipse: the «كسوف 2027» chip on home opens the eclipse page, and Jeddah's totality is «قرابة 6 دقائق» everywhere, never 5:55 (2.3.1)
+ok   eclipse: «add to calendar» uses the city times; on iPhone it opens the city file the build wrote, and every city file, Saudi and Arab (2.5), matches the page word for word (2.3)
+ok   eclipse (2.5): the country list is Saudi Arabia then 21 Arab countries in letter order; Egypt opens Cairo, its cities grouped, in Egypt's time that equals Saudi time, and the choice is remembered
+ok   eclipse (2.5): Tangier is total for 4 minutes 51 seconds, in Morocco time (+0 since September 2026) with Saudi time under each time, on the day and after it, and its calendar file is in Morocco time
+ok   eclipse (2.5): Lebanon's Tripoli is remembered apart from Libya's, the nearest total city names its country only when it is in another one, and the UAE is an hour ahead of Saudi time
+ok   eclipse (2.5): «my location» shows the device time, with Saudi time under it when they differ
+ok   eclipse: the English edition has no eclipse page or card (2.3)
+ok   home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم» inside two phone screens, «ابدأ من هنا» inside two and a half, then poll, eclipse, and the sea week last
+ok   «سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic
+ok   visit counter (2.4): «entered» once on load; 30 seconds count only while the page shows; a second page once; nothing but the event name
+ok   visit counter (2.4): half of the home counts once; scrolling other pages never; landing elsewhere then opening home is a second page
+ok   visit counter (2.4): none in the English edition, and «لا تحسب زياراتي» silences them all
+ok   visit counter (2.5.1): «entered» waits for the counter that loads after the page, as on the real site, and is sent once; it gives up after 30 seconds
+ok   privacy line names the new visit counts (2.4)
+ok   small talk (2.6): greeting, name, how are you, laughter, bye; counted as «سوالف» without text
+ok   who are you (2.6): counts from the encyclopedia, and its chip opens «كيف يعمل أفق»
+ok   greeting with a question (2.6): greets, then answers the question
+ok   follow-ups (2.6): «والمريخ؟» asks the same about Mars; «زيدني» and «متأكد؟» use the last answer
+ok   follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know
+ok   follow-ups (2.6): «متى اكتشفوه» completes the question with its subject; a new question is not a follow-up
+ok   subject guard (2.6.1): a question about a planet whose best match is about something else says so, suggests facts about that planet, and offers no «فكّر أعمق»
+ok   subject guard (2.6.1): a body named only as a reference does not block the answer, and «كائنات فضائية» means life beyond Earth, not space weather
+EXC  small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text -> locator.textContent: Timeout 30000ms exceeded.
+EXC  small brain (2.6): next time it thinks without asking; when the two ways disagree it keeps its apology and says why -> page.waitForFunction: Timeout 120000ms exceeded.
+FAIL small brain (2.6): after reopening the site it is saved in the browser: the model is not downloaded again -> {"tt":"لماذا يطفو رواد الفضاء في المحطة؟","ai":"/ai/askm.json,/ai/askq.txt"}
+EXC  small brain (2.6): no offer when the question shares too few words with the encyclopedia; a failed download offers to try again -> locator.click: Timeout 30000ms exceeded.
+ok   no small brain in the English edition or the Claude copy (2.6)
+ok   offline file (2.6) leaves ai/ to the page and keeps the saved small brain
+ok   privacy line names the small brain (2.6)
+ok   make your own AI (2.6): an untrained model writes random letters; 3,000 steps lift its next-letter score; counted once, without text
+ok   write with it (2.6): its five likeliest next letters, add one, finish the question, and it says whether it copied it
+ok   does it know what it writes (2.6): five questions, each checked against the encyclopedia, then what hallucination is
+ok   make your own AI (2.6): pause, resume, a new model from scratch, and leaving the page stops the training
+ok   make your own AI (2.6): with reduced motion «أكمل السؤال» writes at once
+ok   make your own AI (2.6): a card on the home page, a link from the lab, three sources, and the weekly link check reads them
+ok   the English edition does not open «اصنع ذكاءك بنفسك» (2.6)
+ok   privacy line names the training count (2.6)

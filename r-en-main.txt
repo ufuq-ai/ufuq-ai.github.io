@@ -1,0 +1,166 @@
+ok   home: lang en, ltr
+ok   home: search engines may show it, with its Arabic sister page
+ok   home: link preview in English, with its own picture (og-en.jpg, 1200x630)
+ok   home: title
+ok   home: no Arabic on screen
+ok   home: fits the phone
+ok   home: eight topics
+ok   home: term of the day has its Arabic name marked
+ok   home: another term changes it
+ok   home: term link opens it in the glossary
+ok   menu: only the English pages
+ok   assistant hidden
+ok   every fact is in English (the build left none out)
+ok   home: the facts count
+ok   home: each topic card counts its questions
+ok   topic astronomy: no Arabic on screen
+ok   topic astronomy: fits the phone
+ok   topic astronomy: Arabic name marked
+ok   topic astronomy: questions listed + still in Arabic = the Arabic count
+ok   topic astronomy: every answer open: no Arabic, fits the phone
+ok   topic astronomy: every answer has its source link
+ok   topic astronomy: answer tags in English
+ok   topic astronomy: no charts, jokes or assistant links yet
+ok   topic astronomy: no links to pages that are not in English
+ok   topic galaxies: no Arabic on screen
+ok   topic galaxies: fits the phone
+ok   topic galaxies: Arabic name marked
+ok   topic galaxies: questions listed + still in Arabic = the Arabic count
+ok   topic galaxies: every answer open: no Arabic, fits the phone
+ok   topic galaxies: every answer has its source link
+ok   topic galaxies: answer tags in English
+ok   topic galaxies: no charts, jokes or assistant links yet
+ok   topic galaxies: no links to pages that are not in English
+ok   topic planets: no Arabic on screen
+ok   topic planets: fits the phone
+ok   topic planets: Arabic name marked
+ok   topic planets: questions listed + still in Arabic = the Arabic count
+ok   topic planets: every answer open: no Arabic, fits the phone
+ok   topic planets: every answer has its source link
+ok   topic planets: answer tags in English
+ok   topic planets: no charts, jokes or assistant links yet
+ok   topic planets: no links to pages that are not in English
+ok   topic blackholes: no Arabic on screen
+ok   topic blackholes: fits the phone
+ok   topic blackholes: Arabic name marked
+ok   topic blackholes: questions listed + still in Arabic = the Arabic count
+ok   topic blackholes: every answer open: no Arabic, fits the phone
+ok   topic blackholes: every answer has its source link
+ok   topic blackholes: answer tags in English
+ok   topic blackholes: no charts, jokes or assistant links yet
+ok   topic blackholes: no links to pages that are not in English
+ok   topic astrophysics: no Arabic on screen
+ok   topic astrophysics: fits the phone
+ok   topic astrophysics: Arabic name marked
+ok   topic astrophysics: questions listed + still in Arabic = the Arabic count
+ok   topic astrophysics: every answer open: no Arabic, fits the phone
+ok   topic astrophysics: every answer has its source link
+ok   topic astrophysics: answer tags in English
+ok   topic astrophysics: no charts, jokes or assistant links yet
+ok   topic astrophysics: no links to pages that are not in English
+ok   topic exploration: no Arabic on screen
+ok   topic exploration: fits the phone
+ok   topic exploration: Arabic name marked
+ok   topic exploration: questions listed + still in Arabic = the Arabic count
+ok   topic exploration: every answer open: no Arabic, fits the phone
+ok   topic exploration: every answer has its source link
+ok   topic exploration: answer tags in English
+ok   topic exploration: no charts, jokes or assistant links yet
+ok   topic exploration: no links to pages that are not in English
+ok   topic phenomena: no Arabic on screen
+ok   topic phenomena: fits the phone
+ok   topic phenomena: Arabic name marked
+ok   topic phenomena: questions listed + still in Arabic = the Arabic count
+ok   topic phenomena: every answer open: no Arabic, fits the phone
+ok   topic phenomena: every answer has its source link
+ok   topic phenomena: answer tags in English
+ok   topic phenomena: no charts, jokes or assistant links yet
+ok   topic phenomena: no links to pages that are not in English
+ok   topic ai: no Arabic on screen
+ok   topic ai: fits the phone
+ok   topic ai: Arabic name marked
+ok   topic ai: questions listed + still in Arabic = the Arabic count
+ok   topic ai: every answer open: no Arabic, fits the phone
+ok   topic ai: every answer has its source link
+ok   topic ai: answer tags in English
+ok   topic ai: no charts, jokes or assistant links yet
+ok   topic ai: no links to pages that are not in English
+ok   questions: ten shown, then all
+ok   questions: progress line
+ok   questions: search in English, any letter case
+ok   questions: search placeholder
+ok   questions: nothing found
+ok   questions: opening one counts it as read
+ok   questions: «Report a mistake» stays hidden, as in the Arabic edition
+FAIL fact address opens its answer -> "K13"
+ok   fact address deep in a long list (#k-K1 to the last)
+ok   share button in English
+ok   share picture: drawn in English, left to right
+ok   share picture: a long question and a long source still fit
+ok   topic: in-depth level
+ok   topic: level remembered
+ok   topic: tags in English
+ok   topic: estimate tag styled
+ok   topic: pager next
+ok   glossary: no Arabic on screen
+ok   glossary: fits the phone
+ok   glossary: all terms + term of the day
+ok   glossary: sorted A to Z
+ok   glossary: Arabic names marked
+ok   glossary: letters A to Z
+ok   glossary: search english
+ok   glossary: search arabic
+ok   glossary: none
+ok   glossary: letter filter
+ok   glossary: count line
+ok   glossary: links between terms
+ok   glossary: plural links ("galaxies")
+ok   glossary: a link jumps to its term
+ok   glossary: «In the encyclopedia» opens the answer
+ok   glossary: no ask button
+ok   glossary: flashcards
+ok   glossary: flashcards round to the end
+ok   glossary: matching game in English
+ok   glossary: each matching hint hides its own term
+ok   glossary: matching game solved
+ok   glossary: fits after the games
+ok   about: no Arabic on screen
+ok   about: fits the phone
+ok   about: rights and built cards
+ok   footer: terms link scrolls to the rights
+ok   footer: version line, no link
+ok   footer and rights: team names in English
+ok   hidden #tools → home
+ok   hidden #lab → home
+ok   hidden #quiz → home
+ok   hidden #saudi → home
+ok   hidden #rocket → home
+ok   hidden #build → home
+ok   hidden #sky → home
+ok   hidden #solar → home
+ok   hidden #changelog → home
+ok   hidden #myths → home
+ok   hidden #path → home
+ok   hidden #birthstar → home
+ok   hidden #vault → home
+ok   hidden #students → home
+ok   hidden #teachers → home
+ok   hidden #panel → home
+ok   hidden #k-K9999 → home
+ok   hidden #nonsense → home
+ok   glossary deep link
+ok   settings: no Arabic except the Arabic button
+ok   settings: only the rows that work in English
+ok   settings: language row of this edition (English pressed, no «English» button of the Arabic page)
+ok   settings: theme dark
+ok   settings: level switch
+ok   settings: clear asks first
+ok   settings: Arabic button goes to the Arabic page
+ok   dark home: no Arabic, fits
+ok   eggs quiet: brand tapped 5 times
+ok   talk: every line is in English
+ok   talk: the tenth visit, said in English, and the tab title when you leave
+ok   talk: a topic line and the long-absence line in English, and no «on this day» line
+ok   talk: in the English privacy paragraph
+
+1 problem(s)
