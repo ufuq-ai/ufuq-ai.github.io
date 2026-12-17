@@ -49,10 +49,18 @@ ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) 
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
 SIG='<!-- أفق الذكاء (AI Horizon) · https://ufuq-ai.github.io/ · © 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة. نسخ الكود أو المحتوى أو إعادة نشره دون إذن مكتوب مخالف للترخيص. بصمة الإصدار: '+bid+' --><meta name="ufuq-build" content="'+bid+'">'
+# 3.5 «الموقع يبلّغ عن سارقه»: إن فُتحت النسخة العامة على نطاق غريب (بشروط الشريط الأصفر نفسها)، ترسل حدثًا واحدًا إلى عدّاد
+# GoatCounter فيه اسم النطاق فقط: copy-<النطاق>. صورة صغيرة (count?e=1) لا سكربت العدّاد، لأن العدّاد لا يُحمَّل إلا على الموقع،
+# وبلا Referer (no-referrer)، فلا يخرج شيء عن الزائر ولا عن الصفحة غير اسم النطاق. مرة واحدة في كل فتح (window.__ufqR)،
+# ومزروع في الحارسين (GUARD وGUARD2 داخل كود الموقع)، وعنوان العدّاد مقلوب حتى لا يجده بحث عن اسمه، فلا يكفي حذف واحد منهما.
+# لا يرسل إن أوقف الجهاز العدّ (ufuq-set.nocount)، ويعلّم المتصفحات الآلية بـ b=153 فيتجاهلها العدّاد. تفاصيله في tools/README.md.
+from guard_report import report
+REPORT=report('copy-','نسخة منقولة على ')
 GUARD=('<script>/* أفق الذكاء · '+bid+' */(function(){try{'
  'var o=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")}),h=(location.hostname||"").toLowerCase(),p=location.protocol;'
  'console.log("%cأفق الذكاء","font:700 20px sans-serif;color:#7b45ff","\\n© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.\\nالموقع الأصلي: https://ufuq-ai.github.io/\\nنسخ الكود أو المحتوى دون إذن مكتوب مخالف للترخيص.\\nبصمة الإصدار: '+bid+'");'
  'if(p==="file:"||!h||h==="localhost"||h==="127.0.0.1"||o.indexOf(h)>=0||/\\.translate\\.goog$/.test(h)||h==="web.archive.org")return;'
+ +REPORT+
  'var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";'
  'b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 Tahoma,sans-serif;padding:8px 14px;direction:rtl";'
  'b.innerHTML="هذه نسخة منقولة من «أفق الذكاء». الموقع الأصلي: <a href=\\"https://ufuq-ai.github.io/\\" dir=\\"ltr\\" style=\\"color:#5a2d00;text-decoration:underline;white-space:nowrap;unicode-bidi:isolate\\">ufuq-ai.github.io</a> · من إعداد خالد يزيد العنزي وتركي عبدالكريم الدغيمان";'
@@ -63,6 +71,7 @@ GUARD=('<script>/* أفق الذكاء · '+bid+' */(function(){try{'
 GUARD2=(';(function(){var k=["oi.buhtig.ia-qufu"].map(function(s){return s.split("").reverse().join("")})[0];'
  'function g(){try{var h=(location.hostname||"").toLowerCase(),p=location.protocol;'
  'if(p==="file:"||!h||h==="localhost"||h==="127.0.0.1"||h===k||/\\.translate\\.goog$/.test(h)||h==="web.archive.org")return;'
+ +REPORT+
  'var a="<a href=\\"https://"+k+"/\\" dir=\\"ltr\\" style=\\"color:#5a2d00;text-decoration:underline;white-space:nowrap;unicode-bidi:isolate\\">"+k+"</a>";'
  'if(!document.querySelector(".ufq-copy")){var b=document.createElement("div");b.setAttribute("role","note");b.className="ufq-copy";'
  'b.style.cssText="position:relative;z-index:60;background:#ffd796;color:#2a1a00;text-align:center;font:700 14px/1.7 Tahoma,sans-serif;padding:8px 14px;direction:rtl";'
