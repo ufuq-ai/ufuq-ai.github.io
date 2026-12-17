@@ -918,7 +918,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    await p.goto(base+'#lab');await p.waitForTimeout(300);await p.click('.lab-tab[data-x="lm"]');const lab=await p.locator('#x-lm a[href="#myai"]').count();
    await p.goto(base+'#myai');await p.waitForTimeout(300);const src=await p.$$eval('#my-big .my-src a',a=>a.map(x=>x.href)),want=await p.evaluate(()=>Object.values(MYSRC).map(x=>x[0])),tl=await p.locator('#my-scale > div').count();
    const lc=require('child_process').execSync('python3 ../linkcheck.py --all',{encoding:'utf8'}),n=(lc.match(/"MYSRC:[a-z0-9]+"/g)||[]).length;
-   return home==='جديد: اصنع ذكاءك بنفسك'&&lab===1&&src.join()===want.join()&&src.length===3&&tl===3&&n===3||{home,lab,src,tl,n};});
+   return home==='اصنع ذكاءك بنفسك'&&lab===1&&src.join()===want.join()&&src.length===3&&tl===3&&n===3||{home,lab,src,tl,n};});
  await t('the English edition does not open «اصنع ذكاءك بنفسك» (2.6)',async()=>{const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
    await q.goto('file://'+process.cwd()+'/en.html#myai');await q.waitForTimeout(400);const h=await q.textContent('#view h1'),g=await q.locator('#my-go').count();await q.close();return h==='AI Horizon'&&g===0||{h,g};});
  await t('privacy line names the training count (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);
