@@ -2859,7 +2859,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.1 · آخر تحديث 17 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -5473,6 +5473,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.7.1",date:"2026-12-17",title:"التبويب يتحرك على الآيفون",items:["على الآيفون لا يظهر اسم الصفحة إلا في قائمة التبويبات، فصار تبويب «أفق» يتحرك فيها أغلب الوقت بدل أن يرتاح عشرين ثانية بين كل مرة وأخرى.","وإذا انتقلت إلى تبويب آخر في الجوال يكتب «🌙 أفق ينتظرك…» ويتحرك منه خمس دقائق، ثم يقف عليه."]},
  {v:"3.7",date:"2026-12-17",title:"تبويب بأسرار",items:["صار تبويب «أفق» يكتب لك وجوهًا صغيرة بين مرة وأخرى، مثل \u20663:\u2069 و\u2066:)\u2069 و\u2066:(\u2069، وفيه أشياء غامضة لا تظهر إلا نادرًا أو في وقتها. لن نقول أين ولا متى، راقب التبويب 👀","وإذا ذهبت بالفأرة إلى أعلى النافذة، أو ضغطت اختصارًا لحفظ الصفحة في المفضلة، أو تركت الصفحة إلى شيء آخر، يقف التبويب ويرجع اسم الصفحة كاملًا، فيُحفظ ويُشارك كاملًا.","وعلى الجوال يرتاح الاسم كاملًا عشرين ثانية بين كل مرة وأخرى."]},
  {v:"3.6",date:"2026-12-17",title:"تبويب حيّ",items:["اسم «أفق» في تبويب المتصفح صار حيًّا: يُكتب ويُمسح حرفًا حرفًا ومؤشره يرمش، وبين مرة وأخرى يكتب لك شيئًا قصيرًا من السماء، مثل وجه قمر الليلة.","ومن يفضّل تقليل الحركة يراه ثابتًا كما كان، وإن أردته ثابتًا فأطفئ «أفق يكلمك» من الإعدادات."]},
  {v:"3.5",date:"2026-12-17",title:"أفق يحمي نفسه",items:["إذا نسخ أحد أفق ورفعه على رابط آخر، صارت النسخة المنقولة تخبرنا باسم ذلك الرابط وحده، فنعرف أين انتقل الموقع. ولا تُرسل معه أي شيء عن زائر تلك النسخة.","ولكل إصدار من أفق من الآن ختم زمني عام في سجل «أوبن تايم ستامبس» المربوط بسلسلة «بيتكوين»: بصمة رقمية لملفات الإصدار لا يستطيع أحد تعديلها ولا تزوير تاريخها، فتثبت أن محتوى أفق كان عندنا في ذلك اليوم.","وفي النسخة المنقولة يقول «أفق يكلمك» لزائرها مازحًا إنه ليس في بيته، ويدلّه على الموقع الأصلي."],fixes:[{v:"3.5.1",date:"2026-12-17",text:"تصليحات من تجربة أفق كما يراه الزائر: نتائج البحث صارت تظهر أمامك على الجوال، وقائمة «كل أقسام أفق» صارت فيها كل الصفحات، وزر لها في أعلى الصفحة على الشاشات الأكبر، وفقاعة «أفق يكلمك» تختفي حين تلمس الصفحة أو تنزل فيها. وصارت الكتابة داخل الرسوم والأرقام بالعربية، ونسبة إضاءة القمر واحدة في كل الصفحات، وصُحّحت أخطاء لغوية صغيرة، وثبتت الصفحة في «أكمل الجملة» بالمختبر. و«اسأل أفق» صار يفهم أسئلة أكثر عن الشهب، ولا يقترح عليك معلومات بعيدة حين يكون سؤالك خارج الموسوعة."}]},
@@ -13312,14 +13313,18 @@ setRed.addEventListener("click",()=>{if(setGet().red){fwNext=null;fwBox.replaceC
    يبدأ بعد ست ثوانٍ من اكتمال التحميل: كروم يحفظ الاسم في سجل التصفح في أول خمس ثوانٍ بعده، وعدّاد الزيارات يقرؤه أثناءه،
    فيصل إليهما كاملًا. ويرجع الاسم كاملًا حين يترك الزائر التبويب أو يطبع الصفحة، وحين يذهب بالفأرة إلى أعلى النافذة أو تفقد الصفحة
    التركيز أو يضغط اختصارًا بـ Ctrl أو ⌘ أو يفتح القائمة بالزر الأيمن (3.7)، حتى يأخذ من يضيفها إلى المفضلة أو يشاركها الاسم كاملًا.
-   ولا يعمل مع «تقليل الحركة» ولا الوضع الأحمر ولا إطفاء «أفق يكلمك»، ولا في أفق المثبّت (لا تبويب فيه)، ولا لمحركات البحث */
+   ولا يعمل مع «تقليل الحركة» ولا الوضع الأحمر ولا إطفاء «أفق يكلمك»، ولا في أفق المثبّت (لا تبويب فيه)، ولا لمحركات البحث.
+   وعلى الأجهزة باللمس (3.7.1): لا يُرى اسم الصفحة إلا في قائمة التبويبات، وسفاري الآيفون لا يخبر الصفحة حين تُفتح (علة WebKit 205942)،
+   فيدور فيها بلا توقف طويل (أربع ثوانٍ بالاسم كاملًا بين الدورات)، ولا يقف حين تفقد الصفحة التركيز، وإن أُخفيت الصفحة
+   دار خمس دقائق من «🌙 أفق ينتظرك…» بدل الاسم ثم وقف عليه */
 const TAB_FX=["\u200f🌑🌒🌓🌔🌝","3:","قمر الليلة {m}",":)","ارفع رأسك ✨",":(","\u200f🌚"];
 const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5"};
 const TAB_BOT=/bot|crawl|spider|slurp|google-|lighthouse/i.test(navigator.userAgent);
 /* tabT: الاسم كاملًا ما دام التأثير يعمل. tabC: الدورات كلها، وtabN: دورات TAB_FX وحدها فيبقى ترتيبها.
    tabP: سبب التوقف المؤقت (1 الصفحة بلا تركيز، 2 الفأرة خرجت من أعلى النافذة) */
-let tabT="",tabTm=0,tabN=0,tabC=0,tabP=0,tabAct=Date.now(),tabSaw=0,tabNight=0;
-const tabOk=()=>!TAB_BOT&&!tabP&&document.visibilityState!=="hidden"&&fwOn()&&!setGet().red&&!eggStill()&&!matchMedia("(display-mode: standalone)").matches;
+let tabT="",tabTm=0,tabN=0,tabC=0,tabP=0,tabAct=Date.now(),tabSaw=0,tabNight=0,tabHid=0;
+const tabTouch=()=>matchMedia("(pointer: coarse)").matches;
+const tabOk=()=>!TAB_BOT&&!tabP&&(document.visibilityState!=="hidden"||tabTouch()&&Date.now()-tabHid<300000)&&fwOn()&&!setGet().red&&!eggStill()&&!matchMedia("(display-mode: standalone)").matches;
 /* بحدود أسماء الأوجه نفسها في moonNow */
 function tabMoon(t){const f=moonNow(t||moonTonight()).f,i=[.03,.22,.28,.47,.53,.72,.78,.97].findIndex(x=>f<x);return [..."🌑🌒🌓🌔🌕🌖🌗🌘"][i<0?0:i];}
 /* لحظة البدر القادم بالتوقيت العالمي (ميوس، «خوارزميات فلكية»، الفصل 49، وفرق التوقيت 69 ثانية)، وخطؤها نحو دقيقة.
@@ -13362,13 +13367,14 @@ function tabFrames(name,fx,t0){
   type(name);return F;}
 function tabStop(){clearTimeout(tabTm);if(tabT){document.title=tabT;tabT="";}}
 function tabGo(){clearTimeout(tabTm);tabT="";tabTm=setTimeout(tabRun,6000);}
-/* على الجوال (اللمس) يبقى الاسم كاملًا عشرين ثانية بين الدورات: لا فأرة ولا اختصارات فيه تنبّهنا قبل المشاركة */
+/* على الجوال (اللمس) يبقى الاسم كاملًا أربع ثوانٍ بين الدورات (كانت عشرين في 3.7، فلا يُرى شيء في قائمة التبويبات أغلب الوقت) */
 function tabRun(){
   if(!tabOk()||document.readyState!=="complete")return;
   tabT=document.title;const F=tabFrames(tabT,tabPick());let i=0;
-  const step=()=>{if(i===F.length){tabStop();if(matchMedia("(pointer: coarse)").matches)tabTm=setTimeout(tabRun,20000);else tabRun();return;}document.title=F[i][0];tabTm=setTimeout(step,F[i++][1]);};step();}
+  const step=()=>{if(i===F.length){tabStop();if(tabTouch())tabTm=setTimeout(tabRun,4000);else tabRun();return;}document.title=F[i][0];tabTm=setTimeout(step,F[i++][1]);};step();}
 const tabAgain=()=>{tabStop();tabGo();};
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")tabStop();else tabAgain();}); /* قبل «أفق ينتظرك…» تحته، فيجد الاسم كاملًا */
+/* قبل «أفق ينتظرك…» تحته، فيجد الاسم كاملًا. وعلى اللمس يدور بعد ثانية ونصف من «أفق ينتظرك…» نفسه، ويرجع إليه كاملًا قبل «رجعت!» */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){tabStop();tabHid=Date.now();if(tabTouch())tabTm=setTimeout(tabRun,1500);}else tabAgain();});
 [setRed,$("#set-talk")].forEach(b=>b.addEventListener("click",tabAgain));
 addEventListener("load",tabAgain);addEventListener("beforeprint",tabStop);addEventListener("afterprint",tabAgain);
 /* 3.7: الزائر يتحرك فيعود عدّاد السكون (لـ«i see you :)») من الصفر */
@@ -13376,7 +13382,8 @@ addEventListener("load",tabAgain);addEventListener("beforeprint",tabStop);addEve
 /* 3.7: حتى لا يُحفظ اسم ناقص. زر المفضلة والمشاركة وشريط العنوان في أعلى النافذة: الفأرة تخرج من أعلاها فيقف بالاسم كاملًا حتى ترجع.
    والضغط على شيء خارج الصفحة يُفقدها التركيز. واختصار Ctrl أو ⌘ (مثل Ctrl+D للمفضلة) أو القائمة بالزر الأيمن: يقف ويبدأ بعد ست ثوانٍ */
 const tabHold=(b,on)=>{if(on){tabP|=b;tabStop();}else if(tabP&b){tabP&=~b;tabAgain();}};
-addEventListener("blur",()=>tabHold(1,1));addEventListener("focus",()=>tabHold(1,0));
+addEventListener("blur",()=>{if(!tabTouch())tabHold(1,1);}); /* لا على اللمس: قد يفقد التركيز في قائمة التبويبات نفسها */
+addEventListener("focus",()=>tabHold(1,0));
 document.documentElement.addEventListener("mouseleave",e=>{if(e.clientY<=0)tabHold(2,1);});
 document.documentElement.addEventListener("mouseenter",()=>tabHold(2,0));
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&tabT)tabAgain();},true);
