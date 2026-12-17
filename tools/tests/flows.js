@@ -399,6 +399,8 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('tab: the moon it shows is the phase the site names, every night of a month (3.6)',async()=>{const [c,q]=await fwCtx();const bad=await q.evaluate(()=>{const E={'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'},r=[],got=new Set();
      for(let h=0;h<30*24;h+=3){const t=Date.now()+h*36e5,e=tabMoon(t),n=moonNow(t).name;got.add(e);if(E[n]!==e)r.push([h,n,e]);}if(got.size!==8)r.push([...got]);return r;});await c.close();return bad.length===0||bad.slice(0,5);});
  // 3.7: وجوه خالد وأشياء غامضة في التبويب، وحماية الاسم من الحفظ ناقصًا. كل اسم كامل من دورة بلا مؤشر، بترتيبه
+ /* أول تتابع من إطارات العدّ (العدّاد أو الكيلومترات): الدورات صارت أقصر في 3.7.2، فقد تبدأ دورة عدّ ثانية في وقت الاختبار */
+ const tabRun1=(a,re)=>{const i=a.findIndex(x=>re.test(x));let j=i;while(j>=0&&j<a.length&&re.test(a[j]))j++;return i<0?[]:a.slice(i,j);};
  const tabWhole=a=>a.filter(x=>x&&!x.endsWith('_')&&!x.endsWith('_\u200e')&&!x.endsWith('\u200b')&&!/^\u200e\d\d:/.test(x)).filter((x,i,l)=>x!==l[i-1]);
  await t('tab: all seven in turn, each face exactly as written, left to right (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);
    const a=await tabSeen(q,130000);await c.close();const L='\u200e',w=tabWhole(a).filter(x=>x!=='أفق الذكاء');
@@ -416,7 +418,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return n[3]==='ليش صاحي؟ :)'&&!d.includes('ليش صاحي؟ :)')||{n,d};});
  await t('tab: the rare ones, >:3 and 📡 6EQUJ5 and the countdown, never in the first round (3.7)',async()=>{const r={};
    for(const [k,v] of Object.entries({cat:.01,cd:.12,wow:.2})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
-     r[k]=[tabWhole(a).slice(0,4),a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)).length];}
+     r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/).length];}
    const L='\u200e',N='أفق الذكاء';
    return r.cat[0].join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N,L+'>:3'+L].join('|')&&r.wow[0][3]===L+'📡 6EQUJ5'+L&&r.cd[0][2]===N&&r.cd[1]===6&&r.cat[1]===0||r;});
  await t('tab: the countdown counts to the real full moon, to the minute (3.7)',async()=>{const [c,q]=await fwCtx();
@@ -444,7 +446,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return [R+':3'+R,R+'(:'+R,R+'):'+R].every(x=>w.includes(x))&&a.includes(R+':_'+R)&&!a.some(x=>x.startsWith(L))&&w.includes('ارفع رأسك ✨')||{w,a:a.slice(0,30)};});
  await t('tab: five new rare ones, never in the first round, and the kilometres count up with the Earth (3.7.2)',async()=>{const r={};
    for(const [k,v] of Object.entries({gold:.25,km:.30,sirius:.33,fermi:.37,dot:.40})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
-     r[k]=[tabWhole(a).slice(0,4),a.filter(x=>/^🌍 قطعنا [\d,]+ كم$/.test(x)).map(x=>+x.replace(/\D/g,''))];}
+     r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^🌍 قطعنا [\d,]+ كم$/).map(x=>+x.replace(/\D/g,''))];}
    const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
    return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
      &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
