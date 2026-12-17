@@ -27,8 +27,8 @@ EN_FW = 'const FW_T={\n night:"It’s {t} in the morning? The stars are still up
 
 PAIRS = [
     # ---------- the living tab title (3.6, its faces and secrets 3.7) ----------
-    ('const TAB_FX=["\\u200f🌑🌒🌓🌔🌝",":3","قمر الليلة {m}",":)","ارفع رأسك ✨",":(","\\u200f🌚"];',
-     'const TAB_FX=["🌑🌒🌓🌔🌝",":3","Tonight’s moon {m}",":)","Look up ✨",":(","🌚"];'),
+    ('const TAB_FX=["\\u200f🌑🌒🌓🌔🌝","3:","قمر الليلة {m}",":)","ارفع رأسك ✨",":(","\\u200f🌚"];',
+     'const TAB_FX=["🌑🌒🌓🌔🌝","3:","Tonight’s moon {m}",":)","Look up ✨",":(","🌚"];'),
     ('const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5"};',
      'const TAB_SP={see:"i see you :)",night:"why are you up? :)",cat:">:3",wow:"📡 6EQUJ5"};'),
     # ---------- page head and header ----------

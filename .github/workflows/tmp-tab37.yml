@@ -52,7 +52,7 @@ jobs:
             const bad=x=>/^(FAIL|EXC|JS ERROR)/.test(x),mb=new Set(m.filter(bad).map(n));
             const cnt=a=>[a.filter(x=>/^ok/.test(x)).length,a.filter(bad).length];
             console.log(`::notice title=${s}::main ok ${cnt(m)} | branch ok ${cnt(b)} | main tail: ${m.slice(-4).join(' / ').slice(0,300)} | branch tail: ${b.slice(-4).join(' / ').slice(0,300)}`);
-            b.filter(bad).filter(x=>!mb.has(n(x))).slice(0,8).forEach(x=>console.log(`::warning title=NEW ${s}::${x.slice(0,900)}`));
+            b.filter(bad).filter(x=>!mb.has(n(x))).slice(0,8).forEach(x=>console.log(`::warning title=NEW ${s}::${x.slice(0,2500)}`));
           }
           JS
           node cmp.js

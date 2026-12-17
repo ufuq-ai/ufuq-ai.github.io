@@ -370,9 +370,9 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const tabVis=(q,v)=>q.evaluate(v=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>v});document.dispatchEvent(new Event('visibilitychange'));},v);
  /* يقدّم الساعة حتى يكون الاسم في التبويب ناقصًا، في وسط الكتابة أو المسح */
  const tabMid=async(q,name)=>{await later(q,12500);for(let i=0;i<120;i++){const x=(await q.title()).replace(/_$/,'');if(x&&x!==name&&name.startsWith(x))return x;await q.clock.runFor(60);}return '';};
- await t('tab: whole for the first five seconds, then it types itself, with the moon, :3 and tonight’s moon in turn, then a countdown (3.6, 3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await tabLog(q);
+ await t('tab: whole for the first five seconds, then it types itself, with the moon, 3: and tonight’s moon in turn, then a countdown (3.6, 3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await tabLog(q);
    const early=await tabSeen(q,4500),a=await tabSeen(q,72000);const moon=await q.evaluate(()=>({'محاق':'🌑','هلال متزايد':'🌒','تربيع أول':'🌓','أحدب متزايد':'🌔','بدر':'🌕','أحدب متناقص':'🌖','تربيع أخير':'🌗','هلال متناقص':'🌘'}[moonNow(moonTonight()).name]));await c.close();
-   const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+':3'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
+   const N='أفق الذكاء',L='\u200e',want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة '+moon],whole=a.filter(x=>x===N||want.includes(x)).filter((x,i,l)=>x!==l[i-1]);
    const cd=a.filter(x=>/^\u200e\d\d:\d\d:\d\d:\d\d\u200e$/.test(x)),sec=cd.map(x=>x.slice(1,-1).split(':').reduce((t,v,i)=>t+v*[86400,3600,60,1][i],0));
    /* 7 ديسمبر الساعة 12:01 ظهرًا بتوقيت السعودية، والبدر 24 ديسمبر 01:28 بالتوقيت العالمي: نحو 16 يومًا و16 ساعة */
    return early.length===0&&['أفق الذكاء_','أفق الذكا_','أفق_','أ_','_','قمر_',L+':_'+L].every(x=>a.includes(x))&&a.every(x=>x.trim())&&a.every(x=>!/__/.test(x))
@@ -402,7 +402,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  const tabWhole=a=>a.filter(x=>x&&!x.endsWith('_')&&!x.endsWith('_\u200e')&&!x.endsWith('\u200b')&&!/^\u200e\d\d:/.test(x)).filter((x,i,l)=>x!==l[i-1]);
  await t('tab: all seven in turn, each face exactly as written, left to right (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});await q.evaluate(()=>{tabC=4;tabAct=Date.now()+1e9;});await tabLog(q);
    const a=await tabSeen(q,130000);await c.close();const L='\u200e',w=tabWhole(a).filter(x=>x!=='أفق الذكاء');
-   const want=['\u200f🌑🌒🌓🌔🌝',L+':3'+L,'قمر الليلة',L+':)'+L,'ارفع رأسك ✨',L+':('+L,'\u200f🌚'];
+   const want=['\u200f🌑🌒🌓🌔🌝',L+'3:'+L,'قمر الليلة',L+':)'+L,'ارفع رأسك ✨',L+':('+L,'\u200f🌚'];
    return want.every((x,i)=>w[i]&&w[i].startsWith(x))&&a.filter(x=>x.startsWith(L)).every(x=>x.endsWith(L))||{w,a:a.slice(0,30)};});
  await t('tab: «i see you :)» only after a quiet minute, once, and again after you move and go quiet (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99});
    await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
@@ -433,7 +433,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await c.close();return Object.values(r).every(x=>x[0]&&x[1]===N&&x[2]===0&&x[3])||r;});
  await t('tab: on a phone the name rests whole for twenty seconds between rounds, and the page fits the screen (3.7)',async()=>{const [c,q]=await fwCtx({rnd:.99,mobile:true,viewport:{width:390,height:844}});
    await q.evaluate(()=>{window.__tt=[];new MutationObserver(()=>__tt.push([document.title,Date.now()])).observe(document.querySelector('title'),{childList:true});});
-   const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(()=>__tt.map(x=>[x[0],x[1]-t0]));
+   const t0=await q.evaluate(()=>Date.now());await later(q,70000);const a=await q.evaluate(t0=>__tt.map(x=>[x[0],x[1]-t0]),t0);
    const fit=await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);await c.close();
    const end=a.findIndex((x,i)=>i>3&&x[0]==='أفق الذكاء'&&a[i-1][0].endsWith('_')&&a[i-1][0]!=='أفق الذكاء_'),gap=end>=0&&a[end+1]?a[end+1][1]-a[end][1]:0;
    return end>0&&gap>=20000&&gap<21500&&fit||{end,gap,fit,a:a.slice(0,5)};});
