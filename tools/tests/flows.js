@@ -58,6 +58,18 @@ await t('chat empty send ignored',async()=>{await p.click('#fab');const n=await 
 await t('chat follow-up chip',async()=>{await p.fill('#ask-input','ليش المريخ احمر');await p.press('#ask-input','Enter');await p.waitForTimeout(200);const c=await p.locator('.msg.bot:last-child .schip').count();if(!c)return 'no chips';await p.click('.msg.bot:last-child .schip >> nth=0');await p.waitForTimeout(200);return await p.locator('.msg.user').count()>=3});
 await t('chat open section link',async()=>{await p.click('.msg.bot:last-child a:not(.src-link)');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')});
 await t('drawer closed on mobile after link',async()=>await p.locator('#drawer').isHidden());
+// 3.7.5: الزر يختفي مع نزول الزائر بنفسه (هنا بعجلة الفأرة) ويرجع مع الصعود، ولا يختفي حين يحرّك الموقع الصفحة: بعد إغلاق «اسأل أفق» وبعد رابط من جوابه
+await t('ask button (2.7.2, 3.7.5): on a phone it hides while you scroll down and comes back when you scroll up; closing «اسأل أفق» or following a link from its answer keeps it',async()=>{
+  const c=await b.newContext({viewport:{width:390,height:844}});const q=await c.newPage();await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  q.on('pageerror',e=>log.push('JS ERROR (fab): '+e.message));await q.goto(base+'#topic-planets');await q.waitForTimeout(400);
+  const away=()=>q.evaluate(()=>document.querySelector('#fab').classList.contains('away')),at=()=>q.evaluate(()=>scrollY);
+  await q.mouse.move(200,400);await q.mouse.wheel(0,1500);await q.waitForTimeout(300);const a1=await away();
+  await q.mouse.wheel(0,-300);await q.waitForTimeout(300);const a2=await away();
+  await q.click('#fab');await q.fill('#ask-input','ليش المريخ احمر');await q.press('#ask-input','Enter');await q.waitForTimeout(200);
+  await q.click('#d-close');await q.waitForTimeout(400);const y3=await at(),a3=await away();
+  await q.click('#fab');await q.fill('#ask-input','ليش المريخ احمر');await q.press('#ask-input','Enter');await q.waitForTimeout(200);
+  await q.click('.msg.bot:last-child a:not(.src-link)');await q.waitForTimeout(500);const y4=await at(),a4=await away(),h=await q.evaluate(()=>location.hash);await c.close();
+  return a1&&!a2&&y3>160&&!a3&&y4>160&&!a4&&h.length>1||{a1,a2,y3,a3,y4,a4,h};});
 await t('note shown once',async()=>{await p.click('#fab');return await p.locator('.msg .note').count()===1});
 await t('starter chips hidden after first q',async()=>await p.locator('#starter').isHidden());
 // about/panel/unknown
@@ -949,27 +961,32 @@ await t('speed: search works the moment the page opens, before the index is warm
    const st=await q.evaluate(()=>['الفضائيين','فضايين','الفضاء','فضائية'].map(w=>ktoks(w).join('+')).join(' '));await c.close();
    return a==='ما الذي يميز كوكب عطارد؟'&&a2==='ما قمر ترايتون؟'&&['هل يبحث الذكاء الاصطناعي عن حضارات فضائية؟','هل وُجدت حياة خارج الأرض؟'].includes(b2)
      &&st==='فضايين فضايين فضا فضا'||{a,a2,b2,st};});
+ /* 3.7.5: منذ 3.4 يجيب «اسأل أفق» مباشرة عن «كم ياخذ وقت لين يوصلنا ضوء الشمس؟» و«ودي أعرف ليش رواد الفضاء ما يطيحون…»، ويعتذر عن
+    «كم سعر رحلة سياحية للفضاء» على أنها خارج الموسوعة دون عرض «فكّر أعمق». فصارت هذه الفحوص تسأل أسئلة ما زالت تصل إليه،
+    وتعدّ ملفات المخ الصغير وحدها (kb وmini)، لأن «اسأل أفق» يحمّل عند فتحه منذ 3.4 ملفين آخرين (askm.json وaskq.txt). */
+ const SB_SUN='عندي سؤال يحيرني من زمان: الشمس تشتعل من مليارات السنين، طيب وش اللي يخليها تحترق إذا ما فيه هواء في الفضاء؟',
+   SB_ECL='هل حقاً أن الأشعة التى تاتي اثناء كسوف الشمس مضرة للنظر وما السبب؟',sbFiles=r=>r.filter(x=>/^\/ai\/(kb|mini)\./.test(x)).sort().join(',');
  {let c,q,reqs;
   await t('small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text',async()=>{[c,q,reqs]=await chatPage({site:true});
-    const m=await say(q,'كم ياخذ وقت لين يوصلنا ضوء الشمس؟',300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
+    const m=await say(q,SB_SUN,300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
     await m.locator('.deep .dbtn').click();await deepDone(q);
     const lead=await m.locator('.lead').first().textContent(),tt=zw(await m.locator('strong').first().textContent());await m.locator('details.think summary').click();
-    const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q),ai=reqs.filter(x=>x.startsWith('/ai/')).sort().join(',');
-    return offer==='🧠 فكّر أعمق'&&/31 ميغابايت/.test(note)&&/لا يخرج من جهازك/.test(note)&&lead==='🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:'&&tt==='كم عمر ضوء الشمس الذي يصلنا؟'
+    const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q),ai=sbFiles(reqs);
+    return offer==='🧠 فكّر أعمق'&&/31 ميغابايت/.test(note)&&/لا يخرج من جهازك/.test(note)&&lead==='🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:'&&tt==='كيف تتوهج الشمس دون أكسجين في الفضاء؟'
       &&/^فكّر أعمق\. حوّل «المخ الصغير» سؤالك إلى 384 رقمًا/.test(step)&&/فاتفقت الطريقتان/.test(step)&&ev==='ask-open,ask-decline,ask-mini,ask-deep'
       &&ai==='/ai/kb.bin,/ai/kb.json,/ai/mini.bin,/ai/mini.json'||{offer,note,lead,tt,step:step.slice(0,120),ev,ai};});
   await t('small brain (2.6): next time it thinks without asking; when the two ways disagree it keeps its apology and says why',async()=>{if(!q)return 'no page';
-    const m=await say(q,'كم سعر رحلة سياحية للفضاء',100);await deepDone(q);
+    const m=await say(q,'كم سعر تذكرة رحلة للقمر',100);await deepDone(q);
     const tx=await m.locator('.deep').innerText(),chip=await m.locator('.deep .schip').count(),btn=await m.locator('.deep .dbtn').count();await m.locator('details.think summary').click();
     const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q);
     return /^🧠 فكّرت أعمق، وما زلت غير متأكد أن عندي جواب سؤالك\./.test(tx)&&chip===1&&btn===0&&/فبقي على اعتذاره\.$/.test(step.trim())&&/ask-decline,ask-deepno$/.test(ev)||{tx,chip,btn,step:step.slice(-90),ev};});
   await t('small brain (2.6): after reopening the site it is saved in the browser: the model is not downloaded again',async()=>{if(!q)return 'no page';reqs.length=0;await q.reload();await q.waitForTimeout(400);await q.click('#fab');await q.waitForTimeout(100);
-    const m=await say(q,'ودي أعرف ليش رواد الفضاء ما يطيحون على الأرض وهم فوق في المحطة',100);await deepDone(q);
-    const tt=zw(await m.locator('strong').first().textContent()),ai=reqs.filter(x=>x.startsWith('/ai/')).sort().join(',');await c.close();
-    return tt==='لماذا يطفو رواد الفضاء في المحطة؟'&&ai==='/ai/kb.bin,/ai/kb.json'||{tt,ai};});}
+    const m=await say(q,SB_ECL,100);await deepDone(q);
+    const tt=zw(await m.locator('strong').first().textContent()),ai=sbFiles(reqs);await c.close();
+    return tt==='هل يمكن النظر إلى كسوف الشمس؟'&&ai==='/ai/kb.bin,/ai/kb.json'||{tt,ai};});}
  await t('small brain (2.6): no offer when the question shares too few words with the encyclopedia; a failed download offers to try again',async()=>{const [c,q]=await chatPage({site:true,block:/^\/ai\/mini\.bin/});
    const n1=await (await say(q,'كيف اسوي كيكة بالشوكولاتة',200)).locator('.deep').count();
-   const m=await say(q,'كم ياخذ وقت لين يوصلنا ضوء الشمس؟',300);await m.locator('.deep .dbtn').click();await deepDone(q);
+   const m=await say(q,SB_SUN,300);await m.locator('.deep .dbtn').click();await deepDone(q);
    const tx=await m.locator('.deep').innerText(),retry=await m.locator('.deep .dbtn').textContent();await c.close();
    return n1===0&&/^لم أستطع تحميل المخ الصغير الآن/.test(tx)&&retry==='جرّب مرة أخرى'||{n1,tx,retry};});
  await t('no small brain in the English edition or the Claude copy (2.6)',async()=>{const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
