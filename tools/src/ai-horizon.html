@@ -2859,7 +2859,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.4 · آخر تحديث 18 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.5 · آخر تحديث 18 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -5478,6 +5478,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.7.5",date:"2026-12-18",title:"زر «اسأل أفق» لا يختفي فجأة",items:["على الجوال كان زر «اسأل أفق» يختفي فور إغلاقه، أو بعد فتح رابط من جوابه، لأن الصفحة ترجع بك إلى مكانك. صار لا يختفي إلا حين تنزل في الصفحة بنفسك، ويرجع مع أي صعود كما كان، ويظهر مع كل صفحة تفتحها."]},
  {v:"3.7.4",date:"2026-12-18",title:"تحديث أسبوعي",items:["اكتمل نشر نتائج جولة الرصد الرابعة لموجات الجاذبية فبلغت الرصود المؤكدة 490، ودخلت المركبة هيرا مرحلة الدراسة التفصيلية للكويكبين، وثلاث معلومات جديدة عن طعام رواد الفضاء وغياب النجوم عن صور القمر ورؤية محطة الفضاء الدولية من الأرض، وثلاثة تعليقات جديدة في «وضع المزح»."]},
  {v:"3.7.3",date:"2026-12-17",title:"إشارات في التبويب",items:["في التبويب إشارات نادرة لمحبي سلسلة «آليات القتل» (Murder Drones)، منها عناوين من موقع Absolute Solver كما هي، واثنتان من عندنا."]},
  {v:"3.7.2",date:"2026-12-17",title:"شطحات جديدة في التبويب",items:["صار اسم «أفق الذكاء» يقف في التبويب وقتًا أقصر، فتظهر الوجوه والأسرار أكثر.","على الأجهزة التي لغتها العربية صار وجه القطوة يظهر \u20663:\u2069 كما هو، ومعه \u2066:)\u2069 و\u2066:(\u2069.","وفي التبويب خمسة أسرار جديدة، كلها من الفضاء وكلها حقيقية. لن نقول ما هي 👀"]},
@@ -12148,11 +12149,11 @@ samplePromise.then(s=>{if(!s)setAIOff();});
 const drawer=$("#drawer"),fab=$("#fab"),log=$("#log"),input=$("#ask-input"),sendBtn=$("#send-btn"),stopBtn=$("#stop-btn");
 /* على الجوال تأخذ «اسأل أفق» الشاشة كلها: نخفي الصفحة خلفها فلا يظهر منها شيء ولا تتحرك، ونرجعها لنفس المكان عند الإغلاق.
    ولا تنفتح لوحة المفاتيح وحدها في الجوال: تظهر عندما يضغط الزائر على مربع الكتابة، وتبقى مقفلة بعد الجواب ليقرأه. */
-const fullMQ=matchMedia("(max-width:560px)");let chatY=null;
+const fullMQ=matchMedia("(max-width:560px)");let chatY=null,fabCalm=0;
 function chatMode(){
   const on=!drawer.hidden&&fullMQ.matches,H=document.documentElement;
   if(on&&chatY===null){chatY=scrollY;H.classList.add("chat-on");}
-  else if(!on&&chatY!==null){const y=chatY;chatY=null;H.classList.remove("chat-on");scrollTo(0,y);}
+  else if(!on&&chatY!==null){const y=chatY;chatY=null;H.classList.remove("chat-on");fabCalm=Date.now()+700;scrollTo(0,y);}
 }
 if(fullMQ.addEventListener)fullMQ.addEventListener("change",chatMode);
 input.addEventListener("focus",()=>drawer.classList.add("typing"));
@@ -12166,9 +12167,13 @@ function askCount(what){try{const g=window.goatcounter;if(ASK_EV[what]&&g&&typeo
 function openDrawer(q){askCount("open");pqLoad();drawer.hidden=false;fab.hidden=true;chatMode();if(q)ask(q);else if(fullMQ.matches){const h=drawer.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true});}else input.focus();}
 function closeDrawer(){drawer.hidden=true;fab.hidden=false;drawer.classList.remove("typing");chatMode();fab.focus();}
 fab.onclick=()=>openDrawer();
-/* 2.7.2: على الجوال كان الزر يغطي النص وقت القراءة، فيختفي مع النزول ويرجع مع أي صعود */
+/* 2.7.2: على الجوال كان الزر يغطي النص وقت القراءة، فيختفي مع النزول ويرجع مع أي صعود.
+   3.7.5: وحين يحرّك الموقع الصفحة بنفسه لا يحسبها نزولًا: كان الزر يختفي فور إغلاق «اسأل أفق» (ترجع الصفحة إلى مكان القارئ)،
+   وبعد فتح رابط من جوابه. فيتجاهل الحركة لحظات (fabCalm)، ويظهر مع كل صفحة أو معلومة تُفتح */
 {let fy=scrollY;const narrow=matchMedia("(max-width:560px)");
+ addEventListener("hashchange",()=>{fabCalm=Date.now()+700;fab.classList.remove("away");});
  addEventListener("scroll",()=>{const y=scrollY;
+  if(Date.now()<fabCalm){fy=y;if(y<=160||!narrow.matches)fab.classList.remove("away");return;}
   if(narrow.matches&&y>fy+8&&y>160)fab.classList.add("away");else if(y<fy-8||y<=160||!narrow.matches)fab.classList.remove("away");
   if(Math.abs(y-fy)>8||y<=160)fy=y;},{passive:true});}
 $("#d-close").onclick=closeDrawer;
