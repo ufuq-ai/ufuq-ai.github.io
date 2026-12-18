@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-18",
+ "changed": [
+  {
+   "id": "K254",
+   "old": "وما زال الجزء الأخير منها قيد التحليل، ومن المخطط نشره في ديسمبر 2026. (390 رصدًا مؤكدًا)",
+   "new": "ثم نُشر الأخير في 16 ديسمبر 2026 وفيه 100 إشارة جديدة، فبلغ عدد الرصود المؤكدة 490",
+   "url": "https://ligo.org/100-new-gravitational-signals-from-ligo-virgo-and-kagra-challenge-our-understanding-of-the-universe/",
+   "evidence": [
+    "100 gravitational wave events have been added to the latest Catalog",
+    "bringing the total number of detections since 2015 to 490.",
+    "the third and final part of their fourth observing run (O4)",
+    "(معهد ماكس بلانك لفيزياء الجاذبية، عضو في التعاون، 16 ديسمبر 2026، aei.mpg.de) The Gravitational-Wave Transient Catalog 6.0 (GWTC-6.0) … The catalog contains 100 new events, all of them from coalescing black hole pairs. It brings the total number of confirmed detections since 2015 to 490. … GWTC-6 completes the analysis of O4"
+   ]
+  },
+  {
+   "id": "K271",
+   "old": "والتقطت أول صورها عن قرب من بُعد 60 كيلومترًا في نوفمبر 2026",
+   "new": "وبدأت في ديسمبر 2026 دراستهما من بُعد 13 إلى 25 كيلومترًا",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
+   "evidence": [
+    "17 DEC. 2026",
+    "ESA's Hera mission was about 17 km away when this monochrome Asteroid Framing Camera image was acquired on 13 December",
+    "detailed characterisation phase … flying just 13-25 km from the asteroids",
+    "During January the spacecraft will deploy a pair of shoebox-sized CubeSats to fly even closer."
+   ]
+  },
+  {
+   "id": "sky",
+   "old": "فوييجر 1 يبلغ يومًا ضوئيًا كاملًا (18 نوفمبر 2026)",
+   "new": "حُذف من «أحداث قادمة» لأنه انتهى قبل أكثر من 30 يومًا (المعلومة K54 تبقى كما هي)"
+  }
+ ],
+ "checked_no_change": {
+  "WEEK_EVENT": "البدر العملاق 24 ديسمبر (until 25 ديسمبر) ما زال صالحًا حتى الجمعة القادمة",
+  "K265/K51/K155": "ناسا، 9 ديسمبر: خروج «المكدس القصير» لأرتميس 3 إلى المنصة لا يسبق 28 ديسمبر؛ النص ما زال صحيحًا",
+  "K266": "ESA: الانفصال نجح والعمل العلمي في أبريل 2027",
+  "K267": "ناسا: الوصول إلى المشتري أبريل 2030",
+  "K17": "STScI ما زال يصف MoM-z14 بأنها أبعد مجرة لدى ويب",
+  "K314": "لا جديد من ناسا؛ صفحة المهمة تقول Active Mission",
+  "others": "K25/K99/K231, K54/K264, K316, K258, K263, K269, K270, K273, K275, K296, K230, K232, K76, K144, K69, K284: لا جديد من المصادر الرسمية"
+ },
+ "sky_events": "لا أحداث جديدة: نافذة 35 يومًا (حتى 22 يناير 2027) فيها البدر العملاق (24 ديسمبر) والقمر مع المشتري والمريخ (27 ديسمبر) والربعيات السنوية (ذروتها 4 يناير 04:00 بتوقيت غرينتش بحسب جامعة كامبريدج). أبعد استطالة غربية للزهرة في 3 يناير 2027 لم تُضف لأن المصادر المسموحة لم تعطِ وقتًا مؤكدًا (صفحة in-the-sky محجوبة، وجدول المرصد الفلكي الوطني الياباني يذكر الساعة فقط بمنطقة زمنية ملتبسة).",
+ "flagged": [
+  "تسمية كتالوج مايو 2026 رسميًا GWTC-5.0 (لا GWTC-4 الجزء الثاني)؛ نص K254 لا يذكر الاسم فلم يُغيَّر",
+  "صفحة جونو في ناسا تقول Active Mission لكن نصها ما زال يقول إن الاستكشاف حتى سبتمبر 2025؛ نص K314 لا يذكر موعد نهاية"
+ ]
+}
