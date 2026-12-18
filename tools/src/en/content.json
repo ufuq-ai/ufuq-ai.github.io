@@ -3666,10 +3666,10 @@
   {
    "id": "K254",
    "t": "How many gravitational wave signals have scientists detected so far?",
-   "a": "The LIGO, Virgo and KAGRA observatories detected 90 signals in their first three observing runs. Then the fourth observing run lasted from 24 May 2023 to 18 November 2025. On 26 May 2026, the results of its second part were published, with 161 new signals, which brought the number of confirmed detections to 390. The last part is still being analyzed, and it is planned to be published in December 2026.",
+   "a": "The LIGO, Virgo and KAGRA observatories detected 90 signals in their first three observing runs. Then the fourth observing run lasted from 24 May 2023 to 18 November 2025. On 26 May 2026, its second part was published, with 161 new signals, and then the last part was published on 16 December 2026, with 100 new signals, which brought the number of confirmed detections to 490.",
    "ar": {
     "t": "كم إشارة موجات جاذبية رصدها العلماء حتى الآن؟",
-    "a": "رصدت مراصد ليغو وفيرغو وكاغرا 90 إشارة في جولات الرصد الثلاث الأولى. ثم امتدت جولة الرصد الرابعة من 24 مايو 2023 حتى 18 نوفمبر 2025. وفي 26 مايو 2026 نُشرت نتائج جزئها الثاني، وفيها 161 إشارة جديدة، فبلغ عدد الرصود المؤكدة 390. وما زال الجزء الأخير منها قيد التحليل، ومن المخطط نشره في ديسمبر 2026.",
+    "a": "رصدت مراصد ليغو وفيرغو وكاغرا 90 إشارة في جولات الرصد الثلاث الأولى. ثم امتدت جولة الرصد الرابعة من 24 مايو 2023 حتى 18 نوفمبر 2025. وفي 26 مايو 2026 نُشر جزؤها الثاني وفيه 161 إشارة جديدة، ثم نُشر الأخير في 16 ديسمبر 2026 وفيه 100 إشارة جديدة، فبلغ عدد الرصود المؤكدة 490.",
     "tag": ""
    }
   },
@@ -3846,10 +3846,10 @@
   {
    "id": "K271",
    "t": "What is the Hera spacecraft doing at the asteroid NASA crashed into?",
-   "a": "Hera is a European Space Agency spacecraft that, after a two-year journey, reached the asteroid Didymos and its small moon Dimorphos, and took its first close-up pictures from 60 kilometers away in November 2026. Its mission is a “crash scene investigation”: studying the effects of NASA's DART spacecraft hitting Dimorphos, which shortened the time Dimorphos takes to orbit Didymos by about 33 minutes. Dimorphos is 151 meters across, and Didymos is 780 meters across.",
+   "a": "Hera is a European Space Agency spacecraft that, after a two-year journey, reached the asteroid Didymos and its small moon Dimorphos, and in December 2026 it began studying them from 13 to 25 kilometers away. Its mission is a “crash scene investigation”: studying the effects of NASA's DART spacecraft hitting Dimorphos, which shortened the time Dimorphos takes to orbit Didymos by about 33 minutes. Dimorphos is 151 meters across, and Didymos is 780 meters across.",
    "ar": {
     "t": "ماذا تفعل المركبة هيرا عند الكويكب الذي صدمته ناسا؟",
-    "a": "هيرا مركبة لوكالة الفضاء الأوروبية، وصلت بعد رحلة دامت عامين إلى الكويكب ديديموس وقمره الصغير ديمورفوس، والتقطت أول صورها عن قرب من بُعد 60 كيلومترًا في نوفمبر 2026. مهمتها «تحقيق في موقع الحادث»، أي دراسة آثار اصطدام مركبة DART التابعة لناسا بديمورفوس، الذي قصّر مدة دورانه حول ديديموس بنحو 33 دقيقة. ويبلغ قطر ديمورفوس 151 مترًا، وقطر ديديموس 780 مترًا.",
+    "a": "هيرا مركبة لوكالة الفضاء الأوروبية، وصلت بعد رحلة دامت عامين إلى الكويكب ديديموس وقمره الصغير ديمورفوس، وبدأت في ديسمبر 2026 دراستهما من بُعد 13 إلى 25 كيلومترًا. مهمتها «تحقيق في موقع الحادث»، أي دراسة آثار اصطدام مركبة DART التابعة لناسا بديمورفوس، الذي قصّر مدة دورانه حول ديديموس بنحو 33 دقيقة. ويبلغ قطر ديمورفوس 151 مترًا، وقطر ديديموس 780 مترًا.",
     "tag": ""
    }
   },
@@ -4416,6 +4416,36 @@
     "a": "في كلية العلوم بجامعة الملك عبدالعزيز في جدة قسم اسمه «الفلك وعلوم الفضاء»، يمنح درجة البكالوريوس في الفيزياء والفلك، وفيه برنامجا ماجستير ودكتوراه. ويدرس فيه الطلاب الأجرام السماوية والثقوب السوداء والموجات الثقالية وأبحاث الفضاء. وتختلف شروط القبول من سنة لأخرى، فراجعها في موقع الجامعة قبل التقديم.",
     "tag": ""
    }
+  },
+  {
+   "id": "K328",
+   "t": "What do astronauts eat?",
+   "a": "According to the Canadian Space Agency, astronauts on the International Space Station eat six kinds of food: fresh, natural form, dried, irradiated, dried with water added and heat-sterilized. An astronaut heats a meal in a special oven or adds water to it, and makes a drink by adding hot or cold water. Crumbs float without gravity. Fresh food reaches the station from time to time on cargo ships. Astronauts' sense of taste is weaker in microgravity, but it gets better after a few days.",
+   "ar": {
+    "t": "ماذا يأكل رواد الفضاء؟",
+    "a": "بحسب وكالة الفضاء الكندية، يأكل رواد محطة الفضاء الدولية ستة أنواع من الطعام: طازج، وبشكله الطبيعي، ومجفف، ومعالج بالإشعاع، ومجفف يُضاف إليه الماء، ومعقّم بالحرارة. يسخّن الرائد وجبته في فرن خاص أو يضيف إليها الماء، ويصنع مشروبه بإضافة ماء ساخن أو بارد. والفتات يطفو في غياب الجاذبية. وتصل المحطة أطعمة طازجة من حين لآخر مع سفن الشحن. وتضعف حاسة التذوق عند الرواد في الجاذبية الصغرى، لكنها تتحسن بعد أيام قليلة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K329",
+   "t": "Why don't stars show up in astronauts' photos on the Moon?",
+   "a": "Because the camera exposure was short. The things the Apollo astronauts photographed on the Moon were much brighter than the faraway stars behind them, and a brighter object needs a shorter exposure, so the exposure was not long enough to capture the starlight. For the same reason, stars usually do not show up in daytime photos of Earth taken from space, because they are dim compared to the brightness of the planet, while long-exposure photos record more starlight.",
+   "ar": {
+    "t": "لماذا لا تظهر النجوم في صور رواد الفضاء على القمر؟",
+    "a": "لأن مدة التعريض في الكاميرا كانت قصيرة. فالأشياء التي صوّرها رواد أبولو على القمر أسطع بكثير من النجوم البعيدة خلفها، والجسم الأسطع يكفيه تعريض أقصر، فلم يكن التعريض طويلًا بما يكفي لالتقاط ضوء النجوم. وللسبب نفسه لا تظهر النجوم عادة في الصور النهارية التي تُلتقط للأرض من الفضاء، لأنها خافتة مقارنة بسطوع الكوكب، أما الصور ذات التعريض الطويل فتسجّل ضوء نجوم أكثر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K330",
+   "t": "Can you see the International Space Station from Earth?",
+   "a": "Yes. According to NASA, it looks like an airplane or a very bright star moving across the night sky, but it is faster than a typical airplane, it has no flashing lights and it does not change direction. It only shows up within a few hours before sunrise or after sunset, when the Sun lights it up and the sky around it is darker. NASA's “Spot the Station” app shows when it will pass over your location and alerts you before it does.",
+   "ar": {
+    "t": "هل يمكن رؤية محطة الفضاء الدولية من الأرض؟",
+    "a": "نعم، فهي تبدو بحسب ناسا مثل طائرة أو نجم ساطع جدًا يتحرك في سماء الليل، لكنها أسرع من الطائرة المعتادة، وليس فيها أضواء تومض، ولا تغيّر اتجاهها. ولا تظهر إلا في ساعات قليلة قبل شروق الشمس أو بعد غروبها، حين تضيئها الشمس والسماء حولها أظلم. ويعرض تطبيق ناسا «Spot the Station» مواعيد مرورها فوق موقعك، وينبّهك قبلها.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -4492,6 +4522,7 @@
   "وكالة شينخوا (عن إدارة الفضاء الوطنية الصينية)": "Xinhua News Agency (citing the China National Space Administration)",
   "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)",
   "arXiv (ورقة لويس وزملائه 2020)": "arXiv (Lewis et al. 2020)",
-  "جامعة الملك عبدالعزيز": "King Abdulaziz University"
+  "جامعة الملك عبدالعزيز": "King Abdulaziz University",
+  "وكالة الفضاء الكندية": "Canadian Space Agency"
  }
 }

@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-18",
+ "task": "مهمة الجمعة: معلومات جديدة تجيب أسئلة حقيقية لا يجيبها «اسأل أفق» بعد.",
+ "why_these": "أسئلة متكررة في المنتديات وQuora العربي: طعام رواد الفضاء، وغياب النجوم عن صور أبولو (يُطرح كثيرًا مع شكوك الهبوط على القمر)، ورؤية محطة الفضاء الدولية من الأرض. لم يجبها «اسأل أفق» قبل الإضافة (مجموعة GROWTH_2026_12_18 في ask.js).",
+ "entries": [
+  {
+   "id": "K328",
+   "section": "exploration",
+   "q": "ماذا يأكل رواد الفضاء؟",
+   "keywords": "ماذا يأكل رواد الفضاء طعام رواد الفضاء أكل رواد الفضاء ياكلون الأكل في الفضاء الطعام في الفضاء وجبات الفضاء what do astronauts eat space food",
+   "a": "بحسب وكالة الفضاء الكندية، يأكل رواد محطة الفضاء الدولية ستة أنواع من الطعام: طازج، وبشكله الطبيعي، ومجفف، ومعالج بالإشعاع، ومجفف يُضاف إليه الماء، ومعقّم بالحرارة. يسخّن الرائد وجبته في فرن خاص أو يضيف إليها الماء، ويصنع مشروبه بإضافة ماء ساخن أو بارد. والفتات يطفو في غياب الجاذبية. وتصل المحطة أطعمة طازجة من حين لآخر مع سفن الشحن. وتضعف حاسة التذوق عند الرواد في الجاذبية الصغرى، لكنها تتحسن بعد أيام قليلة.",
+   "tag": "",
+   "source_name": "وكالة الفضاء الكندية",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/eating-in-space.asp",
+   "evidence": [
+    "Food consumed in space falls into six categories: (fresh, natural form, dried, irradiated, rehydratable, thermostabilized)",
+    "Reheat the meal in the conduction oven or rehydrate it according to the instructions.",
+    "rehydrating it with hot or cold water",
+    "In the absence of gravity, crumbs and particles float freely.",
+    "can be delivered periodically to the Station by cargo vessel",
+    "Astronauts' sense of taste is reduced in microgravity.",
+    "However, after a few days, the situation improves."
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K329",
+   "section": "exploration",
+   "q": "لماذا لا تظهر النجوم في صور رواد الفضاء على القمر؟",
+   "keywords": "لماذا لا تظهر النجوم في الصور لا نجوم في صور القمر صور أبولو بلا نجوم ما فيه نجوم في الصور صور الفضاء بدون نجوم ما تبان النجوم في الصور no stars in Apollo photos Moon photos exposure",
+   "a": "لأن مدة التعريض في الكاميرا كانت قصيرة. فالأشياء التي صوّرها رواد أبولو على القمر أسطع بكثير من النجوم البعيدة خلفها، والجسم الأسطع يكفيه تعريض أقصر، فلم يكن التعريض طويلًا بما يكفي لالتقاط ضوء النجوم. وللسبب نفسه لا تظهر النجوم عادة في الصور النهارية التي تُلتقط للأرض من الفضاء، لأنها خافتة مقارنة بسطوع الكوكب، أما الصور ذات التعريض الطويل فتسجّل ضوء نجوم أكثر.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/blogs/earth-matters/2011/09/28/where-are-the-stars/",
+   "evidence": [
+    "The brighter an object is, the shorter the exposure time required to capture an image of it.",
+    "It's similar to why you don't really see stars in Apollo photos from the moon",
+    "the subjects being photographed were so much brighter than the background stars",
+    "the exposures weren't long enough to capture the stars.",
+    "Shorter exposure imagery of the Earth — the majority of daytime images — typically do not record stars",
+    "as they are too dim compared to the brightness of the planet.",
+    "Images taken with long exposures and/or wide apertures will also record more starlight"
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K330",
+   "section": "exploration",
+   "q": "هل يمكن رؤية محطة الفضاء الدولية من الأرض؟",
+   "keywords": "رؤية محطة الفضاء الدولية من الأرض أشوف محطة الفضاء أشوف المحطة مرور المحطة في السماء محطة الفضاء في السماء متى تمر المحطة Spot the Station see the ISS sighting",
+   "a": "نعم، فهي تبدو بحسب ناسا مثل طائرة أو نجم ساطع جدًا يتحرك في سماء الليل، لكنها أسرع من الطائرة المعتادة، وليس فيها أضواء تومض، ولا تغيّر اتجاهها. ولا تظهر إلا في ساعات قليلة قبل شروق الشمس أو بعد غروبها، حين تضيئها الشمس والسماء حولها أظلم. ويعرض تطبيق ناسا «Spot the Station» مواعيد مرورها فوق موقعك، وينبّهك قبلها.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/spot-the-station/",
+   "evidence": [
+    "The space station appears similar to an airplane or a very bright star moving across the night sky",
+    "it does not have flashing lights or change direction",
+    "(الصفحة نفسها) it moves faster than a typical airplane",
+    "All International Space Station sightings will occur within a few hours before or after sunrise or sunset.",
+    "(الصفحة نفسها) the Sun lights the station against the darker sky",
+    "helps users track and receive notifications for International Space Station viewings",
+    "The app provides a list of all possible space station viewing opportunities for a user's preferred location."
+   ],
+   "confidence": "🟢"
+  }
+ ]
+}
