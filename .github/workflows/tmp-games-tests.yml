@@ -36,9 +36,15 @@ jobs:
       - name: flows
         continue-on-error: true
         run: cd tools/tests && node flows.js 2>&1 | tee flows.log | grep -v "^ok" | tail -60
+      - name: flows base
+        continue-on-error: true
+        run: cd tools/tests && cp site.html new.html && cp base.html site.html && cp base.html test.html && (node flows.js 2>&1 | tee flows_base.log | grep -v "^ok" | tail -30); cp new.html site.html && cp new.html test.html
       - name: en
         continue-on-error: true
         run: cd tools/tests && node en.js 2>&1 | tee en.log | grep -v "^ok" | tail -40
+      - name: en base
+        continue-on-error: true
+        run: cd tools/tests && git show origin/main:en/index.html > en_new_bak.html && cp en.html en_n.html && cp en_new_bak.html en.html && (node en.js 2>&1 | tee en_base.log | grep -v "^ok" | tail -20); cp en_n.html en.html
       - name: coverage
         continue-on-error: true
         run: cd tools/tests && node coverage.js 2>&1 | tee coverage.log | tail -30

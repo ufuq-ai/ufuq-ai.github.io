@@ -1,7 +1,9 @@
 {
  "_about": "3.10 «صالة ألعاب أفق» (19 ديسمبر 2026): سبع معلومات جديدة تعلّمها الألعاب، فكل رقم في «ميزان الكون» وشرح «مقلاع الجاذبية» صار في الموسوعة، و«اسأل أفق» يجيب عنه (قانون أفق). الأرقام K340-K345 منقولة كما هي من جدول ناسا للكواكب (المقياس المتري)، والتحويلات محسوبة في calc.",
  "sources": {
-  "fs": {"url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "name": "ناسا (NSSDC): Planetary Fact Sheet - Metric",
+  "fs": {
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "name": "ناسا (NSSDC): Planetary Fact Sheet - Metric",
    "rows_verbatim": {
     "Diameter (km)": "4879 | 12,104 | 12,756 | 3475 | 6792 | 142,984 | 120,536 | 51,118 | 49,528 | 2376",
     "Gravity (m/s2)": "3.7 | 8.9 | 9.8 | 1.6 | 3.7 | 23.1 | 9.0 | 8.7 | 11.0 | 0.6",
@@ -9,14 +11,21 @@
     "Distance from Sun (10^6 km)": "57.9 | 108.2 | 149.6 | 0.384* | 228.0 | 778.5 | 1432.0 | 2867.0 | 4515.0 | 5906.4",
     "Orbital Period (days)": "88.0 | 224.7 | 365.2 | 27.3* | 687.0 | 4331 | 10,747 | 30,589 | 59,800 | 90,560",
     "Mean Temperature (C)": "167 | 464 | 15 | -20 | -65 | -110 | -140 | -195 | -200 | -225",
-    "_columns": "MERCURY VENUS EARTH MOON MARS JUPITER SATURN URANUS NEPTUNE PLUTO; * للقمر: بعده عن الأرض ودورته حولها"},
-   "notes": "في ملاحظات الجدول: طول اليوم هو اليوم الشمسي (من شروق إلى شروق)، والجاذبية ومتوسط الحرارة للكواكب الغازية عند مستوى ضغط 1 بار (قمم السحب تقريبًا)، والبعد متوسط البعد (نصف المحور الأكبر)."},
-  "ga": {"url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/", "name": "ناسا: أساسيات رحلات الفضاء، الفصل 4",
-   "quotes": ["In a gravity-assist trajectory, angular momentum is transferred from the orbiting planet to a spacecraft",
+    "_columns": "MERCURY VENUS EARTH MOON MARS JUPITER SATURN URANUS NEPTUNE PLUTO; * للقمر: بعده عن الأرض ودورته حولها"
+   },
+   "notes": "في ملاحظات الجدول: طول اليوم هو اليوم الشمسي (من شروق إلى شروق)، والجاذبية ومتوسط الحرارة للكواكب الغازية عند مستوى ضغط 1 بار (قمم السحب تقريبًا)، والبعد متوسط البعد (نصف المحور الأكبر)."
+  },
+  "ga": {
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/",
+   "name": "ناسا: أساسيات رحلات الفضاء، الفصل 4",
+   "quotes": [
+    "In a gravity-assist trajectory, angular momentum is transferred from the orbiting planet to a spacecraft",
     "However, Voyager's arrival at Jupiter was carefully timed so that it would pass behind Jupiter",
     "causing the massive planet to actually lose some of its orbital energy.",
     "The massive planet's loss is too small to be measured,",
-    "Gravity assists can be also used to decelerate a spacecraft, by flying in front of a body in its orbit,"]}
+    "Gravity assists can be also used to decelerate a spacecraft, by flying in front of a body in its orbit,"
+   ]
+  }
  },
  "calc": {
   "K342": "4331/365.25=11.86؛ 10747/365.25=29.42؛ 30589/365.25=83.75؛ 59800/365.25=163.7؛ 90560/365.25=247.9",
@@ -25,35 +34,105 @@
   "K345": "23.1/9.8=2.36؛ 1.6/9.8=0.163 (نحو السدس)"
  },
  "entries": [
-  {"id":"K339","section":"exploration","q":"ما مساعدة الجاذبية (المقلاع الفلكي)؟","keywords":"مساعدة الجاذبية المقلاع الفلكي مقلاع الجاذبية الاستعانة بالجاذبية تسريع المركبة بجاذبية كوكب المرور بجانب كوكب لزيادة السرعة كيف تتسارع المركبات بدون وقود gravity assist slingshot swing-by flyby فوييجر",
-   "a":"حيلة تكسب بها المركبة سرعة دون وقود: تمر قرب كوكب وهو يتحرك في مداره، فتشدها جاذبيته ثم تنطلق بعده أسرع مما وصلت، بالنسبة إلى الشمس. والسرعة الزائدة تأتي من حركة الكوكب نفسه، فيخسر شيئًا من طاقته المدارية، لكنه ضخم جدًا فلا يمكن قياس خسارته. هكذا مر فوييجر 2 خلف المشتري فخرج من عنده أسرع. والمرور أمام الكوكب يبطئ المركبة بدل أن يسرّعها.",
-   "tag":"","url":"https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/","source_name":"ناسا"},
-  {"id":"K340","section":"planets","q":"كم قطر كل كوكب من كواكب المجموعة الشمسية؟","keywords":"قطر الكواكب أقطار الكواكب أحجام الكواكب ترتيب الكواكب حسب الحجم قطر عطارد قطر الزهرة قطر المريخ قطر زحل قطر أورانوس قطر نبتون قطر القمر قطر بلوتو أكبر الكواكب وأصغرها planet diameters sizes",
-   "a":"بحسب جدول ناسا، وعند خط الاستواء، من الأكبر: المشتري 142,984 كيلومترًا، وزحل 120,536، وأورانوس 51,118، ونبتون 49,528، والأرض 12,756، والزهرة 12,104، والمريخ 6,792، وعطارد 4,879 كيلومترًا. وللمقارنة: قطر القمر 3,475 كيلومترًا، وبلوتو 2,376.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"},
-  {"id":"K341","section":"planets","q":"كم يبعد كل كوكب عن الشمس؟","keywords":"بعد الكواكب عن الشمس المسافة بين الكواكب والشمس بعد عطارد عن الشمس بعد الزهرة عن الشمس بعد المشتري عن الشمس بعد زحل عن الشمس بعد أورانوس بعد نبتون عن الشمس أبعد كوكب عن الشمس ترتيب الكواكب من الشمس distance from the sun",
-   "a":"متوسط بعدها بحسب جدول ناسا: عطارد 57.9 مليون كيلومتر، والزهرة 108.2، والأرض 149.6، والمريخ 228، والمشتري 778.5، وزحل 1,432، وأورانوس 2,867، ونبتون 4,515 مليون كيلومتر. فنبتون أبعد عن الشمس من الأرض بنحو 30 مرة. وبلوتو، وهو كوكب قزم، يبعد عنها في المتوسط نحو 5,906 ملايين كيلومتر.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"},
-  {"id":"K342","section":"planets","q":"كم طول السنة على كل كوكب؟","keywords":"طول السنة على الكواكب مدة دوران الكواكب حول الشمس سنة عطارد سنة الزهرة سنة المشتري سنة أورانوس سنة نبتون سنة بلوتو الدورة المدارية كم سنة الكواكب orbital period year length",
-   "a":"السنة مدة دورة الكوكب حول الشمس. بأيام الأرض بحسب جدول ناسا: عطارد 88 يومًا، والزهرة 224.7، والأرض 365.2، والمريخ 687 يومًا. أما العمالقة فبالسنين: المشتري نحو 11.9 سنة أرضية، وزحل نحو 29.4، وأورانوس نحو 84، ونبتون 59,800 يوم، أي نحو 164 سنة أرضية. وبلوتو نحو 248 سنة.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"},
-  {"id":"K343","section":"planets","q":"كم طول اليوم على كل كوكب؟","keywords":"طول اليوم على الكواكب يوم عطارد يوم المشتري يوم أورانوس يوم نبتون يوم القمر يوم بلوتو من شروق الشمس إلى شروقها اليوم الشمسي كم ساعة اليوم في الكواكب length of day solar day",
-   "a":"اليوم هنا من شروق الشمس إلى شروقها التالي، كما في جدول ناسا: المشتري 9.9 ساعات، وزحل 10.7، ونبتون 16.1، وأورانوس 17.2، والأرض 24، والمريخ 24.7 ساعة. أما عطارد فيومه نحو 176 يومًا أرضيًا، والزهرة نحو 117 يومًا، ويوم القمر نحو 29.5 يومًا. وهذا غير مدة دوران الكوكب حول نفسه: الزهرة تدور مرة كل 243 يومًا.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"},
-  {"id":"K344","section":"planets","q":"ما متوسط درجة الحرارة على كل كوكب؟","keywords":"حرارة الكواكب متوسط حرارة الكواكب درجة حرارة عطارد حرارة المشتري حرارة زحل حرارة أورانوس حرارة نبتون حرارة بلوتو أبرد كوكب أسخن كوكب مقارنة حرارة الكواكب mean temperature planets",
-   "a":"متوسط الحرارة بحسب جدول ناسا: الزهرة 464 درجة مئوية، وهي الأسخن مع أن عطارد أقرب منها إلى الشمس (متوسطه 167)، ثم الأرض 15، والمريخ 65 تحت الصفر، والمشتري 110 تحت الصفر، وزحل 140 تحت الصفر، وأورانوس 195 تحت الصفر، ونبتون 200 تحت الصفر. وبلوتو نحو 225 تحت الصفر. وحرارة العمالقة الأربعة مقيسة عند مستوى سحبها، لأنها بلا سطح صلب.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"},
-  {"id":"K345","section":"planets","q":"كم الجاذبية على سطح كل كوكب؟","keywords":"الجاذبية على الكواكب جاذبية سطح الكواكب جاذبية المشتري جاذبية زحل جاذبية المريخ جاذبية القمر جاذبية بلوتو أقوى جاذبية كوكب مقارنة الجاذبية بين الكواكب surface gravity planets",
-   "a":"بحسب جدول ناسا، بالمتر في الثانية المربعة: المشتري 23.1، ونبتون 11، والأرض 9.8، وزحل 9، والزهرة 8.9، وأورانوس 8.7، وعطارد والمريخ 3.7 لكل منهما. وعلى القمر 1.6، وبلوتو 0.6. فجاذبية المشتري نحو 2.4 مرة جاذبية الأرض، وجاذبية القمر نحو سدسها. وجاذبية العمالقة مقيسة عند مستوى سحبها.",
-   "tag":"","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/","source_name":"ناسا"}
+  {
+   "id": "K339",
+   "section": "exploration",
+   "q": "ما مساعدة الجاذبية (المقلاع الفلكي)؟",
+   "keywords": "مساعدة الجاذبية المقلاع الفلكي مقلاع الجاذبية الاستعانة بالجاذبية تسريع المركبة بجاذبية كوكب المرور بجانب كوكب لزيادة السرعة كيف تتسارع المركبات بدون وقود gravity assist slingshot swing-by flyby فوييجر",
+   "a": "حيلة تكسب بها المركبة سرعة دون وقود: تمر قرب كوكب وهو يتحرك في مداره، فتشدها جاذبيته ثم تنطلق بعده أسرع مما وصلت، بالنسبة إلى الشمس. والسرعة الزائدة تأتي من حركة الكوكب نفسه، فيخسر شيئًا من طاقته المدارية، لكنه ضخم جدًا فلا يمكن قياس خسارته. هكذا مر فوييجر 2 خلف المشتري فخرج من عنده أسرع. والمرور أمام الكوكب يبطئ المركبة بدل أن يسرّعها.",
+   "tag": "",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K340",
+   "section": "planets",
+   "q": "كم قطر كل كوكب من كواكب المجموعة الشمسية؟",
+   "keywords": "قطر الكواكب أقطار الكواكب أحجام الكواكب ترتيب الكواكب حسب الحجم مقارنة أحجام الكواكب أكبر الكواكب وأصغرها planet diameters sizes",
+   "a": "بحسب جدول ناسا، وعند خط الاستواء، من الأكبر: المشتري 142,984 كيلومترًا، وزحل 120,536، وأورانوس 51,118، ونبتون 49,528، والأرض 12,756، والزهرة 12,104، والمريخ 6,792، وعطارد 4,879 كيلومترًا. وللمقارنة: قطر القمر 3,475 كيلومترًا، وبلوتو 2,376.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K341",
+   "section": "planets",
+   "q": "كم يبعد كل كوكب عن الشمس؟",
+   "keywords": "بعد الكواكب عن الشمس المسافة بين الكواكب والشمس أبعاد الكواكب ترتيب الكواكب من الشمس مسافات الكواكب أبعد كوكب عن الشمس distance from the sun",
+   "a": "متوسط بعدها بحسب جدول ناسا: عطارد 57.9 مليون كيلومتر، والزهرة 108.2، والأرض 149.6، والمريخ 228، والمشتري 778.5، وزحل 1,432، وأورانوس 2,867، ونبتون 4,515 مليون كيلومتر. فنبتون أبعد عن الشمس من الأرض بنحو 30 مرة. وبلوتو، وهو كوكب قزم، يبعد عنها في المتوسط نحو 5,906 ملايين كيلومتر.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K342",
+   "section": "planets",
+   "q": "كم طول السنة على كل كوكب؟",
+   "keywords": "طول السنة على الكواكب سنوات الكواكب مدة دوران الكواكب حول الشمس الدورة المدارية للكواكب كم سنة الكواكب orbital period year length",
+   "a": "السنة مدة دورة الكوكب حول الشمس. بأيام الأرض بحسب جدول ناسا: عطارد 88 يومًا، والزهرة 224.7، والأرض 365.2، والمريخ 687 يومًا. أما العمالقة فبالسنين: المشتري نحو 11.9 سنة أرضية، وزحل نحو 29.4، وأورانوس نحو 84، ونبتون 59,800 يوم، أي نحو 164 سنة أرضية. وبلوتو نحو 248 سنة.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K343",
+   "section": "planets",
+   "q": "كم طول اليوم على كل كوكب؟",
+   "keywords": "طول اليوم على الكواكب أيام الكواكب من شروق الشمس إلى شروقها اليوم الشمسي للكواكب كم ساعة اليوم في الكواكب length of day solar day",
+   "a": "اليوم هنا من شروق الشمس إلى شروقها التالي، كما في جدول ناسا: المشتري 9.9 ساعات، وزحل 10.7، ونبتون 16.1، وأورانوس 17.2، والأرض 24، والمريخ 24.7 ساعة. أما عطارد فيومه نحو 176 يومًا أرضيًا، والزهرة نحو 117 يومًا، ويوم القمر نحو 29.5 يومًا. وهذا غير مدة دوران الكوكب حول نفسه: الزهرة تدور مرة كل 243 يومًا.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K344",
+   "section": "planets",
+   "q": "ما متوسط درجة الحرارة على كل كوكب؟",
+   "keywords": "حرارة الكواكب متوسط حرارة الكواكب درجات حرارة الكواكب مقارنة حرارة الكواكب أبرد كوكب mean temperature planets",
+   "a": "متوسط الحرارة بحسب جدول ناسا: الزهرة 464 درجة مئوية، وهي الأسخن مع أن عطارد أقرب منها إلى الشمس (متوسطه 167)، ثم الأرض 15، والمريخ 65 تحت الصفر، والمشتري 110 تحت الصفر، وزحل 140 تحت الصفر، وأورانوس 195 تحت الصفر، ونبتون 200 تحت الصفر. وبلوتو نحو 225 تحت الصفر. وحرارة العمالقة الأربعة مقيسة عند مستوى سحبها، لأنها بلا سطح صلب.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K345",
+   "section": "planets",
+   "q": "كم الجاذبية على سطح كل كوكب؟",
+   "keywords": "الجاذبية على الكواكب جاذبية سطح الكواكب مقارنة الجاذبية بين الكواكب أقوى جاذبية كوكب surface gravity planets",
+   "a": "بحسب جدول ناسا، بالمتر في الثانية المربعة: المشتري 23.1، ونبتون 11، والأرض 9.8، وزحل 9، والزهرة 8.9، وأورانوس 8.7، وعطارد والمريخ 3.7 لكل منهما. وعلى القمر 1.6، وبلوتو 0.6. فجاذبية المشتري نحو 2.4 مرة جاذبية الأرض، وجاذبية القمر نحو سدسها. وجاذبية العمالقة مقيسة عند مستوى سحبها.",
+   "tag": "",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "source_name": "ناسا"
+  }
  ],
  "english": {
-  "K339": ["What is a gravity assist (the cosmic slingshot)?","A trick that lets a spacecraft gain speed without fuel: it passes close to a planet while the planet moves along its orbit, the planet's gravity pulls on it, and it leaves faster than it arrived, relative to the Sun. The extra speed comes from the planet's own motion, so the planet loses some of its orbital energy, but it is so massive that the loss cannot be measured. This is how Voyager 2 passed behind Jupiter and came away faster. Flying in front of the planet slows the spacecraft down instead."],
-  "K340": ["What is the diameter of each planet in the solar system?","According to NASA's fact sheet, measured at the equator, from largest: Jupiter 142,984 kilometers, Saturn 120,536, Uranus 51,118, Neptune 49,528, Earth 12,756, Venus 12,104, Mars 6,792 and Mercury 4,879 kilometers. For comparison, the Moon is 3,475 kilometers across, and Pluto 2,376."],
-  "K341": ["How far is each planet from the Sun?","Their average distances, according to NASA's fact sheet: Mercury 57.9 million kilometers, Venus 108.2, Earth 149.6, Mars 228, Jupiter 778.5, Saturn 1,432, Uranus 2,867 and Neptune 4,515 million kilometers. So Neptune is about 30 times farther from the Sun than Earth. Pluto, a dwarf planet, is on average about 5,906 million kilometers away."],
-  "K342": ["How long is a year on each planet?","A year is the time a planet takes to go around the Sun. In Earth days, according to NASA's fact sheet: Mercury 88 days, Venus 224.7, Earth 365.2 and Mars 687 days. The giants take years: Jupiter about 11.9 Earth years, Saturn about 29.4, Uranus about 84, and Neptune 59,800 days, about 164 Earth years. Pluto takes about 248 years."],
-  "K343": ["How long is a day on each planet?","Here a day runs from one sunrise to the next, as in NASA's fact sheet: Jupiter 9.9 hours, Saturn 10.7, Neptune 16.1, Uranus 17.2, Earth 24 and Mars 24.7 hours. Mercury's day lasts about 176 Earth days, Venus's about 117, and a day on the Moon about 29.5. This differs from the time a planet takes to spin once: Venus turns once every 243 days."],
-  "K344": ["What is the average temperature on each planet?","Average temperatures according to NASA's fact sheet: Venus 464 degrees Celsius, the hottest even though Mercury is closer to the Sun (its average is 167), then Earth 15, Mars minus 65, Jupiter minus 110, Saturn minus 140, Uranus minus 195 and Neptune minus 200. Pluto is about minus 225. For the four giants, the temperature is measured at the level of their clouds, since they have no solid surface."],
-  "K345": ["How strong is gravity on each planet?","According to NASA's fact sheet, in meters per second squared: Jupiter 23.1, Neptune 11, Earth 9.8, Saturn 9, Venus 8.9, Uranus 8.7, and Mercury and Mars 3.7 each. On the Moon it is 1.6, and on Pluto 0.6. So Jupiter's gravity is about 2.4 times Earth's, and the Moon's about a sixth of it. For the giants it is measured at the level of their clouds."]
+  "K339": [
+   "What is a gravity assist (the cosmic slingshot)?",
+   "A trick that lets a spacecraft gain speed without fuel: it passes close to a planet while the planet moves along its orbit, the planet's gravity pulls on it, and it leaves faster than it arrived, relative to the Sun. The extra speed comes from the planet's own motion, so the planet loses some of its orbital energy, but it is so massive that the loss cannot be measured. This is how Voyager 2 passed behind Jupiter and came away faster. Flying in front of the planet slows the spacecraft down instead."
+  ],
+  "K340": [
+   "What is the diameter of each planet in the solar system?",
+   "According to NASA's fact sheet, measured at the equator, from largest: Jupiter 142,984 kilometers, Saturn 120,536, Uranus 51,118, Neptune 49,528, Earth 12,756, Venus 12,104, Mars 6,792 and Mercury 4,879 kilometers. For comparison, the Moon is 3,475 kilometers across, and Pluto 2,376."
+  ],
+  "K341": [
+   "How far is each planet from the Sun?",
+   "Their average distances, according to NASA's fact sheet: Mercury 57.9 million kilometers, Venus 108.2, Earth 149.6, Mars 228, Jupiter 778.5, Saturn 1,432, Uranus 2,867 and Neptune 4,515 million kilometers. So Neptune is about 30 times farther from the Sun than Earth. Pluto, a dwarf planet, is on average about 5,906 million kilometers away."
+  ],
+  "K342": [
+   "How long is a year on each planet?",
+   "A year is the time a planet takes to go around the Sun. In Earth days, according to NASA's fact sheet: Mercury 88 days, Venus 224.7, Earth 365.2 and Mars 687 days. The giants take years: Jupiter about 11.9 Earth years, Saturn about 29.4, Uranus about 84, and Neptune 59,800 days, about 164 Earth years. Pluto takes about 248 years."
+  ],
+  "K343": [
+   "How long is a day on each planet?",
+   "Here a day runs from one sunrise to the next, as in NASA's fact sheet: Jupiter 9.9 hours, Saturn 10.7, Neptune 16.1, Uranus 17.2, Earth 24 and Mars 24.7 hours. Mercury's day lasts about 176 Earth days, Venus's about 117, and a day on the Moon about 29.5. This differs from the time a planet takes to spin once: Venus turns once every 243 days."
+  ],
+  "K344": [
+   "What is the average temperature on each planet?",
+   "Average temperatures according to NASA's fact sheet: Venus 464 degrees Celsius, the hottest even though Mercury is closer to the Sun (its average is 167), then Earth 15, Mars minus 65, Jupiter minus 110, Saturn minus 140, Uranus minus 195 and Neptune minus 200. Pluto is about minus 225. For the four giants, the temperature is measured at the level of their clouds, since they have no solid surface."
+  ],
+  "K345": [
+   "How strong is gravity on each planet?",
+   "According to NASA's fact sheet, in meters per second squared: Jupiter 23.1, Neptune 11, Earth 9.8, Saturn 9, Venus 8.9, Uranus 8.7, and Mercury and Mars 3.7 each. On the Moon it is 1.6, and on Pluto 0.6. So Jupiter's gravity is about 2.4 times Earth's, and the Moon's about a sixth of it. For the giants it is measured at the level of their clouds."
+  ]
  }
 }

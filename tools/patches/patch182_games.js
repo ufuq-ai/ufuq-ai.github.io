@@ -546,7 +546,7 @@ function gmSling(st,hud){
   size();const onR=()=>size();addEventListener("resize",onR);
   const toW=(px,py)=>[(px-ox)/S,(py-oy)/S];
   function setHud(){hud.innerHTML=`<span class="gm-h-sc">المرحلة ${lv+1} من ${SL_LV.length}</span><span class="gm-h-ok">محاولة ${tries+1}</span>`;}
-  function intro(){L=SL_LV[lv];tries=0;hinted=false;state="intro";shot=null;trail=[];setHud();
+  function intro(){L=SL_LV[lv];tries=0;hinted=false;state="intro";shot=null;trail=[];drag=null;if(hb){hb.remove();hb=null;}setHud();
     const p=gmPanel(st,`<span class="gm-chip">المرحلة ${lv+1} من ${SL_LV.length}</span><h2>${L.n}</h2><p>${L.tip}</p>
       ${lv===4?`<p class="gm-small">${gmKb("K339").split(".").slice(0,2).join(".")}.</p>`:""}
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">جاهز</button>${lv>0?'<button class="btn gm-pick" type="button">اختر مرحلة</button>':""}</div>`);
