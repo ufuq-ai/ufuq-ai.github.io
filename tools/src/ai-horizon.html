@@ -55,6 +55,8 @@ button{cursor:pointer}
 .links.more-s{-webkit-mask-image:linear-gradient(to left,transparent,#000 2.5rem);mask-image:linear-gradient(to left,transparent,#000 2.5rem)}
 .links.more-s.more-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.5rem,#000 calc(100% - 2.5rem),transparent)}
 .links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}
+.links a.off{display:none}
+.links.tight a{padding-inline:9px;font-size:.88rem} /* 3.7.6: ما لا يتسع كاملًا يُخفى (navFit)، وهو في «كل أقسام أفق» */
 .links a:hover{color:var(--sky-fg)}
 .links a[aria-current="page"]{color:var(--sky-fg);background:var(--sky-line)}
 
@@ -1729,8 +1731,17 @@ footer .ver{display:block;margin-top:6px;opacity:.85}
 .st-card h3{font-size:1.08rem}
 .st-card p{margin:0;line-height:1.85}
 .st-empty{color:var(--muted);background:var(--surface-2);border-radius:14px;padding:14px 16px;margin:12px 0 0}
-.st-cite{background:var(--surface-2);border-radius:14px;padding:14px 16px;line-height:1.9;margin:0 0 10px;overflow-wrap:anywhere}
-.st-cite b{display:block;font-family:var(--f-display);margin-bottom:2px}
+.st-cite{background:var(--surface-2);border-radius:14px;padding:14px 16px 8px;line-height:1.85;margin:0 0 10px;display:flex;flex-direction:column;align-items:flex-start}
+.st-cite b{display:block;font-family:var(--f-display);margin-bottom:6px}
+.st-cite .st-l{display:block}
+.st-cite .url-chip{margin:3px 0 10px}
+/* 3.7.6: رابط إنجليزي داخل صفحة عربية: سطر خاص، اتجاه معزول، وكسر نظيف عند / و. و- بدل نص الكلمة */
+.url-chip{display:block;width:fit-content;max-width:100%;box-sizing:border-box;direction:ltr;unicode-bidi:isolate;text-align:left;font:500 .78rem/1.65 var(--f-mono);letter-spacing:0;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px 10px;text-decoration:none;overflow-wrap:anywhere;word-break:normal}
+a.url-chip:hover{border-color:var(--accent);color:var(--accent)}
+a.url-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.url-chip wbr{display:inline}
+.paper .url-chip{margin-top:3px;font-size:.72rem;padding:2px 8px;background:#f4f1fb;border-color:#ddd6f0;color:#3d3758}
+@media print{.url-chip{background:none;border:0;padding:0;color:#000}}
 .st-ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .st-ideas ol{margin:4px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:2px}
 .st-ideas li .link-btn{text-align:start;min-height:36px}
@@ -2859,7 +2870,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.5 · آخر تحديث 18 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.7.6 · آخر تحديث 19 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4241,9 +4252,24 @@ function goTo(e){ if(e.c==="glossary"){glossPending=e.t;if(location.hash==="#glo
 
 /* ---------- views ---------- */
 const view=$("#view");
-function setNav(r){document.querySelectorAll(".links a").forEach(a=>{if(a.dataset.r===r){a.setAttribute("aria-current","page");const L=a.parentElement;if(L&&L.scrollWidth>L.clientWidth+2){const lr=L.getBoundingClientRect(),ar=a.getBoundingClientRect();L.scrollLeft+=(ar.left+ar.width/2)-(lr.left+lr.width/2);}}else a.removeAttribute("aria-current");});navFade();}
+function setNav(r){document.querySelectorAll(".links a").forEach(a=>{if(a.dataset.r===r){a.setAttribute("aria-current","page");const L=a.parentElement;if(L&&L.scrollWidth>L.clientWidth+2){const lr=L.getBoundingClientRect(),ar=a.getBoundingClientRect();L.scrollLeft+=(ar.left+ar.width/2)-(lr.left+lr.width/2);}}else a.removeAttribute("aria-current");});navFit();}
+/* 3.7.6: حين لا يتسع الشريط لكل الأقسام كانت تظهر حروف مقصوصة من الأقسام المجاورة على طرفيه (مع التلاشي).
+   الآن يعرض الأقسام من أولها ما دامت تتسع كاملة، والقسم الحالي دائمًا، ويخفي الباقي (وكلها في زر «كل أقسام أفق» بجانبه). */
+function navFit(){const L=document.querySelector(".links");if(!L)return;const A=[...L.querySelectorAll("a:not([hidden])")];
+  A.forEach(a=>a.classList.remove("off"));L.classList.remove("tight");
+  if(L.offsetParent&&L.scrollWidth>L.clientWidth+1){const W=L.clientWidth,g=parseFloat(getComputedStyle(L).columnGap)||0,
+    w=A.map(a=>a.getBoundingClientRect().width),cur=A.findIndex(a=>a.getAttribute("aria-current")==="page");
+    /* القسم الحالي وحده لا يتسع: نصغّره قليلًا، وإن لم يتسع بعدها يُخفى (والعنوان في الصفحة نفسها) */
+    if(cur>-1&&w[cur]>W+.5){L.classList.add("tight");w[cur]=A[cur].getBoundingClientRect().width;if(w[cur]>W+.5){A[cur].classList.add("off");w[cur]=0;}}
+    let used=cur>-1?w[cur]:0,full=cur>-1&&!w[cur];const keep=new Set(cur>-1?[cur]:[]);
+    A.forEach((a,i)=>{if(i===cur||full)return;if(used+(keep.size?g:0)+w[i]<=W+.5){used+=(keep.size?g:0)+w[i];keep.add(i);}else full=true;});
+    A.forEach((a,i)=>{if(!keep.has(i)||!w[i])a.classList.add("off");});L.scrollLeft=0;}
+  navFade();}
 function navFade(){const L=document.querySelector(".links");if(!L)return;const max=L.scrollWidth-L.clientWidth,sl=Math.abs(L.scrollLeft);L.classList.toggle("more-s",max>2&&sl>2);L.classList.toggle("more-e",max>2&&sl<max-2);}
-(function(){const L=document.querySelector(".links");if(!L)return;L.addEventListener("scroll",navFade,{passive:true});addEventListener("resize",navFade);navFade();})();
+(function(){const L=document.querySelector(".links");if(!L)return;L.addEventListener("scroll",navFade,{passive:true});addEventListener("resize",navFit);navFit();
+  /* حجم الخط وتحميل الخطوط يغيّران عرض الأقسام */
+  if(window.ResizeObserver){const b=document.querySelector(".top .brand");let w0=0;const ro=new ResizeObserver(()=>{const w=b?b.offsetWidth:0;if(w!==w0){w0=w;navFit();}});if(b)ro.observe(b);}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navFit);})();
 
 /* حدث الأسبوع: يحدّثه التحديث الأسبوعي. date يوم الحدث بتوقيت السعودية (YYYY-MM-DD) بلا ساعة ما لم تعلنها الجهة الرسمية،
    until آخر يوم يظهر فيه، entry رقم المعلومة في الموسوعة أو ""، after جملة تظهر بعد موعده ولا تدّعي نتيجة لم تتأكد. null يخفي الشريط. */
@@ -4949,6 +4975,12 @@ function renderPath(){
   w.append(el("p","pt-src","تتغير شروط الوكالات مع كل دفعة جديدة، فارجع إلى موقعها الرسمي حين تفتح باب التقديم."));
   view.append(w);
 }
+/* ===== 3.7.6: رابط إنجليزي يُعرض داخل صفحة عربية =====
+   في سطر خاص، معزول باتجاه LTR، ويُسمح بكسره بعد / و. و- و# و? و& و= فقط، فلا تنكسر كلمة في نصها. */
+function urlChip(u){const a=el("a","url-chip");a.href=u;a.target="_blank";a.rel="noopener";a.dir="ltr";a.lang="en";
+  const m=u.match(/^https?:\/\/[^/]*/),head=m?m[0]:"",parts=(head?[head]:[]).concat(u.slice(head.length).replace(/([\/.\-#?&=_])/g,"$1\n").split("\n"));
+  parts.forEach((p,i)=>{if(i)a.append(el("wbr"));if(p)a.append(p);});return a;}
+const LRM="\u200e";
 /* ===== صفحة «للطلاب» (1.10): كل ما فيها من معلومات الموسوعة الموثقة ===== */
 const ST_IDEAS=[
  ["astronomy","لماذا تتغير أطوار القمر وتحدث الكسوفات؟",["K8","K59","K60","K58"]],
@@ -4961,7 +4993,8 @@ const ST_IDEAS=[
  ["ai","كيف يساعد الذكاء الاصطناعي علماء الفلك؟",["K171","K172","K186","K183"]]];
 const stToday=()=>new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"});
 function stCite(e){const src=e.src?cleanTxt(e.src):"";
-  return (e.url?"المصدر الأصلي: "+src+"، "+e.url+"\n":"")+"من موسوعة «أفق الذكاء»: «"+cleanTxt(e.t)+"»، "+factLink(e)+"، اطّلعت عليه في "+stToday()+".";}
+  /* 3.7.6: كل رابط في سطر وحده وبعده LRM، فلا تتلخبط الفواصل حوله ولا تقفز «/» الأخيرة حين يُلصق في مستند عربي */
+  return (e.url?"المصدر الأصلي: "+src+"\n"+e.url+LRM+"\n":"")+"من موسوعة «أفق الذكاء»: «"+cleanTxt(e.t)+"»\n"+factLink(e)+LRM+"\nاطّلعت عليه في "+stToday()+".";}
 async function stCopy(text,ok){
   try{await navigator.clipboard.writeText(text);toast(ok);return true;}catch(_){}
   try{const t=el("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;opacity:0;top:0";document.body.append(t);t.select();const r=document.execCommand("copy");t.remove();if(r){toast(ok);return true;}}catch(_){}
@@ -4992,8 +5025,8 @@ function renderStudents(){
   s1.append(f,res);
   /* المصدر */
   const s2=sec("اكتب المصدر في بحثك","ضع في آخر بحثك قائمة اسمها «المراجع»، واذكر فيها المصدر الأصلي لكل معلومة أخذتها. وزر «انسخها مع المصدر» يكتبه لك هكذا:");
-  const ex=KB_BY_ID.K20,ce=el("p","st-cite");ce.append(el("b",null,"مثال من معلومة «"+cleanTxt(ex.t)+"»"));
-  stCite(ex).split("\n").forEach((l,i)=>{if(i)ce.append(el("br"));l.split(/(https:\/\/[^\s،]+)/).forEach(x=>{if(/^https:/.test(x)){const u=el("span",null,x);u.dir="ltr";ce.append(u);}else if(x)ce.append(x);});});
+  const ex=KB_BY_ID.K20,ce=el("div","st-cite");ce.append(el("b",null,"مثال من معلومة «"+cleanTxt(ex.t)+"»"));
+  stCite(ex).split("\n").forEach(l=>{l=l.replace(/\u200e/g,"");ce.append(/^https:\/\//.test(l)?urlChip(l):el("span","st-l",l));});
   s2.append(ce,el("p","muted","والمصدر الأصلي (مثل ناسا) أهم من الموسوعة نفسها، فهو الذي يثبت المعلومة."));
   /* أفكار */
   const s3=sec("أفكار بحوث جاهزة","اختر فكرة، وابدأ من هذه المعلومات الموثقة، ثم اقرأ أكثر في قسمها."),g=el("div","st-ideas");
@@ -5055,7 +5088,7 @@ function renderTeachers(){
     pick.forEach(q=>{const order=tcShuffle([0,1,2,3]),li=el("li","pr-q"),ul=el("ul","pr-opts");
       li.append(el("b",null,q[0]));order.forEach((o,i)=>ul.append(el("li",null,TC_LETTERS[i]+") "+q[1][o])));li.append(ul);ol.append(li);
       const e=KB_BY_ID[q[4]],k=el("li");k.append(el("b",null,TC_LETTERS[order.indexOf(q[2])]+") "+q[1][q[2]]),el("br"),el("span",null,q[3]));
-      if(e&&e.src){const sm=el("small",null,"المصدر: "+cleanTxt(e.src));if(e.url){const u=el("span",null,e.url);u.dir="ltr";sm.append(" · ",u);}k.append(el("br"),sm);}kol.append(k);});
+      if(e&&e.src){const sm=el("small",null,"المصدر: "+cleanTxt(e.src));k.append(el("br"),sm);if(e.url)k.append(urlChip(e.url));}kol.append(k);});
     key.append(el("h3",null,"ورقة الإجابات"),kol);
     p.append(ol,key,el("p","pr-foot","من موسوعة «أفق الذكاء» · ufuq-ai.github.io · أسئلة من معلومات موثقة بمصادرها"));
     out.append(p);pr.hidden=false;pr.onclick=()=>tcPrint(p);};
@@ -5478,6 +5511,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"3.7.6",date:"2026-12-19",title:"روابط مرتبة على الجوال",items:["في صفحة «للطلاب» صار كل رابط إنجليزي في سطر خاص وبخط واضح، فلا ينكسر في نص الكلمة ولا تتلخبط حوله الفواصل، ومثله في ورقة إجابات «للمعلمين». وزر «انسخها مع المصدر» يضع كل رابط في سطر وحده، فيبقى مرتبًا حين تلصقه في بحثك.","وفي الشكل الكلاسيكي على الجوال صار شريط الأقسام في الأعلى يعرض ما يتسع منها كاملًا، بلا حروف مقصوصة على طرفيه، وبقية الأقسام في زر «كل أقسام أفق» بجانبه."]},
  {v:"3.7.5",date:"2026-12-18",title:"زر «اسأل أفق» لا يختفي فجأة",items:["على الجوال كان زر «اسأل أفق» يختفي فور إغلاقه، أو بعد فتح رابط من جوابه، لأن الصفحة ترجع بك إلى مكانك. صار لا يختفي إلا حين تنزل في الصفحة بنفسك، ويرجع مع أي صعود كما كان، ويظهر مع كل صفحة تفتحها."]},
  {v:"3.7.4",date:"2026-12-18",title:"تحديث أسبوعي",items:["اكتمل نشر نتائج جولة الرصد الرابعة لموجات الجاذبية فبلغت الرصود المؤكدة 490، ودخلت المركبة هيرا مرحلة الدراسة التفصيلية للكويكبين، وثلاث معلومات جديدة عن طعام رواد الفضاء وغياب النجوم عن صور القمر ورؤية محطة الفضاء الدولية من الأرض، وثلاثة تعليقات جديدة في «وضع المزح»."]},
  {v:"3.7.3",date:"2026-12-17",title:"إشارات في التبويب",items:["في التبويب إشارات نادرة لمحبي سلسلة «آليات القتل» (Murder Drones)، منها عناوين من موقع Absolute Solver كما هي، واثنتان من عندنا."]},
