@@ -127,6 +127,7 @@ PAIRS = [
     ('el("p","legend","الأرقام بلا وسم قياسات أو أحداث موثقة. «تقدير» قيمة تقريبية، و«استنتاج» ناتج عن نموذج علمي، و«سؤال مفتوح» لم يُحسم بعد.")',
      'el("p","legend","Numbers without a tag are measurements or documented events. “Estimate” is an approximate value, “Inference” comes from a scientific model, and “Open question” is not settled yet.")'),
     # the rocket and the lab are not in English yet
+    ('  if(s.id==="astrophysics"||s.id==="blackholes")art.append(slCta()); /* 3.8 */\n', ''),
     ('  if(s.id==="exploration")art.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، ثم قُد صاروخك في «مهمة الإطلاق»: عبر أقصى ضغط، وأعد مرحلته الأولى إلى المنصة، وأوصله إلى المدار."));\n', ''),
     ('  if(s.id==="ai")art.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));\n', ''),
     ('pager.setAttribute("aria-label","المواضيع");', 'pager.setAttribute("aria-label","Topics");'),

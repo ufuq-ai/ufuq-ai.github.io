@@ -1,0 +1,47 @@
+# مؤقت (3.8 «حياة نجم»): يشغّل كل الاختبارات على الفرع وعلى main للمقارنة، ويصوّر الصفحة على الجوال. يُحذف قبل الدمج.
+name: tmp 3.8 tests
+on:
+  push:
+    branches: [claude/starlife-3-8]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: mainx
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-core fonts-noto-color-emoji >/dev/null 2>&1 || true
+      - name: branch tests
+        run: |
+          mkdir -p shots
+          for d in . mainx; do (cd $d/tools/tests && cp ../../index.html site.html && cp ../../index.html test.html && cp ../../en/index.html en.html && mkdir -p vault && cp ../../vault/* vault/ 2>/dev/null || true); done
+          cd tools/tests
+          node data.js > ../../shots/b-data.txt 2>&1 || true
+          node flows.js > ../../shots/b-flows.txt 2>&1 || true
+          node en.js > ../../shots/b-en.txt 2>&1 || true
+          node coverage.js > ../../shots/b-cov.txt 2>&1 || true
+          node ask.js > ../../shots/b-ask.txt 2>&1 || true
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node tmp-sl.js > ../../shots/b-sl.txt 2>&1 || true
+      - name: main tests
+        run: |
+          cd mainx/tools/tests
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node data.js > $GITHUB_WORKSPACE/shots/m-data.txt 2>&1 || true
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node flows.js > $GITHUB_WORKSPACE/shots/m-flows.txt 2>&1 || true
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node en.js > $GITHUB_WORKSPACE/shots/m-en.txt 2>&1 || true
+          NODE_PATH=$GITHUB_WORKSPACE/node_modules node ask.js > $GITHUB_WORKSPACE/shots/m-ask.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots/

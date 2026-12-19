@@ -45,6 +45,8 @@ function renderTopic(id){
    (joke mode is saved in the browser and shared with the Arabic page, so it may be on here too) */
 function funFor(){return null;}
 function chartFor(){return null;}
+/* 3.8: «حياة نجم» (#starlife) is Arabic only for now, so no link to it under the facts */
+function slFor(){return null;}
 
 /* the share picture (1080×1350), the Arabic design drawn left to right */
 async function factCard(e){

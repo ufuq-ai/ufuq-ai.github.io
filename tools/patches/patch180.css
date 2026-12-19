@@ -1,0 +1,148 @@
+/* ===== 3.8 «حياة نجم» (#starlife): الرسوم على سماء داكنة ثابتة في الوضعين، والباقي بألوان الموقع ===== */
+.sl-head h1{font-size:clamp(2rem,6vw,2.8rem)}
+.sl-sec{padding-block:18px 26px}
+.sl-sec h2{font-size:clamp(1.3rem,4.6vw,1.65rem);margin:2px 0 10px}
+.sl-sec a.link-btn{text-decoration:none}
+.sl-kick{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:.8rem;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 12px}
+.sl-fine{font-size:.84rem;color:var(--muted);line-height:1.8;margin-top:10px}
+.sl-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:5px}
+.sl-switch button{border:0;background:transparent;border-radius:12px;min-height:48px;font-family:var(--f-display);font-weight:700;font-size:1rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,color .25s,box-shadow .25s}
+.sl-switch button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 2px 10px rgba(40,20,90,.12)}
+.sl-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sl-dot.sun{background:radial-gradient(#fff6d8,#ffc24a);box-shadow:0 0 8px #ffc24a}
+.sl-dot.big{width:15px;height:15px;background:radial-gradient(#ffb070,#d8402a);box-shadow:0 0 9px #ff6a3d}
+.sl-pnote{color:var(--muted);font-size:.93rem;margin:10px 2px 4px;min-height:1.7em}
+.sl-road{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.sl-road::before{content:"";position:absolute;inset-block:40px 40px;inset-inline-start:41px;width:2px;background:linear-gradient(var(--accent),#ff8a4d 70%,#4fd8ff);opacity:.45;border-radius:2px}
+.sl-road[data-p="big"]::before{background:linear-gradient(var(--accent),#ff5a36 55%,#fff3c4 80%,#9aa3b5)}
+.sl-st{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;padding:10px 0;position:relative}
+.sl-art{width:84px;height:84px;border-radius:22px;overflow:hidden;background:radial-gradient(120% 120% at 70% 20%,var(--sky-2),var(--sky));border:1px solid var(--sky-line);box-shadow:0 6px 18px rgba(20,10,50,.22);position:relative;z-index:1}
+.sl-art svg{width:100%;height:100%;display:block}
+.sl-tx{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px 10px;min-width:0}
+.sl-hd{display:flex;align-items:baseline;gap:8px}
+.sl-hd h3{font-size:1.08rem}
+.sl-n{flex:none;font-family:var(--f-display);font-weight:700;font-size:.78rem;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;line-height:1}
+.sl-chip{display:inline-block;font-size:.8rem;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:0 10px;margin:4px 0 6px}
+.sl-tx p{line-height:1.85}
+.sl-lnk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.sl-lnk a{min-height:32px;display:inline-flex;align-items:center}
+@media (min-width:640px){.sl-st{grid-template-columns:112px minmax(0,1fr);gap:18px}.sl-art{width:112px;height:112px;border-radius:26px}.sl-road::before{inset-inline-start:55px}}
+
+/* لماذا يتمدد ويبرد؟ */
+.sl-why{margin:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px;overflow:hidden}
+.sl-whysky{background:radial-gradient(120% 100% at 50% 0%,var(--sky-2),var(--sky));border-radius:16px;position:relative}
+.sl-whysky svg{display:block;width:100%;height:auto;max-height:300px}
+.sl-sc{transform-origin:150px 110px;transition:transform 1.1s cubic-bezier(.3,.7,.2,1),opacity .8s}
+#slw-env-c,#slw-core-c{transition:fill 1s}
+.sl-wlab{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;padding:0 10px 10px;color:var(--sky-muted);font-size:.8rem}
+.sl-wlab span{display:inline-flex;align-items:center;gap:6px}
+.sl-key{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sl-key.core{background:#fff3c4}.sl-key.shell{background:#ffb35a}.sl-key.ref{border:1.5px dashed rgba(220,205,255,.7)}
+.sl-meter{display:grid;gap:6px;margin:12px 2px 4px}
+.sl-meter div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);align-items:center;gap:10px;font-size:.84rem;color:var(--muted)}
+.sl-meter b{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;display:block}
+.sl-meter i{display:block;height:100%;border-radius:999px;transition:width .9s cubic-bezier(.3,.7,.2,1)}
+#slw-g{background:linear-gradient(90deg,#8f6bff,#c3a6ff)}#slw-p{background:linear-gradient(90deg,#ff8a3d,#ffd56b)}
+.sl-why figcaption{padding:8px 4px 2px;min-height:9.5em}
+.sl-why figcaption h3{font-size:1.08rem;margin-bottom:4px}
+.sl-steps{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 2px}
+.sl-steps .btn{min-height:44px}
+.sl-steps .btn:disabled{opacity:.4;cursor:default}
+.sl-dots{display:flex;gap:6px}
+.sl-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.sl-dots i.on{background:var(--accent);transform:scale(1.3)}
+.sl-book{margin-top:16px;background:var(--surface-2);border-radius:20px;padding:16px}
+.sl-book blockquote{margin:10px 0;padding:10px 14px;border-inline-start:4px solid var(--accent);background:var(--surface);border-radius:12px;font-family:var(--f-display);font-weight:600;line-height:1.8}
+.sl-book ul{margin:8px 0 12px;padding-inline-start:20px;display:grid;gap:6px}
+.sl-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sl-three div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column}
+.sl-three b{font-family:var(--f-display);font-size:.95rem}
+.sl-three span{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* مختبر الحرارة */
+.sl-lab{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px}
+.sl-labsky{height:240px;border-radius:16px;background:radial-gradient(100% 100% at 50% 30%,var(--sky-2),var(--sky));position:relative;overflow:hidden;display:grid;place-items:center}
+.sl-star{border-radius:50%;transition:width .25s,height .25s,box-shadow .25s;grid-area:1/1}
+.sl-ref-sun{width:24px;height:24px;border-radius:50%;border:1.5px dashed rgba(230,220,255,.75);grid-area:1/1;z-index:1}
+.sl-labcap{position:absolute;bottom:8px;inset-inline-start:12px;font-size:.76rem;color:var(--sky-muted)}
+.sl-ctl{display:grid;gap:4px;margin-top:12px}
+.sl-ctl label{font-size:.92rem}
+.sl-ctl label b{font-family:var(--f-display);color:var(--accent)}
+.sl-ctl input[type=range]{width:100%;accent-color:var(--accent);min-height:36px;margin:0 0 6px}
+.sl-pre{display:flex;flex-wrap:wrap;gap:8px}
+.sl-pre .btn{min-height:42px}
+.sl-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sl-out div{background:var(--surface-2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.sl-out span{font-size:.8rem;color:var(--muted);line-height:1.5}
+.sl-out b{font-family:var(--f-display);font-size:1.05rem}
+
+/* الشمس ومنكب الجوزاء */
+.sl-two{display:grid;gap:12px;margin-top:10px}
+@media (min-width:640px){.sl-two{grid-template-columns:1fr 1fr}}
+.sl-card{border-radius:22px;padding:16px;color:var(--sky-fg);border:1px solid var(--sky-line);display:flex;flex-direction:column;gap:8px}
+.sl-card.sun{background:radial-gradient(90% 80% at 100% 0%,rgba(255,196,80,.38),transparent 60%),var(--sky-2)}
+.sl-card.bet{background:radial-gradient(90% 80% at 100% 0%,rgba(255,80,50,.4),transparent 60%),var(--sky-2)}
+.sl-card h3{font-size:1.2rem}
+.sl-card p{color:var(--sky-muted);line-height:1.85}
+.sl-card .link-btn{color:var(--sky-accent);margin-top:auto}
+.sl-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sl-stats li{background:rgba(255,255,255,.06);border:1px solid var(--sky-line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.sl-stats b{font-family:var(--f-display);font-size:.98rem}
+.sl-stats span{font-size:.78rem;color:var(--sky-muted);line-height:1.55}
+.sl-life{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:22px}
+.sl-life i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px;background:linear-gradient(270deg,#ffd56b,#ff9a4d)}
+.sl-life b{position:absolute;top:-22px;transform:translateX(50%);font-size:.74rem;color:#ffd56b;white-space:nowrap}
+.sl-lifeax{display:flex;justify-content:space-between;font-size:.74rem;color:var(--sky-muted)}
+
+/* طبقات البصل */
+.sl-ob{display:grid;gap:8px;margin-top:12px}
+.sl-orow{display:grid;grid-template-columns:7.5em minmax(0,1fr);grid-template-areas:"n b" ". t";gap:2px 10px;align-items:center}
+.sl-on{grid-area:n;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.sl-on::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.sl-obar{grid-area:b;height:14px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.sl-obar i{display:block;height:100%;background:var(--c);border-radius:999px;transform-origin:right;animation:sl-obar 1.2s cubic-bezier(.3,.7,.2,1) both}
+.sl-orow>b{grid-area:t;font-size:.8rem;color:var(--muted);font-weight:500}
+@keyframes sl-obar{from{transform:scaleX(0)}}
+
+/* الأسئلة والمصادر */
+.sl-ask{gap:8px;margin-top:8px}
+.sl-ask .schip{color:var(--fg);border-color:var(--line);background:var(--surface);min-height:44px;padding:8px 14px}
+.sl-ask .schip:hover{border-color:var(--accent);color:var(--accent)}
+.sl-srch{font-size:1rem;margin-top:22px}
+.sl-src{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:4px;font-size:.88rem}
+.sl-src a{color:var(--accent)}
+/* رابط الرحلة تحت المعلومات */
+.sl-gop{margin-top:8px}
+.sl-go{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px 4px 14px;min-height:36px}
+.msg .sl-go{color:var(--sky-accent);background:rgba(180,150,255,.14)}
+.sl-cta .sl-mini{max-width:240px}
+
+/* الحركة: هادئة، وتتوقف مع «تقليل الحركة» */
+@media (prefers-reduced-motion:no-preference){
+  .sl-art .sl-pulse{animation:sl-pulse 3.6s ease-in-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-drift{animation:sl-drift 9s ease-in-out infinite alternate}
+  .sl-art .sl-drift2{animation:sl-drift 11s ease-in-out infinite alternate-reverse}
+  .sl-art .sl-spin{animation:sl-tilt 6s ease-in-out infinite alternate;transform-origin:60px 60px}
+  .sl-art .sl-jet{animation:sl-jet 2.4s ease-in-out infinite}
+  .sl-art .sl-ring{animation:sl-ring 2.2s ease-in-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-grow{animation:sl-grow 4s ease-in-out infinite alternate;transform-origin:60px 60px}
+  .sl-art .sl-boil{animation:sl-boil 5s ease-in-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-flash{animation:sl-flash 2.8s ease-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-expand{animation:sl-expand 6s ease-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-crush{animation:sl-crush 2.6s ease-in infinite;transform-origin:60px 60px}
+  .sl-art .sl-burst{animation:sl-burst 3.2s ease-out infinite;transform-origin:60px 60px}
+  .sl-art .sl-spin2{animation:sl-sweep 1.6s linear infinite;transform-origin:32px 60px}
+}
+@keyframes sl-pulse{50%{transform:scale(1.07)}}
+@keyframes sl-drift{to{transform:translate(6px,-4px)}}
+@keyframes sl-tilt{to{transform:rotate(-8deg)}}
+@keyframes sl-jet{50%{opacity:.35}}
+@keyframes sl-ring{50%{transform:scale(1.18);opacity:.65}}
+@keyframes sl-grow{to{transform:scale(1.12)}}
+@keyframes sl-boil{33%{transform:scale(1.04) rotate(4deg)}66%{transform:scale(.98) rotate(-3deg)}}
+@keyframes sl-flash{0%,60%,100%{transform:scale(.7);opacity:.75}70%{transform:scale(1.5);opacity:1}}
+@keyframes sl-expand{from{transform:scale(.55);opacity:1}to{transform:scale(1.05);opacity:.55}}
+@keyframes sl-crush{0%{transform:scale(1.25)}85%{transform:scale(.6)}100%{transform:scale(1.25)}}
+@keyframes sl-burst{0%{transform:scale(.3);opacity:1}80%{opacity:.9}100%{transform:scale(1.1);opacity:.2}}
+@keyframes sl-sweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sl-sc,.sl-meter i,.sl-star{transition:none}.sl-obar i{animation:none}}

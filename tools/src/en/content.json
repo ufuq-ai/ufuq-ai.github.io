@@ -4446,6 +4446,86 @@
     "a": "نعم، فهي تبدو بحسب ناسا مثل طائرة أو نجم ساطع جدًا يتحرك في سماء الليل، لكنها أسرع من الطائرة المعتادة، وليس فيها أضواء تومض، ولا تغيّر اتجاهها. ولا تظهر إلا في ساعات قليلة قبل شروق الشمس أو بعد غروبها، حين تضيئها الشمس والسماء حولها أظلم. ويعرض تطبيق ناسا «Spot the Station» مواعيد مرورها فوق موقعك، وينبّهك قبلها.",
     "tag": ""
    }
+  },
+  {
+   "id": "K331",
+   "t": "Why doesn't a star collapse under its own gravity?",
+   "a": "Because inside it a pull and a push are in balance. Gravity pulls all of the star's matter toward its center, while nuclear fusion in its core releases energy that heats the gas, raising its pressure so it pushes outward. As long as the two are equal, the star keeps roughly the same size. This is called “hydrostatic equilibrium”. It is how the Sun has stayed stable for billions of years, and when the balance breaks late in a star's life, its size changes a lot.",
+   "ar": {
+    "t": "لماذا لا ينهار النجم تحت ثقل جاذبيته؟",
+    "a": "لأن في داخله شدًّا ودفعًا متعادلين. الجاذبية تشد مادة النجم كلها نحو مركزه، والاندماج النووي في قلبه يطلق طاقة تسخّن الغاز فيرتفع ضغطه ويدفع إلى الخارج. وما دامت القوتان متعادلتين يبقى حجم النجم ثابتًا تقريبًا، وهذا ما يسمى «التوازن الهيدروستاتيكي». وبه تبقى الشمس مستقرة منذ مليارات السنين، وإذا اختل في آخر عمر النجم تغيّر حجمه كثيرًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K332",
+   "t": "Why does a star swell and its surface cool as it ages?",
+   "a": "When the hydrogen in a star's core runs out, fusion stops there, so gravity wins: the core shrinks and gets even hotter. That heat ignites hydrogen in a shell around the core, so more energy leaves the star than before. It pushes the outer layers, which swell until the star's diameter is about a hundred times larger, and then the star settles into a new balance at its bigger size. The surface cools because the energy is spread over a much larger area, so each square meter gets a smaller share, even though the star as a whole is now brighter. This is a red giant, and it is what textbooks mean when they say that “the force of radiation overcomes gravity, so the star expands and its temperature drops”.",
+   "ar": {
+    "t": "لماذا يتمدد النجم ويبرد سطحه حين يشيخ؟",
+    "a": "حين ينفد الهيدروجين في قلب النجم يتوقف الاندماج هناك، فتغلب الجاذبية وينكمش القلب ويسخن أكثر. وهذه الحرارة تشعل الهيدروجين في قشرة حول القلب، فتخرج من النجم طاقة أكثر من قبل، تدفع طبقاته الخارجية فتنتفخ حتى يكبر قطره نحو مئة مرة، ثم يستقر على توازن جديد بحجمه الكبير. ويبرد سطحه لأن الطاقة تتوزع على مساحة أكبر بكثير، فيصيب كل متر مربع منه نصيب أقل، مع أن النجم كله صار أسطع. هذا هو العملاق الأحمر، وهذا ما تعنيه الكتب بقولها إن «قوة الإشعاع تتغلب على الجاذبية فيتمدد النجم وتقل حرارته».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K333",
+   "t": "Is a red giant dimmer than the Sun because it is cooler?",
+   "a": "No, it is far brighter. A star's total brightness depends on both the temperature of its surface and the area of its surface. Each square meter of a red giant's surface is indeed cooler and dimmer than the Sun's surface today, but its surface area is thousands of times larger, so the total light leaving it is greater. That is why the European Space Agency says a star's luminosity increases as its size grows at this stage. Its color, closer to orange than red, shows that its surface is cool, not that its light is weak.",
+   "ar": {
+    "t": "هل العملاق الأحمر أخفت من الشمس لأنه أبرد؟",
+    "a": "لا، بل أسطع منها بكثير. فسطوع النجم كله يعتمد على حرارة سطحه وعلى مساحة سطحه معًا. صحيح أن كل متر مربع من سطح العملاق الأحمر أبرد وأخفت من سطح الشمس اليوم، لكن مساحة سطحه أكبر بآلاف المرات، فمجموع الضوء الخارج منه أكبر. ولهذا تقول وكالة الفضاء الأوروبية إن سطوع النجم يزداد كلما كبر حجمه في هذه المرحلة. ولونه، وهو أقرب إلى البرتقالي منه إلى الأحمر، يدل على برودة سطحه لا على ضعف ضوئه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K334",
+   "t": "What is the helium flash?",
+   "a": "It is the sudden ignition of helium in the core of a star like the Sun after it has become a red giant. The core, now full of helium, keeps shrinking and heating until it reaches about 100 million kelvin, the temperature needed to fuse helium into carbon. This fusion then starts very quickly, “in a flash”, and the star returns to a new balance in which it burns helium in its core.",
+   "ar": {
+    "t": "ما وميض الهيليوم؟",
+    "a": "هو اشتعال الهيليوم فجأة في قلب نجم مثل الشمس بعد أن يصير عملاقًا أحمر. فالقلب الذي امتلأ بالهيليوم يواصل الانكماش والسخونة حتى يبلغ نحو 100 مليون كلفن، وهي الحرارة اللازمة لاندماج الهيليوم في كربون، فيبدأ هذا الاندماج بسرعة كبيرة «في ومضة»، ثم يعود النجم إلى توازن جديد يحرق فيه الهيليوم في قلبه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K335",
+   "t": "What decides whether a star dies quietly or explodes?",
+   "a": "Its mass at birth. NASA says that a star of less than about 8 times the Sun's mass swells into a red giant, then sheds its outer layers, and its core remains as a white dwarf, with no explosion. A star of about 8 to 20 times the Sun's mass ends in a supernova explosion that leaves a neutron star, and a heavier one leaves a black hole. These limits are approximate.",
+   "ar": {
+    "t": "ما الذي يحدد هل يموت النجم بهدوء أم بانفجار؟",
+    "a": "كتلته عند ولادته. تقول ناسا إن النجم الذي كتلته أقل من نحو 8 أضعاف كتلة الشمس يتضخم إلى عملاق أحمر، ثم ينفث طبقاته الخارجية ويبقى قلبه قزمًا أبيض، بلا انفجار. أما النجم الذي كتلته بين 8 و20 ضعف كتلة الشمس تقريبًا فينتهي بانفجار مستعر أعظم يترك نجمًا نيوترونيًا، والأثقل منه يترك ثقبًا أسود. وهذه الحدود تقريبية.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K336",
+   "t": "What happens inside a massive star before it explodes?",
+   "a": "Its interior becomes layered like an onion. After hydrogen it fuses helium, then carbon, then heavier and heavier elements, with each fuel burning in a shell around the core. Each stage is shorter than the one before: in a star of about 20 times the Sun's mass, hydrogen lasts about 10 million years, helium about a million years, carbon about a thousand years, oxygen about a year, and silicon only about a week. When the core becomes iron, fusion stops, the core collapses in less than a second, and the star explodes as a supernova.",
+   "ar": {
+    "t": "ماذا يحدث داخل النجم الضخم قبل أن ينفجر؟",
+    "a": "يصير داخله طبقات كطبقات البصل. فبعد الهيدروجين يدمج الهيليوم، ثم الكربون، ثم عناصر أثقل فأثقل، ويحترق كل وقود في طبقة حول القلب. وكل مرحلة أقصر من التي قبلها: في نجم كتلته نحو 20 ضعف كتلة الشمس يدوم الهيدروجين نحو 10 ملايين سنة، والهيليوم نحو مليون سنة، والكربون نحو ألف سنة، والأكسجين نحو سنة، والسيليكون نحو أسبوع فقط. وحين يصير القلب حديدًا يتوقف الاندماج، فينهار القلب في أقل من ثانية وينفجر النجم مستعرًا أعظم.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K337",
+   "t": "How old is the Sun, and how much of its life is left?",
+   "a": "The Sun formed about 4.6 billion years ago, and it is now roughly in the middle of the long stage in which it fuses hydrogen in its core. NASA estimates it will last about another 5 billion years before it becomes a white dwarf. Along the way it will swell into a red giant that may swallow Mercury and Venus, and possibly Earth. These figures come from models of how stars evolve, not from a direct measurement of the Sun's future.",
+   "ar": {
+    "t": "كم عمر الشمس؟ وكم بقي من حياتها؟",
+    "a": "تكوّنت الشمس قبل نحو 4.6 مليار سنة، وهي الآن في منتصف المرحلة الطويلة التي تدمج فيها الهيدروجين في قلبها تقريبًا. وتقدّر ناسا أنها ستبقى نحو 5 مليارات سنة أخرى قبل أن تصير قزمًا أبيض. وفي الطريق تتضخم إلى عملاق أحمر قد يبتلع عطارد والزهرة، وربما الأرض. وهذه أرقام من نماذج تطور النجوم، لا من قياس مباشر لمستقبل الشمس.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K338",
+   "t": "When will Betelgeuse explode?",
+   "a": "No one knows an exact date. Betelgeuse is a red supergiant in the constellation Orion, about 15 times the Sun's mass, only about 10 million years old, and about 700 light-years from us. It is in the last stages of its life and will end in a supernova explosion, but NASA says this is unlikely to happen for about another 100,000 years. This is an uncertain estimate.",
+   "ar": {
+    "t": "متى سينفجر نجم منكب الجوزاء؟",
+    "a": "لا أحد يعرف موعدًا دقيقًا. منكب الجوزاء عملاق أحمر فائق في كوكبة الجبار، كتلته نحو 15 ضعف كتلة الشمس، وعمره نحو 10 ملايين سنة فقط، ويبعد عنا نحو 700 سنة ضوئية. وهو في آخر مراحل حياته وسينتهي بانفجار مستعر أعظم، لكن ناسا تقول إن ذلك لا يُرجَّح أن يحدث قبل نحو 100,000 سنة. وهذا تقدير غير مؤكد.",
+    "tag": "تقدير"
+   }
   }
  ],
  "sources": {
