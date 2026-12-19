@@ -49,7 +49,8 @@ button{cursor:pointer}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
 .brand .logo{flex:none;display:block;border-radius:8px;box-shadow:0 0 14px rgba(150,110,255,.35)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.18rem;text-decoration:none;white-space:nowrap}
-.links{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none;min-width:0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.links a{scroll-snap-align:center}
 .links::-webkit-scrollbar{display:none}
 .links.more-e{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5rem);mask-image:linear-gradient(to right,transparent,#000 2.5rem)}
 .links.more-s{-webkit-mask-image:linear-gradient(to left,transparent,#000 2.5rem);mask-image:linear-gradient(to left,transparent,#000 2.5rem)}
@@ -3109,8 +3110,10 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .gm-hud{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;white-space:nowrap}
 .gm-h-sc{color:#ffd796;font-size:1.1rem;direction:ltr;unicode-bidi:isolate}
 .gm-h-ok{color:#c4abff;font-size:.92rem}
-.gm-h-lv i{font-style:normal;color:#ff6f91;margin-inline-start:1px;font-size:1rem}
-.gm-h-lv i.off{color:rgba(255,255,255,.18)}
+.gm-h-lv{display:inline-flex;gap:2px;align-items:center}
+.gm-h-lv i{font-style:normal;color:#ff6f91;display:inline-flex;transition:color .3s,transform .3s}
+.gm-h-lv i.off{color:rgba(255,255,255,.2);transform:scale(.85)}
+.gm-ht{width:18px;height:18px;display:block}
 .gm-stage{position:relative;flex:1;min-height:0;overflow:hidden}
 .gm-cv{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .gm-cv:focus-visible{box-shadow:inset 0 0 0 3px #c4abff}
@@ -3214,7 +3217,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.10.1 · آخر تحديث 19 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.10.2 · آخر تحديث 19 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4626,9 +4629,8 @@ function navFit(){const L=document.querySelector(".links");if(!L)return;const A=
     w=A.map(a=>a.getBoundingClientRect().width),cur=A.findIndex(a=>a.getAttribute("aria-current")==="page");
     /* القسم الحالي وحده لا يتسع: نصغّره قليلًا، وإن لم يتسع بعدها يُخفى (والعنوان في الصفحة نفسها) */
     if(cur>-1&&w[cur]>W+.5){L.classList.add("tight");w[cur]=A[cur].getBoundingClientRect().width;if(w[cur]>W+.5){A[cur].classList.add("off");w[cur]=0;}}
-    let used=cur>-1?w[cur]:0,full=cur>-1&&!w[cur];const keep=new Set(cur>-1?[cur]:[]);
-    A.forEach((a,i)=>{if(i===cur||full)return;if(used+(keep.size?g:0)+w[i]<=W+.5){used+=(keep.size?g:0)+w[i];keep.add(i);}else full=true;});
-    A.forEach((a,i)=>{if(!keep.has(i)||!w[i])a.classList.add("off");});L.scrollLeft=0;}
+    /* 3.10.2: بطلب خالد صار الشريط يُسحب بكل أقسامه بدل إخفاء ما لا يتسع، والقسم الحالي يظهر كاملًا */
+    if(cur>-1&&w[cur]){const lr=L.getBoundingClientRect(),ar=A[cur].getBoundingClientRect();if(ar.left<lr.left||ar.right>lr.right)L.scrollLeft+=(ar.left+ar.width/2)-(lr.left+lr.width/2);}}
   navFade();}
 function navFade(){const L=document.querySelector(".links");if(!L)return;const max=L.scrollWidth-L.clientWidth,sl=Math.abs(L.scrollLeft);L.classList.toggle("more-s",max>2&&sl>2);L.classList.toggle("more-e",max>2&&sl<max-2);}
 (function(){const L=document.querySelector(".links");if(!L)return;L.addEventListener("scroll",navFade,{passive:true});addEventListener("resize",navFit);navFit();
@@ -5881,7 +5883,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"3.10",date:"2026-12-19",title:"صالة ألعاب أفق",fixes:[{v:"3.10.1",date:"2026-12-19",text:"«اسأل أفق» لم يعد يجيب عن عمر المشتري أو الزهرة بعمر الشمس. صار يقول إنه لا يعرف الجواب بعد، ويقترح عليك معلومات عن الكوكب الذي سألت عنه."}],items:["صالة ألعاب جديدة فيها ثلاث ألعاب فلكية قصيرة: «صيد السماء» تصطاد فيها فئة واحدة من الأجرام وهي تطير أمامك، و«ميزان الكون» تختار فيه أي الجرمين أكبر أو أبعد أو أسخن، و«مقلاع الجاذبية» تطلق فيه مسبارًا تلفه جاذبية الكواكب إلى البوابة. تجدها في الرئيسية وفي «كل أقسام أفق».","و«تحدي اليوم»: عشرة أسئلة من «ميزان الكون»، نفسها لكل الناس في اليوم، تشارك نتيجتها مع أصحابك. ومعها نجوم ورتب وأوسمة، بعضها سري لن تعرف شرطه حتى تجده.","تحتاج تلميحًا؟ «اسأل أفق» داخل الألعاب، ويشرح لك لماذا كان الجواب كذلك. وكل رقم في الألعاب من جدول ناسا للكواكب.","وسبع معلومات جديدة في الموسوعة: مساعدة الجاذبية التي أوصلت فوييجر بعيدًا، وأقطار الكواكب وأبعادها عن الشمس وطول يومها وسنتها وحرارتها وجاذبيتها، و«اسأل أفق» يجيب عنها كلها."]},
+ {v:"3.10",date:"2026-12-19",title:"صالة ألعاب أفق",fixes:[{v:"3.10.2",date:"2026-12-19",text:"في «صيد السماء» و«ميزان الكون» صار القلب الذي تخسره يبهت فعلًا على الآيفون، فتعرف كم محاولة بقيت لك. وفي الشكل الكلاسيكي على الجوال صار شريط الأقسام في الأعلى يُسحب يمينًا ويسارًا بكل أقسامه."},{v:"3.10.1",date:"2026-12-19",text:"«اسأل أفق» لم يعد يجيب عن عمر المشتري أو الزهرة بعمر الشمس. صار يقول إنه لا يعرف الجواب بعد، ويقترح عليك معلومات عن الكوكب الذي سألت عنه."}],items:["صالة ألعاب جديدة فيها ثلاث ألعاب فلكية قصيرة: «صيد السماء» تصطاد فيها فئة واحدة من الأجرام وهي تطير أمامك، و«ميزان الكون» تختار فيه أي الجرمين أكبر أو أبعد أو أسخن، و«مقلاع الجاذبية» تطلق فيه مسبارًا تلفه جاذبية الكواكب إلى البوابة. تجدها في الرئيسية وفي «كل أقسام أفق».","و«تحدي اليوم»: عشرة أسئلة من «ميزان الكون»، نفسها لكل الناس في اليوم، تشارك نتيجتها مع أصحابك. ومعها نجوم ورتب وأوسمة، بعضها سري لن تعرف شرطه حتى تجده.","تحتاج تلميحًا؟ «اسأل أفق» داخل الألعاب، ويشرح لك لماذا كان الجواب كذلك. وكل رقم في الألعاب من جدول ناسا للكواكب.","وسبع معلومات جديدة في الموسوعة: مساعدة الجاذبية التي أوصلت فوييجر بعيدًا، وأقطار الكواكب وأبعادها عن الشمس وطول يومها وسنتها وحرارتها وجاذبيتها، و«اسأل أفق» يجيب عنها كلها."]},
  {v:"3.9",date:"2026-12-19",title:"«اسأل أفق» يسولف",items:["«اسأل أفق» صار يرد على الكلام العادي: «تمام شكرًا» و«حلو» و«واو» و«كيفك» و«مع السلامة»، ويقترح عليك بعدها سؤالًا قريبًا مما سألت عنه، فإن قلت «اي» أجابك عنه، وإن قلت «لا» ترك لك الاختيار.","وصار يكمل معك: «ليش؟» و«وضح أكثر» و«وش يعني كذا؟» تبسّط جوابه السابق وتشرح المصطلحات التي فيه من القاموس، و«والنجوم؟» بعد «كم عمر الشمس؟» تسأل السؤال نفسه عن النجوم.","وإن قلت «زهقان» أو «عطني معلومة» أعطاك معلومة من الموسوعة لم تقرأها بعد. وكل ما يقوله من الموسوعة نفسها، وسؤالك لا يخرج من جهازك."]},
  {v:"3.8",date:"2026-12-19",title:"حياة نجم",items:["صفحة جديدة «حياة نجم» تأخذك في رحلة النجم كاملة، مرحلة مرحلة بالرسوم: نجم مثل الشمس ينتهي قزمًا أبيض، ونجم ضخم ينتهي مستعرًا أعظم ثم نجمًا نيوترونيًا أو ثقبًا أسود. تجدها في «كل أقسام أفق».","فيها جواب السؤال الذي يحيّر الطلاب: لماذا يتمدد العملاق الأحمر ويبرد سطحه وهو أسطع من قبل؟ بأربع خطوات متحركة، وشرح جملة الكتاب المدرسي «قوة الإشعاع تتغلب على قوة الجذب» كلمة كلمة.","ومختبر صغير تكبّر فيه النجم وتزيد سطوعه وترى حرارة سطحه تتغير، وبطاقتان للشمس ومنكب الجوزاء، وطبقات البصل داخل النجم الضخم.","وثماني معلومات جديدة في الموسوعة عن حياة النجوم، كلها بمصادرها من ناسا ووكالة الفضاء الأوروبية، و«اسأل أفق» يجيب عنها كلها."]},
  {v:"3.7.6",date:"2026-12-19",title:"روابط مرتبة على الجوال",items:["في صفحة «للطلاب» صار كل رابط إنجليزي في سطر خاص وبخط واضح، فلا ينكسر في نص الكلمة ولا تتلخبط حوله الفواصل، ومثله في ورقة إجابات «للمعلمين». وزر «انسخها مع المصدر» يضع كل رابط في سطر وحده، فيبقى مرتبًا حين تلصقه في بحثك.","وفي الشكل الكلاسيكي على الجوال صار شريط الأقسام في الأعلى يعرض ما يتسع منها كاملًا، بلا حروف مقصوصة على طرفيه، وبقية الأقسام في زر «كل أقسام أفق» بجانبه."]},
@@ -12894,17 +12896,20 @@ const GM_BADGES={
  first:["أول صيد","اصطد أول جرم صحيح في «صيد السماء».",0,"✦"],
  hawk:["عين الصقر","أنهِ جولة في «صيد السماء» بلا أي خطأ وبكل النجوم.",0,"◉"],
  hunter:["سيد الصيد","اجمع ثلاث نجوم في كل جولات «صيد السماء».",0,"✷"],
- scale10:["ميزان دقيق","أجب 10 إجابات صحيحة في جولة واحدة من «ميزان الكون».",0,"⚖"],
- scale25:["ميزان أفق","أجب 25 إجابة صحيحة في جولة واحدة.",0,"♎"],
+ scale10:["ميزان دقيق","أجب 10 إجابات صحيحة في جولة واحدة من «ميزان الكون».",0,"⚖\uFE0E"],
+ scale25:["ميزان أفق","أجب 25 إجابة صحيحة في جولة واحدة.",0,"♎\uFE0E"],
  orbit1:["أول انطلاقة","أوصل المسبار إلى أول بوابة.",0,"➶"],
- assist:["مقلاع فوييجر","أنهِ مرحلة «مساعدة الجاذبية».",0,"☄"],
+ assist:["مقلاع فوييجر","أنهِ مرحلة «مساعدة الجاذبية».",0,"☄\uFE0E"],
  sling:["ملّاح الجاذبية","أنهِ كل مراحل «مقلاع الجاذبية».",0,"✪"],
- daily:["تحدي اليوم","أكمل «تحدي اليوم» مرة.",0,"☀"],
- daily3:["ثلاثة أيام","أكمل «تحدي اليوم» ثلاثة أيام متتالية.",0,"☼"],
+ daily:["تحدي اليوم","أكمل «تحدي اليوم» مرة.",0,"☀\uFE0E"],
+ daily3:["ثلاثة أيام","أكمل «تحدي اليوم» ثلاثة أيام متتالية.",0,"☼\uFE0E"],
  record:["الأسطوانة الذهبية","سر: شيء ذهبي يعبر «صيد السماء» نادرًا. اصطده.",1,"◎"],
  loop:["دورة كاملة","سر: اجعل المسبار يدور حول جرم دورة كاملة قبل أن يصل.",1,"∞"],
- night:["راصد الليل","سر: العب بعد منتصف الليل.",1,"☾"]};
+ night:["راصد الليل","سر: العب بعد منتصف الليل.",1,"☾\uFE0E"]};
 
+/* 3.10.2: القلب رسم لا رمز، لأن ♥ في الآيفون رمز تعبيري ملون لا يأخذ لون «القلب المفقود» */
+const GM_HEART='<svg class="gm-ht" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6 10.6 19.3C5.4 14.6 2 11.5 2 7.7 2 4.6 4.4 2.2 7.5 2.2c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6z" fill="currentColor"/></svg>';
+const gmHearts=n=>`<i>${GM_HEART}</i>`.repeat(Math.max(0,n))+`<i class="off">${GM_HEART}</i>`.repeat(Math.max(0,3-n));
 /* ---------- الصوت: نغمات قصيرة مصنوعة بالكود، تبدأ بعد أول لمسة ---------- */
 const gmA={ctx:null};
 function gmAudio(){if(gmA.ctx||!GM.snd)return gmA.ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
@@ -13186,7 +13191,7 @@ function gmCatch(st,hud){
     bg.length=0;const R=gmRnd(11);for(let i=0;i<Math.round(W*H/2200);i++)bg.push([R()*W,R()*H,R()*1.3+.3,R()*6]);}
   size();const onR=()=>size();addEventListener("resize",onR);
   const RS=()=>Math.max(24,Math.min(38,Math.min(W,H)*.068));
-  function setHud(){hud.innerHTML=`<span class="gm-h-sc">${gmNum(score,0)}</span><span class="gm-h-lv" aria-label="${lives} محاولات باقية">${"<i>♥</i>".repeat(lives)}${"<i class=off>♥</i>".repeat(3-lives)}</span>`;}
+  function setHud(){hud.innerHTML=`<span class="gm-h-sc">${gmNum(score,0)}</span><span class="gm-h-lv" aria-label="${lives} محاولات باقية">${gmHearts(lives)}</span>`;}
   function intro(){run=false;const R=GM_ROUNDS[round];hintUsed=false;
     const p=gmPanel(st,`<span class="gm-chip">الجولة ${round+1} من 4</span><h2>اصطد <em>${R[1]}</em></h2><p>${R[2]}</p>
       <p class="gm-small">اضغط على كل جرم من ${R[1]} قبل أن يخرج من الشاشة. الضغطة الخطأ تكلفك قلبًا.</p>
@@ -13271,7 +13276,7 @@ function gmScale(st,hud,daily){
     <p class="gm-small gm-src">الأرقام من جدول ناسا للكواكب.</p>`;
   const q=box.querySelector(".gm-q"),pans=[...box.querySelectorAll(".gm-pan")],arm=box.querySelector(".gm-arm"),why=box.querySelector(".gm-why");
   let cur=null;
-  function setHud(){hud.innerHTML=daily?`<span class="gm-h-sc">${n} / 10</span><span class="gm-h-ok">✓ ${score}</span>`:`<span class="gm-h-sc">${score}</span><span class="gm-h-lv" aria-label="${lives} محاولات باقية">${"<i>♥</i>".repeat(lives)}${"<i class=off>♥</i>".repeat(3-lives)}</span>`;}
+  function setHud(){hud.innerHTML=daily?`<span class="gm-h-sc">${n} / 10</span><span class="gm-h-ok">✓ ${score}</span>`:`<span class="gm-h-sc">${score}</span><span class="gm-h-lv" aria-label="${lives} محاولات باقية">${gmHearts(lives)}</span>`;}
   const imgC={};function img(k){if(imgC[k])return imgC[k];const s=gmSprite(k,52,2);return imgC[k]=s.toDataURL();}
   function next(){if(daily&&n>=10){end();return;}
     cur=gmPick(rng,daily?Math.floor(n*1.4):score,used);n++;busy=false;why.hidden=true;why.replaceChildren();arm.style.transform="";
