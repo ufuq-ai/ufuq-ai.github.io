@@ -1,0 +1,46 @@
+# مؤقت (3.7.6): يقارن الاختبارات بين main وهذا الفرع ويصوّر الجوال. يُحذف قبل الدمج.
+name: tmp 3.7.6 compare
+on:
+  push:
+    branches: [claude/links-tabs-3-7-6]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [main, branch]
+    steps:
+      - uses: actions/checkout@v5
+      - if: matrix.ref == 'main'
+        run: |
+          git fetch --depth=1 origin main
+          cp tools/tests/tmp-shots.js /tmp/tmp-shots.js
+          git checkout FETCH_HEAD -- index.html en/index.html tools/tests
+          cp /tmp/tmp-shots.js tools/tests/tmp-shots.js
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-color-emoji >/dev/null 2>&1 || true
+      - name: tests
+        run: |
+          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
+          cd tools/tests
+          export NODE_PATH=$GITHUB_WORKSPACE/node_modules
+          mkdir -p ../../res
+          node data.js > ../../res/data.txt 2>&1 || true
+          node flows.js > ../../res/flows.txt 2>&1 || true
+          node en.js > ../../res/en.txt 2>&1 || true
+          node ask.js --fast > ../../res/ask.txt 2>&1 || true
+          node tmp-shots.js ../../res/shots > ../../res/shots.txt 2>&1 || true
+          cd ../../res; echo "flows ok $(grep -c '^ok' flows.txt) notok $(grep -vc '^ok' flows.txt)"; grep -v '^ok' flows.txt | head -40; tail -5 en.txt; tail -3 ask.txt; tail -3 data.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: res-${{ matrix.ref }}
+          path: res

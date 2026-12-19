@@ -58,6 +58,17 @@ await t('chat empty send ignored',async()=>{await p.click('#fab');const n=await 
 await t('chat follow-up chip',async()=>{await p.fill('#ask-input','ليش المريخ احمر');await p.press('#ask-input','Enter');await p.waitForTimeout(200);const c=await p.locator('.msg.bot:last-child .schip').count();if(!c)return 'no chips';await p.click('.msg.bot:last-child .schip >> nth=0');await p.waitForTimeout(200);return await p.locator('.msg.user').count()>=3});
 await t('chat open section link',async()=>{await p.click('.msg.bot:last-child a:not(.src-link)');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')});
 await t('drawer closed on mobile after link',async()=>await p.locator('#drawer').isHidden());
+// 3.7.6: الشكل الكلاسيكي على الجوال: شريط الأقسام لا يعرض قسمًا مقصوصًا، والقسم الحالي ظاهر كاملًا، وما خفي في «كل أقسام أفق»
+await t('top tabs (3.7.6): in the classic look on a phone no tab is cut at the edges, the current one is fully shown, and the rest are in the menu',async()=>{
+  const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({look:'classic',talk:false}));}catch(e){}});
+  const q=await c.newPage();await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (tabs): '+e.message));
+  const look=async h=>{await q.goto(base+h);await q.waitForTimeout(400);return q.evaluate(()=>{const L=document.querySelector('.links'),lr=L.getBoundingClientRect();
+    const vis=[...L.querySelectorAll('a')].filter(a=>a.getClientRects().length),cut=vis.filter(a=>{const r=a.getBoundingClientRect();return r.left<lr.left-1||r.right>lr.right+1;}).map(a=>a.dataset.r);
+    const cur=L.querySelector('a[aria-current=page]');return {cut,cur:cur?cur.dataset.r:'',curShown:!cur||vis.includes(cur),masked:L.classList.contains('more-s')||L.classList.contains('more-e'),n:vis.length};});};
+  const s=await look('#students'),h=await look('#home'),a=await look('#about');
+  await q.click('#nav-more');await q.waitForTimeout(300);const menu=await q.locator('#more-sheet a[href="#teachers"]').count();await c.close();
+  const ok=x=>x.cut.length===0&&x.curShown&&!x.masked&&x.n>=1;
+  return ok(s)&&s.cur==='students'&&ok(h)&&ok(a)&&a.cur==='about'&&menu===1||{s,h,a,menu};});
 // 3.7.5: الزر يختفي مع نزول الزائر بنفسه (هنا بعجلة الفأرة) ويرجع مع الصعود، ولا يختفي حين يحرّك الموقع الصفحة: بعد إغلاق «اسأل أفق» وبعد رابط من جوابه
 await t('ask button (2.7.2, 3.7.5): on a phone it hides while you scroll down and comes back when you scroll up; closing «اسأل أفق» or following a link from its answer keeps it',async()=>{
   const c=await b.newContext({viewport:{width:390,height:844}});const q=await c.newPage();await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
@@ -260,7 +271,15 @@ await t('students search finds facts with sources',async()=>{await p.goto(base+'
   const n=await p.locator('.st-card').count(),src=await p.locator('.st-card .pt-src').count();return n>=3&&src===n||[n,src]});
 await t('students copy includes the source and link',async()=>{await p.evaluate(()=>{window.__c=null;navigator.clipboard.writeText=t=>{window.__c=t;return Promise.resolve();};});
   await p.locator('.st-card .btn-soft').first().click();await p.waitForTimeout(150);const c=await p.evaluate(()=>window.__c)||'';
-  return /المصدر الأصلي: .+https:\/\//.test(c)&&/https:\/\/ufuq-ai\.github\.io\/#k-K\d+/.test(c)&&/اطّلعت عليه في/.test(c)||c.slice(-200)});
+  return /المصدر الأصلي: .+\nhttps:\/\/\S+\u200e\n/.test(c)&&/https:\/\/ufuq-ai\.github\.io\/#k-K\d+/.test(c)&&/اطّلعت عليه في/.test(c)||c.slice(-200)});
+// 3.7.6: الروابط في مثال «اكتب المصدر» في أسطر خاصة معزولة الاتجاه، والنسخ يضع كل رابط في سطر وحده، ولا شيء يتجاوز عرض الجوال
+await t('students cite (3.7.6): each link sits on its own line as an isolated LTR chip, and the copied text puts every link on its own line',async()=>{
+  const r=await p.evaluate(()=>{const ce=document.querySelector('.st-cite'),ch=[...ce.querySelectorAll('.url-chip')];
+    const cs=ch.map(a=>getComputedStyle(a)),c=stCite(KB_BY_ID.K20),lines=c.split('\n');
+    return {n:ch.length,ltr:cs.every(x=>x.direction==='ltr'&&x.unicodeBidi==='isolate'&&x.display==='block'),
+      urls:ch.map(a=>a.textContent).every(u=>/^https:\/\/\S+$/.test(u)),inside:ch.every(a=>a.getBoundingClientRect().right<=ce.getBoundingClientRect().right+1),
+      own:lines.filter(l=>/https:/.test(l)).every(l=>/^https:\/\/\S+\u200e$/.test(l)),over:document.documentElement.scrollWidth<=innerWidth+1};});
+  return r.n===2&&r.ltr&&r.urls&&r.inside&&r.own&&r.over||r;});
 await t('students research ideas',async()=>{const n=await p.locator('.st-idea').count(),l=await p.locator('.st-idea li').count();return n===8&&l===32||[n,l]});
 await t('students empty search hint',async()=>{await p.fill('#st-q','');await p.waitForTimeout(300);return await p.locator('.st-empty').count()===1});
 await t('teachers quiz with answer key',async()=>{await p.goto(base+'#teachers');await p.waitForTimeout(300);await p.selectOption('#tc-topic','planets');await p.click('#tc-make');await p.waitForTimeout(150);
