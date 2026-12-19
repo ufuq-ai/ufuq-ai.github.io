@@ -34,6 +34,8 @@ for(const en of engines){const b=await pw[en].launch();
   /* اضغط على الأجرام: نقرأ أماكنها من اللوحة نفسها عبر نقاط عشوائية */
   for(let i=0;i<14;i++){await p.mouse.click(40+Math.random()*310,140+Math.random()*560);await p.waitForTimeout(120);}
   await t('catch hud alive',async()=>(await p.textContent('.gm-hud')).length>0);
+  await t('hearts are drawn, not emoji, and a lost one is dim',async()=>await p.evaluate(()=>{const h=document.querySelector('.gm-h-lv');if(!h||/♥/.test(h.textContent)||h.querySelectorAll('svg').length!==3)return false;
+    const on=h.querySelector('i:not(.off)')||h.querySelector('i');const tmp=document.createElement('i');tmp.className='off';tmp.innerHTML=on.innerHTML;h.append(tmp);const a=getComputedStyle(on).color,b=getComputedStyle(tmp).color;tmp.remove();return a!==b;}));
   await shot('4-catch-taps');
   await p.click('.gm-x');await p.waitForTimeout(400);
   await t('close returns hall',async()=>(await p.evaluate(()=>location.hash))==='#games'&&await p.locator('#gm-ov').count()===0);
@@ -76,6 +78,12 @@ for(const en of engines){const b=await pw[en].launch();
   await t('badges saved',async()=>await p.evaluate(()=>Object.keys((JSON.parse(localStorage.getItem('ufuq-gm')||'{}').badges)||{}).length>=2));
   await p.goto(file+'#games');await p.waitForTimeout(500);await shot('14-hall-badges');
   await t('no JS errors',async()=>errs.length===0||errs);
+  /* الشكل الكلاسيكي: شريط الأقسام يُسحب */
+  if(scheme==='light'){const c2=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,colorScheme:'dark'});await c2.addInitScript(()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({look:'classic',talk:false}));}catch(e){}});
+   const q=await c2.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());await q.goto(file+'#home');await q.waitForTimeout(700);
+   await q.screenshot({path:path.join(shots,en+'-classic-home.jpg'),type:'jpeg',quality:60,scale:'css'});
+   await t('classic tab bar scrolls',async()=>await q.evaluate(()=>{const L=document.querySelector('.links');const n=[...L.querySelectorAll('a:not([hidden])')].filter(a=>a.getClientRects().length).length;return L.scrollWidth>L.clientWidth+2&&n>=5||{n,sw:L.scrollWidth,cw:L.clientWidth};}));
+   await q.goto(file+'#games');await q.waitForTimeout(600);await q.screenshot({path:path.join(shots,en+'-classic-games.jpg'),type:'jpeg',quality:60,scale:'css'});await c2.close();}
   await ctx.close();}
  /* الحاسوب */
  {const ctx=await b.newContext({viewport:{width:1280,height:860},colorScheme:'dark'});const p=await ctx.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());

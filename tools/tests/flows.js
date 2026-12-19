@@ -58,17 +58,17 @@ await t('chat empty send ignored',async()=>{await p.click('#fab');const n=await 
 await t('chat follow-up chip',async()=>{await p.fill('#ask-input','ليش المريخ احمر');await p.press('#ask-input','Enter');await p.waitForTimeout(200);const c=await p.locator('.msg.bot:last-child .schip').count();if(!c)return 'no chips';await p.click('.msg.bot:last-child .schip >> nth=0');await p.waitForTimeout(200);return await p.locator('.msg.user').count()>=3});
 await t('chat open section link',async()=>{await p.click('.msg.bot:last-child a:not(.src-link)');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')});
 await t('drawer closed on mobile after link',async()=>await p.locator('#drawer').isHidden());
-// 3.7.6: الشكل الكلاسيكي على الجوال: شريط الأقسام لا يعرض قسمًا مقصوصًا، والقسم الحالي ظاهر كاملًا، وما خفي في «كل أقسام أفق»
-await t('top tabs (3.7.6): in the classic look on a phone no tab is cut at the edges, the current one is fully shown, and the rest are in the menu',async()=>{
+// 3.10.2 (كان 3.7.6): الشكل الكلاسيكي على الجوال: شريط الأقسام فيه كل الأقسام ويُسحب يمينًا ويسارًا (بطلب خالد)، والقسم الحالي ظاهر كاملًا
+await t('top tabs (3.10.2): in the classic look on a phone the tab bar keeps every tab and scrolls sideways, and the current one is fully shown',async()=>{
   const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({look:'classic',talk:false}));}catch(e){}});
   const q=await c.newPage();await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());q.on('pageerror',e=>log.push('JS ERROR (tabs): '+e.message));
   const look=async h=>{await q.goto(base+h);await q.waitForTimeout(400);return q.evaluate(()=>{const L=document.querySelector('.links'),lr=L.getBoundingClientRect();
-    const vis=[...L.querySelectorAll('a')].filter(a=>a.getClientRects().length),cut=vis.filter(a=>{const r=a.getBoundingClientRect();return r.left<lr.left-1||r.right>lr.right+1;}).map(a=>a.dataset.r);
-    const cur=L.querySelector('a[aria-current=page]');return {cut,cur:cur?cur.dataset.r:'',curShown:!cur||vis.includes(cur),masked:L.classList.contains('more-s')||L.classList.contains('more-e'),n:vis.length};});};
-  const s=await look('#students'),h=await look('#home'),a=await look('#about');
-  await q.click('#nav-more');await q.waitForTimeout(300);const menu=await q.locator('#more-sheet a[href="#teachers"]').count();await c.close();
-  const ok=x=>x.cut.length===0&&x.curShown&&!x.masked&&x.n>=1;
-  return ok(s)&&s.cur==='students'&&ok(h)&&ok(a)&&a.cur==='about'&&menu===1||{s,h,a,menu};});
+    const all=[...L.querySelectorAll('a:not([hidden])')],vis=all.filter(a=>a.getClientRects().length),cur=L.querySelector('a[aria-current=page]'),cr=cur&&cur.getBoundingClientRect();
+    const st=L.scrollLeft;L.scrollLeft=-1e5;const a1=L.scrollLeft;L.scrollLeft=1e5;const a2=L.scrollLeft;L.scrollLeft=st;
+    return {n:all.length,vis:vis.length,cur:cur?cur.dataset.r:'',curIn:!cur||(cr.left>=lr.left-1&&cr.right<=lr.right+1),scrolls:L.scrollWidth>L.clientWidth+2&&a1!==a2};});};
+  const s=await look('#students'),h=await look('#home'),a=await look('#about');await c.close();
+  const ok=x=>x.n===x.vis&&x.n>=3&&x.curIn&&x.scrolls;
+  return ok(s)&&s.cur==='students'&&ok(h)&&ok(a)&&a.cur==='about'||{s,h,a};});
 // 3.7.5: الزر يختفي مع نزول الزائر بنفسه (هنا بعجلة الفأرة) ويرجع مع الصعود، ولا يختفي حين يحرّك الموقع الصفحة: بعد إغلاق «اسأل أفق» وبعد رابط من جوابه
 await t('ask button (2.7.2, 3.7.5): on a phone it hides while you scroll down and comes back when you scroll up; closing «اسأل أفق» or following a link from its answer keeps it',async()=>{
   const c=await b.newContext({viewport:{width:390,height:844}});const q=await c.newPage();await c.route(/gc\.zgo\.at|fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
