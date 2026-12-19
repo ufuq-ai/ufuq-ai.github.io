@@ -26,7 +26,6 @@ jobs:
         run: |
           cd tools/tests/shots
           for f in webkit-light-1-hall-full webkit-dark-1-hall webkit-light-2-catch-intro webkit-light-3-catch-play webkit-light-4-catch-taps webkit-dark-5-scale webkit-dark-6-scale-reveal webkit-light-8-daily-result webkit-light-9-hall-after webkit-dark-10-sling-intro webkit-dark-11-sling-aim webkit-dark-12-sling-fly webkit-dark-13-sling-result webkit-light-14-hall-badges chromium-light-0-home chromium-desk-hall chromium-desk-sling; do
-            [ -f $f.png ] || continue
-            convert $f.png -resize 420x -quality 62 /tmp/$f.jpg
-            echo "=====IMG $f"; base64 -w0 /tmp/$f.jpg; echo; echo "=====END"
+            [ -f $f.jpg ] || continue
+            echo "=====IMG $f"; base64 -w0 $f.jpg; echo; echo "=====END"
           done

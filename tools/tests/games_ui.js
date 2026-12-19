@@ -11,7 +11,7 @@ for(const en of engines){const b=await pw[en].launch();
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const t=async(name,fn)=>{try{const r=await fn();const ok=r===true;if(!ok)fail++;log.push((ok?'ok   ':'FAIL ')+en+'/'+scheme+' '+name+(ok?'':' -> '+JSON.stringify(r)));}catch(e){fail++;log.push('EXC  '+en+'/'+scheme+' '+name+' -> '+e.message.split('\n')[0]);}};
-  const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-'+n+'.png')});};
+  const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-'+n+'.jpg'),type:'jpeg',quality:60,scale:'css'});};
   await p.goto(file+'#home');await p.waitForTimeout(600);
   await t('home teaser',async()=>await p.locator('#gm-home .gm-tease').count()===1);
   if(scheme==='light'){await p.locator('#gm-home').scrollIntoViewIfNeeded();await p.waitForTimeout(300);await shot('0-home');}
@@ -21,7 +21,7 @@ for(const en of engines){const b=await pw[en].launch();
   await t('13 badges',async()=>await p.locator('.gm-bdg').count()===13);
   await t('tab title',async()=>(await p.title()).includes('صالة ألعاب'));
   await t('no horizontal overflow',async()=>await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)||await p.evaluate(()=>document.documentElement.scrollWidth));
-  await shot('1-hall');await p.screenshot({path:path.join(shots,en+'-'+scheme+'-1-hall-full.png'),fullPage:true});
+  await shot('1-hall');await p.screenshot({path:path.join(shots,en+'-'+scheme+'-1-hall-full.jpg'),fullPage:true,type:'jpeg',quality:55,scale:'css'});
   /* صيد السماء */
   await p.click('.gm-c-catch');await p.waitForTimeout(500);
   await t('catch overlay',async()=>await p.locator('#gm-ov .gm-pn h2').count()===1);
@@ -79,9 +79,9 @@ for(const en of engines){const b=await pw[en].launch();
  /* الحاسوب */
  {const ctx=await b.newContext({viewport:{width:1280,height:860},colorScheme:'dark'});const p=await ctx.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto(file+'#games');await p.waitForTimeout(700);await p.screenshot({path:path.join(shots,en+'-desk-hall.png'),fullPage:true});
-  await p.goto(file+'#games-scale');await p.waitForTimeout(600);await p.screenshot({path:path.join(shots,en+'-desk-scale.png')});
-  await p.goto(file+'#games-sling');await p.waitForTimeout(600);await p.click('.gm-go');await p.waitForTimeout(300);await p.screenshot({path:path.join(shots,en+'-desk-sling.png')});
+  await p.goto(file+'#games');await p.waitForTimeout(700);await p.screenshot({path:path.join(shots,en+'-desk-hall.jpg'),fullPage:true,type:'jpeg',quality:55});
+  await p.goto(file+'#games-scale');await p.waitForTimeout(600);await p.screenshot({path:path.join(shots,en+'-desk-scale.jpg'),type:'jpeg',quality:55});
+  await p.goto(file+'#games-sling');await p.waitForTimeout(600);await p.click('.gm-go');await p.waitForTimeout(300);await p.screenshot({path:path.join(shots,en+'-desk-sling.jpg'),type:'jpeg',quality:55});
   if(errs.length){fail++;log.push('FAIL '+en+' desktop errors '+JSON.stringify(errs));}else log.push('ok   '+en+' desktop no errors');
   await ctx.close();}
  await b.close();}
