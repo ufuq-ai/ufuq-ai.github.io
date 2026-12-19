@@ -4,7 +4,7 @@ on:
   push:
     branches: [claude/starlife-3-8]
 permissions:
-  contents: read
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -40,8 +40,8 @@ jobs:
           NODE_PATH=$GITHUB_WORKSPACE/node_modules node flows.js > $GITHUB_WORKSPACE/shots/m-flows.txt 2>&1 || true
           NODE_PATH=$GITHUB_WORKSPACE/node_modules node en.js > $GITHUB_WORKSPACE/shots/m-en.txt 2>&1 || true
           NODE_PATH=$GITHUB_WORKSPACE/node_modules node ask.js > $GITHUB_WORKSPACE/shots/m-ask.txt 2>&1 || true
-      - uses: actions/upload-artifact@v4
+      - name: print and push results
         if: always()
-        with:
-          name: shots
-          path: shots/
+        run: |
+          for f in shots/*.txt; do echo "=== $f"; grep -v '^ok ' "$f" | tail -c 15000; echo; grep -c '^ok ' "$f" || true; done
+          cd shots && git init -q && git checkout -q -b claude/tmp-shots-38 && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "tmp shots" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/tmp-shots-38

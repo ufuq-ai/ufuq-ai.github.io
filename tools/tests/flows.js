@@ -1068,4 +1068,24 @@ await t('speed: search works the moment the page opens, before the index is warm
    await q.goto('file://'+process.cwd()+'/en.html#myai');await q.waitForTimeout(400);const h=await q.textContent('#view h1'),g=await q.locator('#my-go').count();await q.close();return h==='AI Horizon'&&g===0||{h,g};});
  await t('privacy line names the training count (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);
    return (await p.textContent('#view')).includes('وفي «اصنع ذكاءك بنفسك» نعدّ كم مرة بدأ تدريب نموذج وكم مرة اكتمل، والتدريب كله يجري في جهازك.')||'missing';});}
+// 3.8: صفحة «حياة نجم»: مساران بثماني مراحل، وخطوات «لماذا يتمدد ويبرد؟»، ومختبر الحرارة، وروابطها، وما تخفيه الإنجليزية
+await t('star life (3.8): two paths of 8 stages, the four why-steps, the temperature lab, fact links, ask chips and sources, no overflow',async()=>{
+  await p.goto(base+'#starlife');await p.waitForTimeout(400);
+  const r=await p.evaluate(()=>{const o={},q=s=>document.querySelector(s);o.sun=document.querySelectorAll('.sl-st').length;o.h1=q('#view h1').textContent;
+    q('.sl-switch button[data-p="big"]').click();o.big=document.querySelectorAll('.sl-st').length;o.last=q('.sl-st:last-child h3').textContent;
+    const n=q('#slw-next');n.click();n.click();n.click();o.why=q('#slw-t').textContent;
+    q('.sl-pre button:nth-child(2)').click();o.t=q('#sl-t').textContent;o.f=q('#sl-f').textContent;
+    q('.sl-pre button:nth-child(1)').click();o.t1=q('#sl-t').textContent;
+    o.links=[...document.querySelectorAll('.sl-lnk a[href^="#k-"]')].every(a=>KB_BY_ID[a.getAttribute('href').slice(3)]);
+    o.ask=document.querySelectorAll('#sl-ask .schip').length;o.src=document.querySelectorAll('#sl-src a').length;o.over=document.documentElement.scrollWidth<=innerWidth+1;
+    q('.sl-switch button[data-p="sun"]').click();return o;});
+  return r.sun===8&&r.big===8&&r.h1==='حياة نجم'&&r.last==='نجم نيوتروني أو ثقب أسود'&&r.why==='4. عملاق أحمر'&&r.t==='نحو 3,300 كلفن'&&r.f==='أقل من سطح الشمس: 10%'&&r.t1==='نحو 5,800 كلفن'&&r.links&&r.ask===8&&r.src===8&&r.over||r;});
+await t('star life (3.8): a link under star facts, a card in the topic, a button in all sections, and none of it in English',async()=>{
+  await p.goto(base+'#topic-astrophysics');await p.waitForTimeout(300);const cta=await p.locator('.sl-cta').count();
+  await p.goto(base+'#k-K332');await p.waitForTimeout(400);const go=await p.locator('details.q[open] .sl-go').count();
+  const sheet=await p.locator('#more-sheet a[href="#starlife"]').count();
+  const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+  await q.goto('file://'+process.cwd()+'/en.html#starlife');await q.waitForTimeout(400);const h=await q.textContent('#view h1');
+  await q.goto('file://'+process.cwd()+'/en.html#topic-astrophysics');await q.waitForTimeout(300);const ecta=await q.locator('.sl-cta').count(),ego=await q.locator('.sl-go').count();await q.close();
+  return cta===1&&go===1&&sheet===1&&h==='AI Horizon'&&ecta===0&&ego===0||{cta,go,sheet,h,ecta,ego};});
 console.log(log.join('\n'));await b.close();})();
