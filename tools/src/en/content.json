@@ -4526,6 +4526,76 @@
     "a": "لا أحد يعرف موعدًا دقيقًا. منكب الجوزاء عملاق أحمر فائق في كوكبة الجبار، كتلته نحو 15 ضعف كتلة الشمس، وعمره نحو 10 ملايين سنة فقط، ويبعد عنا نحو 700 سنة ضوئية. وهو في آخر مراحل حياته وسينتهي بانفجار مستعر أعظم، لكن ناسا تقول إن ذلك لا يُرجَّح أن يحدث قبل نحو 100,000 سنة. وهذا تقدير غير مؤكد.",
     "tag": "تقدير"
    }
+  },
+  {
+   "id": "K339",
+   "t": "What is a gravity assist (the cosmic slingshot)?",
+   "a": "A trick that lets a spacecraft gain speed without fuel: it passes close to a planet while the planet moves along its orbit, the planet's gravity pulls on it, and it leaves faster than it arrived, relative to the Sun. The extra speed comes from the planet's own motion, so the planet loses some of its orbital energy, but it is so massive that the loss cannot be measured. This is how Voyager 2 passed behind Jupiter and came away faster. Flying in front of the planet slows the spacecraft down instead.",
+   "ar": {
+    "t": "ما مساعدة الجاذبية (المقلاع الفلكي)؟",
+    "a": "حيلة تكسب بها المركبة سرعة دون وقود: تمر قرب كوكب وهو يتحرك في مداره، فتشدها جاذبيته ثم تنطلق بعده أسرع مما وصلت، بالنسبة إلى الشمس. والسرعة الزائدة تأتي من حركة الكوكب نفسه، فيخسر شيئًا من طاقته المدارية، لكنه ضخم جدًا فلا يمكن قياس خسارته. هكذا مر فوييجر 2 خلف المشتري فخرج من عنده أسرع. والمرور أمام الكوكب يبطئ المركبة بدل أن يسرّعها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K340",
+   "t": "What is the diameter of each planet in the solar system?",
+   "a": "According to NASA's fact sheet, measured at the equator, from largest: Jupiter 142,984 kilometers, Saturn 120,536, Uranus 51,118, Neptune 49,528, Earth 12,756, Venus 12,104, Mars 6,792 and Mercury 4,879 kilometers. For comparison, the Moon is 3,475 kilometers across, and Pluto 2,376.",
+   "ar": {
+    "t": "كم قطر كل كوكب من كواكب المجموعة الشمسية؟",
+    "a": "بحسب جدول ناسا، وعند خط الاستواء، من الأكبر: المشتري 142,984 كيلومترًا، وزحل 120,536، وأورانوس 51,118، ونبتون 49,528، والأرض 12,756، والزهرة 12,104، والمريخ 6,792، وعطارد 4,879 كيلومترًا. وللمقارنة: قطر القمر 3,475 كيلومترًا، وبلوتو 2,376.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K341",
+   "t": "How far is each planet from the Sun?",
+   "a": "Their average distances, according to NASA's fact sheet: Mercury 57.9 million kilometers, Venus 108.2, Earth 149.6, Mars 228, Jupiter 778.5, Saturn 1,432, Uranus 2,867 and Neptune 4,515 million kilometers. So Neptune is about 30 times farther from the Sun than Earth. Pluto, a dwarf planet, is on average about 5,906 million kilometers away.",
+   "ar": {
+    "t": "كم يبعد كل كوكب عن الشمس؟",
+    "a": "متوسط بعدها بحسب جدول ناسا: عطارد 57.9 مليون كيلومتر، والزهرة 108.2، والأرض 149.6، والمريخ 228، والمشتري 778.5، وزحل 1,432، وأورانوس 2,867، ونبتون 4,515 مليون كيلومتر. فنبتون أبعد عن الشمس من الأرض بنحو 30 مرة. وبلوتو، وهو كوكب قزم، يبعد عنها في المتوسط نحو 5,906 ملايين كيلومتر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K342",
+   "t": "How long is a year on each planet?",
+   "a": "A year is the time a planet takes to go around the Sun. In Earth days, according to NASA's fact sheet: Mercury 88 days, Venus 224.7, Earth 365.2 and Mars 687 days. The giants take years: Jupiter about 11.9 Earth years, Saturn about 29.4, Uranus about 84, and Neptune 59,800 days, about 164 Earth years. Pluto takes about 248 years.",
+   "ar": {
+    "t": "كم طول السنة على كل كوكب؟",
+    "a": "السنة مدة دورة الكوكب حول الشمس. بأيام الأرض بحسب جدول ناسا: عطارد 88 يومًا، والزهرة 224.7، والأرض 365.2، والمريخ 687 يومًا. أما العمالقة فبالسنين: المشتري نحو 11.9 سنة أرضية، وزحل نحو 29.4، وأورانوس نحو 84، ونبتون 59,800 يوم، أي نحو 164 سنة أرضية. وبلوتو نحو 248 سنة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K343",
+   "t": "How long is a day on each planet?",
+   "a": "Here a day runs from one sunrise to the next, as in NASA's fact sheet: Jupiter 9.9 hours, Saturn 10.7, Neptune 16.1, Uranus 17.2, Earth 24 and Mars 24.7 hours. Mercury's day lasts about 176 Earth days, Venus's about 117, and a day on the Moon about 29.5. This differs from the time a planet takes to spin once: Venus turns once every 243 days.",
+   "ar": {
+    "t": "كم طول اليوم على كل كوكب؟",
+    "a": "اليوم هنا من شروق الشمس إلى شروقها التالي، كما في جدول ناسا: المشتري 9.9 ساعات، وزحل 10.7، ونبتون 16.1، وأورانوس 17.2، والأرض 24، والمريخ 24.7 ساعة. أما عطارد فيومه نحو 176 يومًا أرضيًا، والزهرة نحو 117 يومًا، ويوم القمر نحو 29.5 يومًا. وهذا غير مدة دوران الكوكب حول نفسه: الزهرة تدور مرة كل 243 يومًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K344",
+   "t": "What is the average temperature on each planet?",
+   "a": "Average temperatures according to NASA's fact sheet: Venus 464 degrees Celsius, the hottest even though Mercury is closer to the Sun (its average is 167), then Earth 15, Mars minus 65, Jupiter minus 110, Saturn minus 140, Uranus minus 195 and Neptune minus 200. Pluto is about minus 225. For the four giants, the temperature is measured at the level of their clouds, since they have no solid surface.",
+   "ar": {
+    "t": "ما متوسط درجة الحرارة على كل كوكب؟",
+    "a": "متوسط الحرارة بحسب جدول ناسا: الزهرة 464 درجة مئوية، وهي الأسخن مع أن عطارد أقرب منها إلى الشمس (متوسطه 167)، ثم الأرض 15، والمريخ 65 تحت الصفر، والمشتري 110 تحت الصفر، وزحل 140 تحت الصفر، وأورانوس 195 تحت الصفر، ونبتون 200 تحت الصفر. وبلوتو نحو 225 تحت الصفر. وحرارة العمالقة الأربعة مقيسة عند مستوى سحبها، لأنها بلا سطح صلب.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K345",
+   "t": "How strong is gravity on each planet?",
+   "a": "According to NASA's fact sheet, in meters per second squared: Jupiter 23.1, Neptune 11, Earth 9.8, Saturn 9, Venus 8.9, Uranus 8.7, and Mercury and Mars 3.7 each. On the Moon it is 1.6, and on Pluto 0.6. So Jupiter's gravity is about 2.4 times Earth's, and the Moon's about a sixth of it. For the giants it is measured at the level of their clouds.",
+   "ar": {
+    "t": "كم الجاذبية على سطح كل كوكب؟",
+    "a": "بحسب جدول ناسا، بالمتر في الثانية المربعة: المشتري 23.1، ونبتون 11، والأرض 9.8، وزحل 9، والزهرة 8.9، وأورانوس 8.7، وعطارد والمريخ 3.7 لكل منهما. وعلى القمر 1.6، وبلوتو 0.6. فجاذبية المشتري نحو 2.4 مرة جاذبية الأرض، وجاذبية القمر نحو سدسها. وجاذبية العمالقة مقيسة عند مستوى سحبها.",
+    "tag": ""
+   }
   }
  ],
  "sources": {

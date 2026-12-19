@@ -2,3 +2,7 @@ site.html
 test.html
 vault/
 en.html
+shots/
+base.html
+new.html
+*.log
