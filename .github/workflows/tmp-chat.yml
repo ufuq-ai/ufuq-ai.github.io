@@ -1,0 +1,45 @@
+# مؤقت (يُحذف قبل الدمج): كل اختبارات أفق على الفرع وعلى main للمقارنة، ولقطات جوال لـ 3.8
+name: tmp chat 3.8
+on:
+  push:
+    branches: [claude/ask-chat-3-8]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: branch tests
+        run: |
+          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
+          cd tools/tests
+          (node data.js | tail -3; node flows.js > fl.txt 2>&1; cp fl.txt $GITHUB_WORKSPACE/fl_$(basename $(cd ../..; pwd)).txt; echo flows ok $(grep -c '^ok' fl.txt) fail $(grep -c 'FAIL' fl.txt); grep -i 'FAIL\|EXC' fl.txt | head; node ask.js --fast | tail -2; node en.js | tail -4; node chat.js | tail -12; node coverage.js | tail -4) 2>&1 | tee ../../branch.txt
+      - name: main tests
+        run: |
+          git fetch --depth=1 origin main && git worktree add /tmp/main FETCH_HEAD
+          cd /tmp/main && cp -r $GITHUB_WORKSPACE/node_modules . 
+          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
+          cd tools/tests
+          (node data.js | tail -3; node flows.js > fl.txt 2>&1; cp fl.txt $GITHUB_WORKSPACE/fl_$(basename $(cd ../..; pwd)).txt; echo flows ok $(grep -c '^ok' fl.txt) fail $(grep -c 'FAIL' fl.txt); grep -i 'FAIL\|EXC' fl.txt | head; node ask.js --fast | tail -2; node en.js | tail -4) 2>&1 | tee $GITHUB_WORKSPACE/main.txt
+      - name: flows diff
+        run: diff <(sed 's/ ->.*//' fl_ufuq-ai.github.io.txt | sort) <(sed 's/ ->.*//' fl_main.txt | sort) || true
+        shell: bash
+      - name: phone shots
+        run: node tools/tests/tmp-chat-shots.js
+      - name: summary
+        if: always()
+        run: |
+          { echo '## branch'; echo '```'; cat branch.txt; echo '```'; echo '## main'; echo '```'; cat main.txt; echo '```'; echo '## shots'; echo '```'; cat shots/report.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots/
