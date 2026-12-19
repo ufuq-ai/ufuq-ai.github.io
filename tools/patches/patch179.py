@@ -27,7 +27,7 @@ rep('.st-cite{background:var(--surface-2);border-radius:14px;padding:14px 16px;l
 a.url-chip:hover{border-color:var(--accent);color:var(--accent)}
 a.url-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .url-chip wbr{display:inline}
-.pr-key .url-chip{margin-top:2px;font-size:.72rem;padding:2px 8px}
+.paper .url-chip{margin-top:3px;font-size:.72rem;padding:2px 8px;background:#f4f1fb;border-color:#ddd6f0;color:#3d3758}
 @media print{.url-chip{background:none;border:0;padding:0;color:#000}}''')
 rep('.links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}',
     '.links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}\n.links a.off{display:none}
