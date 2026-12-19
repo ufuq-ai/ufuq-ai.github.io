@@ -78,13 +78,15 @@ function chatNext(n){const L=CHAT.last,seen=CHAT.seen,out=[],ok=e=>e&&!seen.has(
     for(let d=1;out.length<n&&d<sib.length;d++)[sib[i+d],sib[i-d]].forEach(e=>out.length<n&&ok(e)&&out.push(e));}
   const pool=KB.filter(e=>e.c!=="glossary"&&e.t.length<=45);
   for(let g=0;out.length<n&&g<pool.length;g++){const e=pool[(CH_V.pool=(CH_V.pool||0)+7)%pool.length];if(ok(e))out.push(e);}
+  /* ما يذكر موضوع الجواب السابق أولًا */
+  if(L&&L.subj)out.sort((a,b)=>chatAbout(b,L.subj)-chatAbout(a,L.subj));
   return out.slice(0,n);}
 /* موضوع آخر جواب بكلمة يفهمها الزائر: الجرم، أو المصطلح، أو لا شيء */
 function chatTopic(){const L=CHAT.last;if(!L||!L.e)return "";if(L.subj&&L.subj.ent)return L.subj.ent;const f=chatEntIn(L.e.t);if(f)return f.e;
   return L.e.c==="glossary"?"«"+L.e.t+"»":"";}
 /* يعرض سؤالًا قريبًا: يحفظه في CHAT.offer، فـ«اي» تجيبه */
 function chatOffer(kind){const nx=chatNext(3);if(!nx.length){CHAT.offer=null;return {text:"",chips:[]};}
-  CHAT.offer=nx[0];CHAT.offerTurn=CHAT.turn;const t0=nx[0].t.replace(/[؟?]+$/,""),t=/[«»]/.test(t0)?t0:"«"+t0+"»",tp=chatTopic(),L=CHAT.last;
+  CHAT.offer=nx[0];CHAT.offerTurn=CHAT.turn;const t0=nx[0].t.replace(/[؟?]+$/,""),t=/[«»]/.test(t0)?t0:"«"+t0+"»",L=CHAT.last,tp=L&&L.subj&&!chatAbout(nx[0],L.subj)?"":chatTopic();
   const lines=L&&L.e?(tp?["وبما أننا نتحدث عن "+tp+"، هل تحب أن تعرف: "+t+"؟","وعندي سؤال قريب من "+tp+" قد يعجبك: "+t+". أجيبك عنه؟","نكمل عن "+tp+"؟ مثلًا: "+t+"؟"]
       :["وعندي سؤال قريب قد يعجبك: "+t+". أجيبك عنه؟","هل تحب أن نكمل؟ مثلًا: "+t+"؟","وهذا سؤال قريب من سؤالك: "+t+". أجيبك عنه؟"])
     :["هل عندك سؤال عن الفضاء؟ جرّب مثلًا: "+t+"؟","ماذا تحب أن تعرف؟ عندي مثلًا: "+t+"؟"];
