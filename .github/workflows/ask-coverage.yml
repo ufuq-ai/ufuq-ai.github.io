@@ -27,3 +27,7 @@ jobs:
         run: |
           cp index.html tools/tests/site.html
           cd tools/tests && node coverage.js
+      - name: سوالف «اسأل أفق» لا تسرق أي سؤال حقيقي
+        run: |
+          cp index.html tools/tests/site.html
+          cd tools/tests && node chat.js
