@@ -3156,7 +3156,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .gm-hintfab{position:absolute;z-index:1;top:10px;left:50%;transform:translateX(-50%);border:1px solid rgba(255,215,150,.5);background:rgba(26,18,69,.92);color:#ffd796;border-radius:999px;padding:8px 16px;font-weight:700;min-height:42px;white-space:nowrap}
 
 /* ميزان الكون */
-.gm-scale{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:8px 14px 18px;gap:6px}
+.gm-scale{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(8px,6vh,56px) 14px 18px;gap:6px}
 .gm-q{font-family:var(--f-display);font-weight:800;font-size:clamp(1.2rem,5.4vw,1.6rem);text-align:center;margin-top:6px;min-height:2.4em;display:grid;place-items:center;color:#fff}
 .gm-beam{width:min(360px,92%)}
 .gm-beam svg{width:100%;height:auto;display:block}
@@ -3166,7 +3166,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .gm-pan{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 14px;border-radius:24px;border:1.5px solid rgba(196,171,255,.3);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#f4f1ff;min-height:190px;transition:transform .25s,border-color .3s,background .3s,box-shadow .3s}
 .gm-pan:not(:disabled):hover{transform:translateY(-3px);border-color:#c4abff}
 .gm-pan:not(:disabled):active{transform:scale(.97)}
-.gm-pan img{width:104px;height:104px;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.gm-pan img{width:clamp(96px,30vw,132px);height:auto;aspect-ratio:1;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 .gm-pan strong{font-family:var(--f-display);font-size:1.15rem}
 .gm-val{font-family:var(--f-display);font-weight:700;color:#ffd796;min-height:1.6em;font-size:.98rem;unicode-bidi:plaintext}
 .gm-pan.gm-w{border-color:#ffd796;background:linear-gradient(180deg,rgba(255,215,150,.14),rgba(255,215,150,.03))}

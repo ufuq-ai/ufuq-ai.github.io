@@ -66,7 +66,7 @@ for(const en of engines){const b=await pw[en].launch();
   const S=Math.min(bx.width/360,bx.height/600),ox=bx.x+(bx.width-360*S)/2,oy=bx.y+(bx.height-600*S)/2,P=(x,y)=>[ox+x*S,oy+y*S];
   {const [sx,sy]=P(180,540),[ex,ey]=P(186,640);await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move((sx+ex)/2,(sy+ey)/2,{steps:4});await p.mouse.move(ex,ey,{steps:4});await p.waitForTimeout(200);await shot('11-sling-aim');await p.mouse.up();}
   await p.waitForTimeout(2500);await shot('12-sling-fly');
-  await t('sling alive',async()=>(await p.textContent('.gm-hud')).includes('المرحلة'));
+  await t('sling alive',async()=>(await p.textContent('.gm-hud')).includes('مرحلة'));
   /* رمية من الحل المحسوب: المرحلة 1 بزاوية −94 وسرعة 160 */
   await p.waitForTimeout(4000);
   {const vm=250,a=-94*Math.PI/180,frac=160/vm,d=frac*120,[sx,sy]=P(180,540),[ex,ey]=P(180-Math.cos(a)*d,540-Math.sin(a)*d);
