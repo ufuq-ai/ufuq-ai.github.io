@@ -1079,7 +1079,7 @@ await t('star life (3.8): two paths of 8 stages, the four why-steps, the tempera
     o.links=[...document.querySelectorAll('.sl-lnk a[href^="#k-"]')].every(a=>KB_BY_ID[a.getAttribute('href').slice(3)]);
     o.ask=document.querySelectorAll('#sl-ask .schip').length;o.src=document.querySelectorAll('#sl-src a').length;o.over=document.documentElement.scrollWidth<=innerWidth+1;
     q('.sl-switch button[data-p="sun"]').click();return o;});
-  return r.sun===8&&r.big===8&&r.h1==='حياة نجم'&&r.last==='نجم نيوتروني أو ثقب أسود'&&r.why==='4. عملاق أحمر'&&r.t==='نحو 3,300 كلفن'&&r.f==='أقل من سطح الشمس: 10%'&&r.t1==='نحو 5,800 كلفن'&&r.links&&r.ask===8&&r.src===8&&r.over||r;});
+  return r.sun===8&&r.big===8&&r.h1==='حياة نجم'&&r.last==='نجم نيوتروني أو ثقب أسود'&&r.why==='4. عملاق أحمر'&&r.t==='نحو 3,300 كلفن'&&r.f==='10% مما يطلقه سطح الشمس'&&r.t1==='نحو 5,800 كلفن'&&r.links&&r.ask===8&&r.src===8&&r.over||r;});
 await t('star life (3.8): a link under star facts, a card in the topic, a button in all sections, and none of it in English',async()=>{
   await p.goto(base+'#topic-astrophysics');await p.waitForTimeout(300);const cta=await p.locator('.sl-cta').count();
   await p.goto(base+'#k-K332');await p.waitForTimeout(400);const go=await p.locator('details.q[open] .sl-go').count();

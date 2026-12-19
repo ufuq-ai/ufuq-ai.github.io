@@ -2872,6 +2872,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
 #slw-env-c,#slw-core-c{transition:fill 1s}
 .sl-wlab{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;padding:0 10px 10px;color:var(--sky-muted);font-size:.8rem}
 .sl-wlab span{display:inline-flex;align-items:center;gap:6px}
+.sl-wlab small{flex-basis:100%;text-align:center;font-size:.74rem;opacity:.85}
 .sl-key{width:10px;height:10px;border-radius:50%;display:inline-block}
 .sl-key.core{background:#fff3c4}.sl-key.shell{background:#ffb35a}.sl-key.ref{border:1.5px dashed rgba(220,205,255,.7)}
 .sl-meter{display:grid;gap:6px;margin:12px 2px 4px}
@@ -2923,7 +2924,7 @@ html:not(.classic) .rv.in{opacity:1;transform:none;transition:opacity .55s ease,
 .sl-card .link-btn{color:var(--sky-accent);margin-top:auto}
 .sl-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sl-stats li{background:rgba(255,255,255,.06);border:1px solid var(--sky-line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
-.sl-stats b{font-family:var(--f-display);font-size:.98rem}
+.sl-stats b{font-family:var(--f-display);font-size:.92rem;line-height:1.6}
 .sl-stats span{font-size:.78rem;color:var(--sky-muted);line-height:1.55}
 .sl-life{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:22px}
 .sl-life i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px;background:linear-gradient(270deg,#ffd56b,#ff9a4d)}
@@ -12378,12 +12379,12 @@ function renderStarLife(){
       <div class="sl-whysky"><svg viewBox="0 0 300 220" aria-hidden="true">
         <defs><radialGradient id="slw-env"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="slw-sh"><stop offset=".6" stop-color="#ff7a3d" stop-opacity="0"/><stop offset=".82" stop-color="#ffb35a" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/></radialGradient></defs>
         <g fill="#fff" opacity=".6"><circle cx="20" cy="22" r="1"/><circle cx="282" cy="40" r="1.3"/><circle cx="268" cy="196" r=".9"/><circle cx="34" cy="190" r="1.1"/><circle cx="150" cy="12" r=".8"/></g>
-        <circle cx="150" cy="110" r="64" fill="none" stroke="rgba(220,205,255,.32)" stroke-dasharray="3 5" id="slw-ref"/>
         <g class="sl-sc" id="slw-env-g" style="transform:scale(.42)"><circle cx="150" cy="110" r="100" id="slw-env-c" fill="#ffd56b"/><circle cx="150" cy="110" r="100" fill="url(#slw-env)"/></g>
         <g class="sl-sc" id="slw-sh-g" style="opacity:0"><circle cx="150" cy="110" r="24" fill="url(#slw-sh)"/></g>
         <g class="sl-sc" id="slw-core-g"><circle cx="150" cy="110" r="13" id="slw-core-c" fill="#fff3c4"/></g>
+        <circle cx="150" cy="110" r="42" fill="none" stroke="rgba(240,232,255,.75)" stroke-width="1.4" stroke-dasharray="3 4" id="slw-ref"/>
       </svg>
-      <div class="sl-wlab"><span><i class="sl-key core"></i>القلب</span><span><i class="sl-key shell"></i>قشرة تحرق الهيدروجين</span><span><i class="sl-key ref"></i>حجم النجم الأول</span></div></div>
+      <div class="sl-wlab"><span><i class="sl-key core"></i>القلب</span><span><i class="sl-key shell"></i>قشرة تحرق الهيدروجين</span><span><i class="sl-key ref"></i>حجم النجم الأول</span><small>الرسم ليس بالمقياس الحقيقي: القطر يكبر نحو 100 مرة</small></div></div>
       <div class="sl-meter" aria-hidden="true">
         <div><span>الجاذبية تشد إلى الداخل</span><b><i id="slw-g"></i></b></div>
         <div><span>الطاقة تدفع إلى الخارج</span><b><i id="slw-p"></i></b></div>
@@ -12447,7 +12448,7 @@ function renderStarLife(){
   <section class="sec sl-sec" id="sl-onion"><div class="wrap narrow">
     <span class="sl-kick">داخل النجم الضخم</span>
     <h2>طبقات البصل: كل وقود أسرع من الذي قبله</h2>
-    <p class="muted">كم يدوم كل وقود في قلب نجم كتلته نحو 20 ضعف كتلة الشمس. المقياس يقفز عشرة أضعاف مع كل خط، وإلا ما ظهرت الأسابيع بجانب ملايين السنين.</p>
+    <p class="muted">كم يدوم كل وقود في قلب نجم كتلته نحو 20 ضعف كتلة الشمس. والأشرطة بمقياس مضغوط (لوغاريتمي)، وإلا ما ظهر الأسبوع بجانب ملايين السنين.</p>
     <div class="sl-ob" id="sl-ob"></div>
     <p class="sl-fine">من نماذج تطور النجوم (وكالة الفضاء الأوروبية)، فهي تقديرات تقريبية. وانهيار قلب الحديد من ناسا.</p>
   </div></section>
@@ -12495,10 +12496,10 @@ function renderStarLife(){
   const toV=(x,max)=>Math.round(Math.log(x)/Math.log(max)*1000),fromV=(v,max)=>Math.exp(v/1000*Math.log(max));
   const nice=x=>x<10?Math.round(x*10)/10:x<100?Math.round(x):Math.round(x/10)*10;
   function lab(){const r=nice(fromV(+R.value,RMAX)),l=nice(fromV(+L.value,LMAX)),T=5800*Math.pow(l,.25)/Math.sqrt(r),f=l/(r*r);
-    $("#sl-rv").textContent=r===1?"مثل الشمس":"×"+r.toLocaleString("en-US")+" الشمس";
-    $("#sl-lv").textContent=l===1?"مثل الشمس":"×"+l.toLocaleString("en-US")+" الشمس";
+    $("#sl-rv").textContent=r===1?"مثل الشمس":"أكبر من الشمس "+r.toLocaleString("en-US")+" مرة";
+    $("#sl-lv").textContent=l===1?"مثل الشمس":"أسطع من الشمس "+l.toLocaleString("en-US")+" مرة";
     $("#sl-t").textContent="نحو "+(Math.round(T/100)*100).toLocaleString("en-US")+" كلفن";
-    $("#sl-f").textContent=f>=.995&&f<=1.005?"مثل سطح الشمس":f<1?"أقل من سطح الشمس: "+(f<.01?"أقل من 1%":Math.round(f*100)+"%"):"أكثر من سطح الشمس: ×"+nice(f).toLocaleString("en-US");
+    $("#sl-f").textContent=f>=.995&&f<=1.005?"مثل سطح الشمس":f<1?(f<.01?"أقل من 1%":Math.round(f*100)+"%")+" مما يطلقه سطح الشمس":nice(f).toLocaleString("en-US")+" أضعاف سطح الشمس";
     const s=$("#sl-star"),d=24+(214-24)*Math.log(r)/Math.log(RMAX);s.style.width=s.style.height=d+"px";
     const c=slTempRGB(T);s.style.background=`radial-gradient(circle at 50% 50%,#fff 0%,${c} ${T>5000?38:22}%,${c} 72%,rgba(0,0,0,0) 100%)`;s.style.boxShadow=`0 0 ${Math.round(14+d/5)}px ${c}`;}
   [R,L].forEach(i=>i.addEventListener("input",lab));
@@ -12516,11 +12517,10 @@ function renderStarLife(){
   const ak=$("#sl-ask");["K332","K333","K334","K335","K336","K337","K338","K31"].forEach(id=>{const e=KB_BY_ID[id];if(!e)return;const c=el("button","schip",e.t);c.type="button";c.onclick=()=>openDrawer(e.t);ak.append(c);});
   const sl=$("#sl-src");Object.values(SLSRC).forEach(([u,n])=>{const li=el("li"),a=el("a",null,n);a.href=u;a.target="_blank";a.rel="noopener noreferrer";li.append(a);sl.append(li);});
 }
-/* لون جسم أسود تقريبي من الحرارة (كلفن)، للمختبر فقط */
-function slTempRGB(T){const t=T/100;let r,g,b;
-  if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04;}
-  else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255;}
-  const k=v=>Math.max(0,Math.min(255,Math.round(v)));return `rgb(${k(r)},${k(g)},${k(b)})`;}
+/* لون النجم من حرارة سطحه، للمختبر فقط: ألوان مشبعة قليلًا لتظهر الفروق على الشاشة (الأحمر البرتقالي للبارد، والأبيض المزرق للحار) */
+const SL_TC=[[2400,[255,74,38]],[3300,[255,112,56]],[4300,[255,160,84]],[5800,[255,226,150]],[7500,[246,244,255]],[12000,[166,192,255]],[40000,[130,160,255]]];
+function slTempRGB(T){let i=0;while(i<SL_TC.length-2&&T>SL_TC[i+1][0])i++;const [a,A]=SL_TC[i],[b,B]=SL_TC[i+1],u=Math.max(0,Math.min(1,(T-a)/(b-a)));
+  return "rgb("+A.map((v,j)=>Math.round(v+(B[j]-v)*u)).join(",")+")";}
 
 function route(){
   const pre=$("#view>.pre-home");if(pre)pre.remove(); /* 2.2.5: أعلى الرئيسية المكتوب في الصفحة (build_public.py) */
