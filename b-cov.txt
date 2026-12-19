@@ -1,0 +1,4 @@
+
+file: site.html   (93 s)
+ENTRIES 437   main question answered 437/437   own phrasings answered 12183/12473 (97.7%)   min phrasings 11
+COVERAGE OK: كل معلومة في الموسوعة يجاوب عليها «اسأل أفق».
