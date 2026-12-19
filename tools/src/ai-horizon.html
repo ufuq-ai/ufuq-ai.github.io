@@ -3106,7 +3106,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .gm-bar{display:flex;align-items:center;gap:10px;padding:8px max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));min-height:56px}
 .gm-x,.gm-mute{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(196,171,255,.3);background:rgba(255,255,255,.04);color:#f4f1ff;display:grid;place-items:center;font-size:1.05rem}
 .gm-ttl{font-family:var(--f-display);font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.gm-hud{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800}
+.gm-hud{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;white-space:nowrap}
 .gm-h-sc{color:#ffd796;font-size:1.1rem;direction:ltr;unicode-bidi:isolate}
 .gm-h-ok{color:#c4abff;font-size:.92rem}
 .gm-h-lv i{font-style:normal;color:#ff6f91;margin-inline-start:1px;font-size:1rem}
@@ -13199,7 +13199,7 @@ function gmCatch(st,hud){
     setHud();loop(last);}
   function spawn(){const R=GM_ROUNDS[round],keys=Object.keys(GM_B),tg=keys.filter(k=>GM_B[k][1]===R[0]),ot=keys.filter(k=>GM_B[k][1]!==R[0]);
     const isT=rnd()<.48,k=isT?tg[Math.floor(rnd()*tg.length)]:ot[Math.floor(rnd()*ot.length)],r=RS()*(GM_B[k][1]==="giant"?1.15:GM_B[k][1]==="star"?1.2:GM_B[k][1]==="moon"||GM_B[k][1]==="dwarf"?.85:1);
-    const sp=(48+round*16+(30-tLeft)*1.4)*(W<500?.8:1)*(.85+rnd()*.35),side=rnd();let px,py,ang;
+    const sp=(68+round*18+(30-tLeft)*1.5)*(W<500?.85:1)*(.85+rnd()*.35),side=rnd();let px,py,ang;
     if(side<.38){px=-r*1.5;py=H*(.15+rnd()*.6);ang=(rnd()-.5)*.6;}else if(side<.76){px=W+r*1.5;py=H*(.15+rnd()*.6);ang=Math.PI+(rnd()-.5)*.6;}else{px=W*(.15+rnd()*.7);py=-r*1.5;ang=Math.PI/2+(rnd()-.5)*.8;}
     objs.push({k,r,x:px,y:py,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,rot:rnd()*6,vr:(rnd()-.5)*.6,t:isT,age:0,out:false});
     if(isT)stats.targets++;}
@@ -13216,7 +13216,7 @@ function gmCatch(st,hud){
   cv.addEventListener("pointerdown",tap);
   function loop(t){if(!alive)return;const dt=Math.min(.05,(t-last)/1000)||0;last=t;
     if(run&&!paused){tLeft-=dt;spawnT-=dt;
-      if(spawnT<=0){spawn();spawnT=Math.max(.42,1.05-round*.13-(30-tLeft)*.012)*(.75+rnd()*.5);}
+      if(spawnT<=0){spawn();spawnT=Math.max(.4,.9-round*.12-(30-tLeft)*.011)*(.75+rnd()*.5);}
       if(goldAt>0&&30-tLeft>=goldAt){goldAt=-1;objs.push({k:"_gold",gold:true,r:18,x:W+30,y:H*(.2+rnd()*.3),vx:-(W/2.6),vy:H*.05,rot:0,vr:0,age:0});}
       for(const o of objs){o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt;o.age+=dt;}
       objs=objs.filter(o=>{const gone=o.x<-o.r*2-10||o.x>W+o.r*2+10||o.y>H+o.r*2+10||o.y<-o.r*3;if(gone&&o.t){stats.miss++;combo=0;}return !gone;});
@@ -13283,12 +13283,12 @@ function gmScale(st,hud,daily){
     pans.forEach((b,j)=>{b.disabled=true;b.classList.add(j===win?"gm-w":"gm-l");if(j===i)b.classList.add(ok?"gm-ok":"gm-no");
       const sp=b.querySelector(".gm-val");sp.textContent=P[2](v[j]);});
     /* الذراع يميل نحو الأكبر */
-    arm.style.transform=`rotate(${win===0?-9:9}deg)`;
+    arm.style.transform=`rotate(${win===0?7:-7}deg)`;
     res.push(ok?1:0);
     if(ok){score++;streak++;gmSfx("ok",Math.min(7,streak-1));gmVib(12);if(!daily&&score>=10)gmBadge("scale10");if(!daily&&score>=25)gmBadge("scale25");}
     else{streak=0;lives--;gmSfx("bad");gmVib([30,40,30]);}
     setHud();
-    const k2=[cur.p,...ks.slice().sort()].join("|"),sw=GM_WHY[k2],note=sw?sw[0]:P[5]||"";
+    const k2=[cur.p,...ks.slice().sort()].join("|"),sw=GM_WHY[k2],gi=ks.some(k=>GM_B[k][1]==="giant"),note=sw?sw[0]:(cur.p===1||cur.p===5)&&!gi?"":P[5]||"";
     if(!ok||sw){why.hidden=false;why.append(el("p",null,(ok?"صح! ":"الجواب: "+GM_B[ks[win]][0]+". ")+note));
       const b=gmAskBtn(sw?sw[1]:P[3]);if(b)why.append(b);
       const go=el("button","btn btn-accent gm-next",(!daily&&lives<=0)||(daily&&n>=10)?"النتيجة":"التالي");go.type="button";go.onclick=()=>{if(!daily&&lives<=0)end();else next();};why.append(go);setTimeout(()=>go.focus({preventScroll:true}),40);}
@@ -13319,7 +13319,7 @@ function gmSling(st,hud){
     S=Math.min(W/SL_W,H/SL_H);ox=(W-SL_W*S)/2;oy=(H-SL_H*S)/2;bg.length=0;const R=gmRnd(5);for(let i=0;i<Math.round(W*H/1800);i++)bg.push([R()*W,R()*H,R()*1.3+.3,R()*6]);}
   size();const onR=()=>size();addEventListener("resize",onR);
   const toW=(px,py)=>[(px-ox)/S,(py-oy)/S];
-  function setHud(){hud.innerHTML=`<span class="gm-h-sc">المرحلة ${lv+1} من ${SL_LV.length}</span><span class="gm-h-ok">محاولة ${tries+1}</span>`;}
+  function setHud(){hud.innerHTML=`<span class="gm-h-ok">مرحلة</span><span class="gm-h-sc">${lv+1}/${SL_LV.length}</span><span class="gm-h-ok">محاولة ${tries+1}</span>`;hud.setAttribute("aria-label","المرحلة "+(lv+1)+" من "+SL_LV.length+"، المحاولة "+(tries+1));}
   function intro(){L=SL_LV[lv];tries=0;hinted=false;state="intro";shot=null;trail=[];drag=null;if(hb){hb.remove();hb=null;}setHud();
     const p=gmPanel(st,`<span class="gm-chip">المرحلة ${lv+1} من ${SL_LV.length}</span><h2>${L.n}</h2><p>${L.tip}</p>
       ${lv===4?`<p class="gm-small">${gmKb("K339").split(".").slice(0,2).join(".")}.</p>`:""}

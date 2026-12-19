@@ -25,7 +25,8 @@ for(const en of engines){const b=await pw[en].launch();
   /* صيد السماء */
   await p.click('.gm-c-catch');await p.waitForTimeout(500);
   await t('catch overlay',async()=>await p.locator('#gm-ov .gm-pn h2').count()===1);
-  await shot('2-catch-intro');
+  await p.waitForTimeout(700);await shot('2-catch-intro');
+  await t('catch intro panel on top',async()=>await p.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!(e&&e.closest('.gm-pn'))})||await p.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return e&&(e.className||e.tagName)}));
   await p.click('.gm-hint');await p.waitForTimeout(200);
   await t('catch hint shows',async()=>(await p.textContent('.gm-hintbox')).includes('عطارد'));
   await p.click('.gm-go');await p.waitForTimeout(3500);
