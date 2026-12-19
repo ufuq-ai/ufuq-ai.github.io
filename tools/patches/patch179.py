@@ -30,19 +30,22 @@ a.url-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pr-key .url-chip{margin-top:2px;font-size:.72rem;padding:2px 8px}
 @media print{.url-chip{background:none;border:0;padding:0;color:#000}}''')
 rep('.links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}',
-    '.links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}\n.links a.off{display:none} /* 3.7.6: ما لا يتسع كاملًا يُخفى (navFit)، وهو في «كل أقسام أفق» */')
+    '.links a{color:var(--sky-muted);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap;font-size:.95rem}\n.links a.off{display:none}
+.links.tight a{padding-inline:9px;font-size:.88rem} /* 3.7.6: ما لا يتسع كاملًا يُخفى (navFit)، وهو في «كل أقسام أفق» */')
 
 # ===== شريط التبويبات: ما يتسع كاملًا فقط =====
 rep('function navFade(){',
 '''/* 3.7.6: حين لا يتسع الشريط لكل الأقسام كانت تظهر حروف مقصوصة من الأقسام المجاورة على طرفيه (مع التلاشي).
    الآن يعرض الأقسام من أولها ما دامت تتسع كاملة، والقسم الحالي دائمًا، ويخفي الباقي (وكلها في زر «كل أقسام أفق» بجانبه). */
 function navFit(){const L=document.querySelector(".links");if(!L)return;const A=[...L.querySelectorAll("a:not([hidden])")];
-  A.forEach(a=>a.classList.remove("off"));
+  A.forEach(a=>a.classList.remove("off"));L.classList.remove("tight");
   if(L.offsetParent&&L.scrollWidth>L.clientWidth+1){const W=L.clientWidth,g=parseFloat(getComputedStyle(L).columnGap)||0,
     w=A.map(a=>a.getBoundingClientRect().width),cur=A.findIndex(a=>a.getAttribute("aria-current")==="page");
-    let used=cur>-1?w[cur]:0,full=false;const keep=new Set(cur>-1?[cur]:[]);
+    /* القسم الحالي وحده لا يتسع: نصغّره قليلًا، وإن لم يتسع بعدها يُخفى (والعنوان في الصفحة نفسها) */
+    if(cur>-1&&w[cur]>W+.5){L.classList.add("tight");w[cur]=A[cur].getBoundingClientRect().width;if(w[cur]>W+.5){A[cur].classList.add("off");w[cur]=0;}}
+    let used=cur>-1?w[cur]:0,full=cur>-1&&!w[cur];const keep=new Set(cur>-1?[cur]:[]);
     A.forEach((a,i)=>{if(i===cur||full)return;if(used+(keep.size?g:0)+w[i]<=W+.5){used+=(keep.size?g:0)+w[i];keep.add(i);}else full=true;});
-    A.forEach((a,i)=>{if(!keep.has(i))a.classList.add("off");});L.scrollLeft=0;}
+    A.forEach((a,i)=>{if(!keep.has(i)||!w[i])a.classList.add("off");});L.scrollLeft=0;}
   navFade();}
 function navFade(){''')
 rep('else a.removeAttribute("aria-current");});navFade();}',

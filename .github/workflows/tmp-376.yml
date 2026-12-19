@@ -39,7 +39,9 @@ jobs:
           node en.js > ../../res/en.txt 2>&1 || true
           node ask.js --fast > ../../res/ask.txt 2>&1 || true
           node tmp-shots.js ../../res/shots > ../../res/shots.txt 2>&1 || true
-          cd ../../res; echo "flows ok $(grep -c '^ok' flows.txt) notok $(grep -vc '^ok' flows.txt)"; grep -v '^ok' flows.txt | head -40; tail -5 en.txt; tail -3 ask.txt; tail -3 data.txt
+          cat ../../res/shots.txt
+          cd ../../res; for f in shots/*.png; do echo "IMG $f $(base64 -w0 $f)"; done
+          echo "flows ok $(grep -c '^ok' flows.txt) notok $(grep -vc '^ok' flows.txt)"; grep -v '^ok' flows.txt | head -40; tail -5 en.txt; tail -3 ask.txt; tail -3 data.txt
       - uses: actions/upload-artifact@v4
         with:
           name: res-${{ matrix.ref }}
