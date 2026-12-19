@@ -1,0 +1,31 @@
+# مؤقت لطلب دمج «صالة ألعاب أفق»: صور الجوال في السجل نفسه، ويُحذف قبل الدمج.
+name: tmp games shots
+on:
+  push:
+    branches: [ci-jupiter, ci-fixes]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: browsers
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: shots
+        run: |
+          cp index.html tools/tests/site.html
+          cd tools/tests && node games_ui.js --webkit 2>&1 | tail -80
+      - name: dump
+        run: |
+          cd tools/tests/shots
+          for f in webkit-dark-5-scale webkit-dark-6-scale-reveal webkit-light-3-catch-play webkit-light-4-catch-taps webkit-classic-home webkit-classic-games; do
+            [ -f $f.jpg ] || continue
+            echo "=====IMG $f"; base64 -w0 $f.jpg; echo; echo "=====END"
+          done
