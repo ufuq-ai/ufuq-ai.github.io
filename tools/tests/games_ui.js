@@ -28,6 +28,7 @@ for(const en of engines){const b=await pw[en].launch();
   await p.click('.gm-c-catch');await p.waitForTimeout(500);
   await t('catch overlay',async()=>await p.locator('#gm-ov .gm-pn h2').count()===1);
   await p.waitForTimeout(700);await shot('2-catch-intro');
+  await t('catch intro shows the four rounds (3.12)',async()=>await p.locator('.gm-rds li').count()===4||await p.locator('.gm-rds li').count());
   await t('catch intro panel on top',async()=>await p.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!(e&&e.closest('.gm-pn'))})||await p.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return e&&(e.className||e.tagName)}));
   await p.click('.gm-hint');await p.waitForTimeout(200);
   await t('catch hint shows',async()=>(await p.textContent('.gm-hintbox')).includes('عطارد'));
@@ -47,7 +48,9 @@ for(const en of engines){const b=await pw[en].launch();
   await shot('5-scale');
   await p.click('.gm-pan[data-s="0"]');await p.waitForTimeout(700);
   await t('scale reveals values',async()=>await p.evaluate(()=>[...document.querySelectorAll('.gm-val')].every(v=>v.textContent.trim().length>0)));
-  await shot('6-scale-reveal');
+  await t('scale shows the to-scale comparison (3.12)',async()=>await p.evaluate(()=>{const c=document.querySelector('.gm-cmp');return !!c&&!c.hidden&&/[×°]/.test(c.querySelector('.gm-cmp-h b').textContent);}));
+  await t('scale beam tilts after the answer (3.12)',async()=>await p.evaluate(()=>/rotate\(-?[0-9.]+deg\)/.test(document.querySelector('.gm-arm').style.transform)));
+  await p.waitForTimeout(900);await shot('6-scale-reveal');
   for(let i=0;i<12;i++){if(await p.locator('.gm-res').count())break;if(await p.locator('.gm-next').count())await p.click('.gm-next');else await p.waitForTimeout(1400);await p.waitForTimeout(300);if(await p.locator('.gm-pan:not([disabled])').count())await p.click('.gm-pan[data-s="1"]');await p.waitForTimeout(500);}
   await shot('7-scale-later');
   /* تحدي اليوم */
@@ -65,6 +68,7 @@ for(const en of engines){const b=await pw[en].launch();
   /* مقلاع الجاذبية */
   await p.goto(file+'#games-sling');await p.waitForTimeout(600);
   await shot('10-sling-intro');
+  await t('sling intro shows the level map (3.12)',async()=>await p.locator('.gm-pn .gm-slmap').count()===1);
   await p.click('.gm-go');await p.waitForTimeout(400);
   const bx=await p.locator('.gm-cv').boundingBox();
   const S=Math.min(bx.width/360,bx.height/600),ox=bx.x+(bx.width-360*S)/2,oy=bx.y+(bx.height-600*S)/2,P=(x,y)=>[ox+x*S,oy+y*S];
