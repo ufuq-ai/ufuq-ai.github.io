@@ -63,7 +63,7 @@ jobs:
         continue-on-error: true
         run: |
           cd tools/tests/shots
-          for f in chromium-light-1-hall chromium-light-32-hall-full chromium-dark-1-hall chromium-light-20-guard-intro chromium-light-21-guard-play chromium-light-22-guard-taps chromium-light-24-throw-aim chromium-light-25-throw-fly chromium-light-26-throw-after chromium-light-28-sky-study chromium-light-29-sky-draw chromium-light-30-seasons chromium-light-31-seasons-solved webkit-dark-21-guard-play webkit-light-31-seasons-solved chromium-desk-seasons chromium-desk-hall; do
+          for f in chromium-light-2-catch-intro chromium-light-3-catch-play chromium-light-4-catch-taps chromium-light-5-scale chromium-light-6-scale-reveal chromium-light-8-daily-result chromium-light-10-sling-intro chromium-light-11-sling-aim chromium-light-12-sling-fly chromium-light-13-sling-result chromium-desk-scale chromium-desk-sling chromium-light-1-hall chromium-light-32-hall-full chromium-dark-1-hall chromium-light-20-guard-intro chromium-light-21-guard-play chromium-light-22-guard-taps chromium-light-24-throw-aim chromium-light-25-throw-fly chromium-light-26-throw-after chromium-light-28-sky-study chromium-light-29-sky-draw chromium-light-30-seasons chromium-light-31-seasons-solved webkit-dark-21-guard-play webkit-light-31-seasons-solved chromium-desk-seasons chromium-desk-hall; do
             [ -f $f.jpg ] && { echo "==IMG $f"; base64 -w 0 $f.jpg; echo; echo "==END $f"; }
           done
       - name: رفع الصور والنتائج
