@@ -1013,7 +1013,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    const src=fs.readFileSync(path.join(ROOT,'tools/src/ai-horizon.html'),'utf8'),site=fs.readFileSync(path.join(process.cwd(),'site.html'),'utf8');
    return en===''&&src.includes('const MINI_URL="",MINI_VER=""')&&/const MINI_URL="ai\/",MINI_VER="[0-9a-f]{12}"/.test(site)||{en};});
  await t('offline file (2.6) leaves ai/ to the page and keeps the saved small brain',async()=>{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
-   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v2"')||'sw.js';});
+   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v3"')||'sw.js';});
  await t('privacy line names the small brain (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);const tx=await p.textContent('#view');
    return tx.includes('و«مخ أفق الصغير» في «اسأل أفق» يفهم سؤالك داخل جهازك، فلا يُرسل سؤالك إلى أي مكان، ونعدّ فقط كم مرة حُمّل وكم مرة وجد جوابًا')||tx.slice(0,100);});}
 // 2.6 «اصنع ذكاءك بنفسك» (#myai): نموذج لغوي صغير يتعلم من الصفر في المتصفح (المخ رقم 1 يتعلم بالطريقة نفسها كل مرة)
@@ -1088,4 +1088,26 @@ await t('star life (3.8): a link under star facts, a card in the topic, a button
   await q.goto('file://'+process.cwd()+'/en.html#starlife');await q.waitForTimeout(400);const h=await q.textContent('#view h1');
   await q.goto('file://'+process.cwd()+'/en.html#topic-astrophysics');await q.waitForTimeout(300);const ecta=await q.locator('.sl-cta').count(),ego=await q.locator('.sl-go').count();await q.close();
   return cta===1&&go===1&&sheet===1&&h==='AI Horizon'&&ecta===0&&ego===0||{cta,go,sheet,h,ecta,ego};});
+// 3.15 «أفق على شاشتك الرئيسية»: شاشات فتح الآيفون، ولون شريط الجوال، ودعوة الإضافة مرة واحدة
+{const fs=require('fs'),path=require('path'),ROOT=path.resolve(process.cwd(),'../..');
+ const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+ await t('3.15 home screen: 16 iPhone/iPad splash screens exist, and theme-color follows light and dark',async()=>{
+   const site=fs.readFileSync(path.join(process.cwd(),'site.html'),'utf8');const ls=[...site.matchAll(/apple-touch-startup-image" href="(splash\/[^"]+)"/g)].map(m=>m[1]);
+   const miss=ls.filter(f=>!fs.existsSync(path.join(ROOT,f)));
+   const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'light'});const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   await q.goto(base);await q.waitForTimeout(300);const light=await q.getAttribute('meta[name="theme-color"]','content');
+   await q.evaluate(()=>localStorage.setItem("ufuq-set",JSON.stringify({theme:"dark"})));await q.reload();await q.waitForTimeout(300);
+   const dark=await q.getAttribute('meta[name="theme-color"]','content'),bar=await q.getAttribute('meta[name="apple-mobile-web-app-status-bar-style"]','content');await c.close();
+   return ls.length===16&&!miss.length&&light==='#ffffff'&&dark==='#0b0822'&&bar==='black'||{n:ls.length,miss,light,dark,bar};});
+ await t('3.15 «add to home screen» card: iPhone steps, closes, shows once, never by itself under automation',async()=>{
+   const c=await b.newContext({viewport:{width:390,height:844},userAgent:IPH,colorScheme:'light'});const q=await c.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
+   await q.goto(base);await q.waitForTimeout(300);await q.reload();await q.waitForTimeout(300);
+   const auto=await q.evaluate(()=>{a2Show();return document.querySelectorAll('.a2hs').length;});
+   await q.evaluate(()=>{window.__a2test=1;a2Show();});await q.waitForTimeout(500);
+   const tx=await q.textContent('.a2hs'),go=await q.locator('.a2hs .a2-go').count(),box=await q.locator('.a2hs').boundingBox(),dock=await q.locator('.dock').boundingBox();
+   const done=await q.evaluate(()=>JSON.parse(localStorage.getItem("ufuq-a2hs")||"{}").done);
+   await q.click('.a2hs .a2-x');await q.waitForTimeout(500);const gone=await q.locator('.a2hs').count();
+   await q.evaluate(()=>a2Show());await q.waitForTimeout(300);const again=await q.locator('.a2hs').count();await c.close();
+   const above=!dock||box.y+box.height<=dock.y+1;
+   return auto===0&&/إضافة إلى الشاشة الرئيسية/.test(tx)&&go===0&&done===1&&gone===0&&again===0&&box.x>=0&&box.x+box.width<=390&&above||{auto,tx,go,done,gone,again,box,dock};});}
 console.log(log.join('\n'));await b.close();})();

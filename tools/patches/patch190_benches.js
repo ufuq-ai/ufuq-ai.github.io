@@ -1,4 +1,4 @@
-/* ================= 3.14: المنصات الخمس، برسوم جديدة والحسابات نفسها ================= */
+/* ================= 3.16: المنصات الخمس، برسوم جديدة والحسابات نفسها ================= */
 function xpCanvas(host,ratio,label){const w=el("div","xp-cvw");const cv=el("canvas","xp-cv");cv.setAttribute("role","img");cv.setAttribute("aria-label",label);w.style.aspectRatio=ratio;w.append(cv);host.append(w);
   const x=cv.getContext("2d");const o={cv,x,W:0,H:0,fit(){const d=Math.min(2,devicePixelRatio||1),b=w.getBoundingClientRect();o.W=Math.max(1,b.width);o.H=Math.max(1,b.height);cv.width=Math.round(o.W*d);cv.height=Math.round(o.H*d);x.setTransform(d,0,0,d,0,0);}};o.fit();return o;}
 function xpLoop(draw){let raf=0,on=true;const f=t=>{if(!on)return;draw(t);raf=requestAnimationFrame(f);};raf=requestAnimationFrame(f);return ()=>{on=false;cancelAnimationFrame(raf);};}

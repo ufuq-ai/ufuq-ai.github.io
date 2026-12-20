@@ -1,4 +1,4 @@
-/* ================= 3.14: شاشة المختبر (تملأ الشاشة مثل ألعاب الصالة) ================= */
+/* ================= 3.16: شاشة المختبر (تملأ الشاشة مثل ألعاب الصالة) ================= */
 let xpCur=null,xpT0=0;
 function xpClose(){xpTimeAdd();if(xpCur){xpCur.stop();xpCur=null;}const o=$("#xp-ov");if(o){o.remove();document.documentElement.classList.remove("gm-on");}}
 function xpHit(k){if(document.documentElement.lang==="en")return;try{const g=window.goatcounter;if(g&&typeof g.count==="function")g.count({path:"exp-"+k,title:"قاعة التجارب: "+k,event:true});}catch(_){}}

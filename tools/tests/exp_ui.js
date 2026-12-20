@@ -1,4 +1,4 @@
-/* 3.13 «قاعة التجارب» (ومنذ 3.14 كل تجربة مختبر يملأ الشاشة) في المتصفح: القاعة والتجارب الخمس ودفتر المختبر ورابط «اسأل أفق»، بعرض جوال، بلا أخطاء JS، ويصوّرها في shots/ (لا تُرفع).
+/* 3.13 «قاعة التجارب» (ومنذ 3.16 كل تجربة مختبر يملأ الشاشة) في المتصفح: القاعة والتجارب الخمس ودفتر المختبر ورابط «اسأل أفق»، بعرض جوال، بلا أخطاء JS، ويصوّرها في shots/ (لا تُرفع).
    يمر على الاكتشافات الخمسة عشر كلها كما يفعلها الزائر: يتوقع، ثم يحرك ويغير في المنصة حتى يتحقق الاكتشاف.
    التشغيل من داخل tools/tests بعد نسخ index.html إلى site.html:  node exp_ui.js   (و --webkit لمحرك سفاري أيضًا) */
 const pw=require('playwright');const path=require('path'),fs=require('fs');
@@ -13,7 +13,7 @@ for(const en of engines){const b=await pw[en].launch();
   await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const t=async(name,fn)=>{try{const r=await fn();const ok=r===true;if(!ok)fail++;log.push((ok?'ok   ':'FAIL ')+en+'/'+scheme+' '+name+(ok?'':' -> '+JSON.stringify(r)));}catch(e){fail++;log.push('EXC  '+en+'/'+scheme+' '+name+' -> '+e.message.split('\n')[0]);}};
   const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-x'+n+'.jpg'),type:'jpeg',quality:60,scale:'css'});};
-  /* 3.14: التجربة مختبر يملأ الشاشة: لوحة بداية، ثم لوحة توقّع، ثم ختم الاكتشاف، ثم لوحة «أكملت التجربة» */
+  /* 3.16: التجربة مختبر يملأ الشاشة: لوحة بداية، ثم لوحة توقّع، ثم ختم الاكتشاف، ثم لوحة «أكملت التجربة» */
   const predict=async i=>{await p.locator('#xp-ov .xp-pn-ask .xp-ch').nth(i).click();await p.waitForTimeout(400);};
   const begin=async()=>{await p.click('#xp-ov .xp-begin');await p.waitForTimeout(400);};
   const found=async()=>{await p.waitForSelector('#xp-ov .xp-pn-found',{timeout:5000});await p.waitForTimeout(300);};
