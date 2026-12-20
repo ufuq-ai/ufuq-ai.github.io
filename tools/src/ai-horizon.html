@@ -3789,8 +3789,8 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .xp-ov .xp-ch.pick{border-color:var(--xa);background:color-mix(in srgb,var(--xa) 22%,transparent)}
 .xp-stamp{width:104px;height:104px;margin:0 auto 4px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,215,150,.22),transparent 70%)}
 .xp-stamp svg{width:96px;height:96px}
-.xp-stamp svg *{stroke:#c4abff}.xp-stamp svg text{fill:#c4abff;stroke:none}
-.xp-stamp.ok svg *{stroke:#ffd796}.xp-stamp.ok svg text{fill:#ffd796;stroke:none}
+.xp-stamp svg :is(circle,path:not([id])){stroke:#c4abff}.xp-stamp svg text{fill:#c4abff;stroke:none}
+.xp-stamp.ok svg :is(circle,path:not([id])){stroke:#ffd796}.xp-stamp.ok svg text{fill:#ffd796;stroke:none}
 @media (prefers-reduced-motion:no-preference){.xp-stamp{animation:xp-stamp .6s cubic-bezier(.2,1.6,.4,1) both}.xp-seals i{animation:xp-stamp .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}}
 @keyframes xp-stamp{0%{transform:scale(2.4) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:none}}
 .xp-pn-found .xp-verd{display:inline-block;margin-top:4px}
@@ -3802,7 +3802,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .xp-seals{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
 .xp-seals i{display:grid}
 .xp-seals svg{width:76px;height:76px}
-.xp-seals svg *{stroke:#ffd796}.xp-seals svg text{fill:#ffd796;stroke:none}
+.xp-seals svg :is(circle,path:not([id])){stroke:#ffd796}.xp-seals svg text{fill:#ffd796;stroke:none}
 .xp-burst{position:absolute;inset:0;width:100%;height:420px;pointer-events:none}
 .xp-pn-done .gm-back{display:block;margin-top:12px;color:#c4abff}
 
@@ -3834,6 +3834,8 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .xp-seal{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);opacity:.85}
 .xp-seal svg{display:block}
 @media print{html.xp-pr .xp-hsky{display:none}}
+.xp-h-book .btn:not(.btn-accent){background:rgba(255,255,255,.08);border-color:rgba(196,171,255,.45);color:#fff}
+#xp-eth .xp-cvw{max-height:230px}
 </style>
 
 <script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.look==="classic")r.classList.add("classic");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
@@ -15425,10 +15427,11 @@ function xpBook(){
   $("#xp-share").onclick=ev=>xpShare({title:"دفتر المختبر",n,of:XP_N,label:"اكتشافًا في قاعة التجارب",k:null},ev.currentTarget);
 }
 /* ختم الاكتشاف: دائرة حبر مسننة، تميل قليلًا ميلًا مختلفًا لكل اكتشاف */
-function xpSealSvg(ok,i){const c=ok?"#17794f":"#7a4bd6",rot=[-12,8,-4][i%3];
-  return `<svg viewBox="0 0 64 64" width="52" height="52" style="transform:rotate(${rot}deg)"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="32" cy="32" r="21" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-    <path id="xsl${i}${ok?1:0}" d="M12 32a20 20 0 0 1 40 0" fill="none"/><text font-size="8.5" font-weight="800" fill="${c}" font-family="Cairo,sans-serif"><textPath href="#xsl${i}${ok?1:0}" startOffset="50%" text-anchor="middle">${ok?"توقع صائب":"اكتشاف"}</textPath></text>
-    <path d="M23 36l6 6 12-14" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+let xpSealN=0;
+function xpSealSvg(ok,i){const c=ok?"#17794f":"#7a4bd6",rot=[-12,8,-4][i%3],id="xsl"+(++xpSealN);
+  return `<svg viewBox="0 0 64 64" width="52" height="52" style="transform:rotate(${rot}deg)"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+    <path id="${id}" d="M9.5 32a22.5 22.5 0 0 1 45 0" fill="none" stroke="none"/><text font-size="7" font-weight="800" fill="${c}" font-family="Cairo,sans-serif"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${ok?"توقع صائب":"اكتشاف"}</textPath></text>
+    <path d="M24.5 33.5l5 5 10-12" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
 
 /* ---------- بطاقة الإنجاز صورة 1080×1350 ---------- */
 async function xpCardCanvas(o){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
@@ -15537,7 +15540,7 @@ function xpFlow(X,S,o){const body=o.querySelector(".xp-body"),scr=o.querySelecto
       ol.append(li);});}
   function drawDock(){const c=cur();dock.replaceChildren();
     if(c<0){const nx=XP_LIST.find(q=>q.k!==X.k&&xpCount(q.k)<3);dock.className="xp-dock fin";
-      dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">أكملت الاكتشافات الثلاثة</span><p>المختبر لك، جرّب فيه ما تشاء.</p></div>${nx?`<a class="btn btn-accent xp-dk-b" href="#exp-${nx.k}">التالية: ${nx.t}</a>`:`<a class="btn btn-accent xp-dk-b" href="#exp-book">دفترك</a>`}`;return;}
+      dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">أكملت الاكتشافات الثلاثة</span><p>المختبر لك، جرّب فيه ما تشاء.</p></div>${nx?`<a class="btn btn-accent xp-dk-b" href="#exp-${nx.k}" aria-label="التجربة التالية: ${nx.t}">التجربة التالية ←</a>`:`<a class="btn btn-accent xp-dk-b" href="#exp-book">دفترك</a>`}`;return;}
     const D=X.disc[c],p=XP.p[key(c)];
     if(p==null){dock.className="xp-dock ask";dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">الاكتشاف ${c+1} من 3</span><p></p></div><button class="btn btn-accent xp-dk-b xp-dk-go" type="button">توقّع ←</button>`;
       dock.querySelector("p").textContent=D.q;dock.querySelector(".xp-dk-go").onclick=()=>ask(c);}
@@ -15565,7 +15568,7 @@ function xpFlow(X,S,o){const body=o.querySelector(".xp-body"),scr=o.querySelecto
     XP.d[X.k]=XP.d[X.k]||[0,0,0];XP.d[X.k][i]=1;XP.m[key(i)]=D.m(S);XP.t[key(i)]=Date.now();const ok=XP.p[key(i)]===D.ok;XP.rs=ok?(XP.rs||0)+1:0;xpSave();live=-1;sync();
     const show=()=>{if(alive)found(i,ok);};if(xpPtr){pend=1;addEventListener("pointerup",()=>setTimeout(()=>{pend=0;show();},260),{once:true});}else show();}
   function found(i,ok){const D=X.disc[i],last=cur()<0,p=gmPanel(body,`<div class="xp-stamp${ok?" ok":""}" aria-hidden="true">${xpSealSvg(ok,i)}</div><span class="gm-chip">اكتشاف ${i+1} من 3 · ${X.t}</span>
-      <h2>${ok?"<em>توقعك صحيح!</em>":"اكتشاف جديد!"}</h2>${verdict(i)}<p class="xp-res-t"></p><p class="xp-meas"><span>خُتم في دفترك</span></p><div class="gm-asks"></div>
+      <h2><em>اكتشاف!</em></h2>${verdict(i)}<p class="xp-res-t"></p><p class="xp-meas"><span>خُتم في دفترك</span></p><div class="gm-asks"></div>
       <div class="gm-btns"><button class="btn btn-accent xp-next" type="button">${last?"أنهِ التجربة":"الاكتشاف التالي ←"}</button><button class="btn xp-stay" type="button">أبقى في المختبر</button></div>`,"xp-pn xp-pn-found");
     p.querySelector(".xp-res-t").textContent=D.res;p.querySelector(".xp-meas").append(document.createTextNode(XP.m[key(i)]||""));
     const ab=gmAskBtn((XP_DK[X.k]||[])[i]);if(ab)p.querySelector(".gm-asks").append(ab);
@@ -15727,7 +15730,7 @@ function xpMoon(bench,S,tick){S.e=40;S.month=0;let mode="top",play=0,mStart=0,mD
     const cx=W/2,cy=H/2,Ro=Math.min(W,H)*.31,er=H*.075;
     const sg=x.createLinearGradient(W,0,W*.5,0);sg.addColorStop(0,"rgba(255,214,120,.34)");sg.addColorStop(1,"rgba(255,214,120,0)");x.fillStyle=sg;x.fillRect(W*.5,0,W*.5,H);
     /* أشعة الشمس تتدفق نحو اليسار */
-    x.strokeStyle="rgba(255,215,150,.38)";x.lineWidth=1.2;x.setLineDash([10,8]);x.lineDashOffset=XP_RM()?0:t*.03;for(let i=-4;i<=4;i++){const y=cy+i*H*.1;x.beginPath();x.moveTo(W,y);x.lineTo(W*.06,y);x.stroke();}x.setLineDash([]);x.lineDashOffset=0;
+    x.strokeStyle="rgba(255,215,150,.2)";x.lineWidth=1.2;x.setLineDash([10,8]);x.lineDashOffset=XP_RM()?0:t*.03;for(let i=-4;i<=4;i++){const y=cy+i*H*.1;x.beginPath();x.moveTo(W,y);x.lineTo(W*.06,y);x.stroke();}x.setLineDash([]);x.lineDashOffset=0;
     gmPill(x,"ضوء الشمس ←",W-48,16,{fs:11,c:"#ffd796"});
     x.setLineDash([3,6]);x.strokeStyle="rgba(196,171,255,.4)";x.beginPath();x.arc(cx,cy,Ro,0,7);x.stroke();x.setLineDash([]);
     /* أطوار المدار الثمانية كما تُرى من الأرض (رسم توضيحي) */
@@ -15821,8 +15824,8 @@ function xpStars(bench,S,tick){S.T=XP_SUN_T;S.R=1;
      const pk=xpWien(S.T);if(pk>=lo&&pk<=hi){x.strokeStyle="#fff";x.lineWidth=1;x.beginPath();x.moveTo(X(pk),top);x.lineTo(X(pk),Y0);x.stroke();gmPill(x,"الذروة",X(pk),top+10,{fs:10});}
      else gmPill(x,pk<lo?"الذروة أبعد يمينًا، في فوق البنفسجي ←":"→ الذروة أبعد يسارًا، في تحت الحمراء",W/2,top+10,{fs:10});
      x.fillStyle="rgba(244,241,255,.62)";x.font="600 10px Cairo,sans-serif";
-     x.textAlign="right";x.fillText("فوق البنفسجي",W-pad,H-7);x.textAlign="center";x.save();x.fillStyle="rgba(255,255,255,.85)";x.fillText("المرئي",X(565),H-7);x.restore();x.textAlign="left";x.fillText("تحت الحمراء ← طول الموجة",pad,H-7);
-     x.fillStyle="rgba(255,215,150,.85)";x.fillText("- - - منحنى الشمس",pad,top+8);}
+     x.textAlign="right";x.fillText("فوق البنفسجي",W-pad,H-7);x.textAlign="center";x.save();x.fillStyle="rgba(255,255,255,.9)";x.fillText("المرئي",X(565),Y0-6);x.restore();x.textAlign="left";x.fillText("تحت الحمراء ← طول الموجة",pad,H-7);
+     x.fillStyle="rgba(255,215,150,.85)";x.fillText("- - - منحنى الشمس",pad,top+30);}
     xpHR(hr,S.T,S.R,t);}
   const stop=xpLoop(frame);const ro=new ResizeObserver(()=>{sc.fit();sp.fit();hr.fit();});ro.observe(bench);upd();return ()=>{stop();ro.disconnect();};}
 /* مخطط هرتزشبرونغ-رسل: الأسخن يسارًا كما يرسمه الفلكيون. خطوط نصف القطر الثابت محسوبة من L = R²T⁴، وشريط التسلسل الرئيسي تقريبي للتوضيح */
@@ -15840,8 +15843,9 @@ function xpHR(cv,T,R,t){const {x,W,H}=cv;x.fillStyle="#070519";x.fillRect(0,0,W,
   x.strokeStyle="#ffd796";x.lineWidth=1.4;x.beginPath();x.arc(X(XP_SUN_T),Y(1),4,0,7);x.stroke();x.fillStyle="#ffd796";x.beginPath();x.arc(X(XP_SUN_T),Y(1),1.3,0,7);x.fill();
   const L=xpLum(R,T),sx=X(T),sy=Math.max(pt,Math.min(H-pb,Y(L))),c=xpBB(T),pu=XP_RM()?0:Math.sin(t*.006)*1.5;xpGlow(x,sx,sy,14+pu,"#ffffff",.25);x.fillStyle=`rgb(${c})`;x.beginPath();x.arc(sx,sy,5,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();
   gmPill(x,"نجمك",sx,Math.max(pt+8,sy-15),{fs:10,c:"#fff"});
-  x.fillStyle="rgba(244,241,255,.6)";x.font="600 9.5px Cairo,sans-serif";x.textAlign="left";x.fillText("← أبرد",W-pr-34,H-8);x.textAlign="right";x.fillText("أسخن →",pl+34,H-8);
-  x.save();x.translate(10,H/2);x.rotate(-Math.PI/2);x.textAlign="center";x.fillText("السطوع ↑",0,3);x.restore();
+  x.fillStyle="rgba(244,241,255,.6)";x.font="600 9.5px Cairo,sans-serif";x.textAlign="right";x.fillText("أبرد",W-pr,H-8);x.textAlign="left";x.fillText("أسخن",pl,H-8);x.textAlign="center";x.fillText("حرارة السطح",(W+pl-pr)/2,H-8);
+  x.save();x.translate(10,H/2);x.rotate(-Math.PI/2);x.textAlign="center";x.fillText("السطوع",0,3);x.restore();
+  x.textAlign="left";x.fillStyle="rgba(196,171,255,.7)";x.font="600 8.5px Cairo,sans-serif";x.fillText("الخطوط المنقطة: نصف قطر ثابت (الشمس = 1×)",pl+4,pt+10);
   x.textAlign="center";x.fillStyle="rgba(255,215,150,.85)";x.fillText("الشمس",X(XP_SUN_T),Y(1)+15);}
 
 /* ================= التجربة 4: اصنع ثقبًا أسود ================= */

@@ -211,10 +211,11 @@ function xpBook(){
   $("#xp-share").onclick=ev=>xpShare({title:"دفتر المختبر",n,of:XP_N,label:"اكتشافًا في قاعة التجارب",k:null},ev.currentTarget);
 }
 /* ختم الاكتشاف: دائرة حبر مسننة، تميل قليلًا ميلًا مختلفًا لكل اكتشاف */
-function xpSealSvg(ok,i){const c=ok?"#17794f":"#7a4bd6",rot=[-12,8,-4][i%3];
-  return `<svg viewBox="0 0 64 64" width="52" height="52" style="transform:rotate(${rot}deg)"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="32" cy="32" r="21" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-    <path id="xsl${i}${ok?1:0}" d="M12 32a20 20 0 0 1 40 0" fill="none"/><text font-size="8.5" font-weight="800" fill="${c}" font-family="Cairo,sans-serif"><textPath href="#xsl${i}${ok?1:0}" startOffset="50%" text-anchor="middle">${ok?"توقع صائب":"اكتشاف"}</textPath></text>
-    <path d="M23 36l6 6 12-14" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+let xpSealN=0;
+function xpSealSvg(ok,i){const c=ok?"#17794f":"#7a4bd6",rot=[-12,8,-4][i%3],id="xsl"+(++xpSealN);
+  return `<svg viewBox="0 0 64 64" width="52" height="52" style="transform:rotate(${rot}deg)"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
+    <path id="${id}" d="M9.5 32a22.5 22.5 0 0 1 45 0" fill="none" stroke="none"/><text font-size="7" font-weight="800" fill="${c}" font-family="Cairo,sans-serif"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${ok?"توقع صائب":"اكتشاف"}</textPath></text>
+    <path d="M24.5 33.5l5 5 10-12" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
 
 /* ---------- بطاقة الإنجاز صورة 1080×1350 ---------- */
 async function xpCardCanvas(o){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");

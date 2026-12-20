@@ -52,7 +52,7 @@ function xpFlow(X,S,o){const body=o.querySelector(".xp-body"),scr=o.querySelecto
       ol.append(li);});}
   function drawDock(){const c=cur();dock.replaceChildren();
     if(c<0){const nx=XP_LIST.find(q=>q.k!==X.k&&xpCount(q.k)<3);dock.className="xp-dock fin";
-      dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">أكملت الاكتشافات الثلاثة</span><p>المختبر لك، جرّب فيه ما تشاء.</p></div>${nx?`<a class="btn btn-accent xp-dk-b" href="#exp-${nx.k}">التالية: ${nx.t}</a>`:`<a class="btn btn-accent xp-dk-b" href="#exp-book">دفترك</a>`}`;return;}
+      dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">أكملت الاكتشافات الثلاثة</span><p>المختبر لك، جرّب فيه ما تشاء.</p></div>${nx?`<a class="btn btn-accent xp-dk-b" href="#exp-${nx.k}" aria-label="التجربة التالية: ${nx.t}">التجربة التالية ←</a>`:`<a class="btn btn-accent xp-dk-b" href="#exp-book">دفترك</a>`}`;return;}
     const D=X.disc[c],p=XP.p[key(c)];
     if(p==null){dock.className="xp-dock ask";dock.innerHTML=`<div class="xp-dk-tx"><span class="xp-dk-k">الاكتشاف ${c+1} من 3</span><p></p></div><button class="btn btn-accent xp-dk-b xp-dk-go" type="button">توقّع ←</button>`;
       dock.querySelector("p").textContent=D.q;dock.querySelector(".xp-dk-go").onclick=()=>ask(c);}
@@ -80,7 +80,7 @@ function xpFlow(X,S,o){const body=o.querySelector(".xp-body"),scr=o.querySelecto
     XP.d[X.k]=XP.d[X.k]||[0,0,0];XP.d[X.k][i]=1;XP.m[key(i)]=D.m(S);XP.t[key(i)]=Date.now();const ok=XP.p[key(i)]===D.ok;XP.rs=ok?(XP.rs||0)+1:0;xpSave();live=-1;sync();
     const show=()=>{if(alive)found(i,ok);};if(xpPtr){pend=1;addEventListener("pointerup",()=>setTimeout(()=>{pend=0;show();},260),{once:true});}else show();}
   function found(i,ok){const D=X.disc[i],last=cur()<0,p=gmPanel(body,`<div class="xp-stamp${ok?" ok":""}" aria-hidden="true">${xpSealSvg(ok,i)}</div><span class="gm-chip">اكتشاف ${i+1} من 3 · ${X.t}</span>
-      <h2>${ok?"<em>توقعك صحيح!</em>":"اكتشاف جديد!"}</h2>${verdict(i)}<p class="xp-res-t"></p><p class="xp-meas"><span>خُتم في دفترك</span></p><div class="gm-asks"></div>
+      <h2><em>اكتشاف!</em></h2>${verdict(i)}<p class="xp-res-t"></p><p class="xp-meas"><span>خُتم في دفترك</span></p><div class="gm-asks"></div>
       <div class="gm-btns"><button class="btn btn-accent xp-next" type="button">${last?"أنهِ التجربة":"الاكتشاف التالي ←"}</button><button class="btn xp-stay" type="button">أبقى في المختبر</button></div>`,"xp-pn xp-pn-found");
     p.querySelector(".xp-res-t").textContent=D.res;p.querySelector(".xp-meas").append(document.createTextNode(XP.m[key(i)]||""));
     const ab=gmAskBtn((XP_DK[X.k]||[])[i]);if(ab)p.querySelector(".gm-asks").append(ab);

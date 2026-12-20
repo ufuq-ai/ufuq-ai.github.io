@@ -107,8 +107,8 @@
 .xp-ov .xp-ch.pick{border-color:var(--xa);background:color-mix(in srgb,var(--xa) 22%,transparent)}
 .xp-stamp{width:104px;height:104px;margin:0 auto 4px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,215,150,.22),transparent 70%)}
 .xp-stamp svg{width:96px;height:96px}
-.xp-stamp svg *{stroke:#c4abff}.xp-stamp svg text{fill:#c4abff;stroke:none}
-.xp-stamp.ok svg *{stroke:#ffd796}.xp-stamp.ok svg text{fill:#ffd796;stroke:none}
+.xp-stamp svg :is(circle,path:not([id])){stroke:#c4abff}.xp-stamp svg text{fill:#c4abff;stroke:none}
+.xp-stamp.ok svg :is(circle,path:not([id])){stroke:#ffd796}.xp-stamp.ok svg text{fill:#ffd796;stroke:none}
 @media (prefers-reduced-motion:no-preference){.xp-stamp{animation:xp-stamp .6s cubic-bezier(.2,1.6,.4,1) both}.xp-seals i{animation:xp-stamp .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}}
 @keyframes xp-stamp{0%{transform:scale(2.4) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:none}}
 .xp-pn-found .xp-verd{display:inline-block;margin-top:4px}
@@ -120,7 +120,7 @@
 .xp-seals{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
 .xp-seals i{display:grid}
 .xp-seals svg{width:76px;height:76px}
-.xp-seals svg *{stroke:#ffd796}.xp-seals svg text{fill:#ffd796;stroke:none}
+.xp-seals svg :is(circle,path:not([id])){stroke:#ffd796}.xp-seals svg text{fill:#ffd796;stroke:none}
 .xp-burst{position:absolute;inset:0;width:100%;height:420px;pointer-events:none}
 .xp-pn-done .gm-back{display:block;margin-top:12px;color:#c4abff}
 
@@ -152,3 +152,5 @@
 .xp-seal{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);opacity:.85}
 .xp-seal svg{display:block}
 @media print{html.xp-pr .xp-hsky{display:none}}
+.xp-h-book .btn:not(.btn-accent){background:rgba(255,255,255,.08);border-color:rgba(196,171,255,.45);color:#fff}
+#xp-eth .xp-cvw{max-height:230px}

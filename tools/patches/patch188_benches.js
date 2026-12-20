@@ -131,7 +131,7 @@ function xpMoon(bench,S,tick){S.e=40;S.month=0;let mode="top",play=0,mStart=0,mD
     const cx=W/2,cy=H/2,Ro=Math.min(W,H)*.31,er=H*.075;
     const sg=x.createLinearGradient(W,0,W*.5,0);sg.addColorStop(0,"rgba(255,214,120,.34)");sg.addColorStop(1,"rgba(255,214,120,0)");x.fillStyle=sg;x.fillRect(W*.5,0,W*.5,H);
     /* أشعة الشمس تتدفق نحو اليسار */
-    x.strokeStyle="rgba(255,215,150,.38)";x.lineWidth=1.2;x.setLineDash([10,8]);x.lineDashOffset=XP_RM()?0:t*.03;for(let i=-4;i<=4;i++){const y=cy+i*H*.1;x.beginPath();x.moveTo(W,y);x.lineTo(W*.06,y);x.stroke();}x.setLineDash([]);x.lineDashOffset=0;
+    x.strokeStyle="rgba(255,215,150,.2)";x.lineWidth=1.2;x.setLineDash([10,8]);x.lineDashOffset=XP_RM()?0:t*.03;for(let i=-4;i<=4;i++){const y=cy+i*H*.1;x.beginPath();x.moveTo(W,y);x.lineTo(W*.06,y);x.stroke();}x.setLineDash([]);x.lineDashOffset=0;
     gmPill(x,"ضوء الشمس ←",W-48,16,{fs:11,c:"#ffd796"});
     x.setLineDash([3,6]);x.strokeStyle="rgba(196,171,255,.4)";x.beginPath();x.arc(cx,cy,Ro,0,7);x.stroke();x.setLineDash([]);
     /* أطوار المدار الثمانية كما تُرى من الأرض (رسم توضيحي) */
@@ -225,8 +225,8 @@ function xpStars(bench,S,tick){S.T=XP_SUN_T;S.R=1;
      const pk=xpWien(S.T);if(pk>=lo&&pk<=hi){x.strokeStyle="#fff";x.lineWidth=1;x.beginPath();x.moveTo(X(pk),top);x.lineTo(X(pk),Y0);x.stroke();gmPill(x,"الذروة",X(pk),top+10,{fs:10});}
      else gmPill(x,pk<lo?"الذروة أبعد يمينًا، في فوق البنفسجي ←":"→ الذروة أبعد يسارًا، في تحت الحمراء",W/2,top+10,{fs:10});
      x.fillStyle="rgba(244,241,255,.62)";x.font="600 10px Cairo,sans-serif";
-     x.textAlign="right";x.fillText("فوق البنفسجي",W-pad,H-7);x.textAlign="center";x.save();x.fillStyle="rgba(255,255,255,.85)";x.fillText("المرئي",X(565),H-7);x.restore();x.textAlign="left";x.fillText("تحت الحمراء ← طول الموجة",pad,H-7);
-     x.fillStyle="rgba(255,215,150,.85)";x.fillText("- - - منحنى الشمس",pad,top+8);}
+     x.textAlign="right";x.fillText("فوق البنفسجي",W-pad,H-7);x.textAlign="center";x.save();x.fillStyle="rgba(255,255,255,.9)";x.fillText("المرئي",X(565),Y0-6);x.restore();x.textAlign="left";x.fillText("تحت الحمراء ← طول الموجة",pad,H-7);
+     x.fillStyle="rgba(255,215,150,.85)";x.fillText("- - - منحنى الشمس",pad,top+30);}
     xpHR(hr,S.T,S.R,t);}
   const stop=xpLoop(frame);const ro=new ResizeObserver(()=>{sc.fit();sp.fit();hr.fit();});ro.observe(bench);upd();return ()=>{stop();ro.disconnect();};}
 /* مخطط هرتزشبرونغ-رسل: الأسخن يسارًا كما يرسمه الفلكيون. خطوط نصف القطر الثابت محسوبة من L = R²T⁴، وشريط التسلسل الرئيسي تقريبي للتوضيح */
@@ -244,8 +244,9 @@ function xpHR(cv,T,R,t){const {x,W,H}=cv;x.fillStyle="#070519";x.fillRect(0,0,W,
   x.strokeStyle="#ffd796";x.lineWidth=1.4;x.beginPath();x.arc(X(XP_SUN_T),Y(1),4,0,7);x.stroke();x.fillStyle="#ffd796";x.beginPath();x.arc(X(XP_SUN_T),Y(1),1.3,0,7);x.fill();
   const L=xpLum(R,T),sx=X(T),sy=Math.max(pt,Math.min(H-pb,Y(L))),c=xpBB(T),pu=XP_RM()?0:Math.sin(t*.006)*1.5;xpGlow(x,sx,sy,14+pu,"#ffffff",.25);x.fillStyle=`rgb(${c})`;x.beginPath();x.arc(sx,sy,5,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();
   gmPill(x,"نجمك",sx,Math.max(pt+8,sy-15),{fs:10,c:"#fff"});
-  x.fillStyle="rgba(244,241,255,.6)";x.font="600 9.5px Cairo,sans-serif";x.textAlign="left";x.fillText("← أبرد",W-pr-34,H-8);x.textAlign="right";x.fillText("أسخن →",pl+34,H-8);
-  x.save();x.translate(10,H/2);x.rotate(-Math.PI/2);x.textAlign="center";x.fillText("السطوع ↑",0,3);x.restore();
+  x.fillStyle="rgba(244,241,255,.6)";x.font="600 9.5px Cairo,sans-serif";x.textAlign="right";x.fillText("أبرد",W-pr,H-8);x.textAlign="left";x.fillText("أسخن",pl,H-8);x.textAlign="center";x.fillText("حرارة السطح",(W+pl-pr)/2,H-8);
+  x.save();x.translate(10,H/2);x.rotate(-Math.PI/2);x.textAlign="center";x.fillText("السطوع",0,3);x.restore();
+  x.textAlign="left";x.fillStyle="rgba(196,171,255,.7)";x.font="600 8.5px Cairo,sans-serif";x.fillText("الخطوط المنقطة: نصف قطر ثابت (الشمس = 1×)",pl+4,pt+10);
   x.textAlign="center";x.fillStyle="rgba(255,215,150,.85)";x.fillText("الشمس",X(XP_SUN_T),Y(1)+15);}
 
 /* ================= التجربة 4: اصنع ثقبًا أسود ================= */
