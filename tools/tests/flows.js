@@ -1110,4 +1110,20 @@ await t('star life (3.8): a link under star facts, a card in the topic, a button
    await q.evaluate(()=>a2Show());await q.waitForTimeout(300);const again=await q.locator('.a2hs').count();await c.close();
    const above=!dock||box.y+box.height<=dock.y+1;
    return auto===0&&/إضافة إلى الشاشة الرئيسية/.test(tx)&&go===0&&done===1&&gone===0&&again===0&&box.x>=0&&box.x+box.width<=390&&above||{auto,tx,go,done,gone,again,box,dock};});}
+// 3.17: صفحتا الفريق السريتان: خمس نقرات سريعة على اسم في التذييل
+await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps open the page, both complete the logo',async()=>{
+  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'#home');await p.evaluate(()=>localStorage.removeItem('ufuq-team'));
+  await p.goto(base+'#turki');await p.waitForTimeout(200);const locked=await p.evaluate(()=>location.hash);
+  const tap=async(i,n)=>{const d=p.locator('.foot .team>div').nth(i);await d.scrollIntoViewIfNeeded();for(let j=0;j<n;j++)await d.click();await p.waitForTimeout(300);};
+  await tap(0,4);const four=await p.evaluate(()=>location.hash);await p.waitForTimeout(2200);
+  await tap(0,5);const k=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),fit:document.documentElement.scrollWidth<=innerWidth,stats:[...document.querySelectorAll('.tm-stats b')].map(b=>+b.textContent),orbit:document.querySelectorAll('.tm-orbit li').length,title:document.title,prog:(document.querySelector('.tm-prog')||{}).textContent}));
+  require('fs').mkdirSync('shots',{recursive:true});await p.screenshot({path:'shots/chromium-tm1-khalid.jpg',fullPage:true,quality:70});
+  await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),fit:document.documentElement.scrollWidth<=innerWidth}));
+  await p.screenshot({path:'shots/chromium-tm2-turki.jpg',fullPage:true,quality:70});
+  await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
+  await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
+  await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});
+  const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')
+    &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.fit&&kb;
+  return ok||{locked,four,k,tr,kb};});
 console.log(log.join('\n'));await b.close();})();
