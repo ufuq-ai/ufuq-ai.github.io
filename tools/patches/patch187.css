@@ -2,7 +2,7 @@
 .xp-hero{position:relative;overflow:hidden;color:#f4f1ff;padding-block:22px 30px;isolation:isolate;
   background:radial-gradient(70% 60% at 90% 0%,rgba(79,216,255,.28),transparent 70%),radial-gradient(60% 55% at 0% 100%,rgba(139,92,255,.42),transparent 70%),radial-gradient(40% 40% at 50% 40%,rgba(255,215,150,.08),transparent 70%),#070a1f}
 .xp-spec{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.xp-hin{position:relative;padding-top:clamp(64px,15vw,104px)}
+.xp-hin{position:relative;padding-top:70px}
 .xp-hero .crumb,.xp-hero .crumb a{color:#9fe6ff}
 .xp-hero h1{font-size:clamp(2.2rem,9vw,3.1rem);line-height:1.35;margin-top:4px}
 .xp-hero h1 b{background:linear-gradient(100deg,#7ee0ff,#c4abff 55%,#ffd796);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -183,16 +183,15 @@
 .xp-ec-life ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .xp-ec-life li{display:flex;align-items:center;gap:10px;line-height:1.6}
 .xp-ec-life button{flex:none;width:44px;height:44px;border:0;border-radius:10px;font-family:var(--f-display);font-weight:800;color:#0a0718;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);direction:ltr}
-@media (min-width:860px){.xp-b-el{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}.xp-elcard{position:sticky;top:84px}}
 
 /* ===== القمر ===== */
-.xp-mrow{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;align-items:center}
-.xp-msky{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.xp-mrow{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.xp-msky{display:flex;flex-direction:column;gap:2px}
 .xp-msky small{color:#9fe6ff;font-size:.78rem;line-height:1.5}
-.xp-msky b{font-family:var(--f-display);font-size:1.1rem;color:#ffd796}
-#xp-msky{width:100%}
+.xp-msky b{font-family:var(--f-display);font-size:1.2rem;color:#ffd796;line-height:1.5}
+.xp-msky .xp-say{margin:0;min-height:3.4em;font-size:.9rem}
+#xp-msky .xp-cvw{border-radius:50%;box-shadow:0 0 0 1px rgba(255,215,150,.25),0 0 30px rgba(255,215,150,.12)}
 #xp-mtop .xp-cv{cursor:grab}
-@media (max-width:420px){.xp-mrow{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}}
 
 /* ===== النجوم ===== */
 .xp-st-stars{display:grid;gap:8px}
@@ -204,7 +203,7 @@
 
 /* ===== التلسكوب ===== */
 .xp-st-scope #xp-tcv{max-width:460px;margin:0 auto}
-.xp-b-scope .xp-seg button{flex:1 1 30%}
+.xp-b-scope .xp-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* ===== دفتر المختبر ===== */
 .xp-bk-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}

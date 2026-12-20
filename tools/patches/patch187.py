@@ -39,7 +39,7 @@ rep('{const sx=slFor(e);if(sx)bubble.append(sx);}','{const sx=slFor(e);if(sx)bub
 # ===== الرئيسية، و«جرّب بنفسك»، و«كل أقسام أفق» =====
 rep('  <div id="gm-home"></div>\n','  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n')
 rep('  gmHome(); /* 3.10 */\n','  xpHome(); /* 3.13 */\n  gmHome(); /* 3.10 */\n')
-rep('  $("#t-birth").replaceWith(','  $("#t-sky").before(xpTease()); /* 3.13 */\n  $("#t-birth").replaceWith(')
+rep('  $("#t-birth").replaceWith(','  $("section.tools").prepend(xpTease()); /* 3.13 */\n  $("#t-birth").replaceWith(')
 i=s.index('<h3 class="sheet-h">جرّب والعب</h3>');j=s.index('\n',i)
 s=s[:j]+('\n    <a href="#exp" data-d="exp"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
   '<path d="M9.5 3v6.2L4.6 17.8A2.2 2.2 0 0 0 6.5 21h11a2.2 2.2 0 0 0 1.9-3.2L14.5 9.2V3M8 3h8"/><path d="M7.2 15h9.6"/></svg></i><b>قاعة التجارب</b><small>توقّع، ثم جرّب، ثم اكتشف</small></a>')+s[j:]

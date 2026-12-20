@@ -51,6 +51,15 @@ jobs:
           node ask.js --fast base.html | tail -6 | tee -a ../../results.txt
           echo "== this PR ==" | tee -a ../../results.txt
           node ask.js --fast | tail -6 | tee -a ../../results.txt
+      - name: فرق «اسأل أفق» سؤالًا سؤالًا (لا يُفشل التشغيل)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          cd tools/tests
+          node ask.js --fast -v base.html | grep -E '^(ok  |MISS|MADE|WRNG) ' > /tmp/ask-base.txt || true
+          node ask.js --fast -v | grep -E '^(ok  |MISS|MADE|WRNG) ' > /tmp/ask-pr.txt || true
+          echo "== ask diff (< main, > this PR) ==" | tee -a ../../results.txt
+          diff /tmp/ask-base.txt /tmp/ask-pr.txt | tee -a ../../results.txt || true
       - name: نتائج main نفسها للمقارنة (لا تُفشل التشغيل)
         if: ${{ always() }}
         continue-on-error: true

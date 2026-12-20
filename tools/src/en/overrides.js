@@ -47,6 +47,8 @@ function funFor(){return null;}
 function chartFor(){return null;}
 /* 3.8: «حياة نجم» (#starlife) is Arabic only for now, so no link to it under the facts */
 function slFor(){return null;}
+/* 3.13: «قاعة التجارب» (#exp) is Arabic only for now, so no link to it under the facts */
+function xpFor(){return null;}
 
 /* the share picture (1080×1350), the Arabic design drawn left to right */
 async function factCard(e){
