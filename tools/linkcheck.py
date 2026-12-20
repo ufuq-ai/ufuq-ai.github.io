@@ -7,7 +7,7 @@ python3 tools/linkcheck.py --all      كل الروابط
 
 يقرأ خريطة SRC من tools/src/ai-horizon.html كما تقرؤها الصفحة: آخر Object.assign يغلب ما قبله،
 ومصادر «اليوم في تاريخ الفضاء» من HSRC (تظهر بأرقام مثل HSRC:n)، ومصادر «إشارة أفق» من SGSRC (مثل SGSRC:hz)،
-ومصادر صفحة «كسوف 2027» من ECSRC (مثل ECSRC:be)، ومصادر صفحة «اصنع ذكاءك بنفسك» من MYSRC (مثل MYSRC:bg)، ومصادر صفحة «حياة نجم» من SLSRC (مثل SLSRC:st).
+ومصادر صفحة «كسوف 2027» من ECSRC (مثل ECSRC:be)، ومصادر صفحة «اصنع ذكاءك بنفسك» من MYSRC (مثل MYSRC:bg)، ومصادر صفحة «حياة نجم» من SLSRC (مثل SLSRC:st)، ومصادر «قاعة التجارب» من XPSRC (مثل XPSRC:moon).
 الروابط المشتركة بين أكثر من معلومة تظهر مرة واحدة مع كل أرقامها.
 """
 import datetime
@@ -57,6 +57,12 @@ if z:
     for key, u, nm in re.findall(r'"([a-z0-9]+)":\s*\["(https?://[^"]+)",\s*"([^"]*)"\]', z.group(1)):
         src['SLSRC:' + key] = (u, nm)
 
+# «قاعة التجارب» (3.13) sources: const XPSRC={nasaEl:["url","name"],...}
+xq = re.search(r'const XPSRC=\{(.*?)\};', s, re.S)
+if xq:
+    for key, u, nm in re.findall(r'([A-Za-z0-9]+):\["(https?://[^"]+)",\s*"([^"]*)"\]', xq.group(1)):
+        src['XPSRC:' + key] = (u, nm)
+
 questions = {}
 for m in re.finditer(r'\[\s*"(K\d+)"\s*,\s*"([a-z_]+)"\s*,\s*"((?:[^"\\]|\\.)*)"', s):
     questions.setdefault(m.group(1), m.group(3))
@@ -68,7 +74,7 @@ num = lambda i: int(i[1:]) if i.startswith('K') else 100000
 items = sorted(by_url.values(), key=lambda x: min(num(i) for i in x['ids']))
 for it in items:
     it['ids'].sort(key=num)
-    it['questions'] = [questions.get(i, 'مصدر في صفحة «إشارة أفق» (SGSRC)' if i.startswith('SGSRC:') else 'مصدر في صفحة «كسوف 2027» (ECSRC)' if i.startswith('ECSRC:') else 'مصدر في صفحة «اصنع ذكاءك بنفسك» (MYSRC)' if i.startswith('MYSRC:') else 'مصدر في صفحة «حياة نجم» (SLSRC)' if i.startswith('SLSRC:') else 'مصدر لأحداث «اليوم في تاريخ الفضاء» (HSRC)') for i in it['ids']][:3]
+    it['questions'] = [questions.get(i, 'مصدر في صفحة «إشارة أفق» (SGSRC)' if i.startswith('SGSRC:') else 'مصدر في صفحة «كسوف 2027» (ECSRC)' if i.startswith('ECSRC:') else 'مصدر في صفحة «اصنع ذكاءك بنفسك» (MYSRC)' if i.startswith('MYSRC:') else 'مصدر في صفحة «حياة نجم» (SLSRC)' if i.startswith('SLSRC:') else 'مصدر في «قاعة التجارب» (XPSRC)' if i.startswith('XPSRC:') else 'مصدر لأحداث «اليوم في تاريخ الفضاء» (HSRC)') for i in it['ids']][:3]
 
 batches = max(1, math.ceil(len(items) / SIZE))
 args = sys.argv[1:]

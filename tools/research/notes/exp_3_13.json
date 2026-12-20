@@ -1,0 +1,144 @@
+{
+ "_about": "3.13 «قاعة التجارب» (20 ديسمبر 2026): المعلومات التسع التي تشرحها التجارب الخمس. كل رقم من مصدره المذكور: ناسا (جدول أصول العناصر، أطوار القمر، أسئلة القمر، حجم الأرض ثقبًا أسود، هابل وويب)، ومجلة سكاي آند تلسكوب (حدقة 7 مم، 100 ضعف لفتحة 70 مم، 50 ضعفًا لكل بوصة)، وجامعة نبراسكا-لينكولن (L = R²T⁴)، وجامعة ولاية بنسلفانيا (قانون فين وأمثلته). أما 7.3 في K358 و3 كم و12 مليون كم في K355 فحسبناها بالعلاقة نفسها، وهي موسومة في النص.",
+ "sources": {
+  "K352": "https://science.nasa.gov/svs/periodic-table-of-the-elements-origins-of-the-elements/",
+  "K353": "https://science.nasa.gov/svs/periodic-table-of-the-elements-origins-of-the-elements/",
+  "K354": "https://astro.unl.edu/newRTs/Luminosity/Background/HR_Luminosity1.html",
+  "K355": "https://imagine.gsfc.nasa.gov/science/activities/try_l2/black_holes.html",
+  "K356": "https://skyandtelescope.org/astronomy-equipment/choosing-your-telescopes-magnification/",
+  "K357": "https://science.nasa.gov/moon/top-moon-questions/",
+  "K358": "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/",
+  "K359": "https://science.nasa.gov/moon/moon-phases",
+  "K360": "https://courses.ems.psu.edu/meteo300/node/685"
+ },
+ "entries": [
+  {
+   "id": "K352",
+   "section": "astrophysics",
+   "q": "من أين جاءت العناصر التي في جسمك؟",
+   "keywords": "من اين جاءت عناصر جسمك ذرات جسمك اصل العناصر في جسم الانسان نحن من غبار النجوم اصل الحديد في الدم اصل الكالسيوم في العظام اصل الاكسجين اصل الكربون اصل الهيدروجين جدول اصول العناصر جدول ناسا جينيفر جونسون where do the elements in your body come from origin of elements stardust",
+   "a": "معظم ذرات جسمك أقدم من الأرض نفسها. فالهيدروجين، الموجود في كل جزيء ماء فيك، صنعه الانفجار العظيم. والكربون والنيتروجين صنعتهما في الغالب نجوم صغيرة مثل الشمس، ثم نفثتهما في الفضاء حين ماتت. والأكسجين صنعته نجوم تزيد كتلتها على ثمانية أضعاف كتلة الشمس، ونثره انفجارها مستعرًا أعظم. أما الحديد في دمك فمصدره الأساسي انفجار الأقزام البيضاء، والكالسيوم في عظامك تقاسمته النجوم الضخمة والأقزام البيضاء المنفجرة. هذا ما يُظهره جدول ناسا لأصول العناصر، المبني على بيانات الفلكية جينيفر جونسون من جامعة ولاية أوهايو.",
+   "tag": "",
+   "url": "https://science.nasa.gov/svs/periodic-table-of-the-elements-origins-of-the-elements/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K353",
+   "section": "astrophysics",
+   "q": "هل صنعت النجوم كل عناصر الجدول الدوري؟",
+   "keywords": "هل النجوم صنعت كل العناصر عناصر لم تصنعها النجوم الاشعة الكونية البيريليوم البورون التحلل الاشعاعي التكنيشيوم البولونيوم الرادون عناصر صنعها الانسان عناصر مصنعة في المختبر الامريسيوم العناصر الصناعية did stars make all elements cosmic rays beryllium boron radioactive decay human-made elements synthetic",
+   "a": "لا. فالهيدروجين والهيليوم صنعهما الانفجار العظيم قبل أن توجد النجوم. والبيريليوم والبورون صنعتهما الأشعة الكونية، وهي جسيمات تنطلق بسرعة قريبة من سرعة الضوء فتصطدم بالذرات وتكسرها إلى ذرات أصغر. وعناصر مثل التكنيشيوم والبولونيوم والرادون مشعة لا تعيش طويلًا، فما يوجد منها على الأرض نتج من تحلل عناصر أثقل منها. أما العناصر الأثقل من البلوتونيوم، مثل الأمريسيوم، فصنعها العلماء في المختبرات بتصادم الذرات، لأنها أقصر عمرًا من أن تبقى في الطبيعة. وبقية العناصر صنعتها النجوم في حياتها وموتها، أو اندماجات النجوم النيوترونية.",
+   "tag": "",
+   "url": "https://science.nasa.gov/svs/periodic-table-of-the-elements-origins-of-the-elements/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K354",
+   "section": "astrophysics",
+   "q": "إذا تضاعفت حرارة نجم، كم مرة يزيد سطوعه؟",
+   "keywords": "قانون ستيفان بولتزمان سطوع النجم والحرارة ضعف الحرارة 16 مرة سطوع النجم ونصف قطره مربع نصف القطر القوة الرابعة للحرارة ما الذي يحدد سطوع النجم نجم ازرق صغير ونجم احمر stefan boltzmann law luminosity temperature fourth power radius squared",
+   "a": "يزيد 16 مرة إن بقي حجمه كما هو. فسطوع النجم، أي كل الطاقة التي يطلقها في الثانية، يتناسب مع مربع نصف قطره ومع حرارة سطحه مرفوعة للقوة الرابعة، وهي علاقة ستيفان-بولتزمان (بوحدات الشمس: السطوع يساوي نصف القطر تربيع في الحرارة أس أربعة). فمضاعفة الحرارة تضرب السطوع في 2×2×2×2 = 16، أما مضاعفة نصف القطر فتضربه في 4 فقط. ولهذا يكون نجم أزرق صغير أسطع بكثير من نجم أحمر بحجمه، ولا يتفوق النجم الأحمر إلا إذا كان أكبر منه بكثير، كالعمالقة الحمراء.",
+   "tag": "",
+   "url": "https://astro.unl.edu/newRTs/Luminosity/Background/HR_Luminosity1.html",
+   "source_name": "جامعة نبراسكا-لينكولن"
+  },
+  {
+   "id": "K355",
+   "section": "blackholes",
+   "q": "لو صارت الأرض ثقبًا أسود، كم يكون حجمها؟",
+   "keywords": "الارض ثقب اسود حجم الارض لو صارت ثقب اسود بلية سنتيمتر نصف قطر شفارتزشيلد شوارزشيلد حد الثقب الاسود الشمس ثقب اسود 3 كيلومتر كم نضغط الارض لتصبح ثقبا اسود schwarzschild radius earth black hole marble size sun black hole 3 km",
+   "a": "لكي تصير الأرض ثقبًا أسود يجب أن تنضغط كل كتلتها في كرة نصف قطرها أقل من سنتيمتر واحد (تقدّره ناسا بنحو 0.86 سنتيمتر)، أي بحجم بلية زجاجية تقريبًا. ويُحسب هذا الحد، المسمى نصف قطر شفارتزشيلد، من العلاقة R = 2GM/c²، فهو يكبر مع الكتلة: نحو 3 كيلومترات للشمس، ونحو 12 مليون كيلومتر للثقب الأسود في مركز مجرتنا الذي تبلغ كتلته نحو 4 ملايين شمس. ولن تتحول الأرض ولا الشمس إلى ثقب أسود، فلا شيء في الطبيعة يضغطهما إلى هذا الحد.",
+   "tag": "",
+   "url": "https://imagine.gsfc.nasa.gov/science/activities/try_l2/black_holes.html",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K356",
+   "section": "exploration",
+   "q": "ما الأهم في التلسكوب: التكبير أم الفتحة؟",
+   "keywords": "التكبير ام الفتحة اهم شيء في التلسكوب فتحة التلسكوب قطر العدسة المرآة جمع الضوء التكبير المفيد اعلى تكبير تلسكوب 70 مم حدقة العين 7 مم 100 ضعف شراء تلسكوب للمبتدئين telescope aperture vs magnification light gathering power maximum useful magnification",
+   "a": "الفتحة، أي قطر العدسة أو المرآة الرئيسة. فهي التي تحدد كمية الضوء التي يجمعها التلسكوب ودقة التفاصيل التي يفصلها، وكمية الضوء تزيد مع مساحتها: فتلسكوب فتحته 70 مليمترًا يجمع 100 ضعف ما تجمعه حدقة عينك المتسعة في الظلام، ونحو 7 مليمترات. أما التكبير فيأتي من العدسة العينية ويسهل رفعه، لكن تجاوز حدود الفتحة يعطي صورة أكبر وأبهت وأكثر ضبابية بلا تفاصيل جديدة. وحتى مراقبو النجوم المزدوجة، وهم من أكثر الراصدين حاجة إلى التكبير، يصلون إلى نحو 50 ضعفًا لكل بوصة من الفتحة.",
+   "tag": "",
+   "url": "https://skyandtelescope.org/astronomy-equipment/choosing-your-telescopes-magnification/",
+   "source_name": "مجلة سكاي آند تلسكوب"
+  },
+  {
+   "id": "K357",
+   "section": "astronomy",
+   "q": "لماذا الشهر القمري 29.5 يومًا مع أن القمر يدور حول الأرض في 27.3 يومًا؟",
+   "keywords": "الشهر القمري 29.5 يوم الدورة 27.3 يوم الشهر الاقتراني الشهر النجمي لماذا الشهر الهجري اطول من دورة القمر سبب اختلاف الشهر القمري عن دورة القمر حركة الارض حول الشمس synodic month sidereal month 27.3 29.5 days why",
+   "a": "لأن الأرض نفسها تتحرك. يحتاج القمر 27.3 يومًا ليكمل دورة حول الأرض ويعود إلى مكانه بين النجوم، لكن الأرض والقمر يتحركان معًا حول الشمس في هذه الأثناء، فتتغير الزاوية التي يصل بها ضوء الشمس إلى القمر. فيحتاج القمر نحو يومين إضافيين ليعود إلى الوضع نفسه بالنسبة للشمس، ولهذا تتكرر أطواره من محاق إلى محاق كل 29.5 يومًا تقريبًا، وهذا طول الشهر القمري.",
+   "tag": "",
+   "url": "https://science.nasa.gov/moon/top-moon-questions/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K358",
+   "section": "exploration",
+   "q": "كم مرة يجمع تلسكوب جيمس ويب ضوءًا أكثر من هابل؟",
+   "keywords": "جيمس ويب وهابل مقارنة مرآة جيمس ويب 6.5 متر مرآة هابل 2.4 متر كم مرة اكبر جمع الضوء ست مرات 18 قطعة سداسية مساحة المرآة webb vs hubble mirror six times light collecting area 18 hexagonal segments",
+   "a": "أكثر من 6 مرات، بحسب ناسا. فقطر مرآة جيمس ويب الرئيسة 6.5 متر، وقطر مرآة هابل 2.4 متر، وكمية الضوء التي تجمعها المرآة تزيد مع مساحتها لا مع قطرها فقط. ولو كانت المرآتان دائرتين كاملتين لكانت النسبة نحو 7.3، لكن مرآة ويب مكونة من 18 قطعة سداسية بينها فواصل، فمساحتها الفعلية أقل من دائرة كاملة بقطرها. وبهذه المساحة الكبيرة يلتقط ويب ضوء مجرات بعيدة وخافتة جدًا.",
+   "tag": "",
+   "url": "https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K359",
+   "section": "astronomy",
+   "q": "متى يطلع القمر في كل طور من أطواره؟",
+   "keywords": "متى يطلع القمر وقت طلوع القمر شروق القمر غروب القمر الهلال يطلع متى التربيع الاول يطلع الظهر البدر يطلع مع الغروب التربيع الاخير منتصف الليل متى ارى الهلال متى يغيب القمر moonrise times phases when does the moon rise first quarter rises noon",
+   "a": "يختلف وقت طلوع القمر مع طوره، لأن موقعه من الشمس يتغير. فالمحاق يطلع ويغيب مع الشمس فلا نراه. والهلال المتزايد يطلع صباحًا بعد الشروق ويغيب بعد الغروب، فنراه في الغرب بعد المغرب. والتربيع الأول يطلع قرب الظهر ويغيب قرب منتصف الليل. والبدر يطلع مع غروب الشمس ويغيب مع شروقها. والتربيع الأخير يطلع قرب منتصف الليل ويغيب قرب الظهر. والهلال المتناقص يطلع قبيل الفجر، فنراه في الشرق قبل الشروق. وهذه أوقات تقريبية، والدقيقة منها تختلف بالمكان والتاريخ.",
+   "tag": "",
+   "url": "https://science.nasa.gov/moon/moon-phases",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K360",
+   "section": "astrophysics",
+   "q": "ما قانون فين؟",
+   "keywords": "قانون فين ذروة الاشعاع طول موجة الذروة 2898 ميكرومتر كلفن لون الجسم الساخن ذروة ضوء الشمس 500 نانومتر الجسم الاسود الاشعة تحت الحمراء الارض 11 ميكرومتر لماذا النجوم الساخنة زرقاء wien's displacement law peak wavelength blackbody 2898 micrometer kelvin",
+   "a": "قانون فين يربط لون الضوء الذي يشع به جسم ساخن بحرارته: طول موجة ذروة إشعاعه يساوي 2,898 ميكرومتر·كلفن مقسومًا على حرارته بالكلفن. فكلما سخن الجسم انتقلت ذروته إلى موجات أقصر. فسطح الشمس، ونحو 5,780 كلفن، ذروته قرب 500 نانومتر في الضوء المرئي. أما الأرض، ونحو 260 كلفن في وسط غلافها الجوي، فذروتها قرب 11 ميكرومتر في الأشعة تحت الحمراء التي لا نراها. ولهذا يدل لون النجم على حرارة سطحه: الأحمر أبرد، والأزرق أسخن.",
+   "tag": "",
+   "url": "https://courses.ems.psu.edu/meteo300/node/685",
+   "source_name": "جامعة ولاية بنسلفانيا"
+  }
+ ],
+ "english": {
+  "K352": [
+   "Where did the elements in your body come from?",
+   "Most of the atoms in your body are older than Earth itself. The hydrogen in every water molecule in you was made in the Big Bang. Carbon and nitrogen were mostly made by small stars like the Sun, which released them into space as they died. Oxygen was made by stars more than eight times the Sun's mass and scattered by their supernova explosions. The iron in your blood comes mainly from exploding white dwarfs, and the calcium in your bones was shared between massive stars and exploding white dwarfs. This is what NASA's periodic table of element origins shows, based on data compiled by astronomer Jennifer Johnson of Ohio State University."
+  ],
+  "K353": [
+   "Did stars make every element in the periodic table?",
+   "No. Hydrogen and helium were made in the Big Bang, before any stars existed. Beryllium and boron were made by cosmic rays, particles moving at close to the speed of light that smash atoms into smaller ones. Elements such as technetium, polonium and radon are radioactive and short-lived, so what exists of them on Earth comes from the decay of heavier elements. Elements heavier than plutonium, such as americium, were made by scientists in laboratories by smashing atoms together, because they are too short-lived to survive in nature. The remaining elements were made by stars during their lives and deaths, or by merging neutron stars."
+  ],
+  "K354": [
+   "If a star's temperature doubled, how many times brighter would it get?",
+   "Sixteen times, if its size stayed the same. A star's luminosity, all the energy it gives off each second, is proportional to the square of its radius and to the fourth power of its surface temperature: the Stefan-Boltzmann relation (in solar units, luminosity equals radius squared times temperature to the fourth). So doubling the temperature multiplies the luminosity by 2×2×2×2 = 16, while doubling the radius multiplies it by only 4. That is why a small blue star is far more luminous than a red star of the same size, and a red star only wins if it is much bigger, like a red giant."
+  ],
+  "K355": [
+   "If Earth became a black hole, how big would it be?",
+   "For Earth to become a black hole, all of its mass would have to be squeezed into a ball less than one centimeter in radius (NASA puts it at about 0.86 cm), roughly the size of a marble. This limit, called the Schwarzschild radius, comes from the relation R = 2GM/c², so it grows with mass: about 3 kilometers for the Sun, and about 12 million kilometers for the black hole at the center of our galaxy, which has about 4 million times the Sun's mass. Neither Earth nor the Sun will ever become a black hole, because nothing in nature squeezes them that hard."
+  ],
+  "K356": [
+   "What matters more in a telescope: magnification or aperture?",
+   "Aperture, the diameter of the main lens or mirror. It sets how much light the telescope collects and how fine a detail it can resolve, and the light collected grows with its area: a 70-millimeter telescope gathers 100 times what your dark-adapted pupil, about 7 millimeters, gathers. Magnification comes from the eyepiece and is easy to raise, but pushing past what the aperture allows only gives a bigger, dimmer, blurrier image with no new detail. Even double-star observers, among those who need magnification most, go up to about 50x per inch of aperture."
+  ],
+  "K357": [
+   "Why is the lunar month 29.5 days when the Moon orbits Earth in 27.3 days?",
+   "Because Earth itself is moving. The Moon takes 27.3 days to complete an orbit of Earth and return to the same place among the stars, but meanwhile Earth and the Moon are traveling together around the Sun, so the angle at which sunlight reaches the Moon changes. The Moon needs about two extra days to return to the same position relative to the Sun, so its phases repeat from new moon to new moon about every 29.5 days, the length of the lunar month."
+  ],
+  "K358": [
+   "How many times more light does the James Webb telescope collect than Hubble?",
+   "More than 6 times, according to NASA. Webb's primary mirror is 6.5 meters across and Hubble's is 2.4 meters, and the light a mirror collects grows with its area, not just its diameter. If both mirrors were complete circles the ratio would be about 7.3, but Webb's mirror is made of 18 hexagonal segments with gaps between them, so its actual area is less than a full circle of the same width. With that large area, Webb captures light from very distant, very faint galaxies."
+  ],
+  "K359": [
+   "When does the Moon rise in each of its phases?",
+   "Moonrise time changes with the phase, because the Moon's position relative to the Sun changes. The new moon rises and sets with the Sun, so we don't see it. A waxing crescent rises in the morning after sunrise and sets after sunset, so we see it in the west after sunset. The first quarter rises around midday and sets around midnight. The full moon rises at sunset and sets at sunrise. The third quarter rises around midnight and sets around midday. A waning crescent rises just before dawn, so we see it in the east before sunrise. These times are approximate; exact times depend on place and date."
+  ],
+  "K360": [
+   "What is Wien's law?",
+   "Wien's law links the color of light a hot body glows with to its temperature: the wavelength of its peak emission equals 2,898 micrometer-kelvins divided by its temperature in kelvins. The hotter the body, the shorter the wavelength of its peak. The Sun's surface, at about 5,780 kelvins, peaks near 500 nanometers in visible light. Earth, at about 260 kelvins in the middle of its atmosphere, peaks near 11 micrometers in infrared light we cannot see. That is why a star's color reveals its surface temperature: red is cooler, blue is hotter."
+  ]
+ }
+}

@@ -40,6 +40,10 @@ jobs:
         run: cd tools/tests && node games.js | tee -a ../../results.txt
       - name: الصالة والألعاب على الجوال (كروم وسفاري)
         run: cd tools/tests && node games_ui.js --webkit | tee -a ../../results.txt
+      - name: نماذج التجارب (3.13)
+        run: cd tools/tests && node exp.js | tee -a ../../results.txt
+      - name: قاعة التجارب على الجوال (كروم وسفاري)
+        run: cd tools/tests && node exp_ui.js --webkit | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
         run: |
           cd tools/tests
@@ -63,7 +67,7 @@ jobs:
         continue-on-error: true
         run: |
           cd tools/tests/shots
-          for f in chromium-light-2-catch-intro chromium-light-3-catch-play chromium-light-4-catch-taps chromium-light-5-scale chromium-light-6-scale-reveal chromium-light-8-daily-result chromium-light-10-sling-intro chromium-light-11-sling-aim chromium-light-12-sling-fly chromium-light-13-sling-result chromium-desk-scale chromium-desk-sling chromium-dark-3-catch-play chromium-dark-6-scale-reveal webkit-light-6-scale-reveal webkit-dark-12-sling-fly webkit-light-3-catch-play chromium-light-1-hall chromium-light-32-hall-full chromium-dark-1-hall chromium-light-20-guard-intro chromium-light-21-guard-play chromium-light-22-guard-taps chromium-light-24-throw-aim chromium-light-25-throw-fly chromium-light-26-throw-after chromium-light-28-sky-study chromium-light-29-sky-draw chromium-light-30-seasons chromium-light-31-seasons-solved webkit-dark-21-guard-play webkit-light-31-seasons-solved chromium-desk-seasons chromium-desk-hall; do
+          for f in chromium-light-x1-hall chromium-light-x2-elements chromium-light-x3-elements-found chromium-light-x4-elements-filter chromium-light-x5-moon-full chromium-light-x6-moon-month chromium-light-x7-stars-sun chromium-light-x8-stars-blue chromium-light-x9-stars-giant chromium-light-x10-bh-earth chromium-light-x11-bh-squeeze chromium-light-x12-bh-ring chromium-light-x13-scope-eye chromium-light-x14-scope-cluster chromium-light-x15-scope-blur chromium-light-x16-scope-sharp chromium-light-x17-book chromium-dark-x1-hall chromium-dark-x2-elements chromium-dark-x5-moon-full chromium-dark-x8-stars-blue chromium-dark-x12-bh-ring chromium-dark-x15-scope-blur chromium-dark-x17-book webkit-light-x2-elements webkit-light-x6-moon-month webkit-light-x12-bh-ring webkit-light-x16-scope-sharp webkit-dark-x2-elements webkit-dark-x6-moon-month webkit-dark-x12-bh-ring webkit-dark-x16-scope-sharp chromium-light-x0-home chromium-light-x18-ask chromium-light-x1-hall-full chromium-light-x17-book-full chromium-desk-xhall chromium-desk-xelements chromium-desk-xstars; do
             [ -f $f.jpg ] && { echo "==IMG $f"; base64 -w 0 $f.jpg; echo; echo "==END $f"; }
           done
       - name: رفع الصور والنتائج
