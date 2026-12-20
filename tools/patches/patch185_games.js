@@ -63,6 +63,7 @@ function gmThrow(st,hud){
     if(L.w==="pluto"){b.fillStyle="#fff";b.shadowColor="#fff6c8";b.shadowBlur=14;b.beginPath();b.arc(W*.78,gy*.2,2.2,0,7);b.fill();b.shadowBlur=0;const s=gmSprite("charon",30,dpr);b.drawImage(s,W*.24-s.width/dpr/2,gy*.3-s.height/dpr/2,s.width/dpr,s.height/dpr);}
     if(L.w==="earth"){const cx=W*.16,cy=gy-14,gg=b.createRadialGradient(cx,cy,4,cx,cy,90);gg.addColorStop(0,"rgba(255,240,200,.95)");gg.addColorStop(.15,"rgba(255,200,130,.7)");gg.addColorStop(1,"rgba(255,160,90,0)");b.fillStyle=gg;b.beginPath();b.arc(cx,cy,90,0,7);b.fill();}
     if(L.w==="mars"){b.fillStyle="rgba(230,240,255,.8)";b.shadowColor="rgba(170,200,255,.9)";b.shadowBlur=12;b.beginPath();b.arc(W*.22,gy*.3,7,0,7);b.fill();b.shadowBlur=0;}
+    if(L.w==="earth"||L.w==="mars")for(let i=0;i<6;i++){const cx2=R()*W,cy2=gy*(.25+R()*.5),w2=60+R()*120;b.fillStyle=L.w==="earth"?"rgba(255,220,200,.09)":"rgba(255,200,150,.08)";for(let j=0;j<5;j++){b.beginPath();b.ellipse(cx2+(j-2)*w2*.22,cy2+(R()-.5)*8,w2*.3,9+R()*8,0,0,7);b.fill();}}
     /* تلال بعيدة ثم الأرض */
     b.fillStyle=T.gr[0];b.globalAlpha=.45;b.beginPath();b.moveTo(0,gy);for(let i=0;i<=24;i++){const xx=W*i/24;b.lineTo(xx,gy-8-R()*22);}b.lineTo(W,gy);b.fill();b.globalAlpha=1;
     const gg=b.createLinearGradient(0,gy,0,H);gg.addColorStop(0,T.gr[0]);gg.addColorStop(1,T.gr[1]);b.fillStyle=gg;b.fillRect(0,gy,W,H-gy);
@@ -127,16 +128,19 @@ function gmCons(st,hud){
   const cv=el("canvas","gm-cv");cv.setAttribute("aria-label","ساحة ارسم الكوكبة: صل نجوم الكوكبة بالترتيب الذي رأيته");st.append(cv);
   const x=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W=0,H=0,raf=0,alive=true,last=0,lv=Math.max(0,GM.sky.stars.findIndex(s=>!s));if(lv<0)lv=0;
-  let C=null,P=[],pts=[],dec=[],done=[],seen=new Set(),sel=-1,drag=null,state="intro",paused=false,mist=0,hinted=false,t=0,study=0,fx=[],bad=null,hint=null,glow=0,flashT=0,flashM="",hbtn=null,bg=[];
+  let ptsA=[],ptsB=[],zoom=0;let C=null,P=[],pts=[],dec=[],done=[],seen=new Set(),sel=-1,drag=null,state="intro",paused=false,mist=0,hinted=false,t=0,study=0,fx=[],bad=null,hint=null,glow=0,flashT=0,flashM="",hbtn=null,bg=[];
   function size(){const r=st.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";bg=gmStarfield(31+lv,W,H,1500);if(C)fit();}
   /* ملاءمة الإسقاط للشاشة */
-  function fit(){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const pad=46,top=70,bot=64,sc=Math.min((W-2*pad)/Math.max(1e-3,x1-x0),(H-top-bot)/Math.max(1e-3,y1-y0)),ox=(W-(x1-x0)*sc)/2,oy=top+(H-top-bot-(y1-y0)*sc)/2;
-    pts=P.map(p=>[ox+(p[0]-x0)*sc,oy+(p[1]-y0)*sc]);
+  /* الملاءمة على نجوم الكوكبة وحدها (A)، وعلى كل النجوم مع النجم القطبي (B) لما بعد الرسم */
+  function fitOn(n){const Q=P.slice(0,n),xs=Q.map(p=>p[0]),ys=Q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const pad=54,top=78,bot=70,sc=Math.min((W-2*pad)/Math.max(1e-3,x1-x0),(H-top-bot)/Math.max(1e-3,y1-y0)),ox=(W-(x1-x0)*sc)/2,oy=top+(H-top-bot-(y1-y0)*sc)/2;
+    return P.map(p=>[ox+(p[0]-x0)*sc,oy+(p[1]-y0)*sc]);}
+  function fit(){ptsA=fitOn(N());ptsB=fitOn(P.length);setPts();
     const R=gmRnd(gmHash(C.k));dec=[];for(let i=0;i<Math.round(W*H/5200);i++){const px=12+R()*(W-24),py=50+R()*(H-110);if(pts.some(q=>Math.hypot(q[0]-px,q[1]-py)<30))continue;dec.push([px,py,4.2+R()*1.6,R()*6]);}}
+  function setPts(){const u=zoom*zoom*(3-2*zoom);pts=ptsA.map((a,i)=>[a[0]+(ptsB[i][0]-a[0])*u,a[1]+(ptsB[i][1]-a[1])*u]);}
   const N=()=>C.s.length;
   function setHud(){hud.innerHTML=`<span class="gm-h-ok">${C?C.n:""}</span><span class="gm-h-sc">${done.filter(Boolean).length}/${C?C.e.length:0}</span>`;}
-  function intro(){C=SK_CONS[lv];P=skProject(C);done=C.e.map(()=>false);seen=new Set();sel=-1;mist=0;hinted=false;t=0;state="intro";glow=0;fx=[];if(hbtn){hbtn.remove();hbtn=null;}size();setHud();
+  function intro(){C=SK_CONS[lv];P=skProject(C);done=C.e.map(()=>false);seen=new Set();sel=-1;mist=0;hinted=false;t=0;state="intro";glow=0;zoom=0;fx=[];if(hbtn){hbtn.remove();hbtn=null;}size();setHud();
     const p=gmPanel(st,`<span class="gm-chip">الكوكبة ${lv+1} من ${SK_CONS.length}</span><h2>${C.n}</h2><p>${C.sub}. ${C.ar!==C.n?"وكان العرب يسمونها «"+C.ar+"».":""}</p>
       <p class="gm-small">ستظهر لك الكوكبة ثلاث ثوانٍ فقط، ثم تختفي خطوطها. ارسمها من ذاكرتك: المس نجمًا ثم نجمًا يتصل به، أو اسحب بينهما.</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">أرني الكوكبة</button>${lv>0||GM.sky.stars[0]?'<button class="btn gm-pick" type="button">اختر كوكبة</button>':""}</div>`);
@@ -182,7 +186,7 @@ function gmCons(st,hud){
       p.querySelector(".gm-lines").after(box);},RM?300:1500);}
   function loop(tt){if(!alive)return;const dt=Math.min(.05,(tt-last)/1000)||0;last=tt;
     if(!paused){if(state==="study"){study+=dt;if(study>=3.6){state="draw";}}
-      if(state==="draw")t+=dt;if(state==="done")glow=Math.min(1,glow+dt*.8);
+      if(state==="draw")t+=dt;if(state==="done"){glow=Math.min(1,glow+dt*.8);if(C.extra&&zoom<1){zoom=Math.min(1,zoom+dt*(RM?5:.55));setPts();}}
       for(const f of fx){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.95;f.vy*=.95;f.l-=dt*1.6;}fx=fx.filter(f=>f.l>0);
       if(bad){bad.l-=dt*1.6;if(bad.l<=0)bad=null;}if(hint){hint.l-=dt;if(hint.l<=0)hint=null;}if(flashT>0)flashT-=dt;}
     draw(tt);raf=requestAnimationFrame(loop);}
@@ -200,8 +204,8 @@ function gmCons(st,hud){
     if(bad){const a=pts[bad.a],b=bad.b<N()?pts[bad.b]:null;if(b)line(a,b,2.4,"#ff6f91",bad.l);}
     if(drag&&sel>=0&&drag.moved)line(pts[sel],[drag.x,drag.y],2,"rgba(255,233,184,.75)",.9);
     /* النجوم */
-    pts.forEach((q,i)=>{const s=i<N()?C.s[i]:C.extra[i-N()],mag=s[3],r=Math.max(1.6,4.6-mag*.95),col=SKC_COL[s[5]]||"#fff",tw=RM?1:.85+.15*Math.sin(tt*.003+i);
-      if(i>=N()&&state!=="done"){x.fillStyle="#e8e4ff";x.globalAlpha=.6;x.beginPath();x.arc(q[0],q[1],r*.9,0,7);x.fill();x.globalAlpha=1;return;}
+    pts.forEach((q,i)=>{const s=i<N()?C.s[i]:C.extra[i-N()],mag=s[3],r=Math.max(2.2,5.6-mag*1.05),col=SKC_COL[s[5]]||"#fff",tw=RM?1:.85+.15*Math.sin(tt*.003+i);
+      if(i>=N()){if(state!=="done")return;x.globalAlpha=zoom;}
       const g=x.createRadialGradient(q[0],q[1],0,q[0],q[1],r*4.5);g.addColorStop(0,col);g.addColorStop(.25,col+"aa");g.addColorStop(1,col+"00");x.fillStyle=g;x.globalAlpha=tw;x.beginPath();x.arc(q[0],q[1],r*4.5,0,7);x.fill();
       x.globalAlpha=1;x.fillStyle="#fff";x.beginPath();x.arc(q[0],q[1],r*.8,0,7);x.fill();
       if(i===sel&&state==="draw"){x.strokeStyle="#ffd796";x.lineWidth=2;x.beginPath();x.arc(q[0],q[1],r+9+(RM?0:Math.sin(tt*.008)*2),0,7);x.stroke();}
@@ -211,7 +215,7 @@ function gmCons(st,hud){
     /* البوصلة: في خرائط السماء الشرق على اليسار */
     x.save();x.globalAlpha=.6;x.strokeStyle="#c4abff";x.fillStyle="#c4abff";x.lineWidth=1.2;const bx=W-30,by=H-34;x.beginPath();x.moveTo(bx,by);x.lineTo(bx,by-18);x.moveTo(bx,by);x.lineTo(bx-18,by);x.stroke();
     x.font="700 10px Cairo,sans-serif";x.textAlign="center";x.fillText("شمال",bx,by-23);x.textAlign="right";x.fillText("شرق",bx-22,by+4);x.restore();
-    if(state==="draw")gmPill(x,"⏱ "+gmNum(t,1)+" ث",W/2,24,{fs:12,c:"#ffd796"});
+    if(state==="draw")gmPill(x,"الوقت "+gmNum(t,1)+" ث",W/2,24,{fs:12,c:"#ffd796"});
     if(state==="done"&&C.k==="uma"&&!GM.badges.north&&glow>=1){/* لا نلمّح للسر */}
     if(flashT>0){x.globalAlpha=Math.min(1,flashT);gmPill(x,flashM,W/2,H-30,{fs:13,c:"#ffd796",bg:"rgba(11,8,34,.86)"});x.globalAlpha=1;}}
   size();intro();last=performance.now();raf=requestAnimationFrame(loop);const onR=()=>size();addEventListener("resize",onR);
@@ -239,10 +243,10 @@ function gmSeasons(st,hud){
   /* موضع الأرض: خط الطول الشمسي من الأرض λ، والأرض عند λ+180 من الشمس. الاعتدال الربيعي يسارًا، والانقلاب الصيفي أسفل */
   const ePos=d=>{const h=(LAM[d-1]+180)*Math.PI/180;return [cx()+RO()*Math.cos(h),cy()-RO()*Math.sin(h)];};
   function setDay(d){doy=((Math.round(d)-1)%365+365)%365+1;rng.value=doy;upd();}
-  function hm(h){if(h>=24)return "شمس طوال اليوم";if(h<=0)return "ليل طوال اليوم";const t=Math.round(h*60);return Math.floor(t/60)+" س "+(t%60)+" د";}
+  function hm(h){if(h>=24)return "شمس 24 ساعة";if(h<=0)return "ليل 24 ساعة";const t=Math.round(h*60);return Math.floor(t/60)+" س "+(t%60)+" د";}
   function upd(){const lam=LAM[doy-1],de=snDecl(lam,eps);dl.textContent=snDate(doy);rng.setAttribute("aria-valuetext",snDate(doy));
     pl.innerHTML="";SN_PLACES.forEach(([n,lat])=>{const h=snDay(lat,de),noon=snNoon(lat,de),c=el("div","gm-sn-pl");
-      c.innerHTML=`<div class="gm-sn-ph"><b>${n}</b><span>${hm(h)}</span></div><div class="gm-sn-bar" aria-hidden="true"><i style="width:${(h/24*100).toFixed(1)}%"></i></div><small>${noon>0?"ارتفاع الشمس ظهرًا: "+gmNum(noon,1)+"°":"الشمس تحت الأفق طوال اليوم"}</small>`;
+      c.innerHTML=`<div class="gm-sn-ph"><b>${n}</b><span>${hm(h)}</span></div><div class="gm-sn-bar" aria-hidden="true"><i style="width:${(h/24*100).toFixed(1)}%"></i></div><small>${noon>0?'الشمس ظهرًا: <b dir="ltr">'+gmNum(noon,1)+'°</b>':"تحت الأفق طول اليوم"}</small>`;
       c.setAttribute("aria-label",n+": النهار "+hm(h)+(noon>0?"، وارتفاع الشمس ظهرًا "+gmNum(noon,1)+" درجة":""));pl.append(c);});
     hud.innerHTML=`<span class="gm-h-ok">مهمة</span><span class="gm-h-sc">${Math.min(mi+1,SN_MS.length)}/${SN_MS.length}</span>`;
     if(eps===0)gmBadge("notilt");}
@@ -290,16 +294,32 @@ function gmSeasons(st,hud){
     x.save();x.fillStyle="rgba(11,8,34,.7)";x.strokeStyle="rgba(196,171,255,.35)";x.beginPath();if(x.roundRect)x.roundRect(ix-ir-10,iy-ir-12,2*ir+20,2*ir+40,14);else x.rect(ix-ir-10,iy-ir-12,2*ir+20,2*ir+40);x.fill();x.stroke();
     x.fillStyle="rgba(255,216,102,.9)";for(let i=-2;i<=2;i++){x.globalAlpha=.5;x.fillRect(ix+ir+2,iy+i*ir*.35-.6,8,1.2);}x.globalAlpha=1;
     x.beginPath();x.arc(ix,iy,ir,0,7);x.fillStyle="#1d4da8";x.fill();x.save();x.clip();x.fillStyle="#2f74d8";x.beginPath();x.arc(ix,iy,ir,-Math.PI/2,Math.PI/2);x.fill();
-    x.translate(ix,iy);x.rotate(-de);/* خطوط العرض بعد الميل */
+    x.translate(ix,iy);x.rotate(de);/* خطوط العرض بعد الميل: الشمس يمينًا، فيميل الشمال نحوها حين يكون ميل الشمس موجبًا */
     const latY=l=>-Math.sin(l*Math.PI/180)*ir,latW=l=>Math.cos(l*Math.PI/180)*ir;
     [[0,"rgba(255,255,255,.5)"],[24.71,"#ffd796"],[-33.87,"#7ee0ff"]].forEach(([l,c])=>{x.strokeStyle=c;x.lineWidth=l?1.6:1;x.beginPath();x.moveTo(-latW(l),latY(l));x.lineTo(latW(l),latY(l));x.stroke();});
-    x.restore();x.strokeStyle="#fff";x.lineWidth=1.5;x.beginPath();x.moveTo(ix+Math.sin(de)*ir*1.25,iy+Math.cos(de)*ir*1.25);x.lineTo(ix-Math.sin(de)*ir*1.25,iy-Math.cos(de)*ir*1.25);x.stroke();
+    x.restore();x.strokeStyle="#fff";x.lineWidth=1.5;x.beginPath();x.moveTo(ix-Math.sin(de)*ir*1.25,iy+Math.cos(de)*ir*1.25);x.lineTo(ix+Math.sin(de)*ir*1.25,iy-Math.cos(de)*ir*1.25);x.stroke();
+    x.fillStyle="#fff";x.font="800 9px Cairo,sans-serif";x.textAlign="center";x.fillText("ش",ix+Math.sin(de)*ir*1.42,iy-Math.cos(de)*ir*1.42+3);
     x.fillStyle="#d8d0ff";x.font="600 9.5px Cairo,sans-serif";x.textAlign="center";x.fillText("الأرض من الجنب",ix,iy+ir+16);x.restore();
-    x.fillStyle="#ffd796";x.font="700 9px Cairo,sans-serif";x.textAlign="right";x.fillText("الرياض",ix-ir-14,iy-Math.sin(24.71*Math.PI/180+de)*ir);}
-  size();mission();setDay(GM.seasons.stars[0]?doy:80);last=performance.now();raf=requestAnimationFrame(loop);
-  return {stop(){alive=false;cancelAnimationFrame(raf);removeEventListener("resize",onR);},pause(){}};}
+    {const l=24.71*Math.PI/180,px=-Math.cos(l)*ir,py=-Math.sin(l)*ir,yy=iy+px*Math.sin(de)+py*Math.cos(de);x.fillStyle="#ffd796";x.font="700 9px Cairo,sans-serif";x.textAlign="right";x.fillText("الرياض",ix-ir-12,yy+3);}}
+  mission();setDay(GM.seasons.stars[0]?doy:80);size();
+  /* المقاس يتبع مساحة الرسم كلما تغيّرت (مثل تغيّر طول نص المهمة تحته) */
+  let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(()=>size());ro.observe(cv.parentNode);}last=performance.now();raf=requestAnimationFrame(loop);
+  return {stop(){alive=false;cancelAnimationFrame(raf);removeEventListener("resize",onR);if(ro)ro.disconnect();},pause(){}};}
 
 /* ================= حارس الأرض ================= */
+/* الأرض الكبيرة: محيط متدرج، وقارات خافتة، وسحب رقيقة، وجانب الليل بأضواء المدن، وحافة الغلاف الجوي. تُرسم مرة واحدة */
+const gdEarthC={};
+function gdEarth(k){if(gdEarthC[k])return gdEarthC[k];const r=GD_E.r,S2=Math.ceil(r*2.2),c=document.createElement("canvas");c.width=S2*k;c.height=S2*k;const x=c.getContext("2d");x.scale(k,k);const cx=S2/2,cy=S2/2,R=gmRnd(2026);
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+  let g=x.createRadialGradient(cx-r*.3,cy-r*.45,r*.1,cx,cy,r*1.05);g.addColorStop(0,"#3d8fe8");g.addColorStop(.55,"#1a5bb8");g.addColorStop(1,"#0a2a66");x.fillStyle=g;x.fillRect(0,0,S2,S2);
+  const land=[[-.35,-.55,.42],[.25,-.62,.3],[.5,-.3,.24],[-.6,-.15,.26],[.05,-.2,.2]];
+  for(const [ax,ay,ar] of land)for(let i=0;i<26;i++){const a=R()*7,d=R()*ar*r,rr=r*(.05+R()*.09);x.fillStyle=R()<.25?"rgba(196,170,110,.55)":"rgba(70,140,80,.55)";x.beginPath();x.ellipse(cx+ax*r+Math.cos(a)*d,cy+ay*r+Math.sin(a)*d*.7,rr,rr*.7,R()*3,0,7);x.fill();}
+  x.lineCap="round";for(let i=0;i<34;i++){const y0=cy-r+R()*r*1.1,x0=cx-r+R()*2*r,l=r*(.12+R()*.3);x.strokeStyle="rgba(255,255,255,"+(.18+R()*.28)+")";x.lineWidth=r*(.008+R()*.02);x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo(x0+l*.5,y0-r*.02,x0+l,y0+(R()-.5)*r*.03);x.stroke();}
+  g=x.createLinearGradient(cx-r*.1,0,cx+r,0);g.addColorStop(0,"rgba(3,4,20,0)");g.addColorStop(.45,"rgba(3,4,20,.55)");g.addColorStop(1,"rgba(3,4,20,.85)");x.fillStyle=g;x.fillRect(0,0,S2,S2);
+  for(let i=0;i<160;i++){const px=cx+r*(.35+R()*.6),py=cy-r+R()*r*.9;x.fillStyle="rgba(255,214,140,"+(.35+R()*.5)+")";x.fillRect(px,py,.9,.9);}
+  g=x.createRadialGradient(cx-r*.35,cy-r*.55,r*.2,cx,cy,r);g.addColorStop(0,"rgba(255,255,255,.14)");g.addColorStop(.7,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,S2,S2);x.restore();
+  g=x.createRadialGradient(cx,cy,r*.97,cx,cy,r*1.08);g.addColorStop(0,"rgba(140,205,255,.75)");g.addColorStop(1,"rgba(140,205,255,0)");x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.08,0,7);x.arc(cx,cy,r*.97,0,7,true);x.fill();
+  return gdEarthC[k]=c;}
 function gmGuard(st,hud){
   const cv=el("canvas","gm-cv");cv.setAttribute("aria-label","ساحة حارس الأرض: المس الكويكب الخطر لترسل مركبة تدفعه عن طريق الأرض");st.append(cv);
   const x=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -309,7 +329,7 @@ function gmGuard(st,hud){
   size();const onR=()=>size();addEventListener("resize",onR);
   const toW=(px,py)=>[(px-ox)/S,(py-oy)/S];
   const shieldI=on=>`<i class="${on?"":"off"}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 4.8 3.4 8.6 8 9.8 4.6-1.2 8-5 8-9.8V5.6z" fill="currentColor"/></svg></i>`;
-  function setHud(){hud.innerHTML=`<span class="gm-h-sc">${gmNum(score,0)}</span><span class="gm-h-pr" aria-label="${probes} مركبات"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l3 7v7l-3 4-3-4V9z" fill="currentColor"/></svg>${probes}</span><span class="gm-h-lv" aria-label="${shields} دروع باقية">${shieldI(shields>0)+shieldI(shields>1)+shieldI(shields>2)}</span>`;}
+  function setHud(){hud.innerHTML=`<span class="gm-h-sc">${gmNum(score,0)}</span><span class="gm-h-pr" aria-label="${probes} مركبات"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c2.6 2.2 3.8 5 3.8 8.4V15l2.4 2.6V20l-3.6-1.4h-5.2L5.8 20v-2.4L8.2 15v-4.6C8.2 7 9.4 4.2 12 2z" fill="currentColor"/><circle cx="12" cy="10" r="1.7" fill="#160f3a"/></svg>${probes}</span><span class="gm-h-lv" aria-label="${shields} دروع باقية">${shieldI(shields>0)+shieldI(shields>1)+shieldI(shields>2)}</span>`;}
   function intro(){state="intro";const Wv=GD_WAVES[wave];
     const p=gmPanel(st,`<span class="gm-chip">الموجة ${wave+1} من ${GD_WAVES.length}</span><h2>${wave===0?"حارس الأرض":Wv[5]?"كويكب ضخم قادم":"موجة أسرع"}</h2>
       <p>${wave===0?"الكويكب الذي ينتهي خطه الأحمر على الأرض في طريقنا. المسه فنرسل له مركبة تدفعه جانبًا، كما فعلت مركبة DART مع الكويكب ديمورفوس.":Wv[5]?"الكويكب الضخم ثقيل: يحتاج أكثر من دفعة. ابدأ مبكرًا.":"الكويكبات أكثر وأسرع. لا تضيّع مركباتك على الكويكبات الآمنة."}</p>
@@ -372,7 +392,7 @@ function gmGuard(st,hud){
     {const s=gmSprite("moon",14,Math.ceil(dpr*S)||1),sw=s.width/(Math.ceil(dpr*S)||1);x.globalAlpha=.85;x.drawImage(s,48-sw/2,90-sw/2,sw,sw);x.globalAlpha=1;}
     /* الأرض وغلافها */
     {const g=x.createRadialGradient(GD_E.x,GD_E.y,GD_E.r*.95,GD_E.x,GD_E.y,GD_E.r*1.12);g.addColorStop(0,"rgba(120,190,255,.55)");g.addColorStop(1,"rgba(120,190,255,0)");x.fillStyle=g;x.beginPath();x.arc(GD_E.x,GD_E.y,GD_E.r*1.12,0,7);x.fill();
-      const k=Math.ceil(dpr*S)||1,s=gmSprite("earth",GD_E.r,k),sw=s.width/k;x.drawImage(s,GD_E.x-sw/2,GD_E.y-sw/2,sw,sw);
+      const k=Math.min(3,Math.ceil(dpr*S)||1),s=gdEarth(k),sw=s.width/k;x.drawImage(s,GD_E.x-sw/2,GD_E.y-sw/2,sw,sw);
       if(shields<3){x.strokeStyle="rgba(255,110,140,"+(.25+.15*Math.sin(tt*.006))+")";x.lineWidth=2;x.beginPath();x.arc(GD_E.x,GD_E.y,GD_E.r+6,Math.PI*1.1,Math.PI*1.9);x.stroke();}}
     /* المسارات المتوقعة */
     for(const a of ast){if(a.dead)continue;const m=gdMiss(a),hz=gdHits(a);

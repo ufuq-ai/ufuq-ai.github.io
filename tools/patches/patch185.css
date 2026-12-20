@@ -76,11 +76,12 @@
 
 /* عجلة الفصول: المدار فوق، والبيانات تحت (وجنبًا إلى جنب على الشاشات العريضة) */
 .gm-sn{height:100%;display:flex;flex-direction:column;min-height:0}
-.gm-sn-cv{position:relative;flex:1 1 52%;min-height:220px}
+.gm-sn-cv{position:relative;flex:1 1 50%;min-height:230px}
+.gm-sn-cv canvas{position:absolute;inset:0}
 .gm-sn-pn{flex:0 1 auto;max-height:52%;overflow:auto;padding:4px 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;-webkit-mask-image:linear-gradient(to bottom,#000 92%,transparent);mask-image:linear-gradient(to bottom,#000 92%,transparent)}
 .gm-sn-ms{background:linear-gradient(160deg,#1f1652,#140d38);border:1px solid rgba(196,171,255,.3);border-radius:20px;padding:12px 14px}
 .gm-sn-ms .gm-chip{background:rgba(196,171,255,.16);color:#c4abff}
-.gm-sn-q{color:#f4f1ff;line-height:1.85;margin-top:6px}
+.gm-sn-q{color:#f4f1ff;line-height:1.8;margin-top:6px;font-size:.95rem}
 .gm-sn-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .gm-sn-act .btn{min-height:44px;background:transparent;border-color:rgba(196,171,255,.4);color:#efebfa}
 .gm-sn-act .btn-accent{background:linear-gradient(100deg,#8b5cff,#c45cff);color:#fff;border:0}
@@ -93,11 +94,12 @@
 .gm-sn-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .gm-sn-pl{background:rgba(255,255,255,.05);border:1px solid rgba(196,171,255,.2);border-radius:14px;padding:8px 8px 7px;min-width:0}
 .gm-sn-ph{display:flex;flex-direction:column}
-.gm-sn-ph b{font-size:.84rem;color:#f4f1ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gm-sn-ph span{font-family:var(--f-display);font-weight:800;color:#ffd796;font-size:.86rem;white-space:nowrap}
+.gm-sn-ph b{font-size:.8rem;color:#f4f1ff;line-height:1.5}
+.gm-sn-ph span{font-family:var(--f-display);font-weight:800;color:#ffd796;font-size:.84rem}
 .gm-sn-bar{height:6px;border-radius:4px;background:#2a2266;margin:6px 0 4px;overflow:hidden}
 .gm-sn-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd866,#ff9d2e);border-radius:4px;transition:width .2s}
 .gm-sn-pl small{color:#bdb3e6;font-size:.7rem;line-height:1.5;display:block}
+.gm-sn-pl small b{color:#efebfa;font-weight:700;unicode-bidi:isolate}
 .gm-sn-tilt{color:#d8d0ff;font-size:.88rem;border-top:1px solid rgba(196,171,255,.18);padding-top:8px}
 .gm-sn-tilt summary{cursor:pointer;font-weight:700;color:#c4abff;min-height:36px;display:flex;align-items:center}
 .gm-sn-tilt label{display:flex;flex-direction:column;gap:4px}
