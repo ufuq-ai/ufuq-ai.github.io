@@ -1,0 +1,125 @@
+/* ===== 3.12 «الصالة كلها أسطورية»: صيد السماء وميزان الكون ومقلاع الجاذبية بمستوى ألعاب 3.11 ===== */
+.gm-c-catch .gm-cart{background:radial-gradient(90% 120% at 100% 0%,rgba(255,160,70,.42),transparent 65%),radial-gradient(70% 90% at 0% 100%,rgba(139,92,255,.3),transparent 70%),#0b0620}
+.gm-c-scale .gm-cart{background:radial-gradient(70% 100% at 50% 20%,rgba(255,215,150,.3),transparent 70%),radial-gradient(60% 80% at 100% 100%,rgba(79,160,255,.2),transparent 70%),#0b0822}
+.gm-c-sling .gm-cart{background:radial-gradient(70% 90% at 50% 60%,rgba(79,125,255,.35),transparent 70%),radial-gradient(50% 70% at 90% 10%,rgba(196,92,255,.3),transparent 70%),#05031a}
+
+/* صيد السماء: الجولات الأربع، وما اصطدته */
+.gm-rds{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gm-rds li{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid rgba(196,171,255,.22);background:rgba(255,255,255,.03);border-radius:14px;padding:6px 2px;min-width:0}
+.gm-rds b{font-family:var(--f-display);font-size:.95rem;color:#a99ed6;line-height:1.3}
+.gm-rds span{font-size:.72rem;color:#d8d0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gm-rds small{font-size:.66rem;color:#ffd25a;min-height:1.2em;letter-spacing:0}
+.gm-rds li.cur{border-color:#ffd796;background:linear-gradient(180deg,rgba(255,215,150,.16),rgba(255,215,150,.03));box-shadow:0 0 18px rgba(255,215,150,.18)}
+.gm-rds li.cur b{color:#ffd796}
+.gm-rds li.cur small{color:#ffd796}
+.gm-rds li.done b{color:#c4abff}
+.gm-got{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 2px}
+.gm-got span{display:flex;flex-direction:column;align-items:center;width:64px;position:relative}
+.gm-got img{width:44px;height:44px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.gm-got b{font-size:.74rem;color:#efebfa;font-weight:600;line-height:1.5}
+.gm-got small{position:absolute;top:0;inset-inline-end:4px;font-family:var(--f-display);font-weight:800;font-size:.7rem;color:#160f2e;background:#ffd796;border-radius:999px;padding:0 5px;direction:ltr}
+@media (prefers-reduced-motion:no-preference){.gm-got span{animation:gm-pop .45s both cubic-bezier(.2,1.5,.4,1)}.gm-got span:nth-child(2){animation-delay:.05s}.gm-got span:nth-child(3){animation-delay:.1s}.gm-got span:nth-child(4){animation-delay:.15s}.gm-got span:nth-child(n+5){animation-delay:.2s}}
+@keyframes gm-pop{from{opacity:0;transform:scale(.4) translateY(8px)}}
+
+/* ميزان الكون: سماء حية، وميزان ذهبي، ومقارنة بالمقياس */
+.gm-scale{position:relative;height:100%;overflow:hidden;padding:0;display:block;
+  background:radial-gradient(80% 55% at 50% 30%,rgba(139,92,255,.28),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(255,154,214,.14),transparent 70%),linear-gradient(180deg,#0b0822,#140b36)}
+.gm-scale[data-p="0"]{background:radial-gradient(80% 55% at 50% 30%,rgba(79,160,255,.26),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(139,92,255,.2),transparent 70%),linear-gradient(180deg,#070a24,#120b36)}
+.gm-scale[data-p="1"]{background:radial-gradient(80% 55% at 50% 30%,rgba(126,224,255,.2),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(139,92,255,.22),transparent 70%),linear-gradient(180deg,#060c22,#0f0b30)}
+.gm-scale[data-p="2"]{background:radial-gradient(80% 55% at 50% 30%,rgba(255,201,74,.22),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(255,111,145,.16),transparent 70%),linear-gradient(180deg,#120a24,#1a0d34)}
+.gm-scale[data-p="3"]{background:radial-gradient(70% 50% at 100% 20%,rgba(255,201,74,.25),transparent 70%),radial-gradient(70% 50% at 0% 90%,rgba(79,125,255,.18),transparent 70%),linear-gradient(180deg,#0a0820,#0c0f30)}
+.gm-scale[data-p="4"]{background:radial-gradient(80% 55% at 50% 35%,rgba(196,92,255,.26),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(79,216,255,.14),transparent 70%),linear-gradient(180deg,#0b0822,#160a38)}
+.gm-scale[data-p="5"]{background:radial-gradient(70% 50% at 0% 20%,rgba(255,111,90,.26),transparent 70%),radial-gradient(70% 50% at 100% 90%,rgba(79,160,255,.2),transparent 70%),linear-gradient(180deg,#140a22,#0e0b30)}
+.gm-sc-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gm-sc-in{position:relative;z-index:1;height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.gm-sc-top{width:min(440px,100%);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+.gm-sc-prop{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:.86rem;color:#d8d0ff;background:rgba(255,255,255,.06);border:1px solid rgba(196,171,255,.28);border-radius:999px;padding:3px 12px 3px 10px}
+.gm-sc-prop svg{color:#ffd796}
+.gm-sc-stk{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-display);font-weight:800;font-size:.86rem;color:#160f2e;background:#c4abff;border-radius:999px;padding:3px 12px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.gm-sc-stk.on{opacity:1;transform:none}
+.gm-sc-stk.hot{background:linear-gradient(100deg,#ffd796,#ff9ad6);box-shadow:0 0 18px rgba(255,215,150,.55)}
+.gm-dots{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+.gm-dots li{width:9px;height:9px;border-radius:50%;background:rgba(196,171,255,.22);transition:background .3s,transform .3s}
+.gm-dots li.ok{background:#a78bfa;box-shadow:0 0 8px rgba(167,139,250,.7);transform:scale(1.15)}
+.gm-dots li.no{background:#4b4466}
+.gm-scale .gm-q{margin-top:2px;text-shadow:0 2px 18px rgba(139,92,255,.6)}
+@media (prefers-reduced-motion:no-preference){.gm-qin{animation:gm-qin .45s both cubic-bezier(.2,1.2,.4,1)}}
+@keyframes gm-qin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.gm-bal{--u:1px;position:relative;width:min(440px,100%);margin-top:2px}
+.gm-bal-svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 6px 16px rgba(255,215,150,.18))}
+.gm-bal .gm-arm{transform-box:view-box;transform-origin:160px 22px;transition:transform .9s cubic-bezier(.3,1.45,.5,1)}
+@media (prefers-reduced-motion:no-preference){.gm-bal-ring{transform-box:view-box;transform-origin:160px 22px;animation:gm-spin2 14s linear infinite}}
+@keyframes gm-spin2{to{transform:rotate(360deg)}}
+.gm-scale .gm-pans{width:100%;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);margin-top:calc(var(--u)*-16);gap:8px}
+.gm-scale .gm-vs{text-align:center;align-self:start;margin-top:30%}
+.gm-scale .gm-pan{position:relative;border-radius:22px 22px 30px 30px;border:1.5px solid rgba(255,215,150,.38);border-top:3px solid #ffd796;
+  background:linear-gradient(180deg,rgba(255,215,150,.1),rgba(139,92,255,.08) 60%,rgba(20,12,52,.55));box-shadow:0 14px 30px rgba(5,2,25,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  min-height:180px;padding:10px 6px 12px;transition:transform .9s cubic-bezier(.3,1.45,.5,1),border-color .3s,background .3s,box-shadow .3s}
+.gm-scale .gm-pan::before{content:"";position:absolute;bottom:100%;left:16%;width:68%;height:calc(var(--u)*58 + 3px);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 100L50 1L99 100' fill='none' stroke='%23ffd796' stroke-width='1.6' stroke-dasharray='3 2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.8}
+.gm-scale .gm-pan:not(:disabled):hover{transform:none;border-color:#ffd796;box-shadow:0 14px 34px rgba(255,215,150,.22)}
+.gm-scale .gm-pan:focus-visible{outline:3px solid #ffd796;outline-offset:3px}
+.gm-pan-orb{position:relative;display:grid;place-items:center}
+.gm-pan-orb::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);filter:blur(6px)}
+.gm-scale .gm-pan img{position:relative;width:clamp(88px,26vw,124px)}
+.gm-scale .gm-pan.gm-w{border-color:#ffd796;background:linear-gradient(180deg,rgba(255,215,150,.26),rgba(255,154,214,.08) 60%,rgba(20,12,52,.55));box-shadow:0 0 0 1px rgba(255,215,150,.4),0 16px 40px rgba(255,215,150,.25)}
+.gm-scale .gm-pan.gm-l{opacity:.86}
+.gm-scale .gm-val{font-size:1.02rem}
+@media (prefers-reduced-motion:no-preference){
+  .gm-bal.gm-sway .gm-arm{animation:gm-sw-a 3.2s ease-in-out infinite}
+  .gm-bal.gm-sway .gm-pan[data-s="0"]{animation:gm-sw-0 3.2s ease-in-out infinite}
+  .gm-bal.gm-sway .gm-pan[data-s="1"]{animation:gm-sw-1 3.2s ease-in-out infinite}
+  .gm-pan.gm-in .gm-pan-orb{animation:gm-pop .5s both cubic-bezier(.2,1.5,.4,1)}
+  .gm-pan.gm-in[data-s="1"] .gm-pan-orb{animation-delay:.08s}
+  .gm-pan.gm-shk{animation:gm-shake .4s}}
+@keyframes gm-sw-a{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes gm-sw-0{0%,100%{transform:translateY(calc(var(--u)*-2.2))}50%{transform:translateY(calc(var(--u)*2.2))}}
+@keyframes gm-sw-1{0%,100%{transform:translateY(calc(var(--u)*2.2))}50%{transform:translateY(calc(var(--u)*-2.2))}}
+.gm-spark{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;pointer-events:none;box-shadow:0 0 10px currentColor;animation:gm-spark .85s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes gm-spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.gm-cmp{width:min(440px,100%);background:linear-gradient(160deg,rgba(36,24,90,.78),rgba(16,10,44,.8));border:1px solid rgba(196,171,255,.3);border-radius:20px;padding:12px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:gm-in .4s cubic-bezier(.2,1.2,.4,1)}
+.gm-cmp-h{display:flex;align-items:center;gap:10px}
+.gm-cmp-h b{font-family:var(--f-display);font-weight:800;font-size:1.7rem;line-height:1.2;background:linear-gradient(180deg,#fff1cc,#ffd796 50%,#ff9ad6);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.gm-cmp-h span{color:#e6e0ff;font-size:.9rem;line-height:1.7}
+.gm-cmp-f{color:#a99ed6;font-size:.74rem;text-align:center;margin-top:2px}
+.gm-sizes{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin-top:8px;min-height:116px}
+.gm-sizes span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-sizes i{display:block;position:relative}
+.gm-sizes img{position:absolute;inset:-15%;width:130%;height:130%}
+.gm-sizes small{color:#d8d0ff;font-size:.78rem}
+@media (prefers-reduced-motion:no-preference){.gm-sizes i{animation:gm-grow .7s both cubic-bezier(.2,1.3,.4,1)}}
+@keyframes gm-grow{from{transform:scale(.2);opacity:0}}
+.gm-dist{position:relative;height:74px;margin:10px 8px 0}
+.gm-ds-line{position:absolute;inset-inline:0;top:22px;height:2px;background:linear-gradient(to left,rgba(255,215,150,.9),rgba(196,171,255,.35));border-radius:2px}
+.gm-ds-sun{position:absolute;inset-inline-start:-14px;top:9px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd35a 55%,#ff8a2a);box-shadow:0 0 18px rgba(255,201,74,.8)}
+.gm-dist span{position:absolute;top:10px;display:flex;flex-direction:column;align-items:center;width:8px;overflow:visible}
+.gm-dist img{flex:none;margin-inline:-8px}
+.gm-dist small{color:#d8d0ff;font-size:.72rem;white-space:nowrap;margin-top:2px}
+.gm-dist span.hi small{color:#ffd796;font-weight:700}
+.gm-thermo{position:relative;height:78px;margin:12px 6px 0}
+.gm-th-bar{position:absolute;inset-inline:0;top:22px;height:8px;border-radius:5px;background:linear-gradient(to left,#4fa3ff,#9fd6ff 30%,#ffe08a 55%,#ff8a3d 80%,#ff4f6d)}
+.gm-th-z{position:absolute;top:16px;width:2px;height:20px;background:rgba(255,255,255,.7)}
+.gm-th-z small{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:.66rem;color:#d8d0ff;direction:ltr}
+.gm-th-m{position:absolute;top:10px;display:flex;flex-direction:column;align-items:center;width:2px;overflow:visible}
+.gm-th-m img{flex:none;margin-inline:-14px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.gm-th-m small{white-space:nowrap;font-size:.72rem;color:#d8d0ff;margin-top:2px}
+.gm-th-m.hi small{color:#ffd796;font-weight:700}
+.gm-bars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gm-br{display:grid;grid-template-columns:26px auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.gm-br b{font-size:.82rem;color:#efebfa;font-weight:600;min-width:3.6em}
+.gm-br small{font-family:var(--f-display);font-weight:700;font-size:.8rem;color:#d8d0ff;white-space:nowrap;unicode-bidi:plaintext}
+.gm-br.hi small{color:#ffd796}
+.gm-br-t{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.gm-br-t i{display:block;height:100%;width:var(--w);border-radius:6px;background:linear-gradient(to left,#8b5cff,#c4abff)}
+.gm-br.hi .gm-br-t i{background:linear-gradient(to left,#ff9ad6,#ffd796);box-shadow:0 0 12px rgba(255,215,150,.5)}
+@media (prefers-reduced-motion:no-preference){.gm-br-t i{animation:gm-bar .8s both cubic-bezier(.2,1,.3,1)}}
+@keyframes gm-bar{from{width:0}}
+.gm-scale .gm-why{background:rgba(255,255,255,.06)}
+.gm-scale .gm-src{margin-top:auto;padding-top:6px}
+
+/* مقلاع الجاذبية: خريطة المرحلة في لوحة البداية */
+.gm-slhead{display:flex;align-items:center;gap:14px;text-align:start}
+.gm-slhead h2{margin-top:6px}
+.gm-slmap{flex:none;width:68px;height:113px;filter:drop-shadow(0 6px 16px rgba(139,92,255,.35))}
+
+@media (prefers-reduced-motion:reduce){.gm-bal .gm-arm,.gm-scale .gm-pan,.gm-sc-stk,.gm-cmp{transition:none;animation:none}}
