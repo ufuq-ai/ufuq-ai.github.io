@@ -1,6 +1,7 @@
 import sys
 import os
 import re
+import json
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import fingerprint as fp
 import calfiles
@@ -122,11 +123,17 @@ body=body.replace('<main id="view"></main>','<script>if(location.hash&&!/^#(home
 LDJSON=('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"أفق الذكاء",'
  '"alternateName":["AI Horizon","أفق"],"url":"https://ufuq-ai.github.io/","inLanguage":"ar",'
  '"description":"موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، كل معلومة فيها بمصدرها."}</script>')
+# 3.15: شاشات فتح أفق المثبّت على الآيفون والآيباد (splash/، يرسمها tools/brand/splash.js ويكتب مقاساتها في splash.json)
+_SP=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'brand','splash.json')))
+SPLASH=''.join('<link rel="apple-touch-startup-image" href="splash/splash-%dx%d.png" media="(device-width: %dpx) and (device-height: %dpx) and (-webkit-device-pixel-ratio: %d) and (orientation: portrait)">'%(w*d,h*d,w,h,d) for w,h,d in _SP)
+# 3.15: لون شريط الجوال وشريط ساعة الآيفون في أفق المثبّت يتبعان المظهر من أول لحظة (الكود نفسه يحدّث theme-color بعدها في appBar)
+BAR=('<script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},d=u.red||u.theme==="dark"||(u.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);'
+ 'if(!d){document.querySelector(\'meta[name="theme-color"]\').content="#ffffff";document.querySelector(\'meta[name="apple-mobile-web-app-status-bar-style"]\').content="default"}}catch(e){}</script>')
 out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
  '<meta name="author" content="خالد يزيد العنزي، تركي عبدالكريم الدغيمان"><meta name="copyright" content="© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.">'
  '<meta name="description" content="أفق الذكاء: موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، ببحث فوري ومواضيع وأدوات ومختبر واختبارات.">'
  '<meta name="theme-color" content="#0b0822"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="ar" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="en" href="https://ufuq-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://ufuq-ai.github.io/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أفق"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="أفق الذكاء"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://ufuq-ai.github.io/"><meta property="og:title" content="أفق الذكاء · موسوعة عربية للفلك والفضاء"><meta property="og:description" content="360 معلومة موثقة بمصادرها، ومساعد «أفق» يجيبك منها، ومختبر للذكاء الاصطناعي، وورشة تبني فيها صاروخك وتطلقه. مشروع طلابي."><meta property="og:image" content="https://ufuq-ai.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="أفق الذكاء: موسوعة عربية للفلك والفضاء والذكاء الاصطناعي"><meta name="twitter:card" content="summary_large_image">'
- +LDJSON+
+ +SPLASH+BAR+LDJSON+
  '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
  +head+'</head><body>'+body+GUARD+COPYSRC+SW+GC+'</body></html>')
 ncal=0

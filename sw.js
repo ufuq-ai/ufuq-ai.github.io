@@ -2,8 +2,8 @@
    الصفحة: من الشبكة أولًا حتى تصل التحديثات فورًا، ومن النسخة المحفوظة إذا انقطع الإنترنت أو تأخر الرد أكثر من 4 ثوانٍ.
    الأيقونات والخطوط: من النسخة المحفوظة أولًا. ملفات التقويم cal/ لا تُحفظ لأنها تتغير مع كل تحديث.
    ملفات «مخ أفق الصغير» ai/ (2.6) لا تمر بهذا الملف: تحفظها الصفحة نفسها في ufuq-mini، ولا يحذفها تحديث هذا الملف.
-   غيّر رقم CACHE فقط إذا غيّرت منطق هذا الملف؛ تحديثات المحتوى لا تحتاج ذلك. */
-const CACHE = "ufuq-v2", FONTS = "ufuq-fonts-v1", MINI = "ufuq-mini";
+   غيّر رقم CACHE فقط إذا غيّرت منطق هذا الملف أو أيقونة من CORE (3.15: ufuq-v3 لأن apple-touch-icon.png تغيّرت)؛ تحديثات المحتوى لا تحتاج ذلك. */
+const CACHE = "ufuq-v3", FONTS = "ufuq-fonts-v1", MINI = "ufuq-mini";
 const CORE = ["./", "./manifest.webmanifest", "./favicon.svg", "./favicon-32.png", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
