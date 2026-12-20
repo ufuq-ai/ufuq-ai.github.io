@@ -51,7 +51,9 @@
 @media (prefers-reduced-motion:no-preference){.gm-bal-ring{transform-box:view-box;transform-origin:160px 22px;animation:gm-spin2 14s linear infinite}}
 @keyframes gm-spin2{to{transform:rotate(360deg)}}
 .gm-scale .gm-pans{width:100%;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);margin-top:calc(var(--u)*-16);gap:8px}
-.gm-scale .gm-vs{text-align:center;align-self:start;margin-top:30%}
+.gm-scale .gm-vs{text-align:center;align-self:end;margin-bottom:22%;font-weight:800;color:#ffd796}
+.gm-sc-tip{color:#a99ed6;font-size:.84rem;margin-top:10px}
+.gm-ans .gm-sc-tip{display:none}
 .gm-scale .gm-pan{position:relative;border-radius:22px 22px 30px 30px;border:1.5px solid rgba(255,215,150,.38);border-top:3px solid #ffd796;
   background:linear-gradient(180deg,rgba(255,215,150,.1),rgba(139,92,255,.08) 60%,rgba(20,12,52,.55));box-shadow:0 14px 30px rgba(5,2,25,.5),inset 0 1px 0 rgba(255,255,255,.08);
   min-height:180px;padding:10px 6px 12px;transition:transform .9s cubic-bezier(.3,1.45,.5,1),border-color .3s,background .3s,box-shadow .3s}

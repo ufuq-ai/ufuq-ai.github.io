@@ -3342,7 +3342,9 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 @media (prefers-reduced-motion:no-preference){.gm-bal-ring{transform-box:view-box;transform-origin:160px 22px;animation:gm-spin2 14s linear infinite}}
 @keyframes gm-spin2{to{transform:rotate(360deg)}}
 .gm-scale .gm-pans{width:100%;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);margin-top:calc(var(--u)*-16);gap:8px}
-.gm-scale .gm-vs{text-align:center;align-self:start;margin-top:30%}
+.gm-scale .gm-vs{text-align:center;align-self:end;margin-bottom:22%;font-weight:800;color:#ffd796}
+.gm-sc-tip{color:#a99ed6;font-size:.84rem;margin-top:10px}
+.gm-ans .gm-sc-tip{display:none}
 .gm-scale .gm-pan{position:relative;border-radius:22px 22px 30px 30px;border:1.5px solid rgba(255,215,150,.38);border-top:3px solid #ffd796;
   background:linear-gradient(180deg,rgba(255,215,150,.1),rgba(139,92,255,.08) 60%,rgba(20,12,52,.55));box-shadow:0 14px 30px rgba(5,2,25,.5),inset 0 1px 0 rgba(255,255,255,.08);
   min-height:180px;padding:10px 6px 12px;transition:transform .9s cubic-bezier(.3,1.45,.5,1),border-color .3s,background .3s,box-shadow .3s}
@@ -14143,8 +14145,8 @@ function gmCatchBg(kind,W,H,dpr){const [c,b]=gmCanvas(W,H,dpr),R=gmRnd(gmHash("c
   if(kind==="rocky"){/* الشمس تطل من الطرف، وضوء البروج */
     b.save();b.translate(W*.5,H*.52);b.rotate(-.55);const zg=b.createLinearGradient(0,-H*.13,0,H*.13);zg.addColorStop(0,"rgba(255,200,140,0)");zg.addColorStop(.5,"rgba(255,200,140,.08)");zg.addColorStop(1,"rgba(255,200,140,0)");b.fillStyle=zg;b.fillRect(-W*1.3,-H*.13,W*2.6,H*.26);b.restore();
     const r=Math.max(W,H)*.3,cx=W+r*.42,cy=-r*.32;
-    let g=b.createRadialGradient(cx,cy,r*.7,cx,cy,r*2.4);g.addColorStop(0,"rgba(255,190,90,.6)");g.addColorStop(.35,"rgba(255,120,60,.18)");g.addColorStop(1,"rgba(255,90,60,0)");b.fillStyle=g;b.fillRect(0,0,W,H);
-    b.save();b.globalCompositeOperation="screen";for(let i=0;i<34;i++){const a=Math.PI*.45+R()*Math.PI*.75,rr=r*(.05+R()*.1);b.strokeStyle=`rgba(255,${130+R()*90|0},60,${.12+R()*.3})`;b.lineWidth=1+R()*2.6;b.beginPath();b.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,rr,a-1.7,a+1.7);b.stroke();}b.restore();
+    let g=b.createRadialGradient(cx,cy,r*.8,cx,cy,r*2.8);g.addColorStop(0,"rgba(255,200,100,.75)");g.addColorStop(.3,"rgba(255,130,60,.26)");g.addColorStop(1,"rgba(255,90,60,0)");b.fillStyle=g;b.fillRect(0,0,W,H);
+    b.save();b.globalCompositeOperation="screen";for(let i=0;i<46;i++){const a=Math.PI*.45+R()*Math.PI*.75,rr=r*(.04+R()*.07),k=r*(.99+R()*.03);b.strokeStyle=`rgba(255,${130+R()*90|0},60,${.18+R()*.35})`;b.lineWidth=1+R()*2.2;b.beginPath();b.arc(cx+Math.cos(a)*k,cy+Math.sin(a)*k,rr,a-1.1,a+1.1);b.stroke();}b.restore();
     g=b.createRadialGradient(cx-r*.25,cy+r*.2,r*.1,cx,cy,r);g.addColorStop(0,"#fffbe8");g.addColorStop(.55,"#ffd35a");g.addColorStop(.9,"#ff8a2a");g.addColorStop(1,"#ff6a2a");b.fillStyle=g;b.beginPath();b.arc(cx,cy,r,0,7);b.fill();
     for(let i=0;i<70;i++){b.fillStyle=`rgba(255,${200+R()*55|0},${120+R()*80|0},${.08+R()*.14})`;b.beginPath();b.arc(cx+(R()-.5)*r*1.8,cy+(R()-.5)*r*1.8,2+R()*5,0,7);b.fill();}}
   if(kind==="moon"){/* المشتري تحتك، وبقعته الحمراء */
@@ -14317,6 +14319,7 @@ function gmScale(st,hud,daily){
         <circle cx="160" cy="22" r="9" fill="#1d1450" stroke="#ffd796" stroke-width="2.2"/><path d="M160 16l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffd796"/></svg>
       <div class="gm-pans"><button class="gm-pan" type="button" data-s="0"></button><span class="gm-vs" aria-hidden="true">أم</span><button class="gm-pan" type="button" data-s="1"></button></div>
     </div>
+    <p class="gm-sc-tip">المس الكفة التي تظنها الجواب</p>
     <div class="gm-cmp" hidden></div>
     <div class="gm-why" hidden></div>
     <p class="gm-small gm-src">الأرقام من جدول ناسا للكواكب.</p></div>`;
@@ -14332,7 +14335,7 @@ function gmScale(st,hud,daily){
   function tilt(deg){const u=U(),dy=90*u*Math.sin(deg*Math.PI/180);arm.style.transform=`rotate(${deg}deg)`;pans[0].style.transform=`translateY(${dy}px)`;pans[1].style.transform=`translateY(${-dy}px)`;}
   function next(){if(daily&&n>=10){end();return;}clearTimeout(tm);
     cur=gmPick(rng,daily?Math.floor(n*1.4):score,used);n++;busy=false;why.hidden=true;why.replaceChildren();cmp.hidden=true;cmp.replaceChildren();
-    bal.classList.add("gm-sway");arm.style.transform="";pans.forEach(b=>b.style.transform="");
+    bal.classList.add("gm-sway");box.classList.remove("gm-ans");arm.style.transform="";pans.forEach(b=>b.style.transform="");
     const P=GM_P[cur.p];q.textContent=P[0];prop.innerHTML=scIco(cur.p)+" "+SC_NAME[cur.p];box.dataset.p=cur.p;
     [cur.a,cur.b].forEach((k,i)=>{const b=pans[i];b.className="gm-pan";b.disabled=false;b.innerHTML=`<span class="gm-pan-orb"><img alt="" src="${gmImg(k)}" width="104" height="104"></span><strong>${GM_B[k][0]}</strong><span class="gm-val" aria-live="polite"></span>`;
       b.setAttribute("aria-label",GM_B[k][0]);});
@@ -14343,7 +14346,7 @@ function gmScale(st,hud,daily){
   function count(sp,v,fmt){if(RM){sp.textContent=fmt(v);return;}const t0=performance.now(),D=650;const step=t=>{const u=Math.min(1,(t-t0)/D),e=1-Math.pow(1-u,3),w=v*e;sp.textContent=u<1?fmt(Math.abs(v)>=100?Math.round(w):Math.round(w*10)/10):fmt(v);if(u<1&&api.alive)requestAnimationFrame(step);};requestAnimationFrame(step);}
   function pick(i){if(busy||!cur)return;busy=true;gmAudio();const P=GM_P[cur.p],ks=[cur.a,cur.b],v=ks.map(k=>GM_FS[k][P[1]]),win=v[0]>v[1]?0:1,ok=i===win;
     bal.classList.remove("gm-sway");
-    pans.forEach((b,j)=>{b.disabled=true;b.classList.remove("gm-in");b.classList.add(j===win?"gm-w":"gm-l");if(j===i)b.classList.add(ok?"gm-ok":"gm-no");count(b.querySelector(".gm-val"),v[j],P[2]);});
+    box.classList.add("gm-ans");pans.forEach((b,j)=>{b.disabled=true;b.classList.remove("gm-in");b.classList.add(j===win?"gm-w":"gm-l");if(j===i)b.classList.add(ok?"gm-ok":"gm-no");count(b.querySelector(".gm-val"),v[j],P[2]);});
     /* الذراع يميل نحو الأكبر، بقدر الفرق */
     const r=cur.p===5?Math.abs(v[0]-v[1])/60+1:Math.max(v[0],v[1])/Math.min(v[0],v[1]),mag=Math.min(13,5+8*Math.min(1,Math.log(r)/Math.log(30)));tilt(win===0?mag:-mag);
     res.push(ok?1:0);if(daily){const d=box.querySelectorAll(".gm-dots li")[n-1];if(d)d.className=ok?"ok":"no";}
