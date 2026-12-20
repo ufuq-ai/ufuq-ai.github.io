@@ -4596,6 +4596,66 @@
     "a": "بحسب جدول ناسا، بالمتر في الثانية المربعة: المشتري 23.1، ونبتون 11، والأرض 9.8، وزحل 9، والزهرة 8.9، وأورانوس 8.7، وعطارد والمريخ 3.7 لكل منهما. وعلى القمر 1.6، وبلوتو 0.6. فجاذبية المشتري نحو 2.4 مرة جاذبية الأرض، وجاذبية القمر نحو سدسها. وجاذبية العمالقة مقيسة عند مستوى سحبها.",
     "tag": ""
    }
+  },
+  {
+   "id": "K346",
+   "t": "Why does a ball fly farther on the Moon than on Earth?",
+   "a": "Because the Moon's gravity is about one sixth of Earth's, and there is no air to slow the ball down. With no air, the distance a given throw covers is inversely proportional to gravity, so a throw that goes 10 meters on Earth goes about 60 meters on the Moon, and stays in the air longer by the same factor. On February 6, 1971, at the end of the Apollo 14 mission, astronaut Alan Shepard hit two golf balls on the Moon's surface with a modified club head.",
+   "ar": {
+    "t": "لماذا تطير الكرة على القمر أبعد منها على الأرض؟",
+    "a": "لأن جاذبية القمر نحو سدس جاذبية الأرض، ولا هواء عليه يبطئ الكرة. وحين لا يوجد هواء، تتناسب المسافة التي تقطعها الرمية نفسها عكسيًا مع الجاذبية، فالرمية التي تقطع 10 أمتار على الأرض تقطع نحو 60 مترًا على القمر، وتبقى في الهواء وقتًا أطول بالنسبة نفسها. وفي 6 فبراير 1971، في ختام مهمة أبولو 14، ضرب رائد الفضاء آلان شيبرد كرتي غولف على سطح القمر برأس مضرب معدّل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K347",
+   "t": "Where do the names of the stars of Orion come from?",
+   "a": "Many are Arabic. Rigel, the brightest star in Orion, is short for \"rijl al-jauza'\", the foot of al-Jauza', the Arabs' name for this constellation. Saiph comes from \"the sword of the giant\", and Mintaka from \"al-mintaqah\", the belt: it is one of the three belt stars lined up in the middle of the constellation, along with Alnitak and Alnilam. Betelgeuse is its red giant star.",
+   "ar": {
+    "t": "ما أصل أسماء نجوم كوكبة الجبار؟",
+    "a": "كثير منها عربي الأصل. فاسم Rigel، ألمع نجوم الجبار، مختصر من «رجل الجوزاء»، والجوزاء اسم العرب لهذه الكوكبة. واسم Saiph من «سيف الجبار»، واسم Mintaka من «المنطقة» أي الحزام، وهو أحد نجوم الحزام الثلاثة المصطفة في وسط الكوكبة، ومعه النطاق والنظام. وأما منكب الجوزاء فنجمها العملاق الأحمر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K348",
+   "t": "What is Banat Na'sh, and what does the star name Alkaid mean?",
+   "a": "Banat Na'sh is the Arabic name of the constellation Ursa Major, best known for seven bright stars that form the Big Dipper. The star at the end of its handle is called Alkaid, from the Arabic \"al-qa'id\", the leader, meaning \"the leader of Banat Na'sh\". It is a bright blue star, the second brightest in the constellation. Its other stars include Dubhe, Merak and Mizar.",
+   "ar": {
+    "t": "ما بنات نعش؟ وما معنى اسم نجم القائد؟",
+    "a": "بنات نعش هو الاسم العربي لكوكبة الدب الأكبر، وأشهر ما فيها سبعة نجوم ساطعة تشكل «المغرفة». والنجم في طرف يدها اسمه العالمي Alkaid، من العربية «القائد»، أي «قائد بنات نعش». وهو نجم أزرق ساطع، ثاني ألمع نجوم الكوكبة. ومن نجومها أيضًا الدب (Dubhe) والمراق (Merak) والمئزر (Mizar).",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K349",
+   "t": "What are Shaula and Lesath in the constellation Scorpius?",
+   "a": "They are the two stars that form the scorpion's stinger at the tip of its tail. Lesath comes from the Arabic \"al-las'ah\", the sting, and Shaula from \"al-shawlah\", the raised tail. They look almost touching in the sky, less than one degree apart, but they are not physically related: they only lie in the same direction. The brightest star in Scorpius is Antares, the red star at its heart.",
+   "ar": {
+    "t": "ما نجما الشولة واللسعة في كوكبة العقرب؟",
+    "a": "هما النجمان اللذان يشكلان إبرة العقرب في طرف ذيله. واسم Lesath من العربية «اللسعة»، واسم Shaula من «الشولة» أي الذيل المرفوع. ويبدوان في السماء متلاصقين، بينهما أقل من درجة واحدة، لكن لا علاقة فيزيائية بينهما، فهما في اتجاه واحد فقط. وألمع نجوم العقرب قلب العقرب، النجم الأحمر في وسطه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K350",
+   "t": "Why must a dangerous asteroid be found early?",
+   "a": "Because a small push is enough if it comes early. The longer the time between pushing an asteroid and its expected impact, the smaller the change in its speed needed to make it miss Earth; the later you act, the bigger the change you need. That is why NASA says that deflecting an asteroid by hitting it with a spacecraft, as in the DART test, needs enough warning time: several years at a minimum, and preferably decades.",
+   "ar": {
+    "t": "لماذا يجب اكتشاف الكويكب الخطر مبكرًا؟",
+    "a": "لأن الدفعة الصغيرة تكفي إذا جاءت مبكرًا. فكلما طالت المدة بين دفع الكويكب وموعد اصطدامه المتوقع، كفى تغيير أصغر في سرعته ليبتعد عن الأرض، وكلما تأخرت احتجت تغييرًا أكبر بكثير. ولهذا تقول ناسا إن صدم الكويكب بمركبة، كما في تجربة DART، يحتاج وقت تحذير كافيًا: سنوات على الأقل، ويُفضّل عقود.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K351",
+   "t": "What are the Arabic names of the stars of Cassiopeia, Cygnus and Leo?",
+   "a": "Many of their official names are Arabic in origin. In Cassiopeia: Schedar (the breast), Caph and Ruchbah (the knee), whose stars form a W. In Cygnus, which looks like a flying cross in the Milky Way: Deneb (the tail of the hen), Sadr (the breast), Aljanah (the wing) and Fawaris (the riders). In Leo: Denebola (the tail of the lion), Algieba (the forehead) and Adhafera (the braid), along with its brightest star, Regulus.",
+   "ar": {
+    "t": "ما الأسماء العربية لنجوم ذات الكرسي والدجاجة والأسد؟",
+    "a": "كثير من أسمائها الرسمية عربي الأصل. ففي ذات الكرسي: الصدر (Schedar) والكف الخضيب (Caph) والركبة (Ruchbah)، وتشكل نجومها حرف W. وفي الدجاجة، التي تبدو صليبًا طائرًا في درب التبانة: ذنب الدجاجة (Deneb) والصدر (Sadr) والجناح (Aljanah) والفوارس (Fawaris). وفي الأسد: ذنب الأسد (Denebola) والجبهة (Algieba) والضفيرة (Adhafera)، ومعها ألمع نجومه قلب الأسد.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -4673,6 +4733,7 @@
   "Cool Cosmos (معهد IPAC في كالتك)": "Cool Cosmos (IPAC, Caltech)",
   "arXiv (ورقة لويس وزملائه 2020)": "arXiv (Lewis et al. 2020)",
   "جامعة الملك عبدالعزيز": "King Abdulaziz University",
-  "وكالة الفضاء الكندية": "Canadian Space Agency"
+  "وكالة الفضاء الكندية": "Canadian Space Agency",
+  "مجلة سميثسونيان": "Smithsonian Magazine"
  }
 }

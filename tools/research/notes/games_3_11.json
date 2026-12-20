@@ -1,0 +1,163 @@
+{
+ "_about": "3.11 «الصالة الكبرى» (20 ديسمبر 2026): ست معلومات جديدة تعلّمها الألعاب الأربع الجديدة (قانون أفق).",
+ "sources": {
+  "golf": {
+   "url": "https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/",
+   "name": "Smithsonian Magazine",
+   "quotes": [
+    "the final flourish of the Apollo 14 mission",
+    "February 6 is the golden anniversary of his famous tee off on the Moon",
+    "the modified Wilson Staff 6-iron club head and two balls in a tube sock",
+    "With the Moon's one-sixth gravity, and no atmosphere, there was no drag, hook or slice."
+   ],
+   "note": "المسافة التي قطعتها الكرة متنازع عليها (المقال: about 200 yards، وتحليل 2021 أقل بكثير)، فلم نذكرها. ونسبة 6 مرات حساب: المسافة بلا هواء = v² sin2θ / g، و9.8 ÷ 1.6 ≈ 6.1 (K345)."
+  },
+  "rigel": {
+   "url": "https://dictionary.obspm.fr/terms/rigel-%CE%B2-ori/",
+   "quotes": [
+    "short for Ar. rijl al-jauza' (رجل‌الجوزاء) \"the foot of jauza'.\""
+   ]
+  },
+  "saiph": {
+   "url": "https://dictionary.obspm.fr/terms/saiph-%CE%BA-orionis/",
+   "quotes": [
+    "Saiph \"sword,\" from Ar. as-saiph al-jabbâr (سیف الجبار) \"the Sword of the Giant.\""
+   ]
+  },
+  "mintaka": {
+   "url": "https://dictionary.obspm.fr/index.php?formSearchTextfield=Mintaka&showAll=1",
+   "quotes": [
+    "from al-Mintaqah \"the belt,\" from al-Mintaqah al-Jauzâ'"
+   ]
+  },
+  "alkaid": {
+   "url": "https://dictionary.obspm.fr/terms/alkaid-%CE%B7-ursae-majoris/",
+   "quotes": [
+    "The second brightest star in … Ursa Major and the end star in the handle of the … Big Dipper.",
+    "Alkaid is a blue B3V main sequence star",
+    "Alkaid \"leader, chief,\" from Al-Qa'id al-Banat an-Na'ash \"the leader of the daughters of the bier,\"",
+    "Banat an-Na'ash is the Ar. name of the constellation."
+   ]
+  },
+  "lesath": {
+   "url": "https://dictionary.obspm.fr/terms/lesath-upsilon-scorpii/",
+   "quotes": [
+    "Lesath, from Ar. al-Las'ah (اللسعه) \"the sting.\"",
+    "that with → Shaula (Lambda Scorpii) makes up the Scorpion's stinger.",
+    "Lesath and Shaula appear very close on the sky (less than a degree apart), but they are not physically related."
+   ]
+  },
+  "dart": {
+   "url": "https://www.nasa.gov/centers-and-facilities/marshall/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+   "quotes": [
+    "sufficient warning time — several years at a minimum, but preferably decades",
+    "a kinetic impactor mission like DART can be effective in altering the trajectory of an asteroid"
+   ]
+  },
+  "rivkin": {
+   "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-4-deflecting-disaster/",
+   "quotes": [
+    "And the longer the period before the impact, you don't need to put as big a speed change in.",
+    "So the closer in time to an impact you try to do that, the greater the speed change you need to make."
+   ],
+   "speaker": "Andy Rivkin"
+  },
+  "arabic_names_check": {
+   "url": "https://en.wikipedia.org/wiki/List_of_Arabic_star_names",
+   "note": "للتحقق فقط (عن Kunitzsch): كاهل الدب Dubhe، مغرز Megrez، الجون Alioth، المئزر Mizar، الصدر Schedar، الركبة Rukbah، النطاق Alnitak، النظم Alnilam، الصدر Sadr، الجبهة Algieba، الضفيرة Adhafera، الخرت Chertan، عقرب Acrab، الجبهة Dschubba، الشولة Shaula، يد الجوزاء Betelgeuse، ذنب الدجاجة Deneb، ذنب الاسد Denebola. Aljanah (الجناح) وFawaris (الفوارس) من فهرس الاتحاد (اسماهما الرسميان) ومعناهما العربي ظاهر."
+  },
+  "stars": {
+   "url": "https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt",
+   "name": "IAU Catalog of Star Names (WGSN)",
+   "note": "المطلع والميل (J2000) والقدر منقولة كما هي لنجوم الكوكبات الست، عدا γ Cas وζ2 وη وκ Sco وη Leo (لا اسم رسميًا لها) فمن فهرس هيباركوس بدقة 0.01 درجة."
+  }
+ },
+ "entries": [
+  {
+   "id": "K346",
+   "section": "exploration",
+   "q": "لماذا تطير الكرة على القمر أبعد منها على الأرض؟",
+   "keywords": "رمي الكرة على القمر الرمي على القمر غولف على القمر جولف القمر كرة غولف على القمر آلان شيبرد شيبرد أبولو 14 لماذا الاشياء تطير ابعد على القمر الرمية على القمر مسافة الرمية والجاذبية golf on the moon alan shepard apollo 14 throw moon gravity",
+   "a": "لأن جاذبية القمر نحو سدس جاذبية الأرض، ولا هواء عليه يبطئ الكرة. وحين لا يوجد هواء، تتناسب المسافة التي تقطعها الرمية نفسها عكسيًا مع الجاذبية، فالرمية التي تقطع 10 أمتار على الأرض تقطع نحو 60 مترًا على القمر، وتبقى في الهواء وقتًا أطول بالنسبة نفسها. وفي 6 فبراير 1971، في ختام مهمة أبولو 14، ضرب رائد الفضاء آلان شيبرد كرتي غولف على سطح القمر برأس مضرب معدّل.",
+   "tag": "",
+   "url": "https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/",
+   "source_name": "مجلة سميثسونيان"
+  },
+  {
+   "id": "K347",
+   "section": "astronomy",
+   "q": "ما أصل أسماء نجوم كوكبة الجبار؟",
+   "keywords": "أسماء نجوم الجبار نجوم كوكبة الجبار حزام الجبار نجوم الحزام النطاق النظام المنطقة رجل الجبار رجل الجوزاء سيف الجبار السيف الجوزاء منكب الجوزاء ريجل رجل Orion belt Rigel Mintaka Saiph Alnitak Alnilam",
+   "a": "كثير منها عربي الأصل. فاسم Rigel، ألمع نجوم الجبار، مختصر من «رجل الجوزاء»، والجوزاء اسم العرب لهذه الكوكبة. واسم Saiph من «سيف الجبار»، واسم Mintaka من «المنطقة» أي الحزام، وهو أحد نجوم الحزام الثلاثة المصطفة في وسط الكوكبة، ومعه النطاق والنظام. وأما منكب الجوزاء فنجمها العملاق الأحمر.",
+   "tag": "",
+   "url": "https://dictionary.obspm.fr/terms/rigel-%CE%B2-ori/",
+   "source_name": "قاموس علم الفلك الاشتقاقي - مرصد باريس"
+  },
+  {
+   "id": "K348",
+   "section": "astronomy",
+   "q": "ما بنات نعش؟ وما معنى اسم نجم القائد؟",
+   "keywords": "بنات نعش الدب الأكبر الدب الاكبر المغرفة مغرفة الدب نجوم الدب الأكبر القائد نجم القائد قائد بنات نعش المئزر المراق الدب Alkaid Big Dipper Ursa Major Mizar Dubhe Merak",
+   "a": "بنات نعش هو الاسم العربي لكوكبة الدب الأكبر، وأشهر ما فيها سبعة نجوم ساطعة تشكل «المغرفة». والنجم في طرف يدها اسمه العالمي Alkaid، من العربية «القائد»، أي «قائد بنات نعش». وهو نجم أزرق ساطع، ثاني ألمع نجوم الكوكبة. ومن نجومها أيضًا الدب (Dubhe) والمراق (Merak) والمئزر (Mizar).",
+   "tag": "",
+   "url": "https://dictionary.obspm.fr/terms/alkaid-%CE%B7-ursae-majoris/",
+   "source_name": "قاموس علم الفلك الاشتقاقي - مرصد باريس"
+  },
+  {
+   "id": "K349",
+   "section": "astronomy",
+   "q": "ما نجما الشولة واللسعة في كوكبة العقرب؟",
+   "keywords": "الشولة اللسعة إبرة العقرب ابرة العقرب ذيل العقرب نجوم العقرب كوكبة العقرب شولة العقرب لسعة العقرب Shaula Lesath scorpion stinger Scorpius",
+   "a": "هما النجمان اللذان يشكلان إبرة العقرب في طرف ذيله. واسم Lesath من العربية «اللسعة»، واسم Shaula من «الشولة» أي الذيل المرفوع. ويبدوان في السماء متلاصقين، بينهما أقل من درجة واحدة، لكن لا علاقة فيزيائية بينهما، فهما في اتجاه واحد فقط. وألمع نجوم العقرب قلب العقرب، النجم الأحمر في وسطه.",
+   "tag": "",
+   "url": "https://dictionary.obspm.fr/terms/lesath-upsilon-scorpii/",
+   "source_name": "قاموس علم الفلك الاشتقاقي - مرصد باريس"
+  },
+  {
+   "id": "K350",
+   "section": "phenomena",
+   "q": "لماذا يجب اكتشاف الكويكب الخطر مبكرًا؟",
+   "keywords": "اكتشاف الكويكبات مبكرا اكتشاف الكويكب مبكرا الانذار المبكر الكويكبات وقت التحذير حرف مسار كويكب تحريف الكويكب دفع الكويكب الدفاع الكوكبي متى ندفع الكويكب asteroid early warning deflection planetary defense kinetic impactor warning time",
+   "a": "لأن الدفعة الصغيرة تكفي إذا جاءت مبكرًا. فكلما طالت المدة بين دفع الكويكب وموعد اصطدامه المتوقع، كفى تغيير أصغر في سرعته ليبتعد عن الأرض، وكلما تأخرت احتجت تغييرًا أكبر بكثير. ولهذا تقول ناسا إن صدم الكويكب بمركبة، كما في تجربة DART، يحتاج وقت تحذير كافيًا: سنوات على الأقل، ويُفضّل عقود.",
+   "tag": "",
+   "url": "https://www.nasa.gov/centers-and-facilities/marshall/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+   "source_name": "ناسا"
+  },
+  {
+   "id": "K351",
+   "section": "astronomy",
+   "q": "ما الأسماء العربية لنجوم ذات الكرسي والدجاجة والأسد؟",
+   "keywords": "نجوم ذات الكرسي نجوم كوكبة الدجاجة الصليب الشمالي نجوم الأسد ذنب الدجاجة صدر الدجاجة الصدر الكف الخضيب الركبة الجناح الفوارس ذنب الأسد الجبهة الضفيرة قلب الأسد Cassiopeia Cygnus Leo Deneb Sadr Schedar Caph Ruchbah Denebola Algieba Adhafera",
+   "a": "كثير من أسمائها الرسمية عربي الأصل. ففي ذات الكرسي: الصدر (Schedar) والكف الخضيب (Caph) والركبة (Ruchbah)، وتشكل نجومها حرف W. وفي الدجاجة، التي تبدو صليبًا طائرًا في درب التبانة: ذنب الدجاجة (Deneb) والصدر (Sadr) والجناح (Aljanah) والفوارس (Fawaris). وفي الأسد: ذنب الأسد (Denebola) والجبهة (Algieba) والضفيرة (Adhafera)، ومعها ألمع نجومه قلب الأسد.",
+   "tag": "",
+   "url": "https://www.iau.org/public/themes/naming_stars/",
+   "source_name": "الاتحاد الفلكي الدولي"
+  }
+ ],
+ "english": {
+  "K346": [
+   "Why does a ball fly farther on the Moon than on Earth?",
+   "Because the Moon's gravity is about one sixth of Earth's, and there is no air to slow the ball down. With no air, the distance a given throw covers is inversely proportional to gravity, so a throw that goes 10 meters on Earth goes about 60 meters on the Moon, and stays in the air longer by the same factor. On February 6, 1971, at the end of the Apollo 14 mission, astronaut Alan Shepard hit two golf balls on the Moon's surface with a modified club head."
+  ],
+  "K347": [
+   "Where do the names of the stars of Orion come from?",
+   "Many are Arabic. Rigel, the brightest star in Orion, is short for \"rijl al-jauza'\", the foot of al-Jauza', the Arabs' name for this constellation. Saiph comes from \"the sword of the giant\", and Mintaka from \"al-mintaqah\", the belt: it is one of the three belt stars lined up in the middle of the constellation, along with Alnitak and Alnilam. Betelgeuse is its red giant star."
+  ],
+  "K348": [
+   "What is Banat Na'sh, and what does the star name Alkaid mean?",
+   "Banat Na'sh is the Arabic name of the constellation Ursa Major, best known for seven bright stars that form the Big Dipper. The star at the end of its handle is called Alkaid, from the Arabic \"al-qa'id\", the leader, meaning \"the leader of Banat Na'sh\". It is a bright blue star, the second brightest in the constellation. Its other stars include Dubhe, Merak and Mizar."
+  ],
+  "K349": [
+   "What are Shaula and Lesath in the constellation Scorpius?",
+   "They are the two stars that form the scorpion's stinger at the tip of its tail. Lesath comes from the Arabic \"al-las'ah\", the sting, and Shaula from \"al-shawlah\", the raised tail. They look almost touching in the sky, less than one degree apart, but they are not physically related: they only lie in the same direction. The brightest star in Scorpius is Antares, the red star at its heart."
+  ],
+  "K350": [
+   "Why must a dangerous asteroid be found early?",
+   "Because a small push is enough if it comes early. The longer the time between pushing an asteroid and its expected impact, the smaller the change in its speed needed to make it miss Earth; the later you act, the bigger the change you need. That is why NASA says that deflecting an asteroid by hitting it with a spacecraft, as in the DART test, needs enough warning time: several years at a minimum, and preferably decades."
+  ],
+  "K351": [
+   "What are the Arabic names of the stars of Cassiopeia, Cygnus and Leo?",
+   "Many of their official names are Arabic in origin. In Cassiopeia: Schedar (the breast), Caph and Ruchbah (the knee), whose stars form a W. In Cygnus, which looks like a flying cross in the Milky Way: Deneb (the tail of the hen), Sadr (the breast), Aljanah (the wing) and Fawaris (the riders). In Leo: Denebola (the tail of the lion), Algieba (the forehead) and Adhafera (the braid), along with its brightest star, Regulus."
+  ]
+ }
+}

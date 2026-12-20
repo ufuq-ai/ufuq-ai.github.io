@@ -1,4 +1,4 @@
-/* 3.10 «صالة ألعاب أفق» في المتصفح: الصالة والألعاب الثلاث و«تحدي اليوم» بعرض جوال، بلا أخطاء JS، ويصوّرها في shots/ (لا تُرفع).
+/* 3.10 «صالة ألعاب أفق» و3.11 «الصالة الكبرى» في المتصفح: الصالة والألعاب الثلاث و«تحدي اليوم» بعرض جوال، بلا أخطاء JS، ويصوّرها في shots/ (لا تُرفع).
    التشغيل من داخل tools/tests بعد نسخ index.html إلى site.html:  node games_ui.js   (و --webkit لمحرك سفاري أيضًا) */
 const pw=require('playwright');const path=require('path'),fs=require('fs');
 const file='file://'+path.resolve(process.argv.slice(2).find(a=>!a.startsWith('-'))||'site.html');
@@ -17,8 +17,10 @@ for(const en of engines){const b=await pw[en].launch();
   if(scheme==='light'){await p.locator('#gm-home').scrollIntoViewIfNeeded();await p.waitForTimeout(300);await shot('0-home');}
   await p.goto(file+'#games');await p.waitForTimeout(700);
   await t('hall title',async()=>(await p.textContent('h1')).includes('صالة ألعاب')||await p.textContent('h1'));
-  await t('three cards',async()=>await p.locator('.gm-card').count()===3);
-  await t('13 badges',async()=>await p.locator('.gm-bdg').count()===13);
+  await t('seven cards',async()=>await p.locator('.gm-card').count()===7);
+  await t('profile stats',async()=>await p.locator('.gm-stats div').count()===4);
+  await t('filter sky shows two',async()=>{await p.click('.gm-fb:nth-child(4)');await p.waitForTimeout(150);const n=await p.locator('.gm-card').count();await p.click('.gm-fb:nth-child(1)');await p.waitForTimeout(150);return n===2||n;});
+  await t('25 badges',async()=>await p.locator('.gm-bdg').count()===25);
   await t('tab title',async()=>(await p.title()).includes('صالة ألعاب'));
   await t('no horizontal overflow',async()=>await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)||await p.evaluate(()=>document.documentElement.scrollWidth));
   await shot('1-hall');await p.screenshot({path:path.join(shots,en+'-'+scheme+'-1-hall-full.jpg'),fullPage:true,type:'jpeg',quality:55,scale:'css'});
@@ -77,6 +79,27 @@ for(const en of engines){const b=await pw[en].launch();
   await t('sling level 1 solved by computed shot',async()=>await p.locator('.gm-res').count()===1||await p.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-gm')||'{}')));
   await t('badges saved',async()=>await p.evaluate(()=>Object.keys((JSON.parse(localStorage.getItem('ufuq-gm')||'{}').badges)||{}).length>=2));
   await p.goto(file+'#games');await p.waitForTimeout(500);await shot('14-hall-badges');
+  /* 3.11 الألعاب الأربع الجديدة */
+  await p.goto(file+'#games-guard');await p.waitForTimeout(600);await shot('20-guard-intro');
+  await t('guard intro',async()=>(await p.textContent('.gm-pn h2')).includes('حارس'));
+  await p.click('.gm-go');await p.waitForTimeout(3200);await shot('21-guard-play');
+  for(let i=0;i<8;i++){await p.mouse.click(60+Math.random()*270,120+Math.random()*360);await p.waitForTimeout(150);}
+  await p.waitForTimeout(800);await shot('22-guard-taps');
+  await t('guard hud',async()=>await p.locator('.gm-h-pr').count()===1);
+  await p.goto(file+'#games-throw');await p.waitForTimeout(600);await shot('23-throw-intro');await p.click('.gm-go');await p.waitForTimeout(300);
+  {const b=await p.locator('.gm-cv').boundingBox(),sx=b.x+b.width*.7,sy=b.y+b.height*.5;await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+50,sy+48,{steps:6});await p.waitForTimeout(150);await shot('24-throw-aim');await p.mouse.up();}
+  await p.waitForTimeout(1500);await shot('25-throw-fly');await p.waitForTimeout(2600);await shot('26-throw-after');
+  await t('throw alive',async()=>(await p.textContent('.gm-hud')).includes('مرحلة'));
+  await p.goto(file+'#games-sky');await p.waitForTimeout(600);await shot('27-sky-intro');await p.click('.gm-go');await p.waitForTimeout(1200);await shot('28-sky-study');
+  await p.waitForTimeout(3000);await shot('29-sky-draw');
+  await t('sky hud',async()=>(await p.textContent('.gm-hud')).includes('الدب الأكبر'));
+  await p.goto(file+'#games-seasons');await p.waitForTimeout(800);await shot('30-seasons');
+  await p.evaluate(()=>{const r=document.querySelector('.gm-sn-date input');r.value=172;r.dispatchEvent(new Event('input',{bubbles:true}));});await p.waitForTimeout(1400);await shot('31-seasons-solved');
+  await t('seasons mission solved',async()=>(await p.textContent('.gm-sn-ms')).includes('الانقلاب الصيفي')||await p.textContent('.gm-sn-ms'));
+  await t('seasons no overflow',async()=>await p.evaluate(()=>{const s=document.querySelector('.gm-sn-pn');return s.scrollWidth<=s.clientWidth+1;}));
+  await p.goto(file+'#games');await p.waitForTimeout(500);
+  await t('progress code round trip',async()=>await p.evaluate(()=>{const c=gmCode();document.querySelector('#gm-ps').click();document.querySelector('#gm-code').value=c;document.querySelector('#gm-ap').click();return document.querySelector('.gm-mv-msg').textContent.startsWith('تم');}));
+  await p.screenshot({path:path.join(shots,en+'-'+scheme+'-32-hall-full.jpg'),fullPage:true,type:'jpeg',quality:55,scale:'css'});
   await t('no JS errors',async()=>errs.length===0||errs);
   /* الشكل الكلاسيكي: شريط الأقسام يُسحب */
   if(scheme==='light'){const c2=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,colorScheme:'dark'});await c2.addInitScript(()=>{try{localStorage.setItem('ufuq-set',JSON.stringify({look:'classic',talk:false}));}catch(e){}});
@@ -91,6 +114,7 @@ for(const en of engines){const b=await pw[en].launch();
   await p.goto(file+'#games');await p.waitForTimeout(700);await p.screenshot({path:path.join(shots,en+'-desk-hall.jpg'),fullPage:true,type:'jpeg',quality:55});
   await p.goto(file+'#games-scale');await p.waitForTimeout(600);await p.screenshot({path:path.join(shots,en+'-desk-scale.jpg'),type:'jpeg',quality:55});
   await p.goto(file+'#games-sling');await p.waitForTimeout(600);await p.click('.gm-go');await p.waitForTimeout(300);await p.screenshot({path:path.join(shots,en+'-desk-sling.jpg'),type:'jpeg',quality:55});
+  for(const g of ['seasons','sky','guard','throw']){await p.goto(file+'#games-'+g);await p.waitForTimeout(700);if(await p.locator('.gm-go').count()){await p.click('.gm-go');await p.waitForTimeout(1200);}await p.screenshot({path:path.join(shots,en+'-desk-'+g+'.jpg'),type:'jpeg',quality:55});}
   if(errs.length){fail++;log.push('FAIL '+en+' desktop errors '+JSON.stringify(errs));}else log.push('ok   '+en+' desktop no errors');
   await ctx.close();}
  await b.close();}
