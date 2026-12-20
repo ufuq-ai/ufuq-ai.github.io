@@ -47,6 +47,17 @@ jobs:
           node ask.js --fast base.html | tail -6 | tee -a ../../results.txt
           echo "== this PR ==" | tee -a ../../results.txt
           node ask.js --fast | tail -6 | tee -a ../../results.txt
+      - name: نتائج main نفسها للمقارنة (لا تُفشل التشغيل)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          cd base/tools/tests
+          cp ../../index.html site.html && cp ../../index.html test.html && cp ../../en/index.html en.html
+          mkdir -p vault && cp ../../vault/* vault/
+          echo "== main: flows ==" | tee -a ../../../results.txt
+          node flows.js | grep -v '^ok' | tee -a ../../../results.txt
+          echo "== main: en ==" | tee -a ../../../results.txt
+          node en.js | grep -v '^ok' | tee -a ../../../results.txt
       - name: رفع الصور والنتائج
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
