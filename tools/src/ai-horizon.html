@@ -15202,7 +15202,10 @@ function xpDiscUI(ol,X,S){let live=-1,just=-1;
     if(!D.test(S))return;XP.d[X.k]=XP.d[X.k]||[0,0,0];XP.d[X.k][live]=1;XP.m[key]=D.m(S);XP.t[key]=Date.now();xpSave();just=live;draw();xpCelebrate(ol.querySelector(".xp-d.new"),XP.p[key]===D.ok);
     try{if(typeof gmSfx==="function"&&GM&&GM.snd)gmSfx(XP.p[key]===D.ok?"badge":"ok");}catch(_){}}
   draw();return {check};}
-function xpCelebrate(li,ok){if(!li)return;li.scrollIntoView({block:"nearest",behavior:XP_RM()?"auto":"smooth"});
+/* لا نحرّك الصفحة والإصبع ما زال يسحب في المنصة، بل بعد أن يرفعه */
+let xpPtr=0;addEventListener("pointerdown",()=>{xpPtr=1;},true);["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{xpPtr=0;},true));
+function xpCelebrate(li,ok){if(!li)return;const go=()=>{const r=li.getBoundingClientRect();if(r.top>innerHeight-80||r.bottom<60)li.scrollIntoView({block:"nearest",behavior:XP_RM()?"auto":"smooth"});};
+  if(xpPtr)addEventListener("pointerup",()=>setTimeout(go,350),{once:true});else go();
   const t=el("div","xp-pop");t.setAttribute("role","status");t.innerHTML=`<i aria-hidden="true">${ok?"✦":"✧"}</i><div><small>اكتشاف جديد في دفترك</small><strong>${ok?"وتوقعك كان صحيحًا":"والآن تعرف الجواب"}</strong></div>`;document.body.append(t);
   setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),450);},2600);}
 
@@ -15439,7 +15442,9 @@ function xpBH(bench,S,tick){S.obj="earth";S.sq=0;S.ring=0;let lx=.5,ly=.5;
         if(Math.abs(rr)<tE*.34)continue; /* داخل الظل */
         const s0=big?2.2:1.1,mt=Math.min(40,Math.abs(pos)/Math.max(u,1e-3)),stretch=Math.min(2.6,s0*mt/Math.max(1,Math.abs(rr))); /* قوس مماسّي بقدر التكبير المماسّي |θ/β| */
         x.strokeStyle=isHero?`rgba(255,226,160,${al})`:`rgba(235,240,255,${al})`;x.lineWidth=(big?2.2:1.1)*Math.sqrt(Math.min(4,A));x.lineCap="round";
-        const ca=pos>0?ang:ang+Math.PI;x.beginPath();x.arc(cx,cy,Math.abs(rr),ca-stretch/2-.005,ca+stretch/2+.005);x.stroke();}
+        const ca=pos>0?ang:ang+Math.PI;
+        if(stretch*Math.abs(rr)<2.5){x.fillStyle=x.strokeStyle;x.beginPath();x.arc(cx+Math.cos(ca)*Math.abs(rr),cy+Math.sin(ca)*Math.abs(rr),x.lineWidth*.6,0,7);x.fill();}
+        else{x.beginPath();x.arc(cx,cy,Math.abs(rr),ca-stretch/2,ca+stretch/2);x.stroke();}}
       return u;};
     bgs.forEach(([a,b,c,d,big])=>star(a*W,b*H,(.35+.4*Math.sin(t*.0015+d)*(XP_RM()?0:1))*c,big,false));
     const hu=star(hero[0]*W,hero[1]*H,1,true,true);
