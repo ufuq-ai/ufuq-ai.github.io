@@ -1,0 +1,58 @@
+# 3.11: اختبارات الموقع كاملة على كل طلب دمج، في متصفحي كروم وسفاري (WebKit) بعرض جوال، مع مقارنة «اسأل أفق» بالنسخة المنشورة.
+# صور الجوال (tools/tests/shots) ونتائج الاختبارات ترفع ملفًا مرفقًا بالتشغيل (artifact) لمراجعتها قبل الدمج.
+# الاختبارات نفسها في tools/tests، وطريقة تشغيلها محليًا في tools/README.md.
+name: اختبارات الموقع
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: base
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: تثبيت المتصفحات للاختبار
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: تجهيز نسخ الاختبار
+        run: |
+          cp index.html tools/tests/site.html && cp index.html tools/tests/test.html && cp en/index.html tools/tests/en.html
+          mkdir -p tools/tests/vault && cp vault/* tools/tests/vault/
+          cp base/index.html tools/tests/base.html
+      - name: سلامة البيانات
+        run: cd tools/tests && node data.js | tee -a ../../results.txt
+      - name: تدفقات الموقع
+        run: cd tools/tests && node flows.js | tee -a ../../results.txt
+      - name: النسخة الإنجليزية
+        run: cd tools/tests && node en.js | tee -a ../../results.txt
+      - name: نماذج الألعاب
+        run: cd tools/tests && node games.js | tee -a ../../results.txt
+      - name: الصالة والألعاب على الجوال (كروم وسفاري)
+        run: cd tools/tests && node games_ui.js --webkit | tee -a ../../results.txt
+      - name: «اسأل أفق» قبل وبعد
+        run: |
+          cd tools/tests
+          echo "== base (main) ==" | tee -a ../../results.txt
+          node ask.js --fast base.html | tail -6 | tee -a ../../results.txt
+          echo "== this PR ==" | tee -a ../../results.txt
+          node ask.js --fast | tail -6 | tee -a ../../results.txt
+      - name: رفع الصور والنتائج
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-tests
+          path: |
+            results.txt
+            tools/tests/shots/
+          retention-days: 7
