@@ -58,6 +58,17 @@ jobs:
           node flows.js | grep -v '^ok' | tee -a ../../../results.txt
           echo "== main: en ==" | tee -a ../../../results.txt
           node en.js | grep -v '^ok' | tee -a ../../../results.txt
+      - name: لوحات صور مصغرة في السجل (لمراجعة الشكل دون تنزيل الملف المرفق)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          cd tools/tests/shots
+          S=chromium-light
+          montage $S-1-hall.jpg $S-20-guard-intro.jpg $S-21-guard-play.jpg $S-22-guard-taps.jpg $S-23-throw-intro.jpg $S-24-throw-aim.jpg $S-25-throw-fly.jpg $S-26-throw-after.jpg -tile 4x -geometry 360x780+4+4 -background '#222' -quality 72 /tmp/m1.jpg
+          montage $S-27-sky-intro.jpg $S-28-sky-study.jpg $S-29-sky-draw.jpg $S-30-seasons.jpg $S-31-seasons-solved.jpg chromium-dark-1-hall.jpg webkit-dark-21-guard-play.jpg webkit-light-31-seasons-solved.jpg -tile 4x -geometry 360x780+4+4 -background '#222' -quality 72 /tmp/m2.jpg
+          convert $S-32-hall-full.jpg -resize 390x -quality 70 /tmp/m3.jpg
+          convert chromium-desk-seasons.jpg -resize 900x -quality 70 /tmp/m4.jpg
+          for f in m1 m2 m3 m4; do echo "==IMG $f"; base64 -w 0 /tmp/$f.jpg; echo; echo "==END $f"; done
       - name: رفع الصور والنتائج
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
