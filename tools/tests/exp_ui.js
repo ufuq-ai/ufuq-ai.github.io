@@ -76,7 +76,7 @@ for(const en of engines){const b=await pw[en].launch();
   await t('bh: earth black hole discovered',async()=>await doneN()===1||await doneN());
   await predict(1);
   {const bx=await p.locator('#xp-bcv canvas').boundingBox();await p.locator('#xp-bcv').scrollIntoViewIfNeeded();const b2=await p.locator('#xp-bcv canvas').boundingBox();
-   await p.mouse.move(b2.x+b2.width*.5,b2.y+b2.height*.5);await p.mouse.down();for(let i=1;i<=12;i++){await p.mouse.move(b2.x+b2.width*(.5+.2*i/12),b2.y+b2.height*(.5-.16*i/12));await p.waitForTimeout(30);}await p.waitForTimeout(500);await p.mouse.up();await toBench();await p.waitForTimeout(400);await shot('12-bh-ring');}
+   await p.mouse.move(b2.x+b2.width*.5,b2.y+b2.height*.5);await p.mouse.down();for(let i=1;i<=12;i++){await p.mouse.move(b2.x+b2.width*(.5+.2*i/12),b2.y+b2.height*(.5-.16*i/12));await p.waitForTimeout(30);}await p.waitForTimeout(500);await p.mouse.up();await p.waitForTimeout(1200);await toBench();await p.waitForTimeout(400);await shot('12-bh-ring');}
   await t('bh: einstein ring discovered',async()=>await doneN()===2||await doneN());
   await predict(2);await p.click('.xp-seg button[data-k="sgr"]');await p.waitForTimeout(400);
   await t('bh: sgr a* discovered',async()=>await doneN()===3||await doneN());
