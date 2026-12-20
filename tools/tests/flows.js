@@ -1122,6 +1122,7 @@ await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps ope
   await p.screenshot({path:'shots/chromium-tm2-turki.jpg',fullPage:true,quality:70});
   await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
   await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
+  for(const f of ['tm1-khalid','tm2-turki','tm3-khalid-both'])console.log('==IMG '+f+'\n'+require('fs').readFileSync('shots/chromium-'+f+'.jpg').toString('base64')+'\n==END '+f); /* TEMP-SHOTS */
   await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});
   const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')
     &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.fit&&kb;
