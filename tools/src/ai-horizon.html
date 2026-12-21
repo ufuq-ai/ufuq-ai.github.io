@@ -16415,8 +16415,8 @@ function hallNeed(){if(hallOK()||!HALL_JS)return Promise.resolve(hallOK());
 function hallWait(h){view.innerHTML=`<section class="sec"><div class="wrap hall-wait" role="status"><span class="hall-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="muted">نجهّز ${/^games/.test(h)?"الصالة":"القاعة"}…</p></div></section>`;
   hallNeed().then(ok=>{if(location.hash.slice(1)!==h)return;
     if(!ok){view.querySelector(".hall-wait").innerHTML=`<p>تعذّر تحميلها الآن. تأكد من اتصالك بالإنترنت.</p>`;const b=el("button","btn btn-accent","أعد المحاولة");b.type="button";b.onclick=()=>route();view.querySelector(".hall-wait").append(b);return;}
-    if(/^games/.test(h))renderGames(h.slice(6));else renderExp(h.slice(4));
-    const h1=view.querySelector("h1"),nm=h1?h1.textContent.trim():"";if(nm)document.title=nm+" · أفق الذكاء";});}
+    requestAnimationFrame(()=>{if(location.hash.slice(1)!==h)return;if(/^games/.test(h))renderGames(h.slice(6));else renderExp(h.slice(4));
+    const h1=view.querySelector("h1"),nm=h1?h1.textContent.trim():"";if(nm)document.title=nm+" · أفق الذكاء";});});}
 /* بطاقتا الصالة والقاعة في الرئيسية: تُرسمان حين يصل الملف، وهو يُطلب حين تقتربان من الشاشة، أو بعد أن تهدأ الصفحة أربع ثوانٍ (إلا مع «توفير البيانات») */
 function hallHome(){const draw=()=>{if($("#gm-home"))gmHome();if($("#xp-home"))xpHome();};if(hallOK())return draw();if(!HALL_JS)return;
   let asked=false;const go=()=>{if(asked)return;asked=true;hallNeed().then(ok=>{if(ok)draw();});};

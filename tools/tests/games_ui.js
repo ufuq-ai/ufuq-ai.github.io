@@ -8,7 +8,7 @@ const engines=['chromium'].concat(process.argv.includes('--webkit')?['webkit']:[
 for(const en of engines){const b=await pw[en].launch();
  for(const scheme of ['light','dark']){
   const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:en==='chromium',hasTouch:true,colorScheme:scheme,locale:'ar'});
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const _g=p.goto.bind(p);p.goto=async(u,o)=>{const r=await _g(u,o);await p.waitForFunction(()=>!/#(exp|games)/.test(location.hash)||(typeof hallOK==='function'&&hallOK()&&!document.querySelector('.hall-wait')),null,{timeout:9000}).catch(()=>{});return r;}; // 3.18: الصالة والقاعة من lazy/، فالانتظارات الثابتة تبدأ من رسمهما
   await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const t=async(name,fn)=>{try{const r=await fn();const ok=r===true;if(!ok)fail++;log.push((ok?'ok   ':'FAIL ')+en+'/'+scheme+' '+name+(ok?'':' -> '+JSON.stringify(r)));}catch(e){fail++;log.push('EXC  '+en+'/'+scheme+' '+name+' -> '+e.message.split('\n')[0]);}};
   const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-'+n+'.jpg'),type:'jpeg',quality:60,scale:'css'});};
@@ -113,7 +113,7 @@ for(const en of engines){const b=await pw[en].launch();
    await q.goto(file+'#games');await q.waitForTimeout(600);await q.screenshot({path:path.join(shots,en+'-classic-games.jpg'),type:'jpeg',quality:60,scale:'css'});await c2.close();}
   await ctx.close();}
  /* الحاسوب */
- {const ctx=await b.newContext({viewport:{width:1280,height:860},colorScheme:'dark'});const p=await ctx.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
+ {const ctx=await b.newContext({viewport:{width:1280,height:860},colorScheme:'dark'});const p=await ctx.newPage();const _g=p.goto.bind(p);p.goto=async(u,o)=>{const r=await _g(u,o);await p.waitForFunction(()=>!/#(exp|games)/.test(location.hash)||(typeof hallOK==='function'&&hallOK()&&!document.querySelector('.hall-wait')),null,{timeout:9000}).catch(()=>{});return r;};await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(file+'#games');await p.waitForTimeout(700);await p.screenshot({path:path.join(shots,en+'-desk-hall.jpg'),fullPage:true,type:'jpeg',quality:55});
   await p.goto(file+'#games-scale');await p.waitForTimeout(600);await p.screenshot({path:path.join(shots,en+'-desk-scale.jpg'),type:'jpeg',quality:55});
