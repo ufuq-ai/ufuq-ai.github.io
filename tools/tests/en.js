@@ -143,7 +143,7 @@ await t('footer and rights: team names in English',async()=>{await page('#about'
   return b.map(e=>e.textContent).join(' and ')===n&&b.every(e=>!e.lang)&&document.querySelector('.foot .copy').textContent.includes('© 2026 '+n+'.')&&document.getElementById('rights').textContent.includes('© 2026 '+n+'.');})});
 
 // pages that are not in English yet open the home page
-for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#k-K9999','#nonsense']){
+for(const h of ['#tools','#lab','#quiz','#saudi','#rocket','#build','#sky','#solar','#changelog','#myths','#path','#birthstar','#vault','#students','#teachers','#panel','#khalid','#turki','#k-K9999','#nonsense']){
   await t('hidden '+h+' → home',async()=>{await page(h);return (await p.evaluate(()=>location.hash))==='#home'&&await p.locator('.hero h1').textContent()==='AI Horizon'});
 }
 await t('glossary deep link',async()=>{await page('#k-G9');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash))==='#glossary'&&/Redshift/.test(await p.textContent('.term.flash h3'))});
