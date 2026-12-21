@@ -1117,13 +1117,15 @@ await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps ope
   const tap=async(i,n)=>{const d=p.locator('.foot .team>div').nth(i);await d.scrollIntoViewIfNeeded();for(let j=0;j<n;j++)await d.click();await p.waitForTimeout(300);};
   await tap(0,4);const four=await p.evaluate(()=>location.hash);await p.waitForTimeout(2200);
   await tap(0,5);const k=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),fit:document.documentElement.scrollWidth<=innerWidth,stats:[...document.querySelectorAll('.tm-stats b')].map(b=>+b.textContent),orbit:document.querySelectorAll('.tm-orbit li').length,title:document.title,prog:(document.querySelector('.tm-prog')||{}).textContent}));
+  const kx=await p.evaluate(()=>({win:document.querySelectorAll('.tm-wsw .tm-won').length,sim:document.querySelectorAll('.tm-sim .tm-ctl').length,days:document.querySelectorAll('.tm-days li').length,path:document.querySelectorAll('.tm-path li').length,filter:!!document.querySelector('.tm-filter svg'),proj:document.querySelectorAll('.tm-proj article').length,tags:document.querySelectorAll('.tm-tags').length,quote:!!document.querySelector('.tm-quote'),fit:document.documentElement.scrollWidth<=innerWidth}));
+  k.more=kx.win===1&&kx.sim===4&&kx.days===4&&kx.path===3&&kx.filter&&kx.proj===6&&kx.tags===2&&kx.quote&&kx.fit||kx; /* 3.17.1: ملف خالد كاملًا */
   require('fs').mkdirSync('shots',{recursive:true});await p.screenshot({path:'shots/chromium-tm1-khalid.jpg',fullPage:true,quality:70});
-  await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),fit:document.documentElement.scrollWidth<=innerWidth}));
+  await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),story:document.querySelectorAll('.tm-story li').length,said:!!document.querySelector('.tm-said'),fit:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:'shots/chromium-tm2-turki.jpg',fullPage:true,quality:70});
   await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
   await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
   await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});
-  const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')
-    &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.fit&&kb;
+  const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')&&k.more===true
+    &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.story===4&&tr.said&&tr.fit&&kb;
   return ok||{locked,four,k,tr,kb};});
 console.log(log.join('\n'));await b.close();})();
