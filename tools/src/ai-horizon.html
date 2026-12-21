@@ -3927,6 +3927,61 @@ html.xp-pr .a2hs{display:none!important}
 .fx-tm-t{position:absolute;inset-inline:0;top:24%;text-align:center;font-family:var(--f-display);font-size:1.5rem;color:#efeaf6;text-shadow:0 0 20px rgba(196,171,255,.6)}
 @media (prefers-reduced-motion:reduce){.tm-scene *,.tm-half *,.foot .team>div{animation:none!important;transition:none!important}.tm-scene .rim{stroke-dashoffset:0}}
 @media print{.tm{background:none;color:#000}.tm-scene{display:none}}
+/* 3.17.1: ملف خالد كاملًا: إنجازاته ومشاريعه وطريقة تفكيره */
+.tm-sec{margin-top:14px}
+.tm-sec .tm-h2{margin:0;display:flex;align-items:center;gap:12px}
+.tm-sec .tm-h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--tm-line),transparent)}
+.tm-sub{color:var(--tm-mute);font-size:.88rem;line-height:1.75;margin-top:4px}
+.tm-tag{display:block;font-size:.78rem;font-weight:600;color:#ffcd7a;line-height:1.6}
+.tm-win{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;padding:18px;border-radius:20px;border:1px solid rgba(255,205,122,.38);background:linear-gradient(140deg,rgba(255,205,122,.14),rgba(139,92,255,.1) 55%,rgba(255,255,255,.02));box-shadow:0 0 40px rgba(255,205,122,.07)}
+.tm-medal svg{display:block;width:64px;height:80px;filter:drop-shadow(0 6px 16px rgba(255,180,80,.35))}
+.tm-medal .tm-shine{animation:tm-ghost 3.4s ease-in-out infinite}
+.tm-win h3{font-size:clamp(1.15rem,4.8vw,1.4rem);line-height:1.5;margin:2px 0 4px}
+.tm-win p{font-size:.95rem;color:var(--tm-mute);line-height:1.8}
+.tm-chips{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.tm-chips li{display:flex;align-items:center;gap:10px;border:1px solid var(--tm-line);border-radius:14px;padding:8px 12px;font-size:.88rem;line-height:1.6;background:rgba(255,255,255,.04)}
+.tm-chips b{flex:none;min-width:2.2rem;text-align:center;color:#ffcd7a;font-family:var(--f-display);font-size:1.35rem;line-height:1.2}
+.tm-mdk{border:1px solid var(--tm-line);border-radius:20px;padding:18px;background:var(--tm-card)}
+.tm-mdk>.tm-tag{color:var(--tm-a)}
+.tm-mdk h3{font-size:1.2rem;margin:2px 0 14px}
+.tm-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.tm-path::before{content:"";position:absolute;top:26px;inset-inline:16%;height:2px;border-radius:2px;background:linear-gradient(to left,var(--tm-line),var(--tm-a))}
+.tm-path li{position:relative;text-align:center;display:grid;justify-items:center;align-content:start;gap:2px}
+.tm-path i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#140d33;border:1.5px solid var(--tm-line);color:var(--tm-mute)}
+.tm-path i svg{width:26px;height:26px}
+.tm-path .fin i{border-color:var(--tm-a);color:var(--tm-a);box-shadow:0 0 0 5px rgba(196,171,255,.12),0 0 20px rgba(196,171,255,.35)}
+.tm-path b{font-size:.88rem;line-height:1.5;margin-top:6px}
+.tm-path small{font-size:.76rem;color:var(--tm-mute);line-height:1.5}
+.tm-filter{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--tm-line)}
+.tm-filter-art svg{display:block;width:100%;max-width:250px;height:auto;margin-inline:auto}
+.tm-filter .tf-l{font-family:var(--f-body);font-size:12.5px;fill:#d9d3ee}
+.tm-filter b{display:block;font-family:var(--f-display);font-weight:700;color:var(--tm-a);margin-bottom:4px}
+.tm-filter p{font-size:.95rem;line-height:1.85}
+.tm-filter .tf-drop{animation:tm-drip 2.4s ease-in infinite}
+.tm-filter .tf-drop .d2{animation:tm-drip 2.4s 1.2s ease-in infinite}
+@keyframes tm-drip{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+.tm-filter .tf-pist{animation:tm-push 3s ease-in-out infinite}
+@keyframes tm-push{50%{transform:translateY(4px)}}
+.tm-note{font-size:.88rem;color:var(--tm-mute);margin-top:14px;line-height:1.75}
+.tm-proj{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tm-proj article{border:1px solid var(--tm-line);border-radius:16px;padding:14px;background:var(--tm-card);display:grid;gap:6px;align-content:start}
+.tm-proj i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,255,.18);color:var(--tm-a)}
+.tm-proj i svg{width:22px;height:22px}
+.tm-proj i.lg{background:none}
+.tm-proj i.lg svg{width:40px;height:40px;border-radius:11px}
+.tm-proj b{font-family:var(--f-display);font-weight:700;line-height:1.5;font-size:.98rem}
+.tm-proj p{font-size:.84rem;color:var(--tm-mute);line-height:1.7}
+@media (min-width:640px){.tm-proj{grid-template-columns:repeat(3,1fr)}.tm-filter{grid-template-columns:220px 1fr;align-items:center}}
+.tm-quote{margin:0;position:relative;padding:22px 20px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(139,92,255,.24),rgba(139,92,255,.04));border:1px solid var(--tm-line)}
+.tm-quote::before{content:"«";position:absolute;top:-14px;inset-inline-start:16px;font-family:var(--f-display);font-size:3rem;line-height:1;color:var(--tm-a);opacity:.6}
+.tm-quote p{font-family:var(--f-display);font-weight:700;font-size:clamp(1.15rem,5vw,1.4rem);line-height:1.7}
+.tm-ways{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tm-ways li{position:relative;padding-inline-start:22px;line-height:1.8}
+.tm-ways li::before{content:"";position:absolute;inset-inline-start:3px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--tm-a);box-shadow:0 0 8px var(--tm-a)}
+.tm-tagbox b{display:block;font-family:var(--f-display);font-weight:700;font-size:1rem;margin-bottom:8px}
+.tm-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tm-tags li{border:1px solid var(--tm-line);border-radius:999px;padding:4px 13px;font-size:.88rem;background:rgba(255,255,255,.045);line-height:1.7}
+@media (prefers-reduced-motion:reduce){.tm-filter *,.tm-medal *{animation:none!important}}
 </style>
 
 <script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.look==="classic")r.classList.add("classic");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
@@ -3963,7 +4018,7 @@ html.xp-pr .a2hs{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.17 · آخر تحديث 21 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 3.17.1 · آخر تحديث 21 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -6651,7 +6706,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"3.17",date:"2026-12-21",title:"من صنع أفق؟",items:["لكل واحد من فريق أفق صفحة سرية خاصة به، وبابها في مكان تمر عليه كل مرة ولا تلتفت إليه. اطرقه بسرعة، أكثر من مرة. ومن يجد الصفحتين معًا يكتمل له شيء تعرفه جيدًا."]},
+ {v:"3.17",date:"2026-12-21",title:"من صنع أفق؟",items:["لكل واحد من فريق أفق صفحة سرية خاصة به، وبابها في مكان تمر عليه كل مرة ولا تلتفت إليه. اطرقه بسرعة، أكثر من مرة. ومن يجد الصفحتين معًا يكتمل له شيء تعرفه جيدًا."],fixes:[{v:"3.17.1",date:"2026-12-21",text:"إحدى الصفحتين السريتين كبرت: صار فيها ملف كامل عن صاحبها. إن كنت وجدتها، فارجع إليها."}]},
  {v:"3.16",date:"2026-12-21",title:"قاعة التجارب الأسطورية",items:["كل تجربة في «قاعة التجارب» صارت مختبرًا يملأ الشاشة، بعالم مرسوم لها وصوت، مثل ألعاب الصالة. ولكل اكتشاف مهمة: تتوقع أولًا، ثم تجرّب، ثم يُختم الاكتشاف في دفترك مع تفسيره.","رسوم جديدة في التجارب كلها: مصانع العناصر الثمانية تعمل أمامك فوق الجدول الدوري، وسماء الرياض بكثبانها ونخلها في أطوار القمر، ومخطط النجوم الشهير (هرتزشبرونغ-رسل) يريك أين يقع نجمك بين نجوم السماء، وثقب أسود يحني ضوء المجرات خلفه كما تحنيه الجاذبية فعلًا، والتلسكوبات مرسومة من عينك حتى جيمس ويب.","وفي القاعة صار لك لقب باحث يرتفع مع اكتشافاتك، و11 وسامًا منها ثلاثة سرية، وبطاقة إنجاز تشاركها، وكود تنقل به تقدمك إلى جهاز آخر.","والتجارب واكتشافاتها كما هي، فما اكتشفته سابقًا محفوظ في دفترك."]},
  {v:"3.15",date:"2026-12-20",title:"أفق على شاشتك الرئيسية",items:["تقدر تضيف «أفق» إلى الشاشة الرئيسية في جوالك، فيفتح مثل تطبيق بأيقونته وبلا شريط المتصفح، ويعمل دون إنترنت. على الآيفون: من سفاري اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وعلى أندرويد: من قائمة المتصفح اختر «تثبيت».","أيقونة أفق على شاشة الآيفون صارت مربعة كاملة، بلا الإطار الأسود الذي كان يظهر حول زواياها.","وحين تفتح أفق من الشاشة الرئيسية في الآيفون أو الآيباد، تظهر شاشة بداية فيها سماء أفق بدل الوميض الأبيض.","ولون الشريط العلوي للجوال صار يتبع مظهر أفق: فاتح في المظهر الفاتح، وليلي في الغامق.","وفي زيارتك الثانية تظهر مرة واحدة فقط بطاقة صغيرة تذكّرك بإضافة أفق إلى شاشتك الرئيسية، وتغلقها بلمسة."]},
  {v:"3.13",date:"2026-12-20",title:"قاعة التجارب",items:["قاعة جديدة فيها خمس تجارب تكتشف فيها بنفسك: «من أين جاءت ذرّاتك؟» جدول دوري كامل يبين أين صُنع كل عنصر في الكون، و«أطوار القمر» تحرك فيه القمر حول الأرض وتراه من فوق ومن الأرض معًا، و«مختبر النجوم» تصنع فيه نجمًا وتغير حرارته وحجمه فترى لونه وطيفه وسطوعه، و«اصنع ثقبًا أسود» تضغط فيه الأرض أو الشمس حتى تصير ثقبًا أسود ثم تراه يحني ضوء النجوم، و«التلسكوب» تنظر فيه إلى القمر وزحل وعنقود نجمي بعينك ثم بتلسكوبات تكبر حتى جيمس ويب.","في كل تجربة ثلاثة اكتشافات: تتوقع أولًا، ثم تجرّب، ثم يظهر لك التفسير وهل أصاب توقعك.","وكل ما تكتشفه يُكتب في «دفتر المختبر» مع توقعك وقياسك وتاريخه، وتقدر تطبعه أو تحفظه ملف PDF.","وتحت إجابات «اسأل أفق» المرتبطة بالتجارب صار فيه رابط يأخذك إلى التجربة لتجربها بيدك.","وتسع معلومات جديدة في الموسوعة: من أين جاءت العناصر التي في جسمك، وهل صنعت النجوم كل العناصر، وقانون فين، وكم يزيد سطوع النجم إذا تضاعفت حرارته، وحجم الأرض لو صارت ثقبًا أسود، والأهم في التلسكوب، وكم يجمع جيمس ويب من الضوء مقارنة بهابل، ولماذا الشهر القمري 29.5 يومًا، ومتى يطلع القمر في كل طور. و«اسأل أفق» يجيب عنها كلها."]},
@@ -16070,7 +16125,7 @@ function xpScope(bench,S,tick){S.d=7;S.mag=1;S.tg="moon";S.hst=0;
 const TEAM_KEYS=["khalid","turki"];
 const TEAM={
  khalid:{name:"خالد يزيد العنزي",part:"الأفق",code:"UFQ · 01",
-  lede:"طالب يحب الفلك والفيزياء الفلكية، وبدأ مع تركي «أفق الذكاء» ملفًا صغيرًا في نوفمبر 2026. وحلمه أن يصير يومًا أستاذًا في الفيزياء الفلكية.",
+  lede:"طالب يحب الفلك والفيزياء الفلكية، وبدأ مع تركي «أفق الذكاء» ملفًا صغيرًا في نوفمبر 2026. يبني مشاريعه بفريق من نماذج الذكاء الاصطناعي، وحلمه أن يصير يومًا أستاذًا في الفيزياء الفلكية.",
   rows:[["في أفق","الفكرة والتخطيط، مع تركي"],["شغفه","الفلك والفيزياء الفلكية"],["حلمه","أن يصير أستاذًا في الفيزياء الفلكية"],
    ["لونه","البنفسجي. نعم، هذا يفسّر أشياء كثيرة في هذا الموقع",1],["نقطة ضعفه","الأسرار المخفية… وأنت الآن داخل واحد منها"]],
   half:"هذا نصف خالد من الشعار: الأفق. والشمس التي تطلع فوقه لها صاحب ثانٍ… وبابه في المكان نفسه."},
@@ -16117,6 +16172,64 @@ ${lit?`<g class="l-land"><path d="M-2 47Q32 31 66 47V66H-2z" fill="url(#tmL-pl)"
 /* لحظة الظهور: أفق يرتفع ويضيء حافته لخالد، وشمس تطلع لتركي */
 EGG_FX.tmkhalid=fx=>{fx.innerHTML=teamSky("khalid",false,"fx-tm")+'<b class="fx-tm-t">ملف سري · خالد</b>';};
 EGG_FX.tmturki=fx=>{fx.innerHTML=teamSky("turki",false,"fx-tm")+'<b class="fx-tm-t">ملف سري · تركي</b>';};
+/* 3.17.1: ملف خالد كاملًا (بطلبه: «حط في ملفي انجزاتي و افكاري و مشاريعي … نفس المستوى»).
+   إنجازاته (أسبوع الفضاء العالمي 2026 ومسابقة «مداك»)، ومشاريعه، وطريقة تفكيره واهتماماته. كلها من كلامه هو،
+   وبلا شيء عن عمره أو مدرسته أو عائلته أو من أين هو، فالموقع عام. وليست معلومات من الموسوعة، فلا تدخل «اسأل أفق». */
+const TM_ICON={
+ medal:`<svg viewBox="0 0 80 100"><defs><linearGradient id="tmm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset=".45" stop-color="#ffcd7a"/><stop offset="1" stop-color="#d98a2b"/></linearGradient><linearGradient id="tmm-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#4a2bb0"/></linearGradient></defs>
+<path d="M22 2h14l10 34H32z" fill="url(#tmm-r)"/><path d="M58 2H44L34 36h14z" fill="#6b45e6"/><circle cx="40" cy="64" r="30" fill="url(#tmm-g)"/><circle cx="40" cy="64" r="23" fill="none" stroke="#fff6e0" stroke-opacity=".7" stroke-width="1.5"/>
+<path d="M40 47l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L40 70.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#fff8e8" opacity=".95"/><circle class="tm-shine" cx="30" cy="52" r="5" fill="#fff" opacity=".5"/></svg>`,
+ suit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M9.5 7.5a3 3 0 0 1 5 0"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/><path d="M10 16h4"/></svg>`,
+ band:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/><path d="M9 12h1.5l1-2 1.5 4 1-2H15"/></svg>`,
+ tube:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v15a2 2 0 0 0 4 0V3"/><path d="M10 9h4M10 13h4"/><path d="M12 21.5v.01"/></svg>`,
+ yt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>`,
+ case:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M10.5 8v3l2 1.5"/></svg>`,
+ md:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12.5h7M8.5 16h4.5"/><circle cx="16.5" cy="16" r=".6" fill="currentColor"/></svg>`,
+ team:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="3.8" r="1.6"/><circle cx="19.8" cy="9.5" r="1.6"/><circle cx="16.8" cy="19" r="1.6"/><circle cx="7.2" cy="19" r="1.6"/><circle cx="4.2" cy="9.5" r="1.6"/><path d="M12 5.4v4M18.3 10.1l-3.8 1.2M15.9 17.6l-2.4-3.4M8.1 17.6l2.4-3.4M5.7 10.1l3.8 1.2"/></svg>`
+};
+/* أنبوب «فلتريشن»: مكبس يضغط ماء ملوّثًا عبر القطن ثم الرمل ثم الفحم النشط */
+function tmFilter(){const r=mulberry32(2026);let s="",c="",k="";
+  for(let i=0;i<26;i++)s+=`<circle cx="${(172+r()*36).toFixed(1)}" cy="${(108+r()*38).toFixed(1)}" r="${(1+r()*1.3).toFixed(1)}" fill="#b88a4e" opacity=".8"/>`;
+  for(let i=0;i<9;i++)c+=`<circle cx="${(174+r()*32).toFixed(1)}" cy="${(76+r()*24).toFixed(1)}" r="${(4+r()*3).toFixed(1)}" fill="#fff" opacity=".55"/>`;
+  for(let i=0;i<22;i++)k+=`<rect x="${(172+r()*34).toFixed(1)}" y="${(152+r()*34).toFixed(1)}" width="${(2+r()*2.5).toFixed(1)}" height="${(2+r()*2.5).toFixed(1)}" fill="#55556a" transform="rotate(${Math.round(r()*80)} 190 170)"/>`;
+  const lab=(y,t,yy)=>`<path d="M166 ${y}H${136}" stroke="#b3abd0" stroke-opacity=".5" stroke-width="1"/><text x="130" y="${yy||y+4}" text-anchor="end" class="tf-l">${t}</text>`;
+  return `<svg viewBox="0 0 240 262" aria-hidden="true" style="direction:ltr"><defs><linearGradient id="tmf-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a2e"/><stop offset="1" stop-color="#5e4a30"/></linearGradient><linearGradient id="tmf-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>
+<g class="tf-pist"><rect x="187" y="4" width="6" height="22" rx="2" fill="#c4abff"/><rect x="168" y="24" width="44" height="10" rx="3" fill="#8b5cff"/><path d="M228 10v26m-5-6 5 6 5-6" stroke="#ffcd7a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="168" y="36" width="44" height="30" fill="url(#tmf-w)" opacity=".85"/><rect x="168" y="66" width="44" height="38" fill="#e9e4f5"/>${c}<rect x="168" y="104" width="44" height="46" fill="#d8b27a"/>${s}<rect x="168" y="150" width="44" height="42" fill="#232330"/>${k}
+<path d="M168 36V200q0 8 8 8h28q8 0 8-8V36" fill="url(#tmf-g)" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/><path d="M186 208v12h8v-12" fill="none" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/>
+<g class="tf-drop" fill="#7fd4ff"><path d="M190 226c-3 5-4 7-4 9a4 4 0 0 0 8 0c0-2-1-4-4-9z"/><path class="d2" d="M190 244c-2.4 4-3.2 5.6-3.2 7.2a3.2 3.2 0 0 0 6.4 0c0-1.6-.8-3.2-3.2-7.2z"/></g>
+${lab(15,"مكبس يضغط")}${lab(51,"ماء ملوّث")}${lab(85,"قطن")}${lab(127,"رمل")}${lab(171,"فحم نشط")}${lab(238,"ماء أنقى")}</svg>`;}
+function teamKhalidMore(body){
+  const head=(t,sub)=>{const h=el("div","tm-sec");h.append(el("h2","tm-h2",t));if(sub)h.append(el("p","tm-sub",sub));body.append(h);};
+  /* إنجازاته */
+  head("إنجازاته");
+  const win=el("article","tm-win");
+  win.innerHTML=`<div class="tm-medal" aria-hidden="true">${TM_ICON.medal}</div><div><span class="tm-tag">أسبوع الفضاء العالمي 2026 · المركز العلمي بالرياض</span><h3>المركز الأول على منطقة الرياض</h3><p>بمشروعه «أنت مهندس المهمة»، وهو محاكاة تعليمية عرضها بنفسه لزوار الفعالية.</p></div>
+<ul class="tm-chips"><li><b>20</b>مشروعًا فقط اختيرت للعرض، ومشروعه منها</li><li><b>4</b>مرشّحين لمسابقة على مستوى المملكة، وهو منهم</li></ul>`;
+  body.append(win);
+  const mdk=el("article","tm-mdk"),pth=el("ol","tm-path");
+  [["suit","بدلة نوفا الذكية","تراقب رائد الفضاء وتحميه"],["band","السوار الذكي","البدلة كلها في سوار"],["tube","فلتريشن","المشروع النهائي",1]].forEach(([i,t,s,f])=>{const li=el("li",f?"fin":null),ic=el("i");ic.innerHTML=TM_ICON[i];ic.setAttribute("aria-hidden","true");li.append(ic,el("b",null,t),el("small",null,s));pth.append(li);});
+  const fl=el("div","tm-filter"),fs=el("div","tm-filter-art");fs.innerHTML=tmFilter();
+  const ft=el("div");ft.append(el("b",null,"تجربة ترشيح في الجاذبية الصغرى"),el("p",null,"ماء ملوّث يمر في أنبوب شفاف عبر ثلاث طبقات: القطن، ثم الرمل، ثم الفحم النشط. على الأرض يدفع وزنُ الماء نفسه خلال الطبقات، وفي محطة فضائية يكاد هذا الدفع يختفي، فيصنع المكبس الضغط بدلًا منه."),
+    el("p","tm-sub","والتجربة على الأرض تختبر هذه الطريقة البديلة لدفع الماء، ولا تحاكي كل ما يحدث في الجاذبية الصغرى."));
+  fl.append(fs,ft);
+  mdk.append(el("span","tm-tag","مسابقة الفضاء «مداك» · النسخة الثانية 2026"),el("h3",null,"ثلاث أفكار في شهرين"),pth,fl,el("p","tm-note","وسلّم المشروع النهائي قبل نهاية الموعد بساعتين، وهذا في عالم المسابقات يُحسب تسليمًا مبكرًا."));
+  body.append(mdk);
+  /* مشاريعه */
+  head("مشاريعه","كلها بدأت فكرة في رأسه، وبعضها ما زال يكبر.");
+  const pj=el("div","tm-proj");
+  [["logo","أفق الذكاء",`موسوعة عربية للفلك والفضاء، من 0.1 إلى ${CHANGELOG[0].v}. وأنت داخلها الآن.`],["yt","قناة «أفق الذكاء»","قناة يوتيوب علمية جديدة، بدأت في ديسمبر 2026."],["case","غرفة التحقيق","لعبة تحقيق عربية، صنعها ليلعبها متابعوه."],
+   ["md","أرشيف نظريات ميردر درونز","يحلل السلسلة مثل محقق: نظرية، ثم أدلة، ثم درجة ثقة."],["suit","محاكاة بدلة نوفا","فكرة بدلته الذكية لرواد الفضاء، صارت محاكاة تجرّبها."],["team","فريق ذكاء اصطناعي","خمسة نماذج، لكل واحد دوره، وهو صاحب القرار الأخير."]]
+   .forEach(([i,t,s])=>{const a=el("article"),ic=el("i");ic.setAttribute("aria-hidden","true");ic.innerHTML=i==="logo"?teamLogo("khalid",true):TM_ICON[i];if(i==="logo")ic.className="lg";a.append(ic,el("b",null,t),el("p",null,s));pj.append(a);});
+  body.append(pj);
+  /* كيف يفكر */
+  head("كيف يفكر");
+  const q=el("blockquote","tm-quote");q.append(el("p",null,"لا يقبل الفكرة لأنها غريبة، ولا يرفضها لأنها غريبة. يختبرها."));body.append(q);
+  const ways=el("ul","tm-ways");["يفصل الحقيقة عن الاستنتاج، ويعطي كل فكرة درجة ثقة.","يرجع إلى المصدر الأصلي، لا إلى أول نتيجة في البحث.","يحوّل ما يقرؤه من ناسا ووكالة الفضاء الأوروبية إلى محتوى بالعربي."].forEach(t=>ways.append(el("li",null,t)));body.append(ways);
+  const tags=(t,list,note)=>{const w=el("div","tm-tagbox");w.append(el("b",null,t));const u=el("ul","tm-tags");list.forEach(x=>u.append(el("li",null,x)));w.append(u);if(note)w.append(el("p","tm-sub",note));body.append(w);};
+  tags("يدور في رأسه",["الثقوب السوداء","المستعرات العظمى","المجرات","النسبية والزمكان","الحياة خارج الأرض","تلسكوب جيمس ويب"]);
+  tags("يحبه",["هولو نايت","سلكسونغ","جيومتري داش","أندرتيل","ذا أميزنق ديجيتال سيركس","ميردر درونز","إنترستيلر"],"وبعضها مخبّأ في أفق في مكان ما. من يجد المفاجآت السبع يعرف ما يحب.");
+}
 function renderTeam(k){
   if(!teamFound().includes(k)){history.replaceState(null,"","#home");renderHome();return;}
   setNav("");const T=TEAM[k],got=teamFound(),both=got.length===TEAM_KEYS.length,other=TEAM_KEYS.find(x=>x!==k);
@@ -16130,6 +16243,7 @@ function renderTeam(k){
   const dl=el("dl");T.rows.forEach(([a,v,sw])=>{const r=el("div","row"),dd=el("dd");if(sw){const s=el("span","tm-sw"+(sw===2?" gold":""));s.setAttribute("aria-hidden","true");dd.append(s);}dd.append(v);r.append(el("dt",null,a),dd);dl.append(r);});
   f.append(hd,dl);body.append(f);
   if(k==="khalid"){
+    teamKhalidMore(body); /* 3.17.1 */
     /* أفق بالأرقام: تُحسب من الموقع نفسه، فتكبر مع كل إصدار */
     const t=new Date(),days=Math.max(0,Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,10,19))/864e5)),facts=KQ.length;
     const st=el("div","tm-stats");st.setAttribute("aria-label","أفق بالأرقام");
