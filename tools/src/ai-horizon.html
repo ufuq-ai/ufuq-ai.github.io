@@ -5952,7 +5952,7 @@ function renderTopic(id){
   view.append(head,art,qs,pager);
 
   if(pendingOpen){const d=view.querySelector(`details[data-id="${pendingOpen}"]`);pendingOpen=null;
-    if(d){expandAll();d.hidden=false;d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:"center"}));return true;}}
+    if(d){expandAll();d.hidden=false;d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({block:"center"});if(d.getBoundingClientRect().top<0)d.scrollIntoView({block:"start"});});return true;} /* 3.18: المعلومة الطويلة تبدأ من أعلاها (K13 في الإنجليزية كان أعلاه فوق الشاشة) */}
 }
 
 let glossPending=null;

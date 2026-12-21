@@ -18,7 +18,7 @@ await t('home has <noscript> links to every page',async()=>{const h=fs.readFileS
 for(const en of engines){const b=await pw[en].launch();
  for(const scheme of ['light','dark']){
   const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:en==='chromium',hasTouch:true,colorScheme:scheme,locale:'ar'});
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const bad=[];p.on('requestfailed',r=>bad.push(r.url().split('/').slice(-2).join('/')));
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const bad=[];p.on('requestfailed',r=>{if(!/\/fonts\//.test(r.url()))bad.push(r.url().split('/').slice(-2).join('/'));}); // الخطوط لا تُحمَّل من file:// (كما في data.js)
   const seen={},titles=new Set(),descs=new Set();
   for(const pg of PAGES){
     await p.goto('file://'+path.join(ROOT,pg,'index.html'));await p.waitForTimeout(250);

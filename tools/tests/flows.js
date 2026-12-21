@@ -152,7 +152,7 @@ await t('settings: language row with the English button',async()=>{await p.goto(
 // 1.13.1: محركات البحث ترى الصفحتين: كل صفحة تشير إلى أختها بـ hreflang، وsitemap.xml فيه الاثنتان
 await t('search engines: hreflang to the English page, and both in sitemap.xml',async()=>{const a=await p.evaluate(()=>[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l=>l.hreflang+'='+l.href).join(' '));
   const sm=require('fs').readFileSync(process.cwd()+'/../../sitemap.xml','utf8'),locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).join(' ');
-  return a==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'&&locs==='https://ufuq-ai.github.io/ https://ufuq-ai.github.io/en/'&&!await p.locator('meta[name=robots]').count()||[a,locs]});
+  return a==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'&&locs.startsWith('https://ufuq-ai.github.io/ https://ufuq-ai.github.io/en/')&&/* 3.18: ومعهما صفحات المواضيع الثابتة (seo.js يفحصها) */!await p.locator('meta[name=robots]').count()||[a,locs]});
 // الوضع الفاتح والداكن (1.7): الزر يبدّل ويُحفظ، و«تلقائي» يرجع لإعداد الجهاز
 // 1.10.1: زر المظهر أُزيل من رأس الصفحة بطلب خالد، والمظهر يُغيَّر من الإعدادات فقط
 await t('theme set from settings and persists',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);

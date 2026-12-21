@@ -92,7 +92,7 @@ dl.terms{display:grid;gap:10px;margin:0}
 .cta h2{margin:0 0 4px;font-size:1.2rem}.cta p{margin:0 0 12px;color:var(--muted)}
 .cta a.btn{display:inline-block;background:var(--accent);color:var(--surface);text-decoration:none;font:700 .95rem/1 var(--f-d);padding:12px 18px;border-radius:999px}
 footer{margin:40px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-@media (max-width:480px){.open span.l{display:none}.q{padding:16px 16px 12px}}
+@media (max-width:480px){.q{padding:16px 16px 12px}}
 '''
 
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">'
@@ -188,7 +188,7 @@ def build(src, root=ROOT):
         desc = first_sentence('%s في %d سؤالًا وجوابًا بمصادرها: %s' % (t['name'], len(facts), t['body'][0]), 158)
         lede = ''.join('<p>%s</p>' % e(p) for p in t['body'])
         pages.append((path, page(path, title, desc, [('أفق الذكاء', ''), (t['name'], path)], 'موضوع من موسوعة أفق الذكاء',
-                                 t['name'], lede, inner, '#topic-' + t['id'], 'افتح الموضوع في أفق', SECTIONS, t['id'], n_facts)))
+                                 t['name'], lede, inner, '#topic-' + t['id'], 'افتح في أفق', SECTIONS, t['id'], n_facts)))
     # القاموس
     by = {}
     for x in TERMS:
@@ -203,7 +203,7 @@ def build(src, root=ROOT):
                              first_sentence('قاموس عربي لمصطلحات الفلك والفضاء والذكاء الاصطناعي: %d مصطلحًا، لكل مصطلح اسمه الإنجليزي وشرح قصير، من الوحدة الفلكية إلى أفق الحدث.' % len(TERMS), 158),
                              [('أفق الذكاء', ''), ('القاموس', path)], 'من موسوعة أفق الذكاء', 'قاموس مصطلحات الفلك والفضاء',
                              '<p>%d مصطلحًا من مواضيع الموسوعة الثمانية، لكل مصطلح اسمه بالإنجليزية وشرح قصير بالعربية.</p>' % len(TERMS),
-                             inner, '#glossary', 'افتح القاموس في أفق', SECTIONS, 'glossary', n_facts)))
+                             inner, '#glossary', 'افتح في أفق', SECTIONS, 'glossary', n_facts)))
     for path, body in pages:
         d = os.path.join(root, path)
         os.makedirs(d, exist_ok=True)

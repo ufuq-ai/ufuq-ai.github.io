@@ -14,5 +14,6 @@ rep('const CHANGELOG=[\n','const CHANGELOG=[\n {v:"3.18",date:"2026-12-21",title
  '"صار «اسأل أفق» يفهم أكثر الأسئلةَ الطويلة التي تبدأ بحكاية، مثل «أمس خرجنا إلى البر ولاحظت أن النجوم ترمش…».",'
  '"لكل موضوع من مواضيع الموسوعة الثمانية صفحة خاصة تظهر في محركات البحث، فيها أسئلته وأجوبته بمصادرها، وللقاموس صفحة أيضًا.",'
  '"تصحيح: تجربة DART قصّرت مدة دوران ديمورفوس 33 دقيقة كما تقول ناسا الآن، لا 32. وصار نص التحية العربية في أسطوانة فوياجر الذهبية كما تنقله المصادر، لا إعادة صياغة لترجمتها."]},\n')
+rep('if(d){expandAll();d.hidden=false;d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:"center"}));return true;}','if(d){expandAll();d.hidden=false;d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({block:"center"});if(d.getBoundingClientRect().top<0)d.scrollIntoView({block:"start"});});return true;} /* 3.18: المعلومة الطويلة تبدأ من أعلاها (K13 في الإنجليزية كان أعلاه فوق الشاشة) */')
 open(P,'w',encoding='utf-8').write(s)
 print('patch196 ok')
