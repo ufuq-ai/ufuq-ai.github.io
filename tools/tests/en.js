@@ -84,7 +84,8 @@ await t('questions: opening one counts it as read',async()=>{await p.evaluate(()
   return await p.evaluate(()=>readIn('galaxies'))===n0+1&&new RegExp('^You have read '+(n0+1)+' of ').test(await p.textContent('.qs > p.muted'))});
 await t('questions: «Report a mistake» stays hidden, as in the Arabic edition',async()=>await p.locator('.qlist button:has-text("Report a mistake")').count()===0);
 await t('fact address opens its answer',async()=>{await page('#k-'+FK);await p.waitForTimeout(300);return await p.evaluate(k=>{const d=document.querySelector('details[data-id='+k+']'),r=d&&d.getBoundingClientRect();
-  return location.hash==='#topic-'+KB_BY_ID[k].c&&!!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;},FK)||FK});
+  const ok=location.hash==='#topic-'+KB_BY_ID[k].c&&!!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;
+  return ok||{k,hash:location.hash,topic:KB_BY_ID[k].c,found:!!d,open:!!d&&d.open,hidden:!!d&&d.hidden,top:r&&Math.round(r.top),h:innerHeight,y:Math.round(scrollY),doc:document.documentElement.scrollHeight};},FK)});
 await t('fact address deep in a long list (#k-K1 to the last)',async()=>{const ids=await p.evaluate(()=>{const x=KQ.filter(e=>e.c==='exploration');return [x[0].id,x[x.length-1].id];});
   for(const k of ids){await page('#k-'+k);await p.waitForTimeout(300);const ok=await p.evaluate(k=>{const d=document.querySelector('details[data-id='+k+']'),r=d&&d.getBoundingClientRect();return !!d&&d.open&&!d.hidden&&r.top>=0&&r.top<innerHeight;},k);if(!ok)return k;}return true});
 await t('share button in English',async()=>{await page('#k-'+FK);const b='details[data-id='+FK+'] .share-btn';return (await p.getAttribute(b,'aria-label'))==='Share this fact as a picture'&&(await p.textContent(b))==='Share'});

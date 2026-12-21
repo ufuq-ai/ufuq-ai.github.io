@@ -29,7 +29,7 @@ PAIRS = [
     # ---------- the living tab title (3.6, its faces and secrets 3.7) ----------
     ('const TAB_FX=["\\u200f🌑🌒🌓🌔🌝","3:","قمر الليلة {m}",":)","ارفع رأسك ✨",":(","\\u200f🌚"];',
      'const TAB_FX=["🌑🌒🌓🌔🌝","3:","Tonight’s moon {m}",":)","Look up ✨",":(","🌚"];'),
-    ('const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5",gold:"📀 ونتمنى أن نلتقي بكم يومًا ما",km:"🌍 قطعنا {k} كم",sirius:"الشعرى ترانا في {y}",fermi:"أين الجميع؟",dot:"أنت هنا ·"};',
+    ('const TAB_SP={see:"i see you :)",night:"ليش صاحي؟ :)",cat:">:3",wow:"📡 6EQUJ5",gold:"📀 يا ليت يجمعنا الزمان",km:"🌍 قطعنا {k} كم",sirius:"الشعرى ترانا في {y}",fermi:"أين الجميع؟",dot:"أنت هنا ·"};',
      'const TAB_SP={see:"i see you :)",night:"why are you up? :)",cat:">:3",wow:"📡 6EQUJ5",gold:"📀 hello from the children of planet Earth",km:"🌍 we’ve moved {k} km",sirius:"Sirius sees us in {y}",fermi:"where is everybody?",dot:"you are here ·"};'),
     ('const TAB_SOL=[">:)","callback complete_","admin override_","solve.","giggle.","*giggle*",">:D","📡 إشارة من Copper-9","⚠ overheating"];',
      'const TAB_SOL=[">:)","callback complete_","admin override_","solve.","giggle.","*giggle*",">:D","📡 a signal from Copper-9","⚠ overheating"];'),

@@ -26,7 +26,7 @@ for(const en of engines){const b=await pw[en].launch();
   const noOver=async()=>await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&(!document.querySelector('.xp-scr')||document.querySelector('.xp-scr').scrollWidth<=document.querySelector('.xp-scr').clientWidth+1))||await p.evaluate(()=>[document.documentElement.scrollWidth,(document.querySelector('.xp-scr')||{}).scrollWidth]);
   /* الرئيسية */
   await p.goto(file+'#home');await p.waitForTimeout(600);
-  await t('home teaser',async()=>await p.locator('#xp-home .xp-tease').count()===1);
+  await t('home teaser',async()=>{await p.waitForSelector('#xp-home .xp-tease',{timeout:9000}).catch(()=>{});return await p.locator('#xp-home .xp-tease').count()===1;}); // 3.18: البطاقة تُرسم حين يصل ملف الصالة (lazy/)
   if(scheme==='light'){await p.locator('#xp-home').scrollIntoViewIfNeeded();await p.waitForTimeout(300);await shot('0-home');}
   /* القاعة */
   await p.goto(file+'#exp');await p.waitForTimeout(900);

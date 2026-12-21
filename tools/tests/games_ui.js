@@ -13,7 +13,7 @@ for(const en of engines){const b=await pw[en].launch();
   const t=async(name,fn)=>{try{const r=await fn();const ok=r===true;if(!ok)fail++;log.push((ok?'ok   ':'FAIL ')+en+'/'+scheme+' '+name+(ok?'':' -> '+JSON.stringify(r)));}catch(e){fail++;log.push('EXC  '+en+'/'+scheme+' '+name+' -> '+e.message.split('\n')[0]);}};
   const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-'+n+'.jpg'),type:'jpeg',quality:60,scale:'css'});};
   await p.goto(file+'#home');await p.waitForTimeout(600);
-  await t('home teaser',async()=>await p.locator('#gm-home .gm-tease').count()===1);
+  await t('home teaser',async()=>{await p.waitForSelector('#gm-home .gm-tease',{timeout:9000}).catch(()=>{});return await p.locator('#gm-home .gm-tease').count()===1;}); // 3.18: البطاقة تُرسم حين يصل ملف الصالة (lazy/)
   if(scheme==='light'){await p.locator('#gm-home').scrollIntoViewIfNeeded();await p.waitForTimeout(300);await shot('0-home');}
   await p.goto(file+'#games');await p.waitForTimeout(700);
   await t('hall title',async()=>(await p.textContent('h1')).includes('صالة ألعاب')||await p.textContent('h1'));

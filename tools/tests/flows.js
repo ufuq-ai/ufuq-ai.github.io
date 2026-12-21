@@ -479,7 +479,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    for(const [k,v] of Object.entries({gold:.25,km:.30,sirius:.33,fermi:.37,dot:.40})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
      r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^🌍 قطعنا [\d,]+ كم$/).map(x=>+x.replace(/\D/g,''))];}
    const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
-   return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
+   return ok('gold','📀 يا ليت يجمعنا الزمان')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
      &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
  // 3.7.3: إشارات «آليات القتل»، كل واحدة بنصها، و«_» في آخرها هو المؤشر نفسه فلا يُكتب مرتين
  await t('tab: the Murder Drones signals, each exactly as written, never in the first round (3.7.3)',async()=>{const r={},L='\u200e',N='أفق الذكاء';

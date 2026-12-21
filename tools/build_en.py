@@ -304,6 +304,9 @@ out = ('<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">' +
        '<meta property="og:image:alt" content="AI Horizon: an encyclopedia of astronomy, space and artificial intelligence"><meta name="twitter:card" content="summary_large_image">'
        '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
        + head + '</head><body>' + body + GUARD + COPYSRC + GC + '</body></html>')
+# 3.18: the games hall and the experiments hall (between /*@hall*/ and /*@/hall*/ in the source) are Arabic-only, so the English
+# page leaves their code and styles out (in the Arabic site they are a file of their own, loaded when needed: see build_public.py)
+out = re.sub(r'/\*@hall\*/.*?/\*@/hall\*/', '', out, flags=re.S)
 for p in sys.argv[1:]:
     os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(out)
