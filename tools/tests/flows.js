@@ -1120,10 +1120,8 @@ await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps ope
   const kx=await p.evaluate(()=>({win:document.querySelectorAll('.tm-wsw .tm-won').length,sim:document.querySelectorAll('.tm-sim .tm-ctl').length,days:document.querySelectorAll('.tm-days li').length,path:document.querySelectorAll('.tm-path li').length,filter:!!document.querySelector('.tm-filter svg'),proj:document.querySelectorAll('.tm-proj article').length,tags:document.querySelectorAll('.tm-tags').length,quote:!!document.querySelector('.tm-quote'),fit:document.documentElement.scrollWidth<=innerWidth}));
   k.more=kx.win===1&&kx.sim===4&&kx.days===4&&kx.path===3&&kx.filter&&kx.proj===6&&kx.tags===2&&kx.quote&&kx.fit||kx; /* 3.17.1: ملف خالد كاملًا */
   require('fs').mkdirSync('shots',{recursive:true});await p.screenshot({path:'shots/chromium-tm1-khalid.jpg',fullPage:true,quality:70});
-  console.log('==IMG tm1-khalid\n'+require('fs').readFileSync('shots/chromium-tm1-khalid.jpg').toString('base64')+'\n==END tm1-khalid'); /* TEMP-SHOTS */
   await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),story:document.querySelectorAll('.tm-story li').length,said:!!document.querySelector('.tm-said'),fit:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:'shots/chromium-tm2-turki.jpg',fullPage:true,quality:70});
-  console.log('==IMG tm2-turki\n'+require('fs').readFileSync('shots/chromium-tm2-turki.jpg').toString('base64')+'\n==END tm2-turki'); /* TEMP-SHOTS */
   await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
   await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
   await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});

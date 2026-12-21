@@ -39,7 +39,7 @@ function tmWswSky(){const r=mulberry32(1004);let st="";for(let i=0;i<34;i++)st+=
 <path class="tm-trail" pathLength="1" d="M150 196Q206 150 262 66" fill="none" stroke="url(#tmw-x)" stroke-width="5" stroke-linecap="round"/>
 <g class="tm-rkt" transform="translate(268 56) rotate(32)"><path d="M0 -20C5 -14 6 -6 6 4V14H-6V4C-6 -6 -5 -14 0 -20Z" fill="#f4f1ff"/><circle cy="-4" r="2.6" fill="#8b5cff"/><path d="M-6 6L-11 15H-6ZM6 6L11 15H6Z" fill="#8b5cff"/><path class="tm-flame" d="M-4 15Q0 30 4 15Z" fill="#ffb347"/></g></svg>`;}
 function tmWsw(){const a=el("article","tm-wsw");
-  a.innerHTML=`<div class="tm-wsw-sky">${tmWswSky()}<div class="tm-wsw-head"><span class="tm-tag">أسبوع الفضاء العالمي 2026 · «ثورة الصواريخ»</span><h3>أنت مهندس المهمة</h3><p>محاكاة تفاعلية لإطلاق صاروخ فضائي، بناها مع Claude وعرضها في معرض المركز العلمي بالرياض.</p></div></div>`;
+  a.innerHTML=`<div class="tm-wsw-sky"><div class="tm-wsw-head"><span class="tm-tag">أسبوع الفضاء العالمي 2026 · «ثورة الصواريخ»</span><h3>أنت مهندس المهمة</h3><p>محاكاة تفاعلية لإطلاق صاروخ فضائي، بناها مع Claude وعرضها في معرض المركز العلمي بالرياض.</p></div>${tmWswSky()}</div>`;
   const b=el("div","tm-wsw-body");
   /* النتيجة */
   const won=el("div","tm-won"),md=el("span","tm-medal");md.setAttribute("aria-hidden","true");md.innerHTML=TM_ICON.medal;
