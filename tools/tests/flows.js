@@ -1121,12 +1121,13 @@ await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps ope
   k.more=kx.win===1&&kx.sim===4&&kx.days===4&&kx.path===3&&kx.filter&&kx.proj===6&&kx.tags===2&&kx.quote&&kx.fit||kx; /* 3.17.1: ملف خالد كاملًا */
   require('fs').mkdirSync('shots',{recursive:true});await p.screenshot({path:'shots/chromium-tm1-khalid.jpg',fullPage:true,quality:70});
   console.log('==IMG tm1-khalid\n'+require('fs').readFileSync('shots/chromium-tm1-khalid.jpg').toString('base64')+'\n==END tm1-khalid'); /* TEMP-SHOTS */
-  await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),fit:document.documentElement.scrollWidth<=innerWidth}));
+  await tap(1,5);const tr=await p.evaluate(()=>({h:location.hash,h1:document.querySelector('.tm h1')&&document.querySelector('.tm h1').textContent,both:!!document.querySelector('.tm-both'),whole:!!document.querySelector('.tm-half.whole'),story:document.querySelectorAll('.tm-story li').length,said:!!document.querySelector('.tm-said'),fit:document.documentElement.scrollWidth<=innerWidth}));
   await p.screenshot({path:'shots/chromium-tm2-turki.jpg',fullPage:true,quality:70});
+  console.log('==IMG tm2-turki\n'+require('fs').readFileSync('shots/chromium-tm2-turki.jpg').toString('base64')+'\n==END tm2-turki'); /* TEMP-SHOTS */
   await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
   await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
   await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});
   const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')&&k.more===true
-    &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.fit&&kb;
+    &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.story===4&&tr.said&&tr.fit&&kb;
   return ok||{locked,four,k,tr,kb};});
 console.log(log.join('\n'));await b.close();})();
