@@ -9,7 +9,7 @@ const engines=['chromium'].concat(process.argv.includes('--webkit')?['webkit']:[
 for(const en of engines){const b=await pw[en].launch();
  for(const scheme of ['light','dark']){
   const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:en==='chromium',hasTouch:true,colorScheme:scheme,locale:'ar'});
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const _g=p.goto.bind(p);p.goto=async(u,o)=>{const r=await _g(u,o);await p.waitForFunction(()=>!/#(exp|games)/.test(location.hash)||(typeof hallOK==='function'&&hallOK()&&!document.querySelector('.hall-wait')),null,{timeout:9000}).catch(()=>{});return r;}; // 3.18: الصالة والقاعة من lazy/، فالانتظارات الثابتة تبدأ من رسمهما
   await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   const t=async(name,fn)=>{try{const r=await fn();const ok=r===true;if(!ok)fail++;log.push((ok?'ok   ':'FAIL ')+en+'/'+scheme+' '+name+(ok?'':' -> '+JSON.stringify(r)));}catch(e){fail++;log.push('EXC  '+en+'/'+scheme+' '+name+' -> '+e.message.split('\n')[0]);}};
   const shot=async n=>{await p.screenshot({path:path.join(shots,en+'-'+scheme+'-x'+n+'.jpg'),type:'jpeg',quality:60,scale:'css'});};
@@ -26,7 +26,7 @@ for(const en of engines){const b=await pw[en].launch();
   const noOver=async()=>await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&(!document.querySelector('.xp-scr')||document.querySelector('.xp-scr').scrollWidth<=document.querySelector('.xp-scr').clientWidth+1))||await p.evaluate(()=>[document.documentElement.scrollWidth,(document.querySelector('.xp-scr')||{}).scrollWidth]);
   /* الرئيسية */
   await p.goto(file+'#home');await p.waitForTimeout(600);
-  await t('home teaser',async()=>await p.locator('#xp-home .xp-tease').count()===1);
+  await t('home teaser',async()=>{await p.waitForSelector('#xp-home .xp-tease',{timeout:9000}).catch(()=>{});return await p.locator('#xp-home .xp-tease').count()===1;}); // 3.18: البطاقة تُرسم حين يصل ملف الصالة (lazy/)
   if(scheme==='light'){await p.locator('#xp-home').scrollIntoViewIfNeeded();await p.waitForTimeout(300);await shot('0-home');}
   /* القاعة */
   await p.goto(file+'#exp');await p.waitForTimeout(900);
@@ -129,7 +129,7 @@ for(const en of engines){const b=await pw[en].launch();
   if(scheme==='light')await shot('18-ask');
   await t('no JS errors',async()=>errs.length===0||errs);
   await ctx.close();}
- if(en==='chromium'){const ctx=await b.newContext({viewport:{width:1280,height:900},locale:'ar'});const p=await ctx.newPage();await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
+ if(en==='chromium'){const ctx=await b.newContext({viewport:{width:1280,height:900},locale:'ar'});const p=await ctx.newPage();const _g=p.goto.bind(p);p.goto=async(u,o)=>{const r=await _g(u,o);await p.waitForFunction(()=>!/#(exp|games)/.test(location.hash)||(typeof hallOK==='function'&&hallOK()&&!document.querySelector('.hall-wait')),null,{timeout:9000}).catch(()=>{});return r;};await p.route(/fonts\.(googleapis|gstatic)\.com|goatcounter/,r=>r.abort());
   for(const [h,n] of [['#exp','hall'],['#exp-elements','elements'],['#exp-stars','stars']]){await p.goto(file+h);await p.waitForTimeout(900);if(h!=='#exp'){await p.click('#xp-ov .xp-begin');await p.waitForTimeout(300);const l=p.locator('#xp-ov .xp-later');if(await l.count())await l.click();await p.waitForTimeout(300);}if(h==='#exp-elements'){await p.click('.xp-elc[data-s="Au"]');await p.waitForTimeout(1200);}await p.screenshot({path:path.join(shots,'chromium-desk-x'+n+'.jpg'),type:'jpeg',quality:60});}
   await ctx.close();}
  await b.close();}

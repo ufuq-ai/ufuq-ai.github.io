@@ -152,7 +152,7 @@ await t('settings: language row with the English button',async()=>{await p.goto(
 // 1.13.1: محركات البحث ترى الصفحتين: كل صفحة تشير إلى أختها بـ hreflang، وsitemap.xml فيه الاثنتان
 await t('search engines: hreflang to the English page, and both in sitemap.xml',async()=>{const a=await p.evaluate(()=>[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l=>l.hreflang+'='+l.href).join(' '));
   const sm=require('fs').readFileSync(process.cwd()+'/../../sitemap.xml','utf8'),locs=[...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).join(' ');
-  return a==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'&&locs==='https://ufuq-ai.github.io/ https://ufuq-ai.github.io/en/'&&!await p.locator('meta[name=robots]').count()||[a,locs]});
+  return a==='ar=https://ufuq-ai.github.io/ en=https://ufuq-ai.github.io/en/ x-default=https://ufuq-ai.github.io/'&&locs.startsWith('https://ufuq-ai.github.io/ https://ufuq-ai.github.io/en/')&&/* 3.18: ومعهما صفحات المواضيع الثابتة (seo.js يفحصها) */!await p.locator('meta[name=robots]').count()||[a,locs]});
 // الوضع الفاتح والداكن (1.7): الزر يبدّل ويُحفظ، و«تلقائي» يرجع لإعداد الجهاز
 // 1.10.1: زر المظهر أُزيل من رأس الصفحة بطلب خالد، والمظهر يُغيَّر من الإعدادات فقط
 await t('theme set from settings and persists',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);
@@ -479,7 +479,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    for(const [k,v] of Object.entries({gold:.25,km:.30,sirius:.33,fermi:.37,dot:.40})){const [c,q]=await fwCtx({rnd:v});await tabLog(q);const a=await tabSeen(q,40000);await c.close();
      r[k]=[tabWhole(a).slice(0,4),tabRun1(a,/^🌍 قطعنا [\d,]+ كم$/).map(x=>+x.replace(/\D/g,''))];}
    const N='أفق الذكاء',km=r.km[1],ok=(k,x)=>r[k][0].slice(0,3).join('|')===[N,'\u200f🌑🌒🌓🌔🌝',N].join('|')&&r[k][0][3]===x;
-   return ok('gold','📀 ونتمنى أن نلتقي بكم يومًا ما')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
+   return ok('gold','📀 يا ليت يجمعنا الزمان')&&ok('sirius','الشعرى ترانا في 2018')&&ok('fermi','أين الجميع؟')&&ok('dot','أنت هنا ·')
      &&km.length===6&&km.every((x,i)=>!i||Math.abs(x-km[i-1]-30)<=1)&&km[0]>300&&km[0]<1200&&!r.gold[1].length||r;});
  // 3.7.3: إشارات «آليات القتل»، كل واحدة بنصها، و«_» في آخرها هو المؤشر نفسه فلا يُكتب مرتين
  await t('tab: the Murder Drones signals, each exactly as written, never in the first round (3.7.3)',async()=>{const r={},L='\u200e',N='أفق الذكاء';

@@ -136,21 +136,48 @@ out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG
  +SPLASH+BAR+LDJSON+
  '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
  +head+'</head><body>'+body+GUARD+COPYSRC+SW+GC+'</body></html>')
+# 3.18: صالة الألعاب وقاعة التجارب (ما بين علامتي /*@hall*/ و/*@/hall*/ في المصدر) في ملفين مستقلين في lazy/، ببصمة في الاسم
+# حتى يأخذ الزائر الجديد منهما مع كل تحديث. تُحمَّلان وقت الحاجة (hallNeed في المصدر)، فلا تنتظرهما الشاشة الأولى.
+HJ=re.compile(r'/\*@hall\*/(.*?)/\*@/hall\*/',re.S)
+hall_js='\n'.join(HJ.findall(out[out.index('<body>'):]));hall_css='\n'.join(HJ.findall(out[:out.index('<body>')]))
+assert hall_js and hall_css and out.count('const HALL_JS="",HALL_CSS="";')==1,'build_public: the 3.18 hall markers changed; update the 3.18 part'
+out=HJ.sub('',out)
+# 3.18: من لا يشغّل الكود (وبعض محركات البحث) يجد روابط صفحات المواضيع الثابتة (tools/seo.py)
+import seo as _seo
+_S,_T,_K,_ = _seo.data(src)
+NOSCRIPT=('<noscript><nav class="wrap" style="padding:24px 20px"><h2>مواضيع الموسوعة</h2><ul>'+''.join('<li><a href="topic/%s/">%s</a></li>'%(t['id'],t['name']) for t in _S)
+ +'<li><a href="glossary/">قاموس مصطلحات الفلك والفضاء</a></li></ul></nav></noscript>')
+assert out.count('</main>')==1
+out=out.replace('</main>','</main>'+NOSCRIPT,1)
+hj='lazy/hall-%s.js'%hashlib.sha1(hall_js.encode()).hexdigest()[:10];hc='lazy/hall-%s.css'%hashlib.sha1(hall_css.encode()).hexdigest()[:10]
+out=out.replace('const HALL_JS="",HALL_CSS="";','const HALL_JS="%s",HALL_CSS="%s";'%(hj,hc))
 ncal=0
 for p in sys.argv[1:]:
+    ld=os.path.join(os.path.dirname(os.path.abspath(p)),'lazy');os.makedirs(ld,exist_ok=True)
+    for f in os.listdir(ld):
+        if re.fullmatch(r'hall-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(ld,f))
+    open(os.path.join(ld,os.path.basename(hj)),'w',encoding='utf-8').write('/* أفق الذكاء: صالة الألعاب وقاعة التجارب (3.18). © 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. */\n'+hall_js)
+    open(os.path.join(ld,os.path.basename(hc)),'w',encoding='utf-8').write(hall_css)
     open(p,'w',encoding='utf-8').write(out)
     ncal=calfiles.write(src,os.path.dirname(os.path.abspath(p)))  # cal/*.ics next to the page, for «أضف إلى تقويمك» on iPhone
 # sitemap.xml next to the page, for search engines: the Arabic page and the English one (1.13.1), one URL each, because the
 # site navigates by #hash, which search engines ignore. Both pages also link to each other with hreflang (above and in build_en.py).
 # lastmod = the newest date in «سجل التحديثات» (CHANGELOG), so it changes only when the site is actually updated.
 cl=src[src.index('const CHANGELOG=['):];cl=cl[:cl.index('\n];')]
+# 3.18: صفحات ثابتة لمواضيع الموسوعة والقاموس (tools/seo.py)، تُكتب بجانب index.html الأصلي فقط، وتدخل خريطة الموقع
+import seo
+SEO=[]
+for p in sys.argv[1:]:
+    if os.path.abspath(p)==os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html'):
+        SEO=seo.build(src)[0]
 last=max(re.findall(r'date:"(\d{4}-\d{2}-\d{2})"',cl))
 SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'
- '  <url>\n    <loc>https://ufuq-ai.github.io/en/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n</urlset>\n')
+ '  <url>\n    <loc>https://ufuq-ai.github.io/en/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'
+ +''.join('  <url>\n    <loc>https://ufuq-ai.github.io/'+x+'</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n' for x in SEO)+'</urlset>\n')
 for p in sys.argv[1:]:
     open(os.path.join(os.path.dirname(os.path.abspath(p)),'sitemap.xml'),'w',encoding='utf-8').write(SITEMAP)
-print('built',len(out),'marked',marked,'+',marked_more,'build',bid,'calendar files',ncal,'sitemap',last)
+print('built',len(out),'seo pages',len(SEO),'hall',len(hall_js)+len(hall_css),'marked',marked,'+',marked_more,'build',bid,'calendar files',ncal,'sitemap',last)
 # The English edition (en/index.html, from tools/build_en.py) is rebuilt with the site's own index.html, so it never
 # falls behind the Arabic. A problem there is printed here but never stops the Arabic build.
 import subprocess
