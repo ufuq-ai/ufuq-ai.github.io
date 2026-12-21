@@ -83,12 +83,12 @@ function renderTeam(k){
     /* شمس الشعار، من رسم الشعار نفسه */
     const sp=el("div","tm-spec"),lg=el("div","tm-spec-logo");lg.innerHTML=teamLogo("turki",true);
     const tx=el("div");tx.append(el("b",null,"شمس الشعار"),el("p",null,"في شعار أفق، الشمس دائرة ذهبية فوق الأفق وعلى يمينه، وحولها هالة ضوء ضعف حجمها تقريبًا. وهي النقطة الوحيدة الدافئة في شعار كله بنفسجي."));
-    sp.append(lg,tx);body.append(el("h2","tm-h2","الشمس في الشعار"),sp);
+    sp.append(lg,tx);body.append(sp);
     const q=el("blockquote","tm-word");q.append(el("p",null,"مكان محجوز لكلمة تركي."),el("small",null,"قريبًا"));body.append(q);
   }
   /* نصف الشعار، أو الشعار كاملًا */
   const h=el("div","tm-half"+(both?" whole":"")),lg=el("div","tm-logo");lg.innerHTML=teamLogo(k,both);const tx=el("div");
-  if(both)tx.append(el("b",null,"اكتمل الشعار"),el("p",null,"وجدت الصفحتين: أفق بنفسجي، وشمس ذهبية تطلع فوقه. هذا هو «أفق الذكاء»، وهؤلاء من صنعوه."));
+  if(both)tx.append(el("b",null,"اكتمل الشعار"),el("p",null,"وجدت الصفحتين: أفق بنفسجي، وشمس ذهبية تطلع فوقه. هذا هو «أفق الذكاء»، وهذان من صنعاه."));
   else tx.append(el("p",null,T.half),el("p","tm-prog","وجدت 1 من صفحتي الفريق"));
   h.append(lg,tx);body.append(h);
   if(both){const a=el("a","tm-btn","إلى ملف "+(other==="khalid"?"خالد":"تركي")+" ←");a.href="#"+other;body.append(a);}
