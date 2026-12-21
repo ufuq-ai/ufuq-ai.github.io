@@ -11,6 +11,7 @@ const TM_ICON={
  yt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>`,
  case:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M10.5 8v3l2 1.5"/></svg>`,
  md:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12.5h7M8.5 16h4.5"/><circle cx="16.5" cy="16" r=".6" fill="currentColor"/></svg>`,
+ phones:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6"/></svg>`,
  team:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="3.8" r="1.6"/><circle cx="19.8" cy="9.5" r="1.6"/><circle cx="16.8" cy="19" r="1.6"/><circle cx="7.2" cy="19" r="1.6"/><circle cx="4.2" cy="9.5" r="1.6"/><path d="M12 5.4v4M18.3 10.1l-3.8 1.2M15.9 17.6l-2.4-3.4M8.1 17.6l2.4-3.4M5.7 10.1l3.8 1.2"/></svg>`
 };
 /* أنبوب «فلتريشن»: مكبس يضغط ماء ملوّثًا عبر القطن ثم الرمل ثم الفحم النشط */
@@ -25,14 +26,42 @@ function tmFilter(){const r=mulberry32(2026);let s="",c="",k="";
 <path d="M168 36V200q0 8 8 8h28q8 0 8-8V36" fill="url(#tmf-g)" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/><path d="M186 208v12h8v-12" fill="none" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/>
 <g class="tf-drop" fill="#7fd4ff"><path d="M190 226c-3 5-4 7-4 9a4 4 0 0 0 8 0c0-2-1-4-4-9z"/><path class="d2" d="M190 244c-2.4 4-3.2 5.6-3.2 7.2a3.2 3.2 0 0 0 6.4 0c0-1.6-.8-3.2-3.2-7.2z"/></g>
 ${lab(15,"مكبس يضغط")}${lab(51,"ماء ملوّث")}${lab(85,"قطن")}${lab(127,"رمل")}${lab(171,"فحم نشط")}${lab(238,"ماء أنقى")}</svg>`;}
+/* أسبوع الفضاء العالمي 2026: لوحة تعيد رسم فكرة بنر مشروعه ومحاكاته، بلا صور (بقرار خالد «بدون صور») */
+function tmWswSky(){const r=mulberry32(1004);let st="";for(let i=0;i<34;i++)st+=`<circle class="tw" cx="${(r()*400).toFixed(1)}" cy="${(r()*130).toFixed(1)}" r="${(.4+r()*1).toFixed(2)}" style="--t:${(2.5+r()*3).toFixed(1)}s;--d:-${(r()*4).toFixed(1)}s"/>`;
+  return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="direction:ltr"><defs>
+<radialGradient id="tmw-e" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#5fa8ff"/><stop offset=".45" stop-color="#1f5fbf"/><stop offset="1" stop-color="#0a1f4d"/></radialGradient>
+<linearGradient id="tmw-x" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffcd7a" stop-opacity="0"/><stop offset=".6" stop-color="#ffcd7a" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
+<filter id="tmw-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<g fill="#fff" opacity=".85">${st}</g>
+<ellipse class="tm-orb" cx="200" cy="262" rx="236" ry="150" fill="none" stroke="#c4abff" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 6"/>
+<ellipse cx="200" cy="300" rx="260" ry="118" fill="#5fa8ff" opacity=".35" filter="url(#tmw-b)"/><ellipse cx="200" cy="300" rx="250" ry="110" fill="url(#tmw-e)"/>
+<path d="M92 214c10-14 30-20 44-16s14 12 34 10M232 200c16-6 30-2 40 6M300 214c8-6 20-8 30-4" stroke="#7fd99a" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path class="tm-trail" pathLength="1" d="M150 196Q206 150 262 66" fill="none" stroke="url(#tmw-x)" stroke-width="5" stroke-linecap="round"/>
+<g class="tm-rkt" transform="translate(268 56) rotate(32)"><path d="M0 -20C5 -14 6 -6 6 4V14H-6V4C-6 -6 -5 -14 0 -20Z" fill="#f4f1ff"/><circle cy="-4" r="2.6" fill="#8b5cff"/><path d="M-6 6L-11 15H-6ZM6 6L11 15H6Z" fill="#8b5cff"/><path class="tm-flame" d="M-4 15Q0 30 4 15Z" fill="#ffb347"/></g></svg>`;}
+function tmWsw(){const a=el("article","tm-wsw");
+  a.innerHTML=`<div class="tm-wsw-sky">${tmWswSky()}<div class="tm-wsw-head"><span class="tm-tag">أسبوع الفضاء العالمي 2026 · «ثورة الصواريخ»</span><h3>أنت مهندس المهمة</h3><p>محاكاة تفاعلية لإطلاق صاروخ فضائي، بناها مع Claude وعرضها في معرض المركز العلمي بالرياض.</p></div></div>`;
+  const b=el("div","tm-wsw-body");
+  /* النتيجة */
+  const won=el("div","tm-won"),md=el("span","tm-medal");md.setAttribute("aria-hidden","true");md.innerHTML=TM_ICON.medal;
+  const wt=el("div");wt.append(el("b",null,"المركز الأول على منطقة الرياض"),el("p",null,"ومرشّح مع ثلاثة آخرين لمسابقة على مستوى المملكة."));won.append(md,wt);b.append(won);
+  /* كيف تعمل المحاكاة: لوحة تحكم مرسومة على فكرتها (توضيح، لا أرقام من المحاكاة نفسها) */
+  const sim=el("div","tm-sim");sim.append(el("p","tm-sim-t","في المحاكاة أنت تقرر: غيّر الإعدادات، ثم أطلق، وشاهد هل تكفي سرعة صاروخك ليدخل المدار."));
+  [["دفع المحرك",.82],["الوقود",.7],["كتلة الصاروخ",.38]].forEach(([t,v])=>{const r=el("div","tm-ctl"),bar=el("span","tm-bar"),f=el("i");f.style.setProperty("--v",v);bar.append(f);r.append(el("span",null,t),bar);sim.append(r);});
+  const stg=el("div","tm-ctl"),dots=el("span","tm-stg");for(let i=0;i<3;i++)dots.append(el("i",i<2?"on":null));stg.append(el("span",null,"عدد المراحل"),dots);sim.append(stg);
+  const sp=el("div","tm-speed"),track=el("span","tm-track"),fill=el("i"),mk=el("b",null,"سرعة المدار ≈ 7.8 كم/ث");track.append(fill,mk);sp.append(el("span",null,"سرعة الصاروخ"),track);sim.append(sp);
+  const res=el("div","tm-res");res.append(el("span","tm-stars","★★★"),el("b",null,"دخلت الحمولة المدار!"),el("small",null,"وإن فشلت، تشرح لك المحاكاة السبب لتعيد المحاولة."));sim.append(res);
+  b.append(sim);
+  /* القصة بالأيام */
+  const ol=el("ol","tm-days");[["4 أكتوبر","عرف بدعوة المدارس، واختار فكرة المحاكاة في اليوم نفسه"],["5 أكتوبر","آخر موعد للترشيح، نهاية الدوام"],["6 إلى 8 أكتوبر","المعرض: وقف عند مشروعه، والزوار يطلقون صواريخهم"],["النتيجة","المركز الأول على منطقة الرياض، من بين 20 مشروعًا اختيرت للعرض"]]
+    .forEach(([d,t],i,A)=>{const li=el("li",i===A.length-1?"now":null);li.append(el("small",null,d),el("span",null,t));ol.append(li);});
+  b.append(ol);
+  const ch=el("ul","tm-chips");[["20","مشروعًا فقط اختيرت للعرض، ومشروعه منها"],["4","مرشّحين لمسابقة على مستوى المملكة، وهو منهم"],["gift","وهدية من مدرسته: سماعة، وشهادة مميزة"]].forEach(([n,t])=>{const li=el("li"),b=el("b");if(n==="gift"){b.className="ic";b.setAttribute("aria-hidden","true");b.innerHTML=TM_ICON.phones;}else b.textContent=n;li.append(b,t);ch.append(li);});
+  b.append(ch);a.append(b);return a;}
 function teamKhalidMore(body){
   const head=(t,sub)=>{const h=el("div","tm-sec");h.append(el("h2","tm-h2",t));if(sub)h.append(el("p","tm-sub",sub));body.append(h);};
   /* إنجازاته */
   head("إنجازاته");
-  const win=el("article","tm-win");
-  win.innerHTML=`<div class="tm-medal" aria-hidden="true">${TM_ICON.medal}</div><div><span class="tm-tag">أسبوع الفضاء العالمي 2026 · المركز العلمي بالرياض</span><h3>المركز الأول على منطقة الرياض</h3><p>بمشروعه «أنت مهندس المهمة»، وهو محاكاة تعليمية عرضها بنفسه لزوار الفعالية.</p></div>
-<ul class="tm-chips"><li><b>20</b>مشروعًا فقط اختيرت للعرض، ومشروعه منها</li><li><b>4</b>مرشّحين لمسابقة على مستوى المملكة، وهو منهم</li></ul>`;
-  body.append(win);
+  body.append(tmWsw());
   const mdk=el("article","tm-mdk"),pth=el("ol","tm-path");
   [["suit","بدلة نوفا الذكية","تراقب رائد الفضاء وتحميه"],["band","السوار الذكي","البدلة كلها في سوار"],["tube","فلتريشن","المشروع النهائي",1]].forEach(([i,t,s,f])=>{const li=el("li",f?"fin":null),ic=el("i");ic.innerHTML=TM_ICON[i];ic.setAttribute("aria-hidden","true");li.append(ic,el("b",null,t),el("small",null,s));pth.append(li);});
   const fl=el("div","tm-filter"),fs=el("div","tm-filter-art");fs.innerHTML=tmFilter();

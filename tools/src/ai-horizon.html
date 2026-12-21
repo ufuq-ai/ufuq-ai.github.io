@@ -3933,13 +3933,11 @@ html.xp-pr .a2hs{display:none!important}
 .tm-sec .tm-h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--tm-line),transparent)}
 .tm-sub{color:var(--tm-mute);font-size:.88rem;line-height:1.75;margin-top:4px}
 .tm-tag{display:block;font-size:.78rem;font-weight:600;color:#ffcd7a;line-height:1.6}
-.tm-win{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;padding:18px;border-radius:20px;border:1px solid rgba(255,205,122,.38);background:linear-gradient(140deg,rgba(255,205,122,.14),rgba(139,92,255,.1) 55%,rgba(255,255,255,.02));box-shadow:0 0 40px rgba(255,205,122,.07)}
-.tm-medal svg{display:block;width:64px;height:80px;filter:drop-shadow(0 6px 16px rgba(255,180,80,.35))}
+.tm-medal svg{display:block;width:52px;height:66px;filter:drop-shadow(0 6px 16px rgba(255,180,80,.35))}
 .tm-medal .tm-shine{animation:tm-ghost 3.4s ease-in-out infinite}
-.tm-win h3{font-size:clamp(1.15rem,4.8vw,1.4rem);line-height:1.5;margin:2px 0 4px}
-.tm-win p{font-size:.95rem;color:var(--tm-mute);line-height:1.8}
-.tm-chips{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.tm-chips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tm-chips li{display:flex;align-items:center;gap:10px;border:1px solid var(--tm-line);border-radius:14px;padding:8px 12px;font-size:.88rem;line-height:1.6;background:rgba(255,255,255,.04)}
+.tm-chips b.ic{color:#ffcd7a;display:grid;place-items:center}.tm-chips b.ic svg{width:22px;height:22px}
 .tm-chips b{flex:none;min-width:2.2rem;text-align:center;color:#ffcd7a;font-family:var(--f-display);font-size:1.35rem;line-height:1.2}
 .tm-mdk{border:1px solid var(--tm-line);border-radius:20px;padding:18px;background:var(--tm-card)}
 .tm-mdk>.tm-tag{color:var(--tm-a)}
@@ -3982,6 +3980,49 @@ html.xp-pr .a2hs{display:none!important}
 .tm-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tm-tags li{border:1px solid var(--tm-line);border-radius:999px;padding:4px 13px;font-size:.88rem;background:rgba(255,255,255,.045);line-height:1.7}
 @media (prefers-reduced-motion:reduce){.tm-filter *,.tm-medal *{animation:none!important}}
+.tm-wsw{border:1px solid rgba(255,205,122,.38);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,205,122,.06),rgba(139,92,255,.06));box-shadow:0 0 40px rgba(255,205,122,.07)}
+.tm-wsw-sky{position:relative;background:radial-gradient(90% 80% at 50% 0%,#1c1450,#0a0820)}
+.tm-wsw-sky svg{display:block;width:100%;height:clamp(200px,52vw,280px)}
+.tm-wsw-head{position:absolute;inset:0 0 auto;padding:16px 18px;text-align:center}
+.tm-wsw-head h3{font-size:clamp(1.5rem,7vw,2rem);line-height:1.4;margin-top:2px;background:linear-gradient(90deg,#e6dbff,#c4abff 45%,#ffcd7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tm-wsw-head p{font-size:.88rem;color:#d9d3ee;line-height:1.7;max-width:34ch;margin-inline:auto}
+.tm-wsw .tm-trail{stroke-dasharray:1;stroke-dashoffset:1;animation:fxdraw 1.6s .3s ease forwards}
+.tm-wsw .tm-rkt{animation:tm-fly 1.6s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tm-fly{from{opacity:0;transform:translate(150px,196px) rotate(32deg) scale(.6)}to{opacity:1;transform:translate(268px,56px) rotate(32deg)}}
+.tm-wsw .tm-flame{transform-box:fill-box;transform-origin:top;animation:tm-flick .18s ease-in-out infinite alternate}
+@keyframes tm-flick{to{transform:scaleY(.7)}}
+.tm-wsw .tm-orb{animation:tm-dash 30s linear infinite}
+@keyframes tm-dash{to{stroke-dashoffset:-220}}
+.tm-wsw-body{display:grid;gap:14px;padding:16px 16px 18px}
+.tm-won{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,rgba(255,205,122,.16),rgba(255,205,122,.03));border:1px solid rgba(255,205,122,.3)}
+.tm-won b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(1.1rem,4.6vw,1.3rem);color:#ffe2a8;line-height:1.45}
+.tm-won p{font-size:.9rem;color:var(--tm-mute);line-height:1.7}
+.tm-sim{border:1px solid var(--tm-line);border-radius:16px;padding:14px;background:rgba(10,8,32,.55);display:grid;gap:10px}
+.tm-sim-t{font-size:.9rem;line-height:1.75;color:#d9d3ee}
+.tm-ctl,.tm-speed{display:grid;grid-template-columns:6.5rem 1fr;align-items:center;gap:10px;font-size:.85rem;color:var(--tm-mute)}
+.tm-bar,.tm-track{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:visible}
+.tm-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--v) * 100%);border-radius:inherit;background:linear-gradient(to left,#c4abff,#8b5cff);animation:tm-fill 1.2s .4s cubic-bezier(.2,.8,.2,1) both}
+.tm-bar i::after{content:"";position:absolute;inset-inline-end:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#f4f1ff;box-shadow:0 0 0 3px rgba(139,92,255,.45)}
+@keyframes tm-fill{from{width:0}}
+.tm-stg{display:flex;gap:8px}
+.tm-stg i{width:22px;height:10px;border-radius:4px;border:1px solid var(--tm-line);background:transparent}
+.tm-stg i.on{background:#8b5cff;border-color:#8b5cff}
+.tm-speed{grid-template-columns:6.5rem 1fr;margin-top:18px}
+.tm-track i{position:absolute;inset-block:0;inset-inline-start:0;width:84%;border-radius:inherit;background:linear-gradient(to left,#ffcd7a,#7fd4ff);animation:tm-fill 1.8s .6s cubic-bezier(.3,.7,.2,1) both}
+.tm-track b{position:absolute;inset-inline-start:84%;bottom:14px;transform:translateX(50%);white-space:nowrap;font-size:.72rem;font-weight:600;color:#ffcd7a}
+.tm-track b::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:16px;margin-left:-1px;background:#ffcd7a}
+.tm-res{display:grid;justify-items:center;text-align:center;gap:0;padding-top:6px;border-top:1px dashed var(--tm-line)}
+.tm-stars{color:#ffcd7a;font-size:1.4rem;line-height:1.4;text-shadow:0 0 12px rgba(255,205,122,.6)}
+.tm-res b{font-family:var(--f-display);font-weight:700}
+.tm-res small{font-size:.8rem;color:var(--tm-mute);line-height:1.6}
+.tm-days{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.tm-days::before{content:"";position:absolute;top:12px;bottom:12px;inset-inline-start:5px;width:2px;background:linear-gradient(#8b5cff,#ffcd7a);opacity:.55;border-radius:2px}
+.tm-days li{position:relative;padding:6px 26px 6px 0;padding-inline:26px 0;line-height:1.7}
+.tm-days li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:12px;height:12px;border-radius:50%;background:#120c30;border:2px solid #c4abff}
+.tm-days li.now::before{background:#ffcd7a;border-color:#ffcd7a;box-shadow:0 0 12px #ffcd7a}
+.tm-days small{display:block;font-size:.8rem;color:var(--tm-a);font-weight:600}
+.tm-days span{font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.tm-wsw *{animation:none!important}.tm-wsw .tm-trail{stroke-dashoffset:0}}
 </style>
 
 <script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},r=document.documentElement;if([.9,1.15,1.3].indexOf(u.fs)>-1)r.style.setProperty("--fs",u.fs);if(u.red)r.classList.add("red-mode");if(u.fun)r.classList.add("fun-on");if(u.look==="classic")r.classList.add("classic");if(u.theme==="light"||u.theme==="dark")r.setAttribute("data-theme",u.theme);var n=Date.now();if(n>=1796763600000&&n<1797541200000&&u.sea!==false&&r.lang!=="en")r.classList.add("sea-on");}catch(e){}</script>
@@ -16185,6 +16226,7 @@ const TM_ICON={
  yt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>`,
  case:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M10.5 8v3l2 1.5"/></svg>`,
  md:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 12.5h7M8.5 16h4.5"/><circle cx="16.5" cy="16" r=".6" fill="currentColor"/></svg>`,
+ phones:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6"/></svg>`,
  team:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="3.8" r="1.6"/><circle cx="19.8" cy="9.5" r="1.6"/><circle cx="16.8" cy="19" r="1.6"/><circle cx="7.2" cy="19" r="1.6"/><circle cx="4.2" cy="9.5" r="1.6"/><path d="M12 5.4v4M18.3 10.1l-3.8 1.2M15.9 17.6l-2.4-3.4M8.1 17.6l2.4-3.4M5.7 10.1l3.8 1.2"/></svg>`
 };
 /* أنبوب «فلتريشن»: مكبس يضغط ماء ملوّثًا عبر القطن ثم الرمل ثم الفحم النشط */
@@ -16199,14 +16241,42 @@ function tmFilter(){const r=mulberry32(2026);let s="",c="",k="";
 <path d="M168 36V200q0 8 8 8h28q8 0 8-8V36" fill="url(#tmf-g)" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/><path d="M186 208v12h8v-12" fill="none" stroke="#e6dbff" stroke-opacity=".7" stroke-width="1.6"/>
 <g class="tf-drop" fill="#7fd4ff"><path d="M190 226c-3 5-4 7-4 9a4 4 0 0 0 8 0c0-2-1-4-4-9z"/><path class="d2" d="M190 244c-2.4 4-3.2 5.6-3.2 7.2a3.2 3.2 0 0 0 6.4 0c0-1.6-.8-3.2-3.2-7.2z"/></g>
 ${lab(15,"مكبس يضغط")}${lab(51,"ماء ملوّث")}${lab(85,"قطن")}${lab(127,"رمل")}${lab(171,"فحم نشط")}${lab(238,"ماء أنقى")}</svg>`;}
+/* أسبوع الفضاء العالمي 2026: لوحة تعيد رسم فكرة بنر مشروعه ومحاكاته، بلا صور (بقرار خالد «بدون صور») */
+function tmWswSky(){const r=mulberry32(1004);let st="";for(let i=0;i<34;i++)st+=`<circle class="tw" cx="${(r()*400).toFixed(1)}" cy="${(r()*130).toFixed(1)}" r="${(.4+r()*1).toFixed(2)}" style="--t:${(2.5+r()*3).toFixed(1)}s;--d:-${(r()*4).toFixed(1)}s"/>`;
+  return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="direction:ltr"><defs>
+<radialGradient id="tmw-e" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#5fa8ff"/><stop offset=".45" stop-color="#1f5fbf"/><stop offset="1" stop-color="#0a1f4d"/></radialGradient>
+<linearGradient id="tmw-x" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffcd7a" stop-opacity="0"/><stop offset=".6" stop-color="#ffcd7a" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
+<filter id="tmw-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<g fill="#fff" opacity=".85">${st}</g>
+<ellipse class="tm-orb" cx="200" cy="262" rx="236" ry="150" fill="none" stroke="#c4abff" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 6"/>
+<ellipse cx="200" cy="300" rx="260" ry="118" fill="#5fa8ff" opacity=".35" filter="url(#tmw-b)"/><ellipse cx="200" cy="300" rx="250" ry="110" fill="url(#tmw-e)"/>
+<path d="M92 214c10-14 30-20 44-16s14 12 34 10M232 200c16-6 30-2 40 6M300 214c8-6 20-8 30-4" stroke="#7fd99a" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path class="tm-trail" pathLength="1" d="M150 196Q206 150 262 66" fill="none" stroke="url(#tmw-x)" stroke-width="5" stroke-linecap="round"/>
+<g class="tm-rkt" transform="translate(268 56) rotate(32)"><path d="M0 -20C5 -14 6 -6 6 4V14H-6V4C-6 -6 -5 -14 0 -20Z" fill="#f4f1ff"/><circle cy="-4" r="2.6" fill="#8b5cff"/><path d="M-6 6L-11 15H-6ZM6 6L11 15H6Z" fill="#8b5cff"/><path class="tm-flame" d="M-4 15Q0 30 4 15Z" fill="#ffb347"/></g></svg>`;}
+function tmWsw(){const a=el("article","tm-wsw");
+  a.innerHTML=`<div class="tm-wsw-sky">${tmWswSky()}<div class="tm-wsw-head"><span class="tm-tag">أسبوع الفضاء العالمي 2026 · «ثورة الصواريخ»</span><h3>أنت مهندس المهمة</h3><p>محاكاة تفاعلية لإطلاق صاروخ فضائي، بناها مع Claude وعرضها في معرض المركز العلمي بالرياض.</p></div></div>`;
+  const b=el("div","tm-wsw-body");
+  /* النتيجة */
+  const won=el("div","tm-won"),md=el("span","tm-medal");md.setAttribute("aria-hidden","true");md.innerHTML=TM_ICON.medal;
+  const wt=el("div");wt.append(el("b",null,"المركز الأول على منطقة الرياض"),el("p",null,"ومرشّح مع ثلاثة آخرين لمسابقة على مستوى المملكة."));won.append(md,wt);b.append(won);
+  /* كيف تعمل المحاكاة: لوحة تحكم مرسومة على فكرتها (توضيح، لا أرقام من المحاكاة نفسها) */
+  const sim=el("div","tm-sim");sim.append(el("p","tm-sim-t","في المحاكاة أنت تقرر: غيّر الإعدادات، ثم أطلق، وشاهد هل تكفي سرعة صاروخك ليدخل المدار."));
+  [["دفع المحرك",.82],["الوقود",.7],["كتلة الصاروخ",.38]].forEach(([t,v])=>{const r=el("div","tm-ctl"),bar=el("span","tm-bar"),f=el("i");f.style.setProperty("--v",v);bar.append(f);r.append(el("span",null,t),bar);sim.append(r);});
+  const stg=el("div","tm-ctl"),dots=el("span","tm-stg");for(let i=0;i<3;i++)dots.append(el("i",i<2?"on":null));stg.append(el("span",null,"عدد المراحل"),dots);sim.append(stg);
+  const sp=el("div","tm-speed"),track=el("span","tm-track"),fill=el("i"),mk=el("b",null,"سرعة المدار ≈ 7.8 كم/ث");track.append(fill,mk);sp.append(el("span",null,"سرعة الصاروخ"),track);sim.append(sp);
+  const res=el("div","tm-res");res.append(el("span","tm-stars","★★★"),el("b",null,"دخلت الحمولة المدار!"),el("small",null,"وإن فشلت، تشرح لك المحاكاة السبب لتعيد المحاولة."));sim.append(res);
+  b.append(sim);
+  /* القصة بالأيام */
+  const ol=el("ol","tm-days");[["4 أكتوبر","عرف بدعوة المدارس، واختار فكرة المحاكاة في اليوم نفسه"],["5 أكتوبر","آخر موعد للترشيح، نهاية الدوام"],["6 إلى 8 أكتوبر","المعرض: وقف عند مشروعه، والزوار يطلقون صواريخهم"],["النتيجة","المركز الأول على منطقة الرياض، من بين 20 مشروعًا اختيرت للعرض"]]
+    .forEach(([d,t],i,A)=>{const li=el("li",i===A.length-1?"now":null);li.append(el("small",null,d),el("span",null,t));ol.append(li);});
+  b.append(ol);
+  const ch=el("ul","tm-chips");[["20","مشروعًا فقط اختيرت للعرض، ومشروعه منها"],["4","مرشّحين لمسابقة على مستوى المملكة، وهو منهم"],["gift","وهدية من مدرسته: سماعة، وشهادة مميزة"]].forEach(([n,t])=>{const li=el("li"),b=el("b");if(n==="gift"){b.className="ic";b.setAttribute("aria-hidden","true");b.innerHTML=TM_ICON.phones;}else b.textContent=n;li.append(b,t);ch.append(li);});
+  b.append(ch);a.append(b);return a;}
 function teamKhalidMore(body){
   const head=(t,sub)=>{const h=el("div","tm-sec");h.append(el("h2","tm-h2",t));if(sub)h.append(el("p","tm-sub",sub));body.append(h);};
   /* إنجازاته */
   head("إنجازاته");
-  const win=el("article","tm-win");
-  win.innerHTML=`<div class="tm-medal" aria-hidden="true">${TM_ICON.medal}</div><div><span class="tm-tag">أسبوع الفضاء العالمي 2026 · المركز العلمي بالرياض</span><h3>المركز الأول على منطقة الرياض</h3><p>بمشروعه «أنت مهندس المهمة»، وهو محاكاة تعليمية عرضها بنفسه لزوار الفعالية.</p></div>
-<ul class="tm-chips"><li><b>20</b>مشروعًا فقط اختيرت للعرض، ومشروعه منها</li><li><b>4</b>مرشّحين لمسابقة على مستوى المملكة، وهو منهم</li></ul>`;
-  body.append(win);
+  body.append(tmWsw());
   const mdk=el("article","tm-mdk"),pth=el("ol","tm-path");
   [["suit","بدلة نوفا الذكية","تراقب رائد الفضاء وتحميه"],["band","السوار الذكي","البدلة كلها في سوار"],["tube","فلتريشن","المشروع النهائي",1]].forEach(([i,t,s,f])=>{const li=el("li",f?"fin":null),ic=el("i");ic.innerHTML=TM_ICON[i];ic.setAttribute("aria-hidden","true");li.append(ic,el("b",null,t),el("small",null,s));pth.append(li);});
   const fl=el("div","tm-filter"),fs=el("div","tm-filter-art");fs.innerHTML=tmFilter();
