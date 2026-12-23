@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [a, b, c, d, f, h, j, k]
+        part: [a, b, e, g, i2, j]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -20,5 +20,5 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
       - run: |
           cd tools/tests/tmp-sky && mkdir -p shots
-          B=webkit timeout 480 node t.mjs ${{ matrix.part }} .5 || true
+          B=webkit timeout 200 node t.mjs ${{ matrix.part }} .5 || true
           for f in shots/*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
