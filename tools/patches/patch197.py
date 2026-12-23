@@ -17,9 +17,9 @@ rep('.set-btn svg{width:20px;height:20px;transition:transform .5s}\n','''.set-bt
 .me-btn.hop .me-in{animation:me-hop .7s cubic-bezier(.3,1.7,.5,1)}
 @keyframes me-hop{35%{transform:translateY(-9px) scale(1.1,.94)}75%{transform:translateY(0) scale(1.1,.9)}}
 .me-btn:focus-visible{outline:2px solid var(--sky-accent);outline-offset:3px}
-.me-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0}
-.me-card img{grid-row:1/5;width:clamp(104px,27vw,150px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px rgba(139,92,255,.55))}
-.me-card h3,.me-card p{margin:0}
+a.feat.me-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:0}
+a.feat.me-card img{grid-row:1/5;width:clamp(104px,27vw,150px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px rgba(139,92,255,.55))}
+a.feat.me-card h3,a.feat.me-card p{margin:0}
 @media (prefers-reduced-motion:reduce){.me-btn.hop .me-in{animation:none}}
 @media (max-width:560px){html[lang=ar]:not(.classic) .me-btn{margin-inline-start:auto}html[lang=ar]:not(.classic) .me-btn~.set-btn{margin-inline-start:0}}
 ''')
