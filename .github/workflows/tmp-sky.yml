@@ -1,0 +1,24 @@
+name: tmp sky prototype
+on:
+  push:
+    branches: [tmp/sky-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [a, b, c, d, f, h, j, k]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
+      - run: |
+          cd tools/tests/tmp-sky && mkdir -p shots
+          B=webkit timeout 480 node t.mjs ${{ matrix.part }} .5 || true
+          for f in shots/*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
