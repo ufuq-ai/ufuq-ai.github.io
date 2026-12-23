@@ -41,6 +41,8 @@ for(const en of engines){const b=await pw[en].launch();
   await t('elements: lab opens full screen with a start panel',async()=>await p.locator('#xp-ov .xp-pn-start').count()===1&&await p.evaluate(()=>document.documentElement.classList.contains('gm-on')));
   await shot('2a-elements-start');
   await t('elements: 118 tiles',async()=>await p.locator('.xp-elc').count()===118);
+  // البلاطات تدخل واحدة بعد واحدة (نحو ثانيتين للأخيرة)، فننتظر نهاية الدخول قبل القياس
+  await p.waitForFunction(()=>document.querySelector('.xp-elc[data-s="Og"]').getAnimations().every(a=>a.playState==='finished'),null,{timeout:8000}).catch(()=>{});
   await t('elements: tiles are inside the screen',async()=>await p.evaluate(()=>{const r=document.querySelector('.xp-elc[data-s="Og"]').getBoundingClientRect(),l=document.querySelector('.xp-elc[data-s="H"]').getBoundingClientRect();return r.right<=innerWidth&&l.left>=0&&r.width>=14;})||await p.evaluate(()=>JSON.stringify(document.querySelector('.xp-elc[data-s="Og"]').getBoundingClientRect())));
   await t('elements no horizontal overflow',noOver);
   await begin();await shot('2-elements');

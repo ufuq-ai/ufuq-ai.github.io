@@ -20,11 +20,11 @@
 ## طريقة العمل
 1. عدّل المصدر `tools/src/ai-horizon.html` (والتعديلات الكبيرة تُكتب سكربتًا في `tools/patches/patchNN.py` بنمط `rep()` مع assert على عدد المطابقات).
 2. ابنِ: `python3 tools/build_public.py index.html` (ويبني معه النسخة الإنجليزية `en/index.html`، وتفاصيلها في `tools/README.md`).
-3. اختبر: انسخ `index.html` إلى `tools/tests/site.html` و`tools/tests/test.html` (ومنذ 3.18 مجلد `lazy/` إلى `tools/tests/lazy/`)، ثم من داخل `tools/tests`:
+3. اختبر: انسخ `index.html` إلى `tools/tests/site.html` و`tools/tests/test.html` (ومنذ 3.18 مجلد `lazy/` إلى `tools/tests/lazy/`، ومنذ 3.19 مجلد `me/` إلى `tools/tests/me/`)، ثم من داخل `tools/tests`:
    `node data.js` (يجب أن يظهر `"changelog": []`) ثم `node flows.js` ثم `node ask.js` (اختبار «اسأل أفق»: قارن نسبته قبل التعديل وبعده، ولا يجوز أن تنقص)، ثم `node coverage.js` (قانون أفق: يجب أن يطبع `COVERAGE OK`)، ثم `node chat.js` (سوالف «اسأل أفق» منذ 3.9: يجب أن يطبع `CHAT OK`، ومعناه أن ردود السوالف لا تسرق أي سؤال حقيقي).
    وللنسخة الإنجليزية: انسخ `en/index.html` إلى `tools/tests/en.html` ثم `node en.js` (تنجح كل فحوصه).
    منذ 1.7.1 تنجح كل اختبارات `flows.js`، فأي فشل فيها خلل يُفحص. ويطبع `data.js` في آخره `ERR []` إن لم يجد أخطاء (منذ 2.2.5 يتجاهل رسائل ملفات الخطوط `fonts/`، فهي لا تُحمَّل في نسخة الاختبار).
-4. ارفع على فرع مع مجلدات `cal/` و`en/` و`lazy/` و`topic/` و`glossary/` (`git add -A`)، وافتح طلب دمج (Pull Request) إلى main يضغط فيه خالد «Merge»؛ الرفع المباشر على main غير متاح لجلسات Claude. ثم تأكد أن آخر تشغيل لـ«pages build and deployment» نجح على آخر commit في main، وإن نُشرت نسخة أقدم فأعد النشر بطلب دمج فيه commit فارغ.
+4. ارفع على فرع مع مجلدات `cal/` و`en/` و`lazy/` و`me/` و`topic/` و`glossary/` (`git add -A`)، وافتح طلب دمج (Pull Request) إلى main يضغط فيه خالد «Merge»؛ الرفع المباشر على main غير متاح لجلسات Claude. ثم تأكد أن آخر تشغيل لـ«pages build and deployment» نجح على آخر commit في main، وإن نُشرت نسخة أقدم فأعد النشر بطلب دمج فيه commit فارغ.
 5. بعد الدمج يختم GitHub Actions الإصدار وحده («ختم زمني لكل إصدار»، `tools/stamp.py`): تأكد أن التشغيل نجح وأن ملف `proofs/ufuq-الإصدار.sha256.ots` ظهر. لا تصنع ملف إثبات بيدك أبدًا.
 
 التفاصيل الكاملة (الإصدارات، سجل التحديثات، حدث الأسبوع، فحص الروابط، الإعدادات، العمل دون إنترنت، البصمة) في `tools/README.md`. اقرأه قبل أي تعديل.

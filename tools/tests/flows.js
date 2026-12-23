@@ -1013,7 +1013,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    const src=fs.readFileSync(path.join(ROOT,'tools/src/ai-horizon.html'),'utf8'),site=fs.readFileSync(path.join(process.cwd(),'site.html'),'utf8');
    return en===''&&src.includes('const MINI_URL="",MINI_VER=""')&&/const MINI_URL="ai\/",MINI_VER="[0-9a-f]{12}"/.test(site)||{en};});
  await t('offline file (2.6) leaves ai/ to the page and keeps the saved small brain',async()=>{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
-   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v3"')||'sw.js';});
+   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v4"')&&sw.includes('"./me/"')||'sw.js';});
  await t('privacy line names the small brain (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);const tx=await p.textContent('#view');
    return tx.includes('و«مخ أفق الصغير» في «اسأل أفق» يفهم سؤالك داخل جهازك، فلا يُرسل سؤالك إلى أي مكان، ونعدّ فقط كم مرة حُمّل وكم مرة وجد جوابًا')||tx.slice(0,100);});}
 // 2.6 «اصنع ذكاءك بنفسك» (#myai): نموذج لغوي صغير يتعلم من الصفر في المتصفح (المخ رقم 1 يتعلم بالطريقة نفسها كل مرة)
