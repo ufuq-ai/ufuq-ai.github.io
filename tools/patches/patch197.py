@@ -21,7 +21,7 @@ a.feat.me-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16p
 a.feat.me-card img{grid-row:1/5;width:clamp(104px,27vw,150px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px rgba(139,92,255,.55))}
 a.feat.me-card h3,a.feat.me-card p{margin:0}
 @media (prefers-reduced-motion:reduce){.me-btn.hop .me-in{animation:none}}
-@media (max-width:560px){html[lang=ar]:not(.classic) .me-btn{margin-inline-start:auto}html[lang=ar]:not(.classic) .me-btn~.set-btn{margin-inline-start:0}}
+@media (max-width:560px){html[lang=ar]:not(.classic) .me-btn{margin-inline-start:auto}html[lang=ar]:not(.classic) .me-btn~.set-btn{margin-inline-start:0}html.classic .me-btn{display:none}} /* الشكل المعتاد القديم على الجوال: الشريط ضيق، والباب في «كل أقسام أفق» */
 ''')
 # الرئيسية تبقى الموسوعة: بطاقة واحدة قبل القاعة والصالة
 rep('  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n','  <div id="me-home"></div>\n  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n')
