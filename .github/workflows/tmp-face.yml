@@ -1,0 +1,33 @@
+name: tmp face prototype
+on: {push: {branches: [tmp/visitor-face-test]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [new]
+        cmd: ["node data.js", "node flows.js", "node en.js", "node games.js; node exp.js", "node games_ui.js --webkit", "node exp_ui.js --webkit", "node seo.js --webkit", "node ask.js --fast", "node coverage.js", "node chat.js", "node me.js --webkit", "node pv.js"]
+        n: [1]
+        include:
+          - {side: new, n: 2, cmd: "node flows.js"}
+          - {side: new, n: 3, cmd: "node flows.js"}
+          - {side: base, n: 4, cmd: "node flows.js"}
+          - {side: base, n: 5, cmd: "node flows.js"}
+          - {side: base, n: 6, cmd: "node flows.js"}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ matrix.side == 'base' && 'main' || github.sha }}"}
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
+      - run: npm i --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit
+      - run: |
+          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; cp en/index.html tools/tests/en.html
+          mkdir -p tools/tests/vault tools/tests/lazy; cp vault/* tools/tests/vault/; cp lazy/* tools/tests/lazy/; [ -d me ] && mkdir -p tools/tests/me && cp -r me/* tools/tests/me/ || true
+      - run: ${{ matrix.cmd }}
+        working-directory: tools/tests
+      - if: ${{ always() && matrix.cmd == 'node pv.js' }}
+        run: for f in shots/pv-*.jpg; do echo "@@B64 $f"; base64 -w 3000 "$f"; echo "@@END"; done
+        working-directory: tools/tests
