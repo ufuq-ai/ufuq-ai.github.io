@@ -26,7 +26,9 @@ a.feat.me-card h3,a.feat.me-card p{margin:0}
 @media (max-width:560px){html[lang=ar].classic .top .wrap{gap:8px}
   html[lang=ar].classic .brand{gap:8px;width:min-content;white-space:normal;font-size:1rem;line-height:1.2}
   html.classic .me-btn{width:38px;height:38px}html.classic .me-btn .me-in{width:33px;height:33px;font-size:1.05rem}
-  html.classic .me-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%}}
+  html.classic .me-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+  html.classic .me-btn .me-new{top:auto;bottom:-6px;min-width:19px;height:19px;padding:0 4px;font-size:.7rem} /* تحت الوجه لا فوقه */
+  html[lang=ar].classic .links{padding-inline:1px}}
 ''')
 # الرئيسية تبقى الموسوعة: بطاقة واحدة قبل القاعة والصالة
 rep('  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n','  <div id="me-home"></div>\n  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n')
