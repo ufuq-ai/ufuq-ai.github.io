@@ -46,6 +46,10 @@ if os.path.exists(ASKM_JSON) and body.count(AM)==1:
     body=body.replace(AM,'const ASKM_URL="ai/askm.json?v=%s";'%hashlib.sha1(open(ASKM_JSON,'rb').read()).hexdigest()[:12])
 else:
     print('build_public: تنبيه: ai/askm.json غير موجود، فـ«اسأل أفق» بمطابقة 3.3 وحدها')
+# 3.19 «وجهك في أفق»: صفحة شخصية الزائر me/ (المصدر في tools/me/، وتُبنى في آخر هذا الملف)
+ME='const ME_URL="";'
+assert body.count(ME)==1,'build_public: the 3.19 ME_URL line changed'
+body=body.replace(ME,'const ME_URL="me/";')
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
@@ -170,6 +174,13 @@ SEO=[]
 for p in sys.argv[1:]:
     if os.path.abspath(p)==os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html'):
         SEO=seo.build(src)[0]
+# 3.19: me/index.html وملف معلوماتها، بجانب index.html الأصلي فقط، ومعها العدّاد و«يعمل دون إنترنت» كالموقع
+for p in sys.argv[1:]:
+    if os.path.abspath(p)==os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html'):
+        sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'me'))
+        import build as me_build
+        print('me/ (facts, bytes):',me_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
+        SEO=SEO+['me/']
 last=max(re.findall(r'date:"(\d{4}-\d{2}-\d{2})"',cl))
 SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'

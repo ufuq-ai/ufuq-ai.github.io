@@ -47,6 +47,8 @@ jobs:
         run: cd tools/tests && node exp_ui.js --webkit | tee -a ../../results.txt
       - name: صفحات المواضيع لمحركات البحث (3.18)
         run: cd tools/tests && node seo.js --webkit | tee -a ../../results.txt
+      - name: وجهك في أفق (3.19، كروم وسفاري)
+        run: cd tools/tests && node me.js --webkit | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
         run: |
           cd tools/tests
