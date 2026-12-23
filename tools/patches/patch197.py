@@ -21,7 +21,12 @@ a.feat.me-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16p
 a.feat.me-card img{grid-row:1/5;width:clamp(104px,27vw,150px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px rgba(139,92,255,.55))}
 a.feat.me-card h3,a.feat.me-card p{margin:0}
 @media (prefers-reduced-motion:reduce){.me-btn.hop .me-in{animation:none}}
-@media (max-width:560px){html[lang=ar]:not(.classic) .me-btn{margin-inline-start:auto}html[lang=ar]:not(.classic) .me-btn~.set-btn{margin-inline-start:0}html.classic .me-btn{display:none}} /* الشكل المعتاد القديم على الجوال: الشريط ضيق، والباب في «كل أقسام أفق» */
+@media (max-width:560px){html[lang=ar]:not(.classic) .me-btn{margin-inline-start:auto}html[lang=ar]:not(.classic) .me-btn~.set-btn{margin-inline-start:0}}
+/* الشكل الكلاسيكي على الجوال: الوجه بمقاس جاريه (38)، واسم الموقع في سطرين بجانب الشعار، فتبقى للأقسام المساحة التي كانت لها وأكثر */
+@media (max-width:560px){html[lang=ar].classic .top .wrap{gap:8px}
+  html[lang=ar].classic .brand{gap:8px;width:min-content;white-space:normal;font-size:1rem;line-height:1.2}
+  html.classic .me-btn{width:38px;height:38px}html.classic .me-btn .me-in{width:33px;height:33px;font-size:1.05rem}
+  html.classic .me-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%}}
 ''')
 # الرئيسية تبقى الموسوعة: بطاقة واحدة قبل القاعة والصالة
 rep('  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n','  <div id="me-home"></div>\n  <div id="xp-home"></div>\n  <div id="gm-home"></div>\n')
@@ -52,7 +57,7 @@ function meDraw(){if(!meB)return;const m=meGet(),n=meCount(),got=m?Math.min(m.go
 function meHome(){const h=$("#me-home");if(!h||!ME_URL)return;const m=meGet(),w=m?meCount()-(m.got||0):0,a=el("a","feat me-card"),im=el("img"),sec=el("section","sec"),wr=el("div","wrap");a.href=ME_URL;im.alt="";im.loading="lazy";im.width=im.height=150;im.src=m&&meAv()||ME_URL+"stills/3-0.webp";
   a.append(im,el("h3",null,m?m.call||"شخصيتك في أفق":"أفق لم يرَ وجهك بعد"),el("p",null,m?(m.ttl?m.ttl+". ":"")+(w>0?"ينتظرها على كوكبها "+meLight(w)+" مما فعلته هنا.":"تكبر مع كل معلومة تقرؤها، ونجمة تجمعها، وسر تكتشفه."):"اصنع شخصيتك وكوكبك الصغير. تكبر مع كل معلومة تقرؤها، ونجمة تجمعها، وسر تكتشفه. بلا حساب ولا اسم."),el("span","link-btn",m?"إلى كوكبك ←":"اصنع وجهك ←"));
   sec.style.paddingTop="18px";wr.append(a);sec.append(wr);h.replaceChildren(sec);}
-if(ME_URL){meB=el("a","me-btn");meB.id="me-open";meB.href=ME_URL;meB.append(el("span","me-in","؟"));$("#nav-more").before(meB);
+if(ME_URL){meB=el("a","me-btn");meB.id="me-open";meB.href=ME_URL;meB.append(el("span","me-in","؟"));$("#nav-more").before(meB);navFit();
   const g=$(".sheet-grid"),a=el("a");a.href=ME_URL;a.id="more-me";a.innerHTML='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10.5" r="6"/><path d="M9.8 10v.6M14.2 10v.6M10.4 13c1 .7 2.2.7 3.2 0"/><path d="M3.3 14.5c3.4 2.7 12.6 1.2 17.4-6.5"/></svg></i><b>وجهك في أفق</b><small>شخصيتك وكوكبك الصغير</small>';g.querySelector("h3").after(a);
   let t=0;const set0=store.set;store.set=(k,v)=>{set0(k,v);if(/^ufuq-(?:read|gm|xp|eggs|secrets|eggx|wow|gloss-known)$/.test(k)){clearTimeout(t);t=setTimeout(meDraw,250);}};
   /* الرجوع من صفحة الشخصية بزر المتصفح: ما قرأه هناك يُضاف هنا، ولا يضيع إن قرأ شيئًا بعده */
