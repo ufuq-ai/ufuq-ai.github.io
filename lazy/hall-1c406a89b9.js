@@ -2204,7 +2204,7 @@ function xpElements(bench,S,tick){S.sel=null;let flt=null,focus=null,fT=0;XP.see
   const hint=`<p class="xp-ec-hint">المس أي عنصر في الجدول، أو اختر مصدرًا من الأعلى، وشاهد المصنع الذي صنعه يعمل فوق الجدول.</p>`;card.innerHTML=hint;
   const bgs=gmStarfield(31,800,350,1500);
   function frame(t){const {x,W,H}=th;x.fillStyle="#06041a";x.fillRect(0,0,W,H);gmDrawStars(x,bgs.map(([a,b,c,d])=>[a*W/800,b*H/350,c,d]),t,XP_RM(),.7);
-    const k=focus||XP_ORK[Math.floor(t/4200)%XP_ORK.length],u=XP_RM()?.62:((t-(focus?fT:0))%4200)/4200;xpOriginDraw(x,W,H,k,u,t);
+    const k=focus||XP_ORK[Math.floor(t/4200)%XP_ORK.length],u=XP_RM()?.62:(Math.max(0,t-(focus?fT:0))%4200)/4200;xpOriginDraw(x,W,H,k,u,t);
     gmPill(x,(focus?"":"مصانع العناصر · ")+XP_OR[k][0],W/2,H-14,{fs:11,c:XP_OR[k][1]});}
   const stop=xpLoop(frame);const ro=new ResizeObserver(()=>th.fit());ro.observe(bench);return ()=>{stop();ro.disconnect();};}
 /* مسرح المصادر الثمانية: رسوم متحركة بسيطة تشرح كيف يصنع كل مصدر عناصره (u من 0 إلى 1 دورة واحدة) */
