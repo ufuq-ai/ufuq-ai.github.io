@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: ["sky.js --only=webkit", "fest.js --only=webkit --part=play", "fest.js --only=webkit --part=pages,zero,ask"]
+        b: ["live4.js chromium", "live4.js webkit"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,5 +21,5 @@ jobs:
       - run: |
           cd tools/tests; R=0
           node ${{ matrix.b }} || R=$?
-          for f in shots/sky-webkit-lands.jpg shots/sky-webkit-number.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          for f in shots/live4-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
           exit $R
