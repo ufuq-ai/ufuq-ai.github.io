@@ -13082,7 +13082,7 @@ const XP_FOR={K352:"elements",K353:"elements",K249:"elements",K8:"moon",K357:"mo
    وفي نسخة Claude يبقى HALL_JS فارغًا والكود في الصفحة نفسها، فـhallOK() صحيحة من البداية. */
 const HALL_JS="lazy/hall-1c406a89b9.js",HALL_CSS="lazy/hall-f3d552d1fc.css";let HALL_P=null;
 /* ===== 3.21: ليلة الألف ===== ملفاها في fest/ يملؤهما build_public.py من tools/fest/، ولا يُطلبان بعد KF_END. وهي فارغة في نسخة Claude والإنجليزية */
-const KF_JS="fest/fest-9216c9d7b0.js",KF_CSS="fest/fest-4a8c4db768.css",KF_END=1798740000000;let KF_P=0;
+const KF_JS="fest/fest-089e6acb64.js",KF_CSS="fest/fest-4a8c4db768.css",KF_END=1798740000000;let KF_P=0;
 const kfOn=()=>!!KF_JS&&Date.now()<KF_END;
 function kfGo(h){if(!kfOn())return;if(KF_P===2)return kfRoute(h);if(KF_P)return;KF_P=1; /* 3.21.1: الشكل نصًا في style، فلا يوقف سفاري رسم الصفحة ولا تظهر بطاقة قبل شكلها */
   const js=typeof kfRoute==="function"?0:new Promise((y,n)=>{const j=document.createElement("script");j.src=KF_JS;j.onload=y;j.onerror=n;document.head.append(j);});
