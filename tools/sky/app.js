@@ -56,7 +56,7 @@ const inNum=(i,s)=>{const o=on(NUM.P,i),w=.05*NUM.k;return {p:[o.x+(s[0]-.5)*w,(
 const STARS=[], me={i:99999,s:[.37,.62,.55,.21],g:0,day:0,A:[0,0,0],B:[0,0,0],P:null};
 const taken=s=>S.took[s.i]!==undefined;
 /* النجوم بترتيب الزيارات: الأولى عند القلب، والأحدث على طرف الذراع، ونجمة الزائر بعدها */
-function build(){STARS.length=DAYS.length=0;sd=20261224;const G=clamp(Math.ceil(NS/26),8,150),gc=LANDS.map(()=>0);let D=null;
+function build(){STARS.length=DAYS.length=0;sd=20261224;const G=NS<=2000?39:clamp(Math.ceil(NS/52),39,150)/* ثابت: فلا تنتقل نجمة من مكانها حين يزيد العدد، وتبقى كوكبة الزائر كما رسمها */,gc=LANDS.map(()=>0);let D=null;
   for(let i=0;i<=NS;i++){if(!D||(D.c>=G&&NS-i>=G*.5&&i<NS)){const k=DAYS.length,j=Math.floor(k/2),R=RA+j*DR,t=(k%2)*Math.PI+KAP*Math.log(R/RA);D={k,n:0,c:0,r:R,t,x:Math.cos(t)*R,z:Math.sin(t)*R,first:i};DAYS.push(D);}
     const j=D.c++;if(i===NS){me.day=D.k;me.g=-3;me.P=[inDay(D,j+2,me.s),[2.5,.1,-.75],[0,.1,NUM.h+1.5]];break;}
     const s=[rnd(),rnd(),rnd(),rnd()],c=[rnd(),rnd()];let g=LANDS.length-1,gb=9;for(let q=0;q<LANDS.length;q++){const L=LANDS[q],f=L.s?gc[q]/L.s:9;if(gc[q]<L.s&&f<gb){gb=f;g=q;}}const b=inShape(g,gc[g]++,s),u=inNum(i,s);D.n++;
@@ -292,7 +292,7 @@ function drift(dt){const e=seg.g?9:extent()+.6;if(auto&&mode==="sky")V.yaw+=dt*.
   if(mode==="sky"&&!ptrs.size){const s=Math.exp(-dt*3.6);if(Math.abs(vel[0])+Math.abs(vel[1])>2){pan(vel[0]*dt,vel[1]*dt);}vel=[vel[0]*s,vel[1]*s];if(over>0){over=Math.max(0,over-dt*2.4);}}
   const r=Math.hypot(V.tgt[0],V.tgt[2]);if(mode==="sky"&&r>e){const k=lerp(r,e,1-Math.exp(-dt*8))/r;V.tgt=[V.tgt[0]*k,V.tgt[1],V.tgt[2]*k];}
   /* العنوان فوق يتبع أقرب كوكبة إلى وسط الشاشة */
-  if(mode==="sky"&&!busy){if(seg.a===2){V.day=-1;label(visWord(NUM.t===String(VISITS.n)?VISITS.n:+NUM.t),VISITS.n<1000&&VISITS.n>=900?"بقي "+num(1000-VISITS.n)+" على ليلة الألف":"من "+since+" إلى "+upto);}else if(seg.g){const b=landAt(W/2,H/2,1e9),z=V.dist<fitG()*.72,L=LANDS[b];V.day=z?b:-1;if(z)label(L.k,visWord(L.n)+(L.rest?"، ومنها ما لم يُعرف بلده":" · "+L.sym));else label("سماء من "+VISITS.countries+" دولة","لكل زيارة نجمة. المس دولة");}
+  if(mode==="sky"&&!busy){if(seg.a===2){V.day=-1;label(visWord(NUM.t===String(VISITS.n)?VISITS.n:+NUM.t),VISITS.n<1000&&VISITS.n>=900?"بقي "+num(1000-VISITS.n)+" على ليلة الألف":"من "+since+" إلى "+upto);}else if(seg.g){const b=landAt(W/2,H/2,1e9),z=V.dist<fitG()*.72,L=LANDS[b];V.day=z?b:-1;if(z)label(L.k,visWord(L.n)+(L.rest&&VISITS.located<VISITS.n?"، ومنها ما لم يُعرف بلده":" · "+L.sym));else label("سماء من "+VISITS.countries+" دولة","لكل زيارة نجمة. المس دولة");}
     else{let b=-1,bd=1e9;for(let k=0;k<nights();k++){const D=DAYS[k],p=scr([D.x,0,D.z]),d=Math.hypot(p[0]-W/2,p[1]-H*.48);if(d<bd){bd=d;b=k;}}const z=V.dist<Math.max(fitD()*.62,4.2)&&bd<H*.42;V.day=z?b:-1;if(z)label(spanName(b),b===me.day&&S.lit?"وبعدها نجمتك":b===0?"أول ما سجّله عدّاد أفق":"نجمة لكل "+(per===1?"زيارة":visWord(per)));else label("سماء أفق",visWord(VISITS.n)+" سجّلها عدّاد أفق");}}}
 /* نقطة الأرض تحت إصبعك */
 const ground=(x,y)=>{const a=((x-W/2)/H-V.ox)/FO,b=((H/2-y)/H-V.oy)/FO,d=C.f.map((v,i)=>v+C.x[i]*a+C.u[i]*b),k=-C.cam[1]/Math.min(d[1],-1e-3);return [C.cam[0]+d[0]*k,0,C.cam[2]+d[2]*k];};

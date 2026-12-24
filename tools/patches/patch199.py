@@ -13,7 +13,7 @@ rep('const HALL_JS="",HALL_CSS="";let HALL_P=null;\n','''const HALL_JS="",HALL_C
 /* ===== 3.21: ليلة الألف ===== ملفاها في fest/ يملؤهما build_public.py من tools/fest/، ولا يُطلبان بعد KF_END. وهي فارغة في نسخة Claude والإنجليزية */
 const KF_JS="",KF_CSS="",KF_END=0;let KF_P=0;
 const kfOn=()=>!!KF_JS&&Date.now()<KF_END;
-function kfGo(h){if(!kfOn())return;if(typeof kfRoute==="function")return kfRoute(h);if(KF_P)return;KF_P=1;let n=0;const ok=()=>{if(++n===2&&typeof kfRoute==="function")kfRoute(location.hash.slice(1));},l=document.createElement("link"),j=document.createElement("script");l.rel="stylesheet";l.href=KF_CSS;l.onload=ok;j.src=KF_JS;j.onload=ok;j.onerror=l.onerror=()=>{KF_P=0;};document.head.append(l,j);}
+function kfGo(h){if(!kfOn())return;if(typeof kfRoute==="function")return kfRoute(h);if(KF_P)return;KF_P=1;let n=0;const ok=()=>{if(++n===2&&typeof kfRoute==="function")kfRoute(location.hash.slice(1));},l=document.createElement("link"),j=document.createElement("script");l.rel="stylesheet";l.media="print";l.href=KF_CSS;l.onload=()=>{l.onload=null;l.media="all";let k=0;const w=()=>getComputedStyle(document.documentElement).getPropertyValue("--kf")||++k>90?ok():requestAnimationFrame(w);w();};j.src=KF_JS;j.onload=ok;j.onerror=l.onerror=()=>{KF_P=0;};document.head.append(l,j);}
 ''')
 rep('  tabGo();\n  if(!kept) window.scrollTo(0,0);\n}\n','  tabGo();\n  if(!kept) window.scrollTo(0,0);\n  kfGo(h); /* 3.21 */\n}\n')
 rep('if(/^games/.test(h))renderGames(h.slice(6));else renderExp(h.slice(4));\n','if(/^games/.test(h))renderGames(h.slice(6));else renderExp(h.slice(4));kfGo(h);\n')
