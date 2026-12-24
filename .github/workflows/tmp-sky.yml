@@ -21,5 +21,5 @@ jobs:
       - run: |
           cd tools/tests; R=0
           node ${{ matrix.b }} || R=$?
-          for f in shots/alf5-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          for f in shots/alf5-new-*.jpg shots/fest-webkit-new-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
           exit $R

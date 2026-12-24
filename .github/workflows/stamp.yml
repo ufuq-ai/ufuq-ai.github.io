@@ -1,0 +1,34 @@
+# 3.5 «ختم زمني لكل إصدار»: بعد كل دمج في main يكتب قائمة بصمات ملفات أفق ويختمها في OpenTimestamps (سجل زمني عام
+# مربوط بسلسلة بيتكوين)، ويحفظ القائمة وملف الإثبات في proofs/. وكل 6 ساعات يرقّي الإثباتات المعلّقة حتى تدخل كتلة بيتكوين.
+# يعمل هنا لأن الختم يحتاج الإنترنت وخوادم OpenTimestamps. الكود في tools/stamp.py، والشرح في tools/README.md («البصمة والحقوق»).
+# لا يرسل إلى OpenTimestamps إلا بصمة القائمة (64 حرفًا)، لا الملفات نفسها.
+name: ختم زمني لكل إصدار
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['proofs/**']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stamp-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: تثبيت OpenTimestamps
+        run: python3 -m venv /tmp/ots && /tmp/ots/bin/pip install --quiet opentimestamps-client==0.8.0
+      - name: القائمة والختم والترقية
+        run: PATH=/tmp/ots/bin:$PATH python3 tools/stamp.py ci
+      - name: حفظ الإثبات في المستودع
+        if: ${{ !cancelled() }}
+        run: |
+          git add proofs
+          if git diff --cached --quiet; then echo "لا جديد"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "ختم زمني: $(git diff --cached --name-only | sed 's#proofs/##' | tr '\n' ' ')"
+          git push || (git pull --rebase -q && git push)
