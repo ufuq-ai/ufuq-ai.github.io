@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: [play, "pages,zero,ask", sky]
+        b: [play, "pages,zero,ask"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
