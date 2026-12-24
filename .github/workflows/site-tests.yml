@@ -31,6 +31,7 @@ jobs:
           mkdir -p tools/tests/vault && cp vault/* tools/tests/vault/
           mkdir -p tools/tests/lazy && cp lazy/* tools/tests/lazy/
           mkdir -p tools/tests/me && cp -r me/* tools/tests/me/
+          mkdir -p tools/tests/sky && cp -r sky/* tools/tests/sky/
           cp base/index.html tools/tests/base.html
       - name: سلامة البيانات
         run: cd tools/tests && node data.js | tee -a ../../results.txt
@@ -50,6 +51,8 @@ jobs:
         run: cd tools/tests && node seo.js --webkit | tee -a ../../results.txt
       - name: وجهك في أفق (3.19، كروم وسفاري)
         run: cd tools/tests && node me.js --webkit | tee -a ../../results.txt
+      - name: سماء أفق (3.20، كروم وسفاري)
+        run: cd tools/tests && (node sky.js; node sky.js --only=webkit) | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
         run: |
           cd tools/tests

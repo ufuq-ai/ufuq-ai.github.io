@@ -3,8 +3,8 @@
    الأيقونات والخطوط: من النسخة المحفوظة أولًا. ملفات التقويم cal/ لا تُحفظ لأنها تتغير مع كل تحديث.
    ملفات «مخ أفق الصغير» ai/ (2.6) لا تمر بهذا الملف: تحفظها الصفحة نفسها في ufuq-mini، ولا يحذفها تحديث هذا الملف.
    صفحة الشخصية me/ (3.19) مثل الصفحة الرئيسية: من الشبكة أولًا، ومن المحفوظ إذا انقطع الإنترنت.
-   غيّر رقم CACHE فقط إذا غيّرت منطق هذا الملف أو أيقونة من CORE (3.15: ufuq-v3 لأن apple-touch-icon.png تغيّرت، و3.19: ufuq-v4 لصفحة me/)؛ تحديثات المحتوى لا تحتاج ذلك. */
-const CACHE = "ufuq-v4", FONTS = "ufuq-fonts-v1", MINI = "ufuq-mini";
+   غيّر رقم CACHE فقط إذا غيّرت منطق هذا الملف أو أيقونة من CORE (3.15: ufuq-v3 لأن apple-touch-icon.png تغيّرت، و3.19: ufuq-v4 لصفحة me/، و3.20: ufuq-v5 لصفحة sky/)؛ تحديثات المحتوى لا تحتاج ذلك. */
+const CACHE = "ufuq-v5", FONTS = "ufuq-fonts-v1", MINI = "ufuq-mini";
 const CORE = ["./", "./manifest.webmanifest", "./favicon.svg", "./favicon-32.png", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -36,7 +36,8 @@ self.addEventListener("fetch", e => {
   if (u.origin === location.origin) {
     if (u.pathname.startsWith("/cal/") || u.pathname.startsWith("/ai/") || u.pathname.endsWith("/sw.js")) return;
     if (r.mode === "navigate") { if (u.pathname === "/" || u.pathname === "/index.html") e.respondWith(page(r, "./"));
-      else if (u.pathname === "/me/" || u.pathname === "/me/index.html") e.respondWith(page(r, "./me/")); return; }
+      else if (u.pathname === "/me/" || u.pathname === "/me/index.html") e.respondWith(page(r, "./me/"));
+      else if (u.pathname === "/sky/" || u.pathname === "/sky/index.html") e.respondWith(page(r, "./sky/")); return; }
     e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }
       return res;

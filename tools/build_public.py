@@ -50,6 +50,11 @@ else:
 ME='const ME_URL="";'
 assert body.count(ME)==1,'build_public: the 3.19 ME_URL line changed'
 body=body.replace(ME,'const ME_URL="me/";')
+# 3.20: سماء أفق، وعدد زياراتها من tools/sky/visits.json
+SKY='const SKY_URL="",SKY_N=0,SKY_C=0;'
+assert body.count(SKY)==1,'build_public: the 3.20 SKY_URL line changed'
+SKYV=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky','visits.json'),encoding='utf-8'))
+body=body.replace(SKY,'const SKY_URL="sky/",SKY_N=%d,SKY_C=%d;'%(SKYV['n'],SKYV['countries']))
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
@@ -180,7 +185,10 @@ for p in sys.argv[1:]:
         sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'me'))
         import build as me_build
         print('me/ (facts, bytes):',me_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
-        SEO=SEO+['me/']
+        import importlib.util
+        _sp=importlib.util.spec_from_file_location('sky_build',os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky','build.py'));sky_build=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(sky_build)
+        print('sky/ (visits, bytes):',sky_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
+        SEO=SEO+['me/','sky/']
 last=max(re.findall(r'date:"(\d{4}-\d{2}-\d{2})"',cl))
 SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'
