@@ -81,7 +81,7 @@ function kfStage(cv,H,def){const c=cv.getContext("2d"),im=new Image();let d=Math
     def.draw(c,S,dt);num();S.P=S.P.filter(p=>{p.l+=dt;const k=p.l/p.d;if(k>=1){p.r&&p.r();return false;}c.save();p.f(k,p,dt);c.restore();return true;});c.drawImage(L.vg,0,0,W,H);c.restore();if(bl)bloom();
     if(vis&&!document.hidden&&(!kfRM.matches||S.P.length||S.Q.length||S.hop>0||on))raf=requestAnimationFrame(frame);};
   const kick=()=>{if(!raf&&!dead){last=performance.now();raf=requestAnimationFrame(frame);}};S.kick=()=>{kick();if(kfRM.matches){on=true;setTimeout(()=>{on=false;},1500);}};
-  size();const io=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)kick();});io.observe(cv);new ResizeObserver(()=>requestAnimationFrame(()=>{if(dead)return;size();kick();})).observe(cv);document.addEventListener("visibilitychange",()=>vis&&kick());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+  size();const io=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)kick();});io.observe(cv);new ResizeObserver(()=>{size();kick();}).observe(cv);document.addEventListener("visibilitychange",()=>vis&&kick());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
   const xy=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   if(def.tap)cv.addEventListener("click",e=>{def.tap(S,...xy(e));S.kick();});
   if(def.down){cv.addEventListener("pointerdown",e=>{if(def.down(S,...xy(e))!==false)try{cv.setPointerCapture(e.pointerId);}catch(_){}S.kick();});cv.addEventListener("pointermove",e=>{if(def.move)def.move(S,...xy(e));});["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,e=>def.up&&def.up(S,...xy(e))));cv.addEventListener("contextmenu",e=>e.preventDefault());}
