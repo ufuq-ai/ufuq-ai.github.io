@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [a, b, e, g, i2, j]
+        part: [birth, lands, camp, fest, k, rain]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -19,6 +19,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
       - run: |
-          cd tools/tests/tmp-sky && mkdir -p shots
-          B=webkit timeout 200 node t.mjs ${{ matrix.part }} .5 || true
-          for f in shots/*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          cd tools/tests
+          R=0; timeout 420 node sky.js --only=webkit --part=${{ matrix.part }} || R=$?
+          for f in shots/sky-webkit-*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          exit $R
