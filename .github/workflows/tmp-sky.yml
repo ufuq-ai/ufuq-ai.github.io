@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: [play, "pages,zero,ask"]
+        b: [ro]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -20,6 +20,6 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
       - run: |
           cd tools/tests; R=0
-          if [ "${{ matrix.b }}" = sky ]; then node sky.js --only=webkit --part=k,alf,lands || R=$?; else node fest.js --only=webkit --part=${{ matrix.b }} || R=$?; fi
+          node ro.js
           for f in shots/fest-*.jpg shots/sky-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
           exit $R
