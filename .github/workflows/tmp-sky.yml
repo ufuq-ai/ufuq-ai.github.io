@@ -7,19 +7,19 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        b: [chromium, webkit]
+        b: [play, "pages,zero,ask", sky]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps ${{ matrix.b }}
+      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
       - run: |
-          cd tools/tests
-          R=0; timeout 540 node live.js ${{ matrix.b }} || R=$?
-          for f in shots/live-*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          cd tools/tests; R=0
+          if [ "${{ matrix.b }}" = sky ]; then node sky.js --only=webkit --part=k,alf,lands || R=$?; else node fest.js --only=webkit --part=${{ matrix.b }} || R=$?; fi
+          for f in shots/fest-*.jpg shots/sky-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
           exit $R

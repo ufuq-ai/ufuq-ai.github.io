@@ -41,6 +41,12 @@ def fonts_css():
     return ('<link rel="preload" href="../fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + css + '</style>')
 
 
+def fest_end():
+    """3.21: نهاية أيام «ليلة الألف» بالمللي ثانية، من tools/fest/when.json"""
+    import datetime
+    return int(datetime.datetime.fromisoformat(json.load(open(os.path.join(HERE, '..', 'fest', 'when.json')))['end']).timestamp() * 1000)
+
+
 def build(src, out=None, extra=''):
     out = out or os.path.join(ROOT, 'me')
     os.makedirs(out, exist_ok=True)
@@ -52,7 +58,7 @@ def build(src, out=None, extra=''):
             os.remove(os.path.join(out, f))
     open(os.path.join(out, name), 'w', encoding='utf-8').write(data)
     read = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
-    app = read('app.js').replace('/*FACTS*/[]', json.dumps(fs[:len(FIRST)], ensure_ascii=False, separators=(',', ':'))).replace('/*FACTS_URL*/', name)
+    app = read('app.js').replace('/*FACTS*/[]', json.dumps(fs[:len(FIRST)], ensure_ascii=False, separators=(',', ':'))).replace('/*FACTS_URL*/', name).replace('/*KEND*/0', str(fest_end())).replace('/*KN*/', '{:,}'.format(json.load(open(os.path.join(HERE, '..', 'sky', 'visits.json'), encoding='utf-8'))['n']))
     frag = read('scene.frag')
     page = read('page.html')
     for k in ('/*FONTS*/', '/*FRAG*/', '/*APP*/'):

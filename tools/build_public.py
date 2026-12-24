@@ -50,6 +50,22 @@ else:
 ME='const ME_URL="";'
 assert body.count(ME)==1,'build_public: the 3.19 ME_URL line changed'
 body=body.replace(ME,'const ME_URL="me/";')
+# 3.20: سماء أفق، وعدد زياراتها من tools/sky/visits.json
+SKY='const SKY_URL="",SKY_N=0,SKY_C=0,SKY_FROM="",SKY_TO="";'
+assert body.count(SKY)==1,'build_public: the 3.20 SKY_URL line changed'
+SKYV=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky','visits.json'),encoding='utf-8'))
+_MON='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split()
+_DAY=lambda v:'%d %s'%(int(v[8:]),_MON[int(v[5:7])-1])
+body=body.replace(SKY,'const SKY_URL="sky/",SKY_N=%d,SKY_C=%d,SKY_FROM="%s",SKY_TO="%s";'%(SKYV['n'],SKYV['countries'],_DAY(SKYV['from']),_DAY(SKYV['to'])+' '+SKYV['to'][:4]))
+# 3.21: ليلة الألف. ملفا fest/ ببصمة في الاسم، ونهاية الاحتفال والعدّ في سطر واحد: tools/fest/when.json
+import datetime
+KFD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fest')
+KF_SRC={x:open(os.path.join(KFD,'fest.'+x),encoding='utf-8').read() for x in ('js','css')}
+KF_END=int(datetime.datetime.fromisoformat(json.load(open(os.path.join(KFD,'when.json')))['end']).timestamp()*1000)
+KF_F={x:'fest/fest-%s.%s'%(hashlib.sha1(KF_SRC[x].encode()).hexdigest()[:10],x) for x in KF_SRC}
+KF='const KF_JS="",KF_CSS="",KF_END=0;'
+assert body.count(KF)==1,'build_public: the 3.21 KF line changed'
+body=body.replace(KF,'const KF_JS="%s",KF_CSS="%s",KF_END=%d;'%(KF_F['js'],KF_F['css'],KF_END))
 ver=re.search(r'الإصدار ([0-9.]+)',src);bid=fp.build_id(src,ver.group(1) if ver else '0')
 body,marked=fp.mark_kb(body)
 body,marked_more=fp.mark_more(body)  # 1.8.1: القاموس و«حقيقة أم خرافة» وشرح المواضيع
@@ -162,6 +178,13 @@ for p in sys.argv[1:]:
         if re.fullmatch(r'hall-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(ld,f))
     open(os.path.join(ld,os.path.basename(hj)),'w',encoding='utf-8').write('/* أفق الذكاء: صالة الألعاب وقاعة التجارب (3.18). © 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. */\n'+hall_js)
     open(os.path.join(ld,os.path.basename(hc)),'w',encoding='utf-8').write(hall_css)
+    fd=os.path.join(os.path.dirname(os.path.abspath(p)),'fest');os.makedirs(fd,exist_ok=True)  # 3.21
+    for f in os.listdir(fd):
+        if re.fullmatch(r'fest-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(fd,f))
+    for x in KF_SRC:open(os.path.join(fd,os.path.basename(KF_F[x])),'w',encoding='utf-8').write(KF_SRC[x])
+    import shutil
+    for f in os.listdir(os.path.join(KFD,'art')):  # المجسمات صور جاهزة، تُرسم من tools/fest/art/render.mjs
+        if f.endswith('.webp'):shutil.copy(os.path.join(KFD,'art',f),os.path.join(fd,f))
     open(p,'w',encoding='utf-8').write(out)
     ncal=calfiles.write(src,os.path.dirname(os.path.abspath(p)))  # cal/*.ics next to the page, for «أضف إلى تقويمك» on iPhone
 # sitemap.xml next to the page, for search engines: the Arabic page and the English one (1.13.1), one URL each, because the
@@ -180,7 +203,10 @@ for p in sys.argv[1:]:
         sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'me'))
         import build as me_build
         print('me/ (facts, bytes):',me_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
-        SEO=SEO+['me/']
+        import importlib.util
+        _sp=importlib.util.spec_from_file_location('sky_build',os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky','build.py'));sky_build=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(sky_build)
+        print('sky/ (visits, bytes):',sky_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
+        SEO=SEO+['me/','sky/']
 last=max(re.findall(r'date:"(\d{4}-\d{2}-\d{2})"',cl))
 SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'
