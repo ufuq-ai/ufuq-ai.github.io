@@ -183,9 +183,6 @@ for p in sys.argv[1:]:
     for f in os.listdir(fd):
         if re.fullmatch(r'fest-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(fd,f))
     for x in KF_SRC:open(os.path.join(fd,os.path.basename(KF_F[x])),'w',encoding='utf-8').write(KF_SRC[x])
-    import shutil
-    for f in os.listdir(os.path.join(KFD,'art')):  # المجسمات صور جاهزة، تُرسم من tools/fest/art/render.mjs
-        if f.endswith('.webp'):shutil.copy(os.path.join(KFD,'art',f),os.path.join(fd,f))
     open(p,'w',encoding='utf-8').write(out)
     ncal=calfiles.write(src,os.path.dirname(os.path.abspath(p)))  # cal/*.ics next to the page, for «أضف إلى تقويمك» on iPhone
 # sitemap.xml next to the page, for search engines: the Arabic page and the English one (1.13.1), one URL each, because the
