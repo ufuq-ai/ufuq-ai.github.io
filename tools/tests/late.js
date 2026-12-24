@@ -1,5 +1,5 @@
-const pw=require('playwright'),fs=require('fs'),src=fs.readFileSync(__dirname+'/jump.js','utf8');
-const path=require('path'),http=require('http');eval(src.split('\n')[0].replace(/^const /,'var ').replace("require('playwright')",'pw'));
+const pw=require('playwright'),fs=require('fs');
+const path=require('path'),http=require('http');
 var ROOT2=path.join(__dirname,'..','..');const srv2=http.createServer((q,r)=>{let f=path.join(ROOT2,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);return r.end();}const M={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',json:'application/json',woff2:'font/woff2',webp:'image/webp',svg:'image/svg+xml'};r.writeHead(200,{'content-type':M[path.extname(f).slice(1)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
 (async()=>{await new Promise(r=>srv2.listen(0,r));const base='http://127.0.0.1:'+srv2.address().port,b=await pw.webkit.launch();
 for(let round=0;round<2;round++)for(const f of ['b.html','a.html','c.html','v320.html']){const T=[],P=[],X=[];for(let k=0;k<7;k++){const cx=await b.newContext({viewport:{width:390,height:780},serviceWorkers:'block'}),p=await cx.newPage();p.on('pageerror',e=>X.push(e.message.slice(0,40)));await p.route(u=>!u.href.startsWith(base),r=>r.abort());
