@@ -5,21 +5,21 @@ on:
 permissions:
   contents: read
 jobs:
-  t:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 14
     strategy:
       fail-fast: false
       matrix:
-        part: [birth, lands, camp, fest, k, rain]
+        b: [chromium, webkit]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps webkit
+      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps ${{ matrix.b }}
       - run: |
           cd tools/tests
-          R=0; timeout 420 node sky.js --only=webkit --part=${{ matrix.part }} || R=$?
-          for f in shots/sky-webkit-*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
+          R=0; timeout 540 node live.js ${{ matrix.b }} || R=$?
+          for f in shots/live-*.jpg; do echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
           exit $R
