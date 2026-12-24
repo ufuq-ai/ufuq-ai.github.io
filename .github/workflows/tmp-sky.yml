@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: ["live5.js chromium", "live5.js webkit"]
+        b: ["diag.js", "live5.js webkit"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -19,6 +19,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit
       - run: |
+          for x in v2:8050221 v3:cf2eefdadeafdd79218a9acfd419d1af231742f4; do git fetch -q --depth 1 origin $([ ${x%%:*} = v2 ] && echo 8050221bd51f42c1f615ad2bfe12cf2dc69e44d6 || echo ${x#*:}); git worktree add -q /tmp/${x%%:*} FETCH_HEAD; done
           cd tools/tests; R=0
           node ${{ matrix.b }} || R=$?
           for f in shots/live5-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
