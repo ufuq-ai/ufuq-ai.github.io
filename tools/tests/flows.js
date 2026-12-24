@@ -594,7 +594,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('signal: the home card counts down, then follows the signal live, and opens its page; right after the top since 2.7.2 (2.0)',async()=>{
    const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
    const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
-     after:!!x.closest('section').nextElementSibling.matches('.qd-sec'),prev:x.closest('section').previousElementSibling.classList.contains('hero')};});
+     after:!!x.closest('section').nextElementSibling.matches('.qd-sec'),prev:(e=>e.id==='kf-home'?e.previousElementSibling:e)(x.closest('section').previousElementSibling).classList.contains('hero')};}); /* 3.21: مكان احتفال ليلة الألف بين الترويسة والإشارة أيامه فقط */
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
@@ -863,9 +863,9 @@ await t('speed: search works the moment the page opens, before the index is warm
  const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
  const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
  await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم» inside two phone screens, «ابدأ من هنا» inside two and a half, then poll, eclipse, and the sea week last',async()=>{
-   const order=q=>q.evaluate(()=>{const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
+   const order=q=>q.evaluate(()=>{const kf=[...document.querySelectorAll('.kf-sec')].reduce((a,x)=>a+x.offsetHeight,0),k1=(document.querySelector('#kf-home')||{}).offsetHeight||0; /* 3.21: الترتيب الدائم يُقاس بلا بطاقات الاحتفال المؤقتة */const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
      return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
-       qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
+       qd:top('#fact')-k1,start:top('#start-sec')<0?-1:top('#start-sec')-kf,H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
        ov:document.documentElement.scrollWidth-innerWidth};});
    let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();

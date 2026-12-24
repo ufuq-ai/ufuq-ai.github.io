@@ -11,7 +11,7 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
@@ -32,6 +32,7 @@ jobs:
           mkdir -p tools/tests/lazy && cp lazy/* tools/tests/lazy/
           mkdir -p tools/tests/me && cp -r me/* tools/tests/me/
           mkdir -p tools/tests/sky && cp -r sky/* tools/tests/sky/
+          mkdir -p tools/tests/fest && cp -r fest/* tools/tests/fest/
           cp base/index.html tools/tests/base.html
       - name: سلامة البيانات
         run: cd tools/tests && node data.js | tee -a ../../results.txt
@@ -53,6 +54,8 @@ jobs:
         run: cd tools/tests && node me.js --webkit | tee -a ../../results.txt
       - name: سماء أفق (3.20، كروم وسفاري)
         run: cd tools/tests && (node sky.js; node sky.js --only=webkit) | tee -a ../../results.txt
+      - name: احتفال الألف وصيده والعدّ ولحظة نهايته (3.21)
+        run: cd tools/tests && (node fest.js; node fest.js --only=webkit) | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
         run: |
           cd tools/tests

@@ -38,7 +38,7 @@ def build(src, out=None, extra=''):
     facts = [f for f in os.listdir(os.path.join(ROOT, 'me')) if re.fullmatch(r'facts-\w+\.json', f)]
     assert len(facts) == 1, 'sky/build: ابنِ me/ أولًا'
     data = 'const SITE=true,TRY=false;\n' + read('data.js').replace('/*VISITS*/', js(visits())).replace('/*FACTS*/[]', js(me.facts(src)[:len(me.FIRST)]))
-    app = read('app.js').replace('/*DATA*/', data).replace('/*FEST*/', read('fest.js').replace('/*RAINF*/{}', js(rain))).replace('/*GL*/', read('gl.js')).replace('/*FACTS_URL*/', facts[0])
+    app = read('app.js').replace('/*DATA*/', data).replace('/*FEST*/', read('fest.js').replace('/*RAINF*/{}', js(rain))).replace('/*KEND*/0', str(me.fest_end())).replace('/*GL*/', read('gl.js')).replace('/*FACTS_URL*/', facts[0])
     assert not re.search(r'/\*(DATA|FEST|GL|FACTS|RAINF|VISITS|FACTS_URL)\*/', app) and '</script' not in app + read('scene.frag')
     head = ('<meta name="description" content="سماء أفق: نجمة لكل زيارة سجّلها عدّاد أفق الذكاء، ونجمة لك. المس النجوم، واجمع نورك، واجلس عند شبّة الديرة.">\n'
             '<link rel="canonical" href="https://ufuq-ai.github.io/sky/">\n'
