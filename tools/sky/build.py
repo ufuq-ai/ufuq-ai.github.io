@@ -19,6 +19,7 @@ read = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
 def visits():
     v = json.loads(read('visits.json'))
     assert sum(p[1] for p in v['places']) <= v['n'], 'sky/visits.json: زيارات الدول أكثر من العدد كله، فحدّثها معًا'
+    assert v['located'] <= v['n'], 'sky/visits.json: located أكثر من العدد كله'
     return v
 
 
