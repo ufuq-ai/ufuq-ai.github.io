@@ -11,7 +11,7 @@ for(const look of ['new','classic']){const cx=await b.newContext({viewport:{widt
  const top=q=>p.evaluate(q=>{const e=document.querySelector(q);scrollTo(0,e.getBoundingClientRect().top+scrollY-80);},q).then(()=>p.waitForTimeout(900));
  await top('.kf[data-k="home"]');await shot('home');await top('.kf-cd');await shot('count');
  const d=await p.evaluate(()=>({dr:typeof KF_DR,img:document.querySelectorAll('.kf-slots img').length,svg:document.querySelectorAll('.kf-slots svg').length}));
- await p.evaluate(()=>{location.hash='games';});await p.waitForSelector('.kf[data-k="games"]');await top('.kf[data-k="games"]');
+ await p.evaluate(()=>{location.hash='games';});await p.waitForSelector('.kf[data-k="games"]');const t0=Date.now();await p.waitForFunction(()=>{const e=document.querySelector('.kf[data-k="games"]');return e&&e.S&&e.S.st.B;});console.log('     بطاقة الألعاب جهزت بعد',Date.now()-t0,'ms');await top('.kf[data-k="games"]');
  const fw=await p.evaluate(()=>new Promise(r=>{const e=document.querySelector('.kf[data-k="games"]'),S=e.S,o=S.pop;let n=0;S.pop=(...a)=>{o(...a);const k=S.P[S.P.length-1];requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.P.includes(k))n++;}));};for(const x of S.st.B.slice())KF_SC.games.hit(S,x);S.kick();setTimeout(()=>r(n),4000);}));await shot('games');
  await p.waitForTimeout(1500);const kf=await p.evaluate(()=>JSON.parse(localStorage['ufuq-kf']).p.slice().sort().join());
  say(look+': المشاهد مرسومة، والألعاب النارية تنفجر، والقطع القديمة باقية ومعها الجديدة',d.dr==='object'&&!d.img&&d.svg===10&&fw>=3&&kf==='games,saudi,topic'||{d,fw,kf});
