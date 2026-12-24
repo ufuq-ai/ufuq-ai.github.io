@@ -218,7 +218,10 @@ function loop(now){if(dead)return;requestAnimationFrame(loop);const raw=(now-las
     if(!RM&&!world){cam[0]+=Math.sin(now*.00031)*.10;cam[1]+=Math.sin(now*.00043)*.05;}
     const U=Object.assign({uLet:0},look(),hourSky(),{uT:(now/1000)%600,uCam:cam,uTgt:tg,uFov:world?worldFov()*V.fov:charFov()*V.fov,uStage:V.stage,uPath:PATHS.indexOf(curPath()),uFace:V.face+I.f,uJump:V.jump+I.j,uWalk:V.walk,uWalkA:V.walkA,uBlink:Math.max(bl,I.b),uWave:Math.max(V.wave,I.w),uSq:V.sq*I.s,uShow:V.show,uHappy:V.happy>.5||I.h?1:0,uLook:[V.lx,V.ly+I.ly],uTh:-V.pos*SC,uDawn:V.dawn,uSkyY:V.skyY,uEvo:V.evo,uOpen:V.open,uMode:S.dark.length,uOrb:V.orb,uCut:0,uGnd:world?1:0,uMn:[MOON.f,V.moon,.042]});
     if(V.eye!==null)U.uEye=V.eye;render(U);}
-  fxDraw(dt,now);if(tick)tick(dt,now);}
+  kfSky(now);fxDraw(dt,now);if(tick)tick(dt,now);}
+/* 3.21: أيام «ليلة الألف» تنطلق الألعاب النارية فوق كوكبه (tools/fest/when.json) */
+const KF_END=/*KEND*/0;let kfT=4200,kfS=0;
+function kfSky(now){if(now<kfT||RM||document.hidden||!world||mode!=="world"||Date.now()>=KF_END)return;kfT=now+3200+Math.random()*3800;const x=W*(.14+.72*Math.random()),y=H*(.13+.16*Math.random());burst(x,y,90,360,["#ffd37a","#c9a2ff","#ff93c6","#86dcff"][Math.floor(Math.random()*4)],{g:52,d:1.6,r:2.2,t:.075});burst(x,y,22,130,"#fff",{d:1.1});if(!kfS++)say("أفق يحتفل: وصلنا /*KN*/ زيارة");}
 
 /* ================= الشرر ================= */
 const fx=$("#fx"),FD=Math.min(devicePixelRatio||1,2),X=fx.getContext("2d");let parts=[];
