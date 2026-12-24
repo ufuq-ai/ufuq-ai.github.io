@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: ["live.js chromium", "live.js webkit"]
+        b: ["draw.js webkit", "draw.js chromium"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
