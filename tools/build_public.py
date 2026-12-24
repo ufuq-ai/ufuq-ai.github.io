@@ -61,6 +61,7 @@ body=body.replace(SKY,'const SKY_URL="sky/",SKY_N=%d,SKY_C=%d,SKY_FROM="%s",SKY_
 import datetime
 KFD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fest')
 KF_SRC={x:open(os.path.join(KFD,'fest.'+x),encoding='utf-8').read() for x in ('js','css')}
+assert KF_SRC['js'].count('/*ALF*/0')==1;KF_SRC['js']=KF_SRC['js'].replace('/*ALF*/0',str(SKYV['alf']))  # 3.21.2: عدد الاحتفال ثابت
 KF_END=int(datetime.datetime.fromisoformat(json.load(open(os.path.join(KFD,'when.json')))['end']).timestamp()*1000)
 KF_F={x:'fest/fest-%s.%s'%(hashlib.sha1(KF_SRC[x].encode()).hexdigest()[:10],x) for x in KF_SRC}
 KF='const KF_JS="",KF_CSS="",KF_END=0;'
