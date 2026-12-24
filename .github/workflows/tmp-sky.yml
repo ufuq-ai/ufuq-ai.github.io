@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        b: ["me.js --webkit", "fest.js --only=webkit"]
+        b: ["live.js chromium", "live.js webkit"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -19,7 +19,6 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit
       - run: |
-          cp index.html tools/tests/site.html; cp index.html tools/tests/test.html; for d in lazy me sky fest vault; do mkdir -p tools/tests/$d; cp -r $d/* tools/tests/$d/; done
           cd tools/tests; R=0
           node ${{ matrix.b }} || R=$?
           for f in shots/live-*.jpg; do [ -f "$f" ] || continue; echo "@@B64 $f"; base64 -w 4000 "$f"; echo "@@END"; done
