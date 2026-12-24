@@ -44,6 +44,13 @@
 .kf-bar{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 16px;border:0;border-radius:20px;background:linear-gradient(90deg,#1b0f4c,#3a1c86);color:#fff;font:700 1.02rem/1.45 var(--f-display);text-align:start;cursor:pointer;box-shadow:0 0 0 1.5px rgba(190,160,255,.34)}
 .kf-bar img{width:46px;height:46px;object-fit:cover;object-position:50% 12%;flex:none}.kf-bar small{display:block;font-weight:600;color:#ffdf9f;font-size:.95rem}.kf-bar span{flex:1}
 .kf.shake{animation:kf-sh .5s}@keyframes kf-sh{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+/* البطاقتان المرسومتان: بلا توهج ولا بروز */
+.kf.calm{background:#1a1142;box-shadow:inset 0 0 0 1px rgba(150,120,230,.55)}
+.calm .kf-top b,.calm h2,.calm .kf-top p{text-shadow:none}
+.kf.calm button.kf-b:not(.soft):not(.gold){background:#8b5cff;box-shadow:none}
+.kf.calm button.kf-b.gold{background:#ffd796;box-shadow:none}
+.calm .kf-dig div{background:rgba(20,11,58,.55);box-shadow:inset 0 0 0 1px rgba(205,184,255,.34)}
+.calm .kf-foot{background:#160d3b}
 .red-mode .kf canvas,.red-mode .kf-bar img{filter:grayscale(1) sepia(1) saturate(7) hue-rotate(-50deg) brightness(.55)}.red-mode .kf,.red-mode .kf-bar{background:#1a0303;color:#ff8f80;box-shadow:0 0 0 1.5px #6a1a12}.red-mode .kf *{color:#ff8f80!important;text-shadow:none!important}.red-mode .kf-foot{background:#1a0303}.red-mode .kf-gar{display:none}.red-mode .kf button.kf-b{background:#4a0d08;box-shadow:none}.red-mode .kf-slots img{filter:grayscale(1) sepia(1) saturate(7) hue-rotate(-50deg) brightness(.55)!important}.red-mode .kf-dig div{background:#120202;box-shadow:inset 0 0 0 1.5px #6a1a12}
 @media (max-width:600px){.kf-home.wrap{padding-inline:12px}}
 @media (min-width:860px){.kf-home>.kf{width:100%;max-width:900px;margin-inline:auto}}
