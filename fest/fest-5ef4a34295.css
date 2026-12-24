@@ -51,4 +51,3 @@
 @media print{.kf-sec,.kf-gar{display:none}}
 /* أثناء الإطلاق والفوز تبقى الشاشة للمشهد وحده */
 .kf-top,.kf-st .kf-ui{transition:opacity .35s}.kf.fly .kf-top,.kf.fly .kf-st .kf-ui,.kf-st .kf-ui.off{opacity:0;pointer-events:none}
-html{--kf:1}/* علامة يقرؤها kfGo: وصل الشكل فعلًا، فلا تُرسم البطاقة قبله */
