@@ -4746,6 +4746,36 @@
     "a": "قانون فين يربط لون الضوء الذي يشع به جسم ساخن بحرارته: طول موجة ذروة إشعاعه يساوي 2,898 ميكرومتر·كلفن مقسومًا على حرارته بالكلفن. فكلما سخن الجسم انتقلت ذروته إلى موجات أقصر. فسطح الشمس، ونحو 5,780 كلفن، ذروته قرب 500 نانومتر في الضوء المرئي. أما الأرض، ونحو 260 كلفن في وسط غلافها الجوي، فذروتها قرب 11 ميكرومتر في الأشعة تحت الحمراء التي لا نراها. ولهذا يدل لون النجم على حرارة سطحه: الأحمر أبرد، والأزرق أسخن.",
     "tag": ""
    }
+  },
+  {
+   "id": "K361",
+   "t": "How do astronauts use the toilet?",
+   "a": "In weightlessness, waste does not move away from the body by itself, so a space toilet uses a stream of air to pull urine and feces away from the body. An astronaut uses a specially shaped funnel and hose for urine, and a seat for feces. On the International Space Station, urine is treated and then fed into a system that recovers water from it so it can be used again. Feces are collected in sealed bags inside a container, and most of the containers are loaded onto a cargo ship that burns up when it comes back into Earth's atmosphere.",
+   "ar": {
+    "t": "كيف يدخل رواد الفضاء الحمام؟",
+    "a": "في انعدام الوزن لا تبتعد الفضلات عن الجسم وحدها، لذلك يعتمد مرحاض الفضاء على تيار هواء يسحب البول والبراز بعيدًا عن الجسم. يستخدم الرائد قمعًا بشكل خاص وخرطومًا للبول، ومقعدًا للبراز. وفي محطة الفضاء الدولية يُعالَج البول ثم يدخل نظامًا يستعيد منه الماء لاستخدامه من جديد. أما البراز فيُجمع في أكياس محكمة الإغلاق داخل وعاء، وتُحمَّل معظم الأوعية في سفينة شحن تحترق حين تعود إلى الغلاف الجوي للأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K362",
+   "t": "Do astronauts get taller in space?",
+   "a": "Yes. According to NASA, astronauts get about 3% taller over their first 3 to 4 days of weightlessness, and most of this comes from changes in the spine, because on Earth gravity squeezes our bodies. For example, astronaut Kate Rubins came back to Earth 3.4 centimeters taller than when she left. Astronauts usually go back to their earlier height a short time after they return.",
+   "ar": {
+    "t": "هل يزداد طول رواد الفضاء في الفضاء؟",
+    "a": "نعم. بحسب ناسا يزداد طول رواد الفضاء نحو 3% خلال أول 3 إلى 4 أيام في انعدام الوزن، ومعظم هذه الزيادة من تغيّر العمود الفقري، فعلى الأرض تضغط الجاذبية أجسامنا. ومثال ذلك رائدة الفضاء كيت روبنز التي عادت إلى الأرض أطول بـ3.4 سنتيمترات مما كانت عند انطلاقها. ويعود الرواد عادةً إلى طولهم السابق بعد رجوعهم بوقت قصير.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K363",
+   "t": "What happens to a person in space without a spacesuit?",
+   "a": "According to the Smithsonian's National Air and Space Museum, going out into space without a suit is a deadly decision. With no pressure on the skin, the body stretches and swells, but it does not explode because skin is elastic. The body loses its heat by radiating it into space until it finally reaches freezing temperatures, the saliva on the tongue boils and the skin gets a bad sunburn.",
+   "ar": {
+    "t": "ماذا يحدث للإنسان في الفضاء بدون بدلة فضاء؟",
+    "a": "بحسب المتحف الوطني للطيران والفضاء التابع لمؤسسة سميثسونيان، الخروج إلى الفضاء بلا بدلة قرار قاتل. فغياب الضغط على الجلد يجعل الجسم يتمدد وينتفخ، لكنه لا ينفجر لأن الجلد مرن. ويفقد الجسم حرارته بالإشعاع إلى الفضاء حتى يبلغ في النهاية درجات التجمد، ويغلي اللعاب على اللسان، ويُصاب الجلد بحروق شمس شديدة.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -4827,6 +4857,7 @@
   "مجلة سميثسونيان": "Smithsonian Magazine",
   "مجلة سكاي آند تلسكوب": "Sky & Telescope",
   "جامعة نبراسكا-لينكولن": "University of Nebraska-Lincoln",
-  "جامعة ولاية بنسلفانيا": "Penn State University"
+  "جامعة ولاية بنسلفانيا": "Penn State University",
+  "المتحف الوطني للطيران والفضاء (سميثسونيان)": "Smithsonian National Air and Space Museum"
  }
 }
