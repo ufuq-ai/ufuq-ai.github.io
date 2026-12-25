@@ -1,5 +1,5 @@
 /* احتفال الألف (3.21): كل قسم في أفق يحتفل بفعالية تخصه، و«صيد الألف» يجمعها، وعدّ إلى لحظة واحدة للجميع.
-   يُحمَّل أيام الاحتفال فقط، وينتهي كله والعدّ في لحظة واحدة (KF_END في الموقع، من tools/fest/when.json)، ولا يرسل شيئًا: ما جمعه الزائر في المفتاح ufuq-kf في جهازه. المصدر tools/fest/. */
+   يُحمَّل أيام الاحتفال فقط، وينتهي كله عند KF_END، والعدّ عند KF_CD (الاثنان في الموقع، من tools/fest/when.json)، ولا يرسل شيئًا: ما جمعه الزائر في المفتاح ufuq-kf في جهازه. المصدر tools/fest/. */
 /* العدد الذي بدأ به الاحتفال، ويبقى كما هو وإن زاد العدّاد (alf في tools/sky/visits.json) */
 const KF_N=/*ALF*/0;
 const kfRM=matchMedia("(prefers-reduced-motion: reduce)"),kfN=KF_N.toLocaleString("en-US");
@@ -260,7 +260,7 @@ async function kfSave(S){const a=S.c.canvas,W=1080,h=Math.round(W*a.height/a.wid
 const KF_K=Object.keys(KF_SC).filter(k=>KF_SC[k].piece),KF_WHERE={home:"home",topic:"topic-astronomy",glossary:"glossary",tools:"tools",lab:"lab",saudi:"saudi",quiz:"quiz",students:"students",games:"games",exp:"exp"};
 
 /* ================= بطاقة الفعالية ================= */
-const kfLeft=()=>Math.max(0,KF_END-Date.now());
+const kfLeft=()=>Math.max(0,KF_END-Date.now()),kfWait=()=>Math.max(0,KF_CD-Date.now());
 const kfClock=n=>{const s=Math.ceil(n/1000),p=v=>String(v).padStart(2,"0");return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map((v,i)=>i?p(v):String(v));};
 function kfCard(k,foot){const D=KF_SC[k],b=el("div","kf"+(D.grab?" grab":"")),cv=el("canvas"),top=el("div","kf-top"),t=el("b",null,D.t),p=el("p",null,D.line?D.line():D.s),u=el("div","kf-ui");b.dataset.k=k;cv.setAttribute("role","img");cv.setAttribute("aria-label",D.t);p.setAttribute("role","status");top.append(t,p);const bx=el("div","kf-st");bx.append(cv,top,u);b.append(bx);
   const S=kfStage(cv,D.H,D);S.box=b;S.say=x=>{p.textContent=x;};if(D.hs)S.hs=D.hs;b.S=S;
@@ -286,7 +286,7 @@ const KF_T0=Date.parse("2026-12-24T12:00:00+03:00");
 const KF_ORB={hz:.602,H:520,
   g(S){const h=258,X=S.w*.5;return {X,Y:S.gy(X)-1-h/2,u:h/2/1.2,h};},
   hw(y){y=Math.abs(y);const t=kfC((y-.02)/.78,0,1),s=t*t*(3-2*t);return (.055+.475*Math.pow(s,.9))*Math.sqrt(Math.max(0,1-Math.max(0,(y-.62)/.45)**3));},
-  draw(c,S){const {X,Y,u}=this.g(S),n=kfLeft(),f=kfC(n/(KF_END-KF_T0),0,1),near=1-kfC(n/36e5,0,1),P=(x,y)=>[X+x*u,Y-y*u],lg=(a,b,...k)=>{const g=c.createLinearGradient(0,P(0,a)[1],0,P(0,b)[1]);k.forEach((v,i)=>g.addColorStop(i/(k.length-1),v));return g;},bar=(y,w,h,col)=>{const p=P(-w,y);c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(p[0],p[1],w*2*u,h*u,h*u*.42):c.rect(p[0],p[1],w*2*u,h*u);c.fill();};
+  draw(c,S){const {X,Y,u}=this.g(S),n=kfWait(),f=kfC(n/(KF_CD-KF_T0),0,1),near=1-kfC(n/36e5,0,1),P=(x,y)=>[X+x*u,Y-y*u],lg=(a,b,...k)=>{const g=c.createLinearGradient(0,P(0,a)[1],0,P(0,b)[1]);k.forEach((v,i)=>g.addColorStop(i/(k.length-1),v));return g;},bar=(y,w,h,col)=>{const p=P(-w,y);c.fillStyle=col;c.beginPath();c.roundRect?c.roundRect(p[0],p[1],w*2*u,h*u,h*u*.42):c.rect(p[0],p[1],w*2*u,h*u);c.fill();};
     if(near)S.glow(X,Y,u*1.7,"#ffb765",.45*near);
     c.strokeStyle=lg(-1.1,1.1,"#cbb8ff","#8d74e0","#6f5cc0");c.lineWidth=3;for(const x of [-.70,.70]){c.beginPath();c.moveTo(...P(x,-1.08));c.lineTo(...P(x,1.08));c.stroke();}
     const G=new Path2D(),N=44;for(let i=0;i<=N;i++){const y=-1.07*Math.cos(i/N*3.14159);G.lineTo(...P(-this.hw(y),y));}for(let i=N;i>=0;i--){const y=-1.07*Math.cos(i/N*3.14159);G.lineTo(...P(this.hw(y),y));}G.closePath();c.fillStyle=lg(-1.07,1.07,"rgba(168,132,255,.34)","rgba(139,92,255,.10)");c.fill(G);
@@ -296,10 +296,10 @@ const KF_ORB={hz:.602,H:520,
     if(f>0){const y1=P(0,bot+.10)[1],y0=P(0,.02)[1];c.fillStyle="#ffe7b8";for(let i=0;i<13;i++){const k=kfRM.matches?i/13:(S.t*.75+i/13)%1;c.beginPath();c.arc(X,kfL(y0,y1,k*(.55+.45*k)),1.5,0,6.3);c.fill();}}
     c.strokeStyle=lg(-1.07,1.07,"#f3ecff","#b59bfa","#8d7fd0");c.lineWidth=2.4;c.lineJoin="round";c.stroke(G);
     bar(1.20,.86,.13,"#8f6bee");bar(-1.07,.86,.13,"#e6dbff");}};
-function kfCount(){const b=el("div","kf kf-cd"),cv=el("canvas"),y=el("div","kf-body"),h=el("h2",null,"شيء قادم"),g=el("div","kf-dig"),p=el("p",null,"لا نقول ما هو. الخميس 31 ديسمبر، 9 مساءً بتوقيت السعودية، وللجميع في اللحظة نفسها."),B=["يوم","ساعة","دقيقة","ثانية"].map(t=>{const d=el("div"),x=el("b",null,"00");d.append(x,el("small",null,t));g.append(d);return x;});g.setAttribute("role","timer");cv.setAttribute("aria-hidden","true");y.append(h,g,p);b.append(cv,y);const S=kfStage(cv,KF_ORB.H,KF_ORB);b.S=S;
-  b.tick=()=>{const n=kfLeft();if(n)kfClock(n).forEach((v,i)=>{if(B[i].textContent!==v)B[i].textContent=v;});};b.tick();return b;}
-/* عند الصفر ينتهي الاحتفال كله بهدوء: لا يقف العدّ على صفر، ولا يبقى منه شيء في الصفحة المفتوحة */
-function kfTick(){if(kfLeft()){document.querySelectorAll(".kf-cd").forEach(b=>b.tick&&b.tick());return;}clearInterval(kfTick.t);document.querySelectorAll(".kf-gar,.kf-sec").forEach(x=>x.remove());const H=$("#kf-home");if(H)H.replaceChildren();}
+function kfCount(){const b=el("div","kf kf-cd"),cv=el("canvas"),y=el("div","kf-body"),h=el("h2",null,"شيء قادم"),g=el("div","kf-dig"),p=el("p",null,"لا نقول ما هو. الأحد 27 ديسمبر، 9 مساءً بتوقيت السعودية، وللجميع في اللحظة نفسها."),B=["يوم","ساعة","دقيقة","ثانية"].map(t=>{const d=el("div"),x=el("b",null,"00");d.append(x,el("small",null,t));g.append(d);return x;});g.setAttribute("role","timer");cv.setAttribute("aria-hidden","true");y.append(h,g,p);b.append(cv,y);const S=kfStage(cv,KF_ORB.H,KF_ORB);b.S=S;
+  b.tick=()=>{const n=kfWait();if(n)kfClock(n).forEach((v,i)=>{if(B[i].textContent!==v)B[i].textContent=v;});};b.tick();return b;}
+/* عند الصفر تختفي بطاقة العدّ بهدوء ولا تقف على صفر، ويبقى الاحتفال حتى KF_END، ثم لا يبقى منه شيء في الصفحة المفتوحة */
+function kfTick(){if(kfLeft()){const w=kfWait();document.querySelectorAll(".kf-cd").forEach(b=>w?b.tick&&b.tick():(b.closest(".kf-sec")||b).remove());return;}clearInterval(kfTick.t);document.querySelectorAll(".kf-gar,.kf-sec").forEach(x=>x.remove());const H=$("#kf-home");if(H)H.replaceChildren();}
 
 /* ================= مكانها في كل صفحة ================= */
 function kfGarland(){const t=document.querySelector("header.top");if(!t||t.querySelector(".kf-gar"))return;const g=el("div","kf-gar");g.setAttribute("aria-hidden","true");const n=innerWidth<600?11:22,seg=innerWidth<600?3:5;let d="M0 1",h="";for(let i=0;i<seg;i++)d+=" Q"+(100*(i+.5)/seg)+" 22 "+(100*(i+1)/seg)+" 1";for(let i=0;i<n;i++){const x=(i+.5)/n,u=(x*seg)%1,y=1+2*u*(1-u)*21;h+=`<i style="left:${x*100}%;top:${y}px;--c:${["#ffcf70","#c79bff","#ff8fc0","#7fd9ff","#ffe7a8"][i%5]};--d:${-(i*.37).toFixed(2)}s"></i>`;}
@@ -308,7 +308,7 @@ const kfKey=h=>!h||h==="home"?"home":h.startsWith("topic-")?"topic":KF_SC[h]&&h!
 function kfBar(k){const D=KF_SC[k],o=kfGet(),b=el("button","kf-bar"),im=el("img"),s=el("span"),has=o.p.includes(k);b.type="button";im.src=kfFace();im.alt="";s.append(D.t,el("small",null,has?"قطعتها معك. العبها مرة أخرى":D.piece?"هنا قطعة من صيد الألف":"احتفل هنا"));b.append(im,s);b.onclick=()=>{const q=kfGet();delete q.off[k];kfPut(q);const c=kfWrap(k,true);b.closest(".kf-sec").replaceWith(c);};return b;}
 function kfWrap(k,force){const s=el("section","kf-sec wrap"),o=kfGet();s.dataset.k=k;if(!force&&(o.off[k]||o.p.includes(k))){s.append(kfBar(k));return s;}const c=kfCard(k),x=el("button","kf-x","×");x.type="button";x.setAttribute("aria-label","صغّر الاحتفال هنا");x.onclick=()=>{const q=kfGet();q.off[k]=1;kfPut(q);s.replaceChildren(kfBar(k));};c.append(x);s.append(c);return s;}
 function kfRoute(h){if(!kfLeft())return;kfGarland();const k=kfKey(h);view.querySelectorAll(".kf-sec").forEach(x=>x.remove());if(!k)return;
-  if(k==="home"){const H=$("#kf-home");if(!H)return;const w=el("div","wrap kf-home kf-sec"),f=el("div","kf-foot"),c=kfCard("home",f);kfHunt(c);w.append(c);H.replaceChildren(w);/* العد وحده في شاشته، بعد «سؤال اليوم» */const q=$("#fact"),z=q&&q.closest("section");if(z){const e=el("div","wrap kf-home kf-sec");e.append(kfCount());z.after(e);}return;}
+  if(k==="home"){const H=$("#kf-home");if(!H)return;const w=el("div","wrap kf-home kf-sec"),f=el("div","kf-foot"),c=kfCard("home",f);kfHunt(c);w.append(c);H.replaceChildren(w);/* العد وحده في شاشته، بعد «سؤال اليوم» */const q=$("#fact"),z=q&&q.closest("section");if(z&&kfWait()){const e=el("div","wrap kf-home kf-sec");e.append(kfCount());z.after(e);}return;}
   const c=kfWrap(k),hd=view.querySelector(".page-head,.sa-hero"),h1=view.querySelector("h1");
   if(k==="quiz")view.append(c);else if(hd)hd.after(c);else if(h1&&h1.nextElementSibling&&h1.nextElementSibling.matches("p")){c.classList.remove("wrap");h1.nextElementSibling.after(c);}else view.append(c);}
 kfTick.t=setInterval(kfTick,250);
