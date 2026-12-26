@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7ea6b7cddb25-20270122T121700Z@ufuq-ai.github.io
+DTSTAMP:20270122T121700Z
+DTSTART:20270122T121700Z
+DTEND:20270122T131700Z
+SUMMARY:البدر العملاق: أقرب بدر في 2027
+DESCRIPTION:أقرب بدر في 2027 إلى الأرض، فيبدو أكب
+ ر وأسطع قليلًا. يكتمل عصر الجمعة 22 يناير،
+  فانظر إليه في الشرق بعد غروب الشمس. يُرى 
+ بالعين.\n\nمن «أفق الذكاء»: https://ufuq-ai.github.io/#
+ tools
+URL:https://ufuq-ai.github.io/#tools
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:البدر العملاق: أقرب بدر في 2027
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

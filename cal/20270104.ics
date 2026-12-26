@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:892812fdd3d4-20270104@ufuq-ai.github.io
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:ذروة شهب الربعيات
+DESCRIPTION:أول زخة شهب كبيرة في 2027، وذروتها قص
+ يرة قبيل فجر الإثنين 4 يناير. انظر إلى الس
+ ماء من مكان مظلم بعد منتصف الليل حتى الفج
+ ر، وضوء القمر لا يزعج هذه السنة. تُرى بال
+ عين.\n\nمن «أفق الذكاء»: https://ufuq-ai.github.io/#k-K279
+URL:https://ufuq-ai.github.io/#k-K279
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ذروة شهب الربعيات
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

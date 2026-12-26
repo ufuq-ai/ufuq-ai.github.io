@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-25",
+ "task": "مهمة الجمعة: معلومات جديدة تجيب أسئلة حقيقية لا يجيبها «اسأل أفق» بعد.",
+ "why_these": "أسئلة تتكرر كثيرًا في المنتديات وQuora العربي عن حياة رواد الفضاء وخطر الفضاء: كيف يدخلون الحمام، وهل يزداد طولهم، وماذا يحدث لمن يخرج إلى الفضاء بلا بدلة. لم يجبها «اسأل أفق» قبل الإضافة (مجموعة GROWTH_2026_12_25 في ask.js: 2 من 11 قبلها، والصحيحتان سؤالا «خارج»).",
+ "entries": [
+  {
+   "id": "K361",
+   "section": "exploration",
+   "q": "كيف يدخل رواد الفضاء الحمام؟",
+   "keywords": "حمام رواد الفضاء مرحاض الفضاء دورة المياه في الفضاء يقضون حاجتهم قضاء الحاجة في الفضاء الحمام في محطة الفضاء التبول في الفضاء space toilet UWMS",
+   "a": "في انعدام الوزن لا تبتعد الفضلات عن الجسم وحدها، لذلك يعتمد مرحاض الفضاء على تيار هواء يسحب البول والبراز بعيدًا عن الجسم. يستخدم الرائد قمعًا بشكل خاص وخرطومًا للبول، ومقعدًا للبراز. وفي محطة الفضاء الدولية يُعالَج البول ثم يدخل نظامًا يستعيد منه الماء لاستخدامه من جديد. أما البراز فيُجمع في أكياس محكمة الإغلاق داخل وعاء، وتُحمَّل معظم الأوعية في سفينة شحن تحترق حين تعود إلى الغلاف الجوي للأرض.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/humans-in-space/boldly-go-nasas-new-space-toilet-offers-more-comfort-improved-efficiency-for-deep-space-missions/",
+   "evidence": [
+    "space toilets use air flow to pull urine and feces away from the body",
+    "The crew use a specially shaped funnel and hose for urine and the seat for bowel movements.",
+    "UWMS will feed pre-treated urine into a regenerative system, which recycles water for further use.",
+    "compacted in a removable fecal storage canister",
+    "most are loaded into a cargo ship that burns up on re-entry through Earth's atmosphere"
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K362",
+   "section": "exploration",
+   "q": "هل يزداد طول رواد الفضاء في الفضاء؟",
+   "keywords": "يزداد طول رواد الفضاء يطول رائد الفضاء طول رواد الفضاء يطولون في الفضاء زيادة الطول في الفضاء العمود الفقري في الفضاء astronauts taller in space height",
+   "a": "نعم. بحسب ناسا يزداد طول رواد الفضاء نحو 3% خلال أول 3 إلى 4 أيام في انعدام الوزن، ومعظم هذه الزيادة من تغيّر العمود الفقري، فعلى الأرض تضغط الجاذبية أجسامنا. ومثال ذلك رائدة الفضاء كيت روبنز التي عادت إلى الأرض أطول بـ3.4 سنتيمترات مما كانت عند انطلاقها. ويعود الرواد عادةً إلى طولهم السابق بعد رجوعهم بوقت قصير.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/05/whatisyourspaceheight.pdf",
+   "evidence": [
+    "the height of astronauts increases approximately 3% over the first 3 to 4 days of weightlessness",
+    "In space, almost all of this height increase comes from changes in the spinal column.",
+    "gravity compresses our bodies",
+    "returns to Earth 3.4 cm taller than when she left!",
+    "astronauts will typically return to their pre-flight height in a short amount of time."
+   ],
+   "confidence": "🟢"
+  },
+  {
+   "id": "K363",
+   "section": "exploration",
+   "q": "ماذا يحدث للإنسان في الفضاء بدون بدلة فضاء؟",
+   "keywords": "بدون بدلة فضاء بلا بدلة فضاء بدون بدله الفضاء بدون بدلة لو طلعت للفضاء الإنسان في الفراغ جسم الإنسان في الفضاء هل ينفجر الإنسان في الفضاء space without a spacesuit vacuum",
+   "a": "بحسب المتحف الوطني للطيران والفضاء التابع لمؤسسة سميثسونيان، الخروج إلى الفضاء بلا بدلة قرار قاتل. فغياب الضغط على الجلد يجعل الجسم يتمدد وينتفخ، لكنه لا ينفجر لأن الجلد مرن. ويفقد الجسم حرارته بالإشعاع إلى الفضاء حتى يبلغ في النهاية درجات التجمد، ويغلي اللعاب على اللسان، ويُصاب الجلد بحروق شمس شديدة.",
+   "tag": "",
+   "source_name": "المتحف الوطني للطيران والفضاء (سميثسونيان)",
+   "url": "https://howthingsfly.si.edu/ask-an-explainer/what-would-happen-if-human-went-out-space-without-space-suit",
+   "evidence": [
+    "Going out into space without a suit would be a deadly decision.",
+    "You would not explode, however, because your skin is elastic.",
+    "(الصفحة: يتمدد الجسم وينتفخ من غياب الضغط على الجلد، ويشع حرارته إلى الفضاء حتى درجات التجمد، ويغلي اللعاب على اللسان، وحروق شمس شديدة) — Ask an Explainer, How Things Fly, National Air and Space Museum, 10 فبراير 2014"
+   ],
+   "confidence": "🟢"
+  }
+ ]
+}

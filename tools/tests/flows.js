@@ -324,10 +324,12 @@ await t('farewell letter removed: no card on home, #bye opens home, none of its 
 // مفاجأة رقم الإصدار (1.12): مؤثر «خلل» ثم بطاقة استوديو «قليتش»، وتختفي الحركة بعدها
 await t('glitch egg plays its effect, then the studio card',async()=>{await p.goto(base+'#home');await p.waitForTimeout(200);
   for(let i=0;i<5;i++){await p.click('a.ver-link');await p.waitForTimeout(60);}await p.waitForTimeout(150);
+  const up=await p.evaluate(()=>document.documentElement.classList.contains('up')); // 4.0: للسر مشهد ظهور جديد مرسوم، ثم بطاقته نفسها
+  if(up)await p.waitForSelector('#egg-pop[data-egg=glitch]',{timeout:9000}).catch(()=>{});
   const fx=await p.locator('.egg-fx-glitch .fx-gl').textContent().catch(()=>null),bars=await p.locator('.egg-fx-glitch i').count();await p.waitForTimeout(1500);
   const d=await p.getAttribute('#egg-pop','data-egg').catch(()=>null),k=await p.locator('#egg-pop').textContent().catch(()=>''),left=await p.locator('.egg-fx').count(),jit=await p.evaluate(()=>document.body.classList.contains('egg-glitching'));
   await p.click('#egg-pop .btn-accent').catch(()=>{});await p.waitForTimeout(100);
-  return fx==='خلل'&&bars===7&&d==='glitch'&&/استوديو قليتش/.test(k)&&/فوييجر/.test(k)&&left===0&&!jit||[fx,bars,d,k.slice(0,90),left,jit]});
+  return (up||fx==='خلل'&&bars===7)&&d==='glitch'&&/استوديو قليتش/.test(k)&&/فوييجر/.test(k)&&left===0&&!jit||[fx,bars,d,k.slice(0,90),left,jit]});
 // «لا تحسب زياراتي» (1.10.3، لخالد فقط): الرابط السري يوقف العدّ، والوصف لا يظهر للزوار إلا بعد الإيقاف
 await t('no-count row hidden for visitors',async()=>{await p.goto(base+'#home');await p.waitForTimeout(150);await p.click('#set-open');await p.waitForTimeout(80);
   const h=await p.locator('#set-nc-row').isHidden();await p.click('#set-x');return h});
