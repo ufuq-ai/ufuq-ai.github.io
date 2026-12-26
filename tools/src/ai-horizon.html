@@ -2812,8 +2812,8 @@ html.chat-on .fw{top:calc(74px + env(safe-area-inset-top,0px));bottom:auto}
   .dock [aria-current=page],.dock .on{color:var(--accent)}
   .dock [aria-current=page] .di,.dock .on .di{background:var(--accent-soft)}
   .dock a:focus-visible,.dock button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .dock-gap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:.72rem;font-weight:700;color:var(--fg);white-space:nowrap}
-  html[lang=ar]:not(.classic) .fab{left:calc(50% - 31px);right:auto;bottom:calc(37px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 12px 26px -8px rgba(139,92,255,.75),0 0 0 4px var(--bg),0 0 0 5px rgba(139,92,255,.35)}
+  .dock-gap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:0;line-height:1.5;font-size:.72rem;font-weight:700;color:var(--fg);white-space:nowrap}
+  html[lang=ar]:not(.classic) .fab{left:calc(50% - 31px);right:auto;bottom:calc(41px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 12px 26px -8px rgba(139,92,255,.75),0 0 0 4px var(--bg),0 0 0 5px rgba(139,92,255,.35)}
   html[lang=ar]:not(.classic) .fab svg{width:26px;height:26px}
   html[lang=ar]:not(.classic) .fab .dot{position:absolute;top:11px;inset-inline-end:12px;width:10px;height:10px;box-shadow:0 0 0 2px #7b45ff,0 0 10px #6ee7a8}
   html[lang=ar]:not(.classic) footer.foot{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
@@ -3201,7 +3201,7 @@ html.gm-on #fab,html.gm-on .dock,html.gm-on .fw{display:none!important}
 .gm-pan:disabled{cursor:default}
 .gm-why{width:min(440px,100%);background:rgba(255,255,255,.05);border:1px solid rgba(196,171,255,.28);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;animation:gm-in .3s}
 .gm-why p{color:#e6e0ff;line-height:1.85}
-.gm-why .gm-next{align-self:stretch;justify-content:center;margin-top:8px;min-height:46px}
+.gm-why .gm-next{align-self:stretch;justify-content:center;margin-top:8px;min-height:46px;scroll-margin-bottom:18px}
 .gm-src{text-align:center;margin-top:auto!important}
 @media (prefers-reduced-motion:reduce){.gm-arm,.gm-pc,.gm-why,.gm-medal-pop{transition:none;animation:none}}
 /* ===== 3.11 «الصالة الكبرى»: ملف اللاعب، واللعبة المميزة، والتصنيف، ونقل التقدم، والألعاب الأربع الجديدة ===== */
@@ -4100,7 +4100,7 @@ html.xp-pr .a2hs{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 4.0.1 · آخر تحديث 27 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 4.0.2 · آخر تحديث 27 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4876,7 +4876,13 @@ function kStory(q){if(!KSTORY)KSTORY=new Set(KSTORY_W.split(/\s+/).flatMap(w=>kt
   return keep.length<raw.length&&keep.some(r=>ktoks(r).length)?keep.join(" "):null;}
 /* سؤال طويل: سبع كلمات فأكثر بعد كلمات الصياغة (KFILL)، فلا تغيّر «طيب» في أوله الجواب */
 const kLong=q=>ktoks(q).filter(w=>!KFILL.has(w)).length>=7;
-function searchKB(q){const r=searchKB1(q);if(kbPick(r)||!kLong(q))return r;
+/* 4.0.2: أسئلة قصيرة كانت تصل إلى تعريف الكلمة لا إلى جوابها: «متى الكسوف الجاي»، «اسرع شي في الكون» */
+const KW_NX="(?: (?:الجاي|الجايه|جاي|القادم|القادمه|قادم|المقبل|التالي|الثاني|القريب))",KW_WH="(?:متي|امتي|موعد|تاريخ|وقت|باقي كم علي|كم باقي علي|كم بقي علي)",
+ KROUTE=[[new RegExp("^"+KW_WH+"(?: (?:يكون|يصير|بيصير|راح يصير))?(?: (?:اول|اقرب|ثاني))? (?:ال)?كسوف(?: ال?شمس| ال?كلي)*"+KW_NX+"?(?: (?:سنه )?2027)?(?: (?:في|عندنا|عندنا في) (?:ال)?(?:سعوديه|رياض|جده|مكه)| عندنا)?$"),"K69"],
+ [new RegExp("^"+KW_WH+"(?: (?:يكون|يصير|بيصير|راح يصير))?(?: (?:اول|اقرب|ثاني))? (?:ال)?خسوف(?: ال?قمر| ال?كلي)*"+KW_NX+"?(?: (?:في|عندنا في) (?:ال)?(?:سعوديه|رياض|جده|مكه)| عندنا)?$"),"K284"],
+ [/^(?:(?:ما|وش|ايش|شنو|ماهو|ماهي)(?: هو| هي)? )?اسرع (?:شي|شيء|حاجه|جسم)(?: موجود| معروف)?(?: (?:في |ب|ف)?(?:ال)?(?:كون|فضاء|عالم|وجود))?$/,"K42"]];
+function kRoute(q){const n=chatN(q);if(n.length>60)return q;const r=KROUTE.find(([x])=>x.test(n)),e=r&&KB_BY_ID[r[1]];return e?e.t:q;}
+function searchKB(q){q=kRoute(q);const r=searchKB1(q);if(kbPick(r)||!kLong(q))return r;
   /* 1) السؤال نفسه بلا الحكاية */
   const s=kStory(q),r2=s?searchKB1(s):r;if(s&&kbPick(r2)){r2.focus=s;return r2;}
   /* 2) يتفق البحث بالكلمات وطبقة القرار على معلومة واحدة */
@@ -4935,6 +4941,8 @@ function searchKB1(q){
       h.pq=d.pick;res.unshift(h);}
     else if(d.veto)res.pqVeto=1;}catch(_){}
   try{pmDecide(q,res);}catch(_){}
+  /* 4.0.2: كلمات السؤال ليست من الموضوع (dom)، وطبقة القرار لا ترى هذا جوابه (pa): الاعتذار أصدق من جواب عن شيء آخر («من بنى الأهرامات») */
+  if(res.pm&&res.pm.dom<.2&&res.pm.pa<.2){const k=kbPick(res);if(k&&!(k.pq&&k.pq.sim0>=.8)){delete k.pq;res.pqVeto=1;}}
   return res;
 }
 const GLOSS_TAIL=" بمثال بسيط من الحياة اليومية.";
@@ -6822,7 +6830,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"4.0",date:"2026-12-26",title:"أفق بعد الثقب الأسود",fixes:[{v:"4.0.1",date:"2026-12-27",text:"تحديث أسبوعي: البدر العملاق في 22 يناير في «أحداث قادمة»، وذروة شهب الربعيات حدثًا للأسبوع، وثلاث معلومات جديدة عن حمّام رواد الفضاء وزيادة طولهم في الفضاء وما يحدث للإنسان في الفضاء بلا بدلة، وثلاثة تعليقات جديدة في «وضع المزح»."}],items:["وصل العدّ إلى الصفر، فابتلع ثقب أسود الموقع كله، ثم أشرق أفق برسومات جديدة. ومن فاته المشهد يعيده من زر «شوف وش صار» أعلى الصفحة الرئيسية.","أعدنا رسم رسومات أفق كلها بالهوية نفسها: بطاقات الصفحة الرئيسية، والأيقونات، والمهمات، والألعاب، والتجارب، والأدوات. والضوء فيها يأتي من خط الأفق الذي في الشعار.","صار لكل سر مخفي مشهد ظهور خاص به. طريقة اكتشافه كما هي، وما وجدته قبل التحديث محفوظ في جهازك.","من كان في أفق لحظة الصفر يجد ختمًا في الصفحة الرئيسية: «كنت هنا يوم انبلع أفق»."]},
+ {v:"4.0",date:"2026-12-26",title:"أفق بعد الثقب الأسود",fixes:[{v:"4.0.2",date:"2026-12-27",text:"جرّبنا كل ما يُلمس في أفق كما يفعل الزائر، وأصلحنا ما وجدناه: السحبة في «مقلاع الجاذبية» تبلغ القوة كاملة، والسحب بين النجوم في «ارسم الكوكبة» يعمل لكل خط، وزر «التالي» في «ميزان الكون» يظهر وحده، و«تحدي اليوم» يكمل من حيث توقفت. وصار «اسأل أفق» يعطيك موعد الكسوف والبدر القادمين."},{v:"4.0.1",date:"2026-12-27",text:"تحديث أسبوعي: البدر العملاق في 22 يناير في «أحداث قادمة»، وذروة شهب الربعيات حدثًا للأسبوع، وثلاث معلومات جديدة عن حمّام رواد الفضاء وزيادة طولهم في الفضاء وما يحدث للإنسان في الفضاء بلا بدلة، وثلاثة تعليقات جديدة في «وضع المزح»."}],items:["وصل العدّ إلى الصفر، فابتلع ثقب أسود الموقع كله، ثم أشرق أفق برسومات جديدة. ومن فاته المشهد يعيده من زر «شوف وش صار» أعلى الصفحة الرئيسية.","أعدنا رسم رسومات أفق كلها بالهوية نفسها: بطاقات الصفحة الرئيسية، والأيقونات، والمهمات، والألعاب، والتجارب، والأدوات. والضوء فيها يأتي من خط الأفق الذي في الشعار.","صار لكل سر مخفي مشهد ظهور خاص به. طريقة اكتشافه كما هي، وما وجدته قبل التحديث محفوظ في جهازك.","من كان في أفق لحظة الصفر يجد ختمًا في الصفحة الرئيسية: «كنت هنا يوم انبلع أفق»."]},
  {v:"3.21",date:"2026-12-24",title:"ليلة الألف",fixes:[{v:"3.21.6",date:"2026-12-26",text:"تأخر موعد العدّ ساعتين: صار السبت 26 ديسمبر 2026، الساعة 11 مساءً بتوقيت السعودية. ونعتذر لكل من انتظر الساعة 9."},{v:"3.21.5",date:"2026-12-25",text:"صارت الصفحة المفتوحة عندك وقت العدّ تأخذ آخر نسخة من الموقع وحدها، ولا تتحدث وأنت تكتب أو تلعب."},{v:"3.21.4",date:"2026-12-25",text:"قدّمنا موعد العدّ في الصفحة الرئيسية: صار السبت 26 ديسمبر 2026، الساعة 9 مساءً بتوقيت السعودية. واحتفال الألف باقٍ حتى 31 ديسمبر."},{v:"3.21.3",date:"2026-12-25",text:"أعدنا رسم مشاهد احتفال الألف كلها بأسلوب رسومات أفق البسيط، وبقي اللعب والعدّ كما كانا. وصارت الألعاب النارية تنفجر بعد كل فوز."},{v:"3.21.2",date:"2026-12-24",text:"صارت «سماء أفق» 1,024 نجمة، ولكل دولة في كوكبتها عدد زياراتها كما سجّله العدّاد."},{v:"3.21.1",date:"2026-12-24",text:"بطاقات الاحتفال تأخذ مكانها من أول لحظة، فلا تقفز الصفحة وأنت تفتحها."}],items:["تجاوز أفق 1,000 زيارة، فاحتفلت السماء: 999 نجمة تنتظر، ثم تأتي النجمة الألف، وشخصيتك تحتفل تحت الألعاب النارية.","في كل قسم فعالية تلعبها بإصبعك: فوانيس تشعلها، وتلسكوب تضبطه، واسمك تكتبه بالضوء، وغيرها. حتى 31 ديسمبر.","أطلق صاروخ الألف من الرئيسية ينفتح عرض من 1,001 ضوء، واحد لكل زيارة.","صيد الألف: عشر قطع مخفية في أقسام أفق، ولكل قطعة لغز. ومن يجمعها ينفتح له احتفال خاص في السماء.","وعدّ تنازلي إلى شيء لا نقول ما هو."]},
  {v:"3.20",date:"2026-12-24",title:"سماء أفق",items:["سماء فيها نجمة لكل زيارة سجّلها عدّاد أفق منذ انطلاقه. أشعل نجمتك بينها: تبقى في جهازك فقط، وتكبر مما تفعله في أفق.","كل نجمة تحمل سؤالًا من الموسوعة، وجوابه نور لنجمتك. وكل ليلة نجمة واحدة تلمع أكثر من غيرها.","كوكبات من الدول التي زارت أفق، بأعدادها كما سجّلها العدّاد.","فعاليات في يومها: احتفال في الأيام الوطنية، وشهب تلتقطها في ليالي الزخات. وشبّة ودلّة عند الكثبان، وكوكبة ترسمها وتسمّيها أنت."]},
  {v:"3.19",date:"2026-12-24",title:"وجهك في أفق",items:["صار لك وجه في أفق: اصنع شخصيتك من السماء (نجم، أو قمر، أو كوكب بحلقات، أو ثقب أسود، أو مذنّب، أو مجرّة)، واختر لون نورها ونظرتها وما تلبسه. بلا حساب ولا اسم.","لكل شخصية كوكب صغير تمشي عليه، فيه مكتبة وصالة وقاعة ومرصد وقبو، وفوقه قمر الليلة بطوره.","تكبر شخصيتك من كل ما تفعله في أفق: معلومة تقرؤها، ونجمة تجمعها، واكتشاف، وسر. وما فعلته من قبل محسوب لك.","صورتك في أعلى كل صفحة، ولك بطاقة تحفظها، ورمز قصير ينقل شخصيتك إلى جهاز آخر."]},
@@ -8786,7 +8794,7 @@ function paTool(){
   function play(){cancelAnimationFrame(raf);raf=0;const a=A();yr.textContent=fmtA(a);if(!a){paint(0);return;}
     if(still){paint(a);return;}
     const D=Math.min(6,2.2+a*.05)*1000,t0=performance.now();
-    const fr=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,t=a*e;paint(t);yr.textContent=k<1?String(Math.floor(t)):fmtA(a);
+    const fr=now=>{const k=Math.max(0,Math.min(1,(now-t0)/D)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,t=a*e;paint(t);yr.textContent=k<1?String(Math.floor(t)):fmtA(a);
       if(k<1)raf=requestAnimationFrame(fr);else raf=0;};
     raf=requestAnimationFrame(fr);}
   let tm=0;
@@ -9547,7 +9555,7 @@ function renderMD(){
         g.font="11px system-ui,sans-serif";g.fillText(n,x,y+[-16,26,-34,44][i%4]);if(i%4>1){g.strokeStyle="rgba(200,190,255,.2)";g.beginPath();g.moveTo(x,y+(i%4===2?-28:32));g.lineTo(x,y+(i%4===2?-6:6));g.stroke();}});
       if(p>L0){const x=Math.min(w-18,X(Math.pow(10,p)));const gr=g.createLinearGradient(x-40,0,x,0);gr.addColorStop(0,"rgba(255,215,150,0)");gr.addColorStop(1,"rgba(255,235,190,.9)");g.strokeStyle=gr;g.lineWidth=3;g.beginPath();g.moveTo(Math.max(18,x-40),y);g.lineTo(x,y);g.stroke();g.fillStyle="#fff";g.beginPath();g.arc(x,y,3.5,0,7);g.fill();}}
     function run(){const T=still?1:6500,t0=performance.now();let shown=0,raf=0;
-      const fr=now=>{const k=Math.min(1,(now-t0)/T);p=L0+(L1-L0)*k;paint();
+      const fr=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));p=L0+(L1-L0)*k;paint();
         while(shown<stops2.length&&p>=lg(stops2[shown][1])){const [n,s]=stops2[shown];const r=el("div","lrow md-in");r.append(el("span",null,n),el("b",null,s>=365*86400?"4.24 سنة":s>=86000?"نحو يوم كامل":mdDur(s)));list.append(r);shown++;}
         if(k<1){raf=requestAnimationFrame(fr);return;}done();};
       raf=requestAnimationFrame(fr);stops.push(()=>cancelAnimationFrame(raf));}
@@ -9618,11 +9626,11 @@ function renderMD(){
       okPath=true;chk.hidden=true;snd.hidden=false;say.className="k90-say hit";say.textContent=`التوأم الرقمي جرّب المسار كاملًا: ${mdPt(pts.length)} و${mdM(Math.round(plen()))} بلا خطر. جاهز للإرسال.`;}
     function send(){if(!okPath)return;snd.disabled=true;undo.disabled=clr.disabled=true;
       say.className="k90-say";const T=still?300:4000,t0=performance.now();let raf=0;
-      const up=now=>{const k=Math.min(1,(now-t0)/T);say.textContent=`الأوامر في الطريق إلى المريخ… ${Math.round(k*M)} من ${Math.round(M)} دقيقة`;if(k<1){raf=requestAnimationFrame(up);return;}drive();};
+      const up=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));say.textContent=`الأوامر في الطريق إلى المريخ… ${Math.round(k*M)} من ${Math.round(M)} دقيقة`;if(k<1){raf=requestAnimationFrame(up);return;}drive();};
       raf=requestAnimationFrame(up);stops.push(()=>cancelAnimationFrame(raf));}
     function drive(){const path=[start,...pts],L=plen(),T=still?300:Math.max(3500,L*14),t0=performance.now();anim={x:start[0],y:start[1],a:-Math.PI/2,trail:[start.slice()]};let raf=0;
       const at=d=>{let a=path[0];for(let i=1;i<path.length;i++){const b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l){const k=l?d/l:0;return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[1]-a[1],b[0]-a[0])];}d-=l;a=b;}const n=path.length;return [a[0],a[1],Math.atan2(a[1]-path[n-2][1],a[0]-path[n-2][0])];};
-      const fr=now=>{const k=Math.min(1,(now-t0)/T),[x,y,a]=at(k*L);Object.assign(anim,{x,y,a});anim.trail.push([x,y]);paint();say.textContent=`المركبة تسير وحدها على مسارك… ${mdM(Math.round(k*L))}`;
+      const fr=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T)),[x,y,a]=at(k*L);Object.assign(anim,{x,y,a});anim.trail.push([x,y]);paint();say.textContent=`المركبة تسير وحدها على مسارك… ${mdM(Math.round(k*L))}`;
         if(k<1){raf=requestAnimationFrame(fr);return;}mdSet({m:Math.round(L),n:pts.length});
         say.className="k90-say hit";say.textContent=`وصلت المركبة إلى الصخرة! قطعت ${mdM(Math.round(L))} على ${mdPt(pts.length)}، من غير أن تلمس المقود.`;
         c.append(el("p",null,"هكذا يعمل سائقو مركبات المريخ منذ 28 عامًا. لكن في ديسمبر 2025 جرّبت ناسا شيئًا جديدًا: من رسم المسار هذه المرة لم يكن إنسانًا."),row(btn("افتح ملف المهمة ←","btn-accent",()=>go(3))));};
@@ -9874,7 +9882,7 @@ function bsMission(host){
     sl.append(el("small",null,"يوم ميلادك"),rg,el("small",null,"الليلة"));
     let raf=0,done=false;
     const play=btn("شغّل رحلة النور","btn-accent",()=>{play.disabled=true;const v0=+rg.value>=995?0:+rg.value,T=still?1:7000*(1-v0/1000)+400,t0=performance.now();
-      const fr=n=>{const k=Math.min(1,(n-t0)/T);rg.value=String(Math.round(v0+(1000-v0)*k));paint();if(k<1){raf=requestAnimationFrame(fr);return;}raf=0;play.disabled=false;};raf=requestAnimationFrame(fr);});
+      const fr=n=>{const k=Math.max(0,Math.min(1,(n-t0)/T));rg.value=String(Math.round(v0+(1000-v0)*k));paint();if(k<1){raf=requestAnimationFrame(fr);return;}raf=0;play.disabled=false;};raf=requestAnimationFrame(fr);});
     stops.push(()=>cancelAnimationFrame(raf));
     const next=row(btn("التالي: فقاعة نورك ←","btn-accent",()=>go(1)));next.hidden=true;
     c.append(cv,sl,row(play),say,next);stageBox.append(c);
@@ -9916,7 +9924,7 @@ function bsMission(host){
       const eg=g.createRadialGradient(cx,cy,0,cx,cy,6);eg.addColorStop(0,"#9fe8ff");eg.addColorStop(1,"#1d5bd8");g.fillStyle=eg;g.beginPath();g.arc(cx,cy,5,0,7);g.fill();}
     function add(s){const r=el("div","lrow md-in");r.append(el("span",null,s[0]),el("b",null,"سنة "+bsYear(bt+s[3]*BS_YR)));list.append(r);}
     function run(){play.disabled=true;list.replaceChildren();shown=0;const T=still?1:6500,t0=performance.now();
-      const fr=n=>{const k=Math.min(1,(n-t0)/T);cur=age*k;paint();while(shown<got.length&&got[shown][3]<=cur){add(got[shown]);shown++;}
+      const fr=n=>{const k=Math.max(0,Math.min(1,(n-t0)/T));cur=age*k;paint();while(shown<got.length&&got[shown][3]<=cur){add(got[shown]);shown++;}
         if(k<1){raf=requestAnimationFrame(fr);return;}raf=0;fin();};raf=requestAnimationFrame(fr);}
     stops.push(()=>cancelAnimationFrame(raf));
     function fin(){play.disabled=false;play.textContent="أعد التشغيل";say.className="k90-say hit";
@@ -13986,6 +13994,10 @@ function gmSky(cv){if(!cv)return ()=>{};const x=cv.getContext("2d"),dpr=Math.min
   return ()=>{alive=false;cancelAnimationFrame(raf);removeEventListener("resize",onR);document.removeEventListener("visibilitychange",onV);};}
 
 /* ================= شاشة اللعبة (تغطي الشاشة كلها) ================= */
+/* العدد مع معدوده: «مرتين»، «4 ثوانٍ»، «4.3 ثانية» */
+const GA={miss:["مرة واحدة","مرتين","مرات","مرة"],sec:["ثانية واحدة","ثانيتين","ثوانٍ","ثانية"],star:["نجمة","نجمتين","نجوم","نجمة"],pr:["مركبة واحدة","مركبتان","مركبات","مركبة"],
+  ast:["كويكب واحد","كويكبان","كويكبات","كويكبًا"],dan:["كويكب خطر","كويكبين خطرين","كويكبات خطرة","كويكبًا خطرًا"],hour:["ساعة","ساعتين","ساعات","ساعة"],min:["دقيقة","دقيقتين","دقائق","دقيقة"]};
+const gmAr=(n,w)=>n%1?n.toLocaleString("en-US")+" "+w[3]:arN(n,w);
 /* لوحة فوق اللعبة: بداية الجولة، والنتيجة، والتلميح */
 function gmPanel(st,html,cls){const old=st.querySelector(".gm-pn");if(old)old.remove();const p=el("div","gm-pn"+(cls?" "+cls:""));p.innerHTML=`<div class="gm-pc">${html}</div>`;st.append(p);return p;}
 function gmAskBtn(id,label){const e=KB_BY_ID[id];if(!e)return null;const b=el("button","gm-ask");b.type="button";
@@ -14004,7 +14016,7 @@ function gmResult(st,o){/* o: {game,title,score,label,stars,max,best,isBest,line
   p.querySelector(".gm-again").onclick=o.again;p.querySelector(".gm-share").onclick=ev=>gmShareCard(o,ev.currentTarget);
   /* العدّ إلى النتيجة، والنجوم واحدة واحدة */
   const c=p.querySelector(".gm-cnt"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches,t0=performance.now(),D=RM?0:900;
-  const step=t=>{const u=D?Math.min(1,(t-t0)/D):1;c.textContent=gmNum(Math.round(o.score*(1-Math.pow(1-u,3))),0);if(u<1)requestAnimationFrame(step);};requestAnimationFrame(step);
+  const step=t=>{const u=D?Math.max(0,Math.min(1,(t-t0)/D)):1;const dp=o.dec?10:1;c.textContent=gmNum(Math.round(o.score*dp*(1-Math.pow(1-u,3)))/dp,u<1?0:o.dec||0);if(u<1)requestAnimationFrame(step);};requestAnimationFrame(step);
   for(let i=0;i<o.stars;i++)setTimeout(()=>gmSfx("star",i),RM?0:300+i*280);
   setTimeout(()=>{const b=p.querySelector(".gm-again");if(b)b.focus({preventScroll:true});},80);
   return p;}
@@ -14223,7 +14235,7 @@ function gmMerge(A,B){const o=JSON.parse(JSON.stringify(A));
   o.guard.best=Math.max(o.guard.best||0,(B.guard&&+B.guard.best)||0);o.guard.score=Math.max(o.guard.score||0,(B.guard&&+B.guard.score)||0);
   if(B.sky&&B.sky.t)o.sky.t=(o.sky.t||[]).map((v,i)=>{const w=+B.sky.t[i]||0;return v&&w?Math.min(v,w):v||w;});
   for(const [k,v] of Object.entries(B.badges||{}))if(GM_BADGES[k])o.badges[k]=o.badges[k]?Math.min(o.badges[k],+v||o.badges[k]):(+v||Date.now());
-  for(const [d,v] of Object.entries(B.daily||{}))if(/^\d{4}-\d\d-\d\d$/.test(d)&&v&&!o.daily[d])o.daily[d]=v;
+  for(const [d,v] of Object.entries(B.daily||{}))if(/^\d{4}-\d\d-\d\d$/.test(d)&&v&&(!o.daily[d]||v.done&&!o.daily[d].done))o.daily[d]=v;
   for(const [k,v] of Object.entries(B.seen||{}))if(v)o.seen[k]=1;
   o.plays=Math.max(o.plays||0,+B.plays||0);o.time=Math.max(o.time||0,+B.time||0);o.dstreak=Math.max(o.dstreak||0,+B.dstreak||0);return o;}
 function gmImport(txt){const m=String(txt||"").trim().match(/AFQ1-([A-Za-z0-9+/=]+)/);if(!m)return null;
@@ -14315,10 +14327,10 @@ function renderGames(sub){
   if(dd&&dd.done){const ps=el("p","gm-dl-res");ps.innerHTML=`نتيجتك اليوم: <b>${dd.score} من 10</b> <span class="gm-sq" aria-hidden="true">${dd.res.map(r=>r?"🟪":"⬛").join("")}</span>`;
     const sh=el("button","btn btn-accent","شارك نتيجتك");sh.type="button";sh.onclick=()=>gmShareDaily(dd,today);
     const nx=el("small","gm-dl-nx");act.append(ps,sh,nx);
-    const tick=()=>{const ms=new Date(gmDay(1)+"T00:00:00+03:00")-Date.now();if(ms<=0){route();return;}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);nx.textContent="التحدي القادم بعد "+h+" ساعة و"+m+" دقيقة";};
+    const tick=()=>{const ms=new Date(gmDay(1)+"T00:00:00+03:00")-Date.now();if(ms<=0){route();return;}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);nx.textContent="التحدي القادم بعد "+(h?gmAr(h,GA.hour)+(m?" و":""):"")+(m||!h?gmAr(Math.max(1,m),GA.min):"");};
     tick();const iv=setInterval(tick,30000);const p=labOff;labOff=()=>{clearInterval(iv);p();};
-    if(GM.dstreak>1){const s=el("small","gm-dl-nx","سلسلة أيامك: "+GM.dstreak+" أيام متتالية");act.append(s);}}
-  else{const b=el("a","btn btn-accent","ابدأ تحدي اليوم");b.href="#games-daily";act.append(b);}
+    if(GM.dstreak>1){const s=el("small","gm-dl-nx","سلسلة أيامك: "+arN(GM.dstreak,["يوم واحد","يومان متتاليان","أيام متتالية","يومًا متتاليًا"]));act.append(s);}}
+  else{const b=el("a","btn btn-accent",dd&&dd.res&&dd.res.length?"أكمل تحدي اليوم":"ابدأ تحدي اليوم");b.href="#games-daily";act.append(b);}
   /* البطاقات والتصنيف */
   const cards=$("#gm-cards"),flt=$("#gm-flt");let cur=store.get("ufuq-gm-f","all");if(!GM_TYPES[cur])cur="all";
   function drawCards(){cards.innerHTML="";GM_GAMES.filter(g=>cur==="all"||g.type===cur).forEach(g=>{const [s,mx]=g.st(),fresh=!GM.seen[g.k],a=el("a","gm-card gm-c-"+g.k);a.href="#games-"+g.k;
@@ -14420,7 +14432,7 @@ function gmThrow(st,hud){
   function setHud(){hud.innerHTML=`<span class="gm-h-ok">مرحلة</span><span class="gm-h-sc">${lv+1}/${TH_LV.length}</span><span class="gm-h-ok">محاولة ${tries+1}</span>`;hud.setAttribute("aria-label","المرحلة "+(lv+1)+" من "+TH_LV.length+"، المحاولة "+(tries+1));}
   function intro(){L=TH_LV[lv];tries=0;hinted=false;state="intro";shot=null;drag=null;mark=null;ghost=null;phys=0;if(hb){hb.remove();hb=null;}size();setHud();
     const w=TH_WORLD[L.w],p=gmPanel(st,`<span class="gm-chip">المرحلة ${lv+1} من ${TH_LV.length} · ${w[0]}</span><h2>${L.n}</h2><p>${L.tip}</p>
-      <p class="gm-small">على ${w[0]}: ${w[2]}. الهدف على بعد ${gmNum(L.d,0)} مترًا.</p>
+      <p class="gm-small">على ${w[0]}: ${w[2]}. الهدف على بعد ${gmNum(L.d,L.d%1?1:0)} مترًا.</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">جاهز</button>${lv>0||GM.throw.stars[0]?'<button class="btn gm-pick" type="button">اختر مرحلة</button>':""}</div>`);
     p.querySelector(".gm-go").onclick=()=>{p.remove();state="aim";};
     const pk=p.querySelector(".gm-pick");if(pk)pk.onclick=()=>gmLevels(st,TH_LV.map(l=>l.n+" · "+TH_WORLD[l.w][0]),GM.throw.stars,i=>{lv=i;intro();});
@@ -14443,12 +14455,12 @@ function gmThrow(st,hud){
     if(s>0){state="won";gmSfx(s===3?"gate":"win");gmVib(40);gmBadge("throw1");const old=GM.throw.stars[lv];if(s>old){GM.throw.stars[lv]=s;gmSave();}
       if(lv===7)gmBadge("shepard");if(GM.throw.stars.every(v=>v>0))gmBadge("thrower");
       setTimeout(()=>{if(!alive)return;const lastL=lv===TH_LV.length-1;
-        const p=gmResult(st,{title:"رمية الكواكب · "+L.n,score:Math.round(Math.abs(o.x)),label:"مترًا طارت الكرة",stars:s,best:0,isBest:false,art:[L.w==="pluto"?"charon":L.w==="mercury"?"sun":L.w==="earth"?"moon":"earth",L.w,"moon"],
-          lines:[(Math.abs(mark.miss)<.05?"في المركز تمامًا!":"بعدت عن مركز الهدف "+gmNum(Math.abs(mark.miss),1)+" م.")+" وطارت "+gmNum(o.t,1)+" ثانية، وأعلى ارتفاع بلغته "+gmNum(o.apex,1)+" م.",
+        const p=gmResult(st,{title:"رمية الكواكب · "+L.n,score:L.d%1?Math.round(Math.abs(o.x)*10)/10:Math.round(Math.abs(o.x)),dec:L.d%1?1:0,label:"مترًا طارت الكرة",stars:s,best:0,isBest:false,art:[L.w==="pluto"?"charon":L.w==="mercury"?"sun":L.w==="earth"?"moon":"earth",L.w,"moon"],
+          lines:[(Math.abs(mark.miss)<.05?"في المركز تمامًا!":"بعدت عن مركز الهدف "+gmNum(Math.abs(mark.miss),1)+" م.")+" وطارت "+gmAr(Math.round(o.t*10)/10,GA.sec)+"، وأعلى ارتفاع بلغته "+gmNum(o.apex,1)+" م.",
             ghost!=null?"الرمية نفسها على الأرض كانت ستقطع "+gmNum(ghost,1)+" م فقط.":"",hinted?"استعملت التلميح، فأعلى ما تناله نجمتان.":"",s<3?"للنجوم الثلاث: أصب الدائرة الذهبية في المركز.":""].filter(Boolean),
           ask:lv===7||lv===1?["K346"]:["K345"],againLabel:lastL?"العب المراحل من جديد":"المرحلة التالية",
           again:()=>{lv=lastL?0:lv+1;const pn=st.querySelector(".gm-pn");if(pn)pn.remove();intro();},
-          shareText:"رميت الكرة "+gmNum(Math.abs(o.x),0)+" مترًا على "+TH_WORLD[L.w][0]+" وأصبت الهدف في «رمية الكواكب» بـ"+s+" "+(s===1?"نجمة":"نجوم")+" في صالة ألعاب أفق. تقدر؟"});
+          shareText:"رميت الكرة "+gmNum(Math.abs(o.x),0)+" مترًا على "+TH_WORLD[L.w][0]+" وأصبت الهدف في «رمية الكواكب» بـ"+gmAr(s,GA.star)+" في صالة ألعاب أفق. تقدر؟"});
         const bs=p.querySelector(".gm-bst");if(bs)bs.textContent=GM.throw.stars.filter(Boolean).length+" من "+TH_LV.length+" مراحل منتهية";
         if(s<3){const r=el("button","btn gm-retry","أعد المرحلة للنجوم الثلاث");r.type="button";r.onclick=()=>{const pn=st.querySelector(".gm-pn");if(pn)pn.remove();intro();};p.querySelector(".gm-btns").append(r);}},RM?250:1000);}
     else{tries++;setHud();state="aim";gmSfx("bad");
@@ -14532,7 +14544,7 @@ function gmCons(st,hud){
   const cv=el("canvas","gm-cv");cv.setAttribute("aria-label","ساحة ارسم الكوكبة: صل نجوم الكوكبة بالترتيب الذي رأيته");st.append(cv);
   const x=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W=0,H=0,raf=0,alive=true,last=0,lv=Math.max(0,GM.sky.stars.findIndex(s=>!s));if(lv<0)lv=0;
-  let ptsA=[],ptsB=[],zoom=0;let C=null,P=[],pts=[],dec=[],done=[],seen=new Set(),sel=-1,drag=null,state="intro",paused=false,mist=0,hinted=false,t=0,study=0,fx=[],bad=null,hint=null,glow=0,flashT=0,flashM="",hbtn=null,bg=[];
+  let ptsA=[],ptsB=[],zoom=0;let C=null,P=[],pts=[],dec=[],done=[],seen=new Set(),sel=-1,drag=null,state="intro",paused=false,mist=0,hinted=false,t=0,study=0,fx=[],bad=null,hint=null,glow=0,flashT=0,flashM="",hbtn=null,bg=[],resGo=null,resT=0,doneAt=0;
   function size(){const r=st.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";bg=gmStarfield(31+lv,W,H,1500);if(C)fit();}
   /* ملاءمة الإسقاط للشاشة */
   /* الملاءمة على نجوم الكوكبة وحدها (A)، وعلى كل النجوم مع النجم القطبي (B) لما بعد الرسم */
@@ -14544,7 +14556,7 @@ function gmCons(st,hud){
   function setPts(){const u=zoom*zoom*(3-2*zoom);pts=ptsA.map((a,i)=>[a[0]+(ptsB[i][0]-a[0])*u,a[1]+(ptsB[i][1]-a[1])*u]);}
   const N=()=>C.s.length;
   function setHud(){hud.innerHTML=`<span class="gm-h-ok">${C?C.n:""}</span><span class="gm-h-sc">${done.filter(Boolean).length}/${C?C.e.length:0}</span>`;}
-  function intro(){C=SK_CONS[lv];P=skProject(C);done=C.e.map(()=>false);seen=new Set();sel=-1;mist=0;hinted=false;t=0;state="intro";glow=0;zoom=0;fx=[];if(hbtn){hbtn.remove();hbtn=null;}size();setHud();
+  function intro(){C=SK_CONS[lv];P=skProject(C);done=C.e.map(()=>false);seen=new Set();sel=-1;mist=0;hinted=false;t=0;state="intro";glow=0;zoom=0;fx=[];resGo=null;clearTimeout(resT);if(hbtn){hbtn.remove();hbtn=null;}size();setHud();
     const p=gmPanel(st,`<span class="gm-chip">الكوكبة ${lv+1} من ${SK_CONS.length}</span><h2>${C.n}</h2><p>${C.sub}. ${C.ar!==C.n?"وكان العرب يسمونها «"+C.ar+"».":""}</p>
       <p class="gm-small">ستظهر لك الكوكبة ثلاث ثوانٍ فقط، ثم تختفي خطوطها. ارسمها من ذاكرتك: المس نجمًا ثم نجمًا يتصل به، أو اسحب بينهما.</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">أرني الكوكبة</button>${lv>0||GM.sky.stars[0]?'<button class="btn gm-pick" type="button">اختر كوكبة</button>':""}</div>`);
@@ -14562,24 +14574,26 @@ function gmCons(st,hud){
     hbtn.onclick=()=>{hinted=true;const k=done.findIndex(v=>!v);if(k>=0)hint={k,l:1.8};hbtn.remove();hbtn=null;setTimeout(()=>{if(state==="draw"&&!hbtn&&alive)showHint();},6000);};}
   const loc=ev=>{const b=cv.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top];};
   cv.addEventListener("pointerdown",ev=>{if(paused)return;gmAudio();const [px,py]=loc(ev),i=nearest(px,py,ev.pointerType==="touch"?30:22);
-    if(state==="done"){if(C.k==="uma"&&i===N()){gmBadge("north");flash("وجدت النجم القطبي، دليل الشمال!");}return;}
+    if(state==="done"){if(!resGo)return;if(C.k==="uma"&&i===N()){gmBadge("north");flash("وجدت النجم القطبي، دليل الشمال!");clearTimeout(resT);resT=setTimeout(resGo,2400);}else if(performance.now()-doneAt>1200)resGo();return;}
     if(state!=="draw")return;
     if(i>=N()||i===-2){if(sel>=0)connect(sel,i>=0?i:N()+99);return;}
     if(i<0){sel=-1;return;}
-    if(sel>=0&&sel!==i){connect(sel,i);drag=null;return;}
-    sel=i;drag={x:px,y:py,id:ev.pointerId,moved:false};cv.setPointerCapture(ev.pointerId);ev.preventDefault();});
-  cv.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!==drag.id)return;const [px,py]=loc(ev);if(Math.hypot(px-drag.x,py-drag.y)>10)drag.moved=true;drag.x=px;drag.y=py;});
-  cv.addEventListener("pointerup",ev=>{if(!drag||ev.pointerId!==drag.id)return;const [px,py]=loc(ev),m=drag.moved;drag=null;if(!m||sel<0)return;const i=nearest(px,py,ev.pointerType==="touch"?30:22);if(i>=0&&i!==sel)connect(sel,i);else if(i===-2)connect(sel,N()+99);});
-  cv.addEventListener("pointercancel",()=>{drag=null;});
+    /* نجم مختار من قبل (from): رفع الإصبع فوق النجم الثاني يصله به، والسحب منه يبدأ خطًا جديدًا */
+    drag={x:px,y:py,x0:px,y0:py,id:ev.pointerId,moved:false,from:sel>=0&&sel!==i?sel:-1};sel=i;cv.setPointerCapture(ev.pointerId);ev.preventDefault();});
+  cv.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!==drag.id)return;const [px,py]=loc(ev);if(Math.hypot(px-drag.x0,py-drag.y0)>10)drag.moved=true;drag.x=px;drag.y=py;});
+  cv.addEventListener("pointerup",ev=>{if(!drag||ev.pointerId!==drag.id)return;const [px,py]=loc(ev),m=drag.moved,fr=drag.from;drag=null;if(state!=="draw"||sel<0)return;const i=nearest(px,py,ev.pointerType==="touch"?30:22);
+    if(!m||i===sel){if(fr>=0)connect(fr,sel);return;}if(i>=0)connect(sel,i);else if(i===-2)connect(sel,N()+99);});
+  cv.addEventListener("pointercancel",()=>{if(drag&&drag.from>=0)sel=drag.from;drag=null;});
   /* لوحة المفاتيح: Tab بين النجوم بالترتيب، وEnter يختار أو يصل */
   let kf=0;cv.tabIndex=0;cv.addEventListener("keydown",ev=>{if(state!=="draw")return;if(ev.key==="ArrowLeft"||ev.key==="ArrowDown"){ev.preventDefault();kf=(kf+1)%N();}else if(ev.key==="ArrowRight"||ev.key==="ArrowUp"){ev.preventDefault();kf=(kf+N()-1)%N();}
     else if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();if(sel>=0&&sel!==kf)connect(sel,kf);else sel=kf;}});
   function complete(){state="done";glow=0;if(hbtn){hbtn.remove();hbtn=null;}const par=C.e.length*3.2+6,s=hinted?(mist<=2?2:1):mist===0&&t<=par?3:mist<=2?2:1;
     gmSfx("gate");gmVib(40);gmBadge("sky1");const old=GM.sky.stars[lv];if(s>old)GM.sky.stars[lv]=s;const bt=GM.sky.t[lv],isBest=!bt||t<bt;if(isBest)GM.sky.t[lv]=Math.round(t*10)/10;gmSave();
     if(GM.sky.stars.every(v=>v>0))gmBadge("skyall");
-    setTimeout(()=>{if(!alive)return;const lastL=lv===SK_CONS.length-1;
+    doneAt=performance.now();const look=C.k==="uma";if(look){flash("تأمل كوكبتك، ثم المس السماء لترى نتيجتك.");flashT=6;}
+    resGo=()=>{if(!alive||!resGo)return;resGo=null;clearTimeout(resT);const lastL=lv===SK_CONS.length-1;
       const p=gmResult(st,{title:"ارسم الكوكبة · "+C.n,score:Math.max(1,Math.round(t)),label:"ثانية",stars:s,best:Math.round(GM.sky.t[lv]),isBest:isBest&&!!bt,art:["sun","moon","earth"],
-        lines:[mist?"أخطأت "+mist+" "+(mist===1?"مرة":"مرات")+".":"بلا أي خطأ!",hinted?"استعملت التلميح، فأعلى ما تناله نجمتان.":s<3?"للنجوم الثلاث: ارسمها بلا خطأ في أقل من "+Math.round(par)+" ثانية.":""].filter(Boolean),
+        lines:[mist?"أخطأت "+gmAr(mist,GA.miss)+".":"بلا أي خطأ!",hinted?"استعملت التلميح، فأعلى ما تناله نجمتان.":s<3?"للنجوم الثلاث: ارسمها بلا خطأ في أقل من "+Math.round(par)+" ثانية.":""].filter(Boolean),
         ask:[C.kb,"K6"],againLabel:lastL?"ارسم الكوكبات من جديد":"الكوكبة التالية",
         again:()=>{lv=lastL?0:lv+1;const pn=st.querySelector(".gm-pn");if(pn)pn.remove();intro();},
         shareText:"رسمت كوكبة «"+C.n+"» من ذاكرتي في "+Math.round(t)+" ثانية في «ارسم الكوكبة» بصالة ألعاب أفق. تقدر؟"});
@@ -14587,7 +14601,7 @@ function gmCons(st,hud){
       /* أسماء النجوم */
       const box=el("div","gm-names");box.append(el("h3",null,"نجوم "+C.n));const ul=el("ul");C.s.forEach(s2=>{const li=el("li");li.append(el("b",null,s2[0]));const sm=el("small",null,s2[4]);sm.dir="ltr";li.append(sm);ul.append(li);});box.append(ul);
       box.append(el("p","gm-small","المواقع حقيقية من فهرس أسماء النجوم في الاتحاد الفلكي الدولي، والاسم الصغير هو الاسم الرسمي المعتمد."));
-      p.querySelector(".gm-lines").after(box);},RM?300:1500);}
+      p.querySelector(".gm-lines").after(box);};resT=setTimeout(resGo,look?6500:RM?300:1500);}
   function loop(tt){if(!alive)return;const dt=Math.min(.05,(tt-last)/1000)||0;last=tt;
     if(!paused){if(state==="study"){study+=dt;if(study>=3.6){state="draw";}}
       if(state==="draw")t+=dt;if(state==="done"){glow=Math.min(1,glow+dt*.8);if(C.extra&&zoom<1){zoom=Math.min(1,zoom+dt*(RM?5:.55));setPts();}}
@@ -14650,8 +14664,8 @@ function gmSeasons(st,hud){
   function hm(h){if(h>=24)return "شمس 24 ساعة";if(h<=0)return "ليل 24 ساعة";const t=Math.round(h*60);return Math.floor(t/60)+" س "+(t%60)+" د";}
   function upd(){const lam=LAM[doy-1],de=snDecl(lam,eps);dl.textContent=snDate(doy);rng.setAttribute("aria-valuetext",snDate(doy));
     pl.innerHTML="";SN_PLACES.forEach(([n,lat])=>{const h=snDay(lat,de),noon=snNoon(lat,de),c=el("div","gm-sn-pl");
-      c.innerHTML=`<div class="gm-sn-ph"><b>${n}</b><span>${hm(h)}</span></div><div class="gm-sn-bar" aria-hidden="true"><i style="width:${(h/24*100).toFixed(1)}%"></i></div><small>${noon>0?'الشمس ظهرًا: <b dir="ltr">'+gmNum(noon,1)+'°</b>':"تحت الأفق طول اليوم"}</small>`;
-      c.setAttribute("aria-label",n+": النهار "+hm(h)+(noon>0?"، وارتفاع الشمس ظهرًا "+gmNum(noon,1)+" درجة":""));pl.append(c);});
+      c.innerHTML=`<div class="gm-sn-ph"><b>${n}</b><span>${hm(h)}</span></div><div class="gm-sn-bar" aria-hidden="true"><i style="width:${(h/24*100).toFixed(1)}%"></i></div><small>${noon>0?'الشمس ظهرًا: <b dir="ltr">'+gmNum(noon,1)+'°</b>':h>0?"تلامس الأفق طول اليوم":"تحت الأفق طول اليوم"}</small>`;
+      c.setAttribute("aria-label",n+": النهار "+hm(h)+(noon>0?"، وارتفاع الشمس ظهرًا "+gmNum(noon,1)+" درجة":h>0?"، والشمس تلامس الأفق":""));pl.append(c);});
     hud.innerHTML=`<span class="gm-h-ok">مهمة</span><span class="gm-h-sc">${Math.min(mi+1,SN_MS.length)}/${SN_MS.length}</span>`;
     if(eps===0)gmBadge("notilt");}
   function mission(){const M=SN_MS[mi];solved=false;hinted=false;mt=0;hold=0;chip.textContent="المهمة "+(mi+1)+" من "+SN_MS.length+" · "+M.n;q.textContent=M.q;act.innerHTML="";
@@ -14737,7 +14751,7 @@ function gmGuard(st,hud){
   function intro(){state="intro";const Wv=GD_WAVES[wave];
     const p=gmPanel(st,`<span class="gm-chip">الموجة ${wave+1} من ${GD_WAVES.length}</span><h2>${wave===0?"حارس الأرض":Wv[5]?"كويكب ضخم قادم":"موجة أسرع"}</h2>
       <p>${wave===0?"الكويكب الذي ينتهي خطه الأحمر على الأرض في طريقنا. المسه فنرسل له مركبة تدفعه جانبًا، كما فعلت مركبة DART مع الكويكب ديمورفوس.":Wv[5]?"الكويكب الضخم ثقيل: يحتاج أكثر من دفعة. ابدأ مبكرًا.":"الكويكبات أكثر وأسرع. لا تضيّع مركباتك على الكويكبات الآمنة."}</p>
-      <p class="gm-small">${wave===0?"السر كله في التوقيت: الدفعة نفسها تحرف الكويكب البعيد كثيرًا، وتكاد لا تحرف القريب.":"معك "+Wv[4]+" مركبات و"+Wv[0]+" كويكبات."}</p>
+      <p class="gm-small">${wave===0?"السر كله في التوقيت: الدفعة نفسها تحرف الكويكب البعيد كثيرًا، وتكاد لا تحرف القريب.":"معك "+gmAr(Wv[4],GA.pr)+"، وفي الطريق "+gmAr(Wv[0]+Wv[5],GA.ast)+"."}</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">ابدأ الموجة</button></div>`);
     p.querySelector(".gm-go").onclick=()=>{p.remove();start();};setTimeout(()=>{const b=p.querySelector(".gm-go");if(b)b.focus({preventScroll:true});},60);}
   function start(){const [n,dz,s0,s1,pr,big]=GD_WAVES[wave];probes=pr;ast=[];shots=[];queue=[];stat={threat:0,saved:0,hit:0,wasted:0};
@@ -14775,8 +14789,8 @@ function gmGuard(st,hud){
   function waveEnd(){state="between";const bonus=probes*30;score+=bonus;wave++;GM.guard.best=Math.max(GM.guard.best,wave);GM.guard.score=Math.max(GM.guard.score||0,score);gmSave();
     if(wave>=5)gmBadge("guard5");gmSfx("win");setHud();
     if(wave>=GD_WAVES.length){gmBadge("guardall");end(true);return;}
-    const p=gmPanel(st,`<span class="gm-chip">انتهت الموجة ${wave}</span><h2>حرفت ${stat.saved} من ${stat.threat} كويكبات خطرة</h2>
-      <p class="gm-small">${stat.hit?"اصطدم بالأرض "+stat.hit+". ":""}${stat.wasted?"ضاعت "+stat.wasted+" مركبات على كويكبات آمنة. ":""}مكافأة المركبات الباقية: ${bonus}.</p>
+    const p=gmPanel(st,`<span class="gm-chip">انتهت الموجة ${wave}</span><h2>حرفت ${stat.saved} من ${gmAr(stat.threat,GA.dan)}</h2>
+      <p class="gm-small">${stat.hit?"اصطدم بالأرض "+gmAr(stat.hit,GA.ast)+". ":""}${stat.wasted?"ضاعت "+gmAr(stat.wasted,GA.pr)+" على كويكبات آمنة. ":""}مكافأة المركبات الباقية: ${bonus}.</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">الموجة التالية</button></div>`);
     p.querySelector(".gm-go").onclick=()=>{p.remove();intro();};setTimeout(()=>{const b=p.querySelector(".gm-go");if(b)b.focus({preventScroll:true});},60);}
   function end(won){state="over";const best=GM.guard.score||0,isBest=score>=best&&score>0;GM.guard.score=Math.max(best,score);GM.guard.best=Math.max(GM.guard.best,wave);gmSave();gmSfx(won?"gate":"lose");
@@ -14971,7 +14985,7 @@ function gmCatch(st,hud){
     objs=[];if(round<3){const lost=[...stats.lost].filter(k=>!stats.got.has(k)).map(k=>GM_B[k][0]);
       const p=gmPanel(st,`<span class="gm-chip">انتهت الجولة ${round+1}</span><h2>اصطدت ${stats.hit} من ${stats.targets}</h2>
       <div class="gm-rstars" aria-label="${s} من 3 نجوم">${[0,1,2].map(i=>`<i class="${i<s?"on":""}" style="--d:${i*.25+.15}s">★</i>`).join("")}</div>
-      ${gotList()}<p class="gm-small">${stats.wrong?"أخطأت "+stats.wrong+" "+(stats.wrong===1?"مرة":"مرات")+". ":"بلا أي خطأ! "}${stats.best>2?"أطول سلسلة: "+stats.best+". ":""}${lost.length?"فاتك: "+lost.join("، ")+". ":""}${hintUsed?"استعملت التلميح، فأعلى ما تناله في الجولة نجمتان.":""}</p>
+      ${gotList()}<p class="gm-small">${stats.wrong?"أخطأت "+gmAr(stats.wrong,GA.miss)+". ":"بلا أي خطأ! "}${stats.best>2?"أطول سلسلة: "+stats.best+". ":""}${lost.length?"فاتك: "+lost.join("، ")+". ":""}${hintUsed?"استعملت التلميح، فأعلى ما تناله في الجولة نجمتان.":""}</p>
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">الجولة التالية</button></div>`);
       for(let i=0;i<s;i++)setTimeout(()=>gmSfx("star",i),250+i*250);
       p.querySelector(".gm-go").onclick=()=>{round++;intro();};setTimeout(()=>{const b=p.querySelector(".gm-go");if(b)b.focus({preventScroll:true});},60);}
@@ -15053,13 +15067,13 @@ function gmScale(st,hud,daily){
     setHud();inner.scrollTop=0;}
   function sparks(b,col){if(RM)return;const r=b.getBoundingClientRect(),o=box.getBoundingClientRect();for(let i=0;i<18;i++){const s=el("i","gm-spark");const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
     s.style.cssText=`left:${r.left-o.left+r.width/2}px;top:${r.top-o.top+r.height*.36}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;background:${col}`;box.append(s);setTimeout(()=>s.remove(),900);}}
-  function count(sp,v,fmt){if(RM){sp.textContent=fmt(v);return;}const t0=performance.now(),D=650;const step=t=>{const u=Math.min(1,(t-t0)/D),e=1-Math.pow(1-u,3),w=v*e;sp.textContent=u<1?fmt(Math.abs(v)>=100?Math.round(w):Math.round(w*10)/10):fmt(v);if(u<1&&api.alive)requestAnimationFrame(step);};requestAnimationFrame(step);}
+  function count(sp,v,fmt){if(RM){sp.textContent=fmt(v);return;}const t0=performance.now(),D=650;const step=t=>{const u=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-u,3),w=v*e;sp.textContent=u<1?fmt(Math.abs(v)>=100?Math.round(w):Math.round(w*10)/10):fmt(v);if(u<1&&api.alive)requestAnimationFrame(step);};requestAnimationFrame(step);}
   function pick(i){if(busy||!cur)return;busy=true;gmAudio();const P=GM_P[cur.p],ks=[cur.a,cur.b],v=ks.map(k=>GM_FS[k][P[1]]),win=v[0]>v[1]?0:1,ok=i===win;
     bal.classList.remove("gm-sway");
     box.classList.add("gm-ans");pans.forEach((b,j)=>{b.disabled=true;b.classList.remove("gm-in");b.classList.add(j===win?"gm-w":"gm-l");if(j===i)b.classList.add(ok?"gm-ok":"gm-no");count(b.querySelector(".gm-val"),v[j],P[2]);});
     /* الذراع يميل نحو الأكبر، بقدر الفرق */
     const r=cur.p===5?Math.abs(v[0]-v[1])/60+1:Math.max(v[0],v[1])/Math.min(v[0],v[1]),mag=Math.min(13,5+8*Math.min(1,Math.log(r)/Math.log(30)));tilt(win===0?mag:-mag);
-    res.push(ok?1:0);if(daily){const d=box.querySelectorAll(".gm-dots li")[n-1];if(d)d.className=ok?"ok":"no";}
+    res.push(ok?1:0);if(daily){GM.daily[today]={score:score+(ok?1:0),res:res.slice()};gmSave();const d=box.querySelectorAll(".gm-dots li")[n-1];if(d)d.className=ok?"ok":"no";}
     if(ok){score++;streak++;gmSfx("ok",Math.min(7,streak-1));gmVib(12);sparks(pans[win],streak>=5?"#ffd796":"#c4abff");if(!daily&&score>=10)gmBadge("scale10");if(!daily&&score>=25)gmBadge("scale25");}
     else{streak=0;lives--;gmSfx("bad");gmVib([30,40,30]);const b=pans[i];b.classList.remove("gm-shk");void b.offsetWidth;if(!RM)b.classList.add("gm-shk");}
     setHud();
@@ -15067,7 +15081,8 @@ function gmScale(st,hud,daily){
     const k2=[cur.p,...ks.slice().sort()].join("|"),sw=GM_WHY[k2],gi=ks.some(k=>GM_B[k][1]==="giant"),note=sw?sw[0]:(cur.p===1||cur.p===5)&&!gi?"":P[5]||"";
     if(!ok||sw){why.hidden=false;why.append(el("p",null,(ok?"صح! ":"الجواب: "+GM_B[ks[win]][0]+". ")+note));
       const b=gmAskBtn(sw?sw[1]:P[3]);if(b)why.append(b);
-      const go=el("button","btn btn-accent gm-next",(!daily&&lives<=0)||(daily&&n>=10)?"النتيجة":"التالي");go.type="button";go.onclick=()=>{if(!daily&&lives<=0)end();else next();};why.append(go);setTimeout(()=>go.focus({preventScroll:true}),40);}
+      const go=el("button","btn btn-accent gm-next",(!daily&&lives<=0)||(daily&&n>=10)?"النتيجة":"التالي");go.type="button";go.onclick=()=>{if(!daily&&lives<=0)end();else next();};why.append(go);setTimeout(()=>go.focus({preventScroll:true}),40);
+      setTimeout(()=>{if(api.alive&&go.isConnected)go.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});},RM?60:850);}
     else tm=setTimeout(()=>{if(api.alive)next();},1900);}
   pans.forEach((b,i)=>b.onclick=()=>pick(i));
   function end(){busy=true;clearTimeout(tm);
@@ -15081,8 +15096,9 @@ function gmScale(st,hud,daily){
     const isBest=score>GM.scale.best;if(isBest){GM.scale.best=score;gmSave();}gmSfx("lose");
     gmResult(st,{title:"ميزان الكون",score,label:"إجابة صحيحة",stars:score>=25?3:score>=15?2:score>=8?1:0,best:GM.scale.best,isBest:isBest&&score>0,art:["jupiter","earth","venus"],
       lines:["النجوم: 8 إجابات لنجمة، و15 لنجمتين، و25 لثلاث."],ask:["K340","K344"],again:()=>{n=0;score=0;lives=3;streak=0;used=new Set();res=[];const p=st.querySelector(".gm-pn");if(p)p.remove();next();}});}
-  next();
-  const api={alive:true,stop(){api.alive=false;clearTimeout(tm);skyOff();removeEventListener("resize",fitU);},pause(){}};return api;}
+  if(daily){const o=GM.daily[today];if(o&&Array.isArray(o.res)&&o.res.length){res=o.res.slice(0,10).map(v=>v?1:0);score=res.reduce((a,v)=>a+v,0);n=res.length;
+    res.forEach((v,i)=>{gmPick(rng,Math.floor(i*1.4),used);const d=box.querySelectorAll(".gm-dots li")[i];if(d)d.className=v?"ok":"no";});}}
+  const api={alive:true,stop(){api.alive=false;clearTimeout(tm);skyOff();removeEventListener("resize",fitU);},pause(){}};next();return api;}
 
 /* ================= مقلاع الجاذبية ================= */
 /* لكل مرحلة سماء: [أعلى، أسفل، ألوان السدم...] */
@@ -15123,16 +15139,19 @@ function gmSling(st,hud){
   function intro(){L=SL_LV[lv];tries=0;hinted=false;state="intro";shot=null;trail=[];drag=null;rings=[];bgc=null;grid=null;if(hb){hb.remove();hb=null;}bg=gmStarfield(5+lv,W,H,1700);setHud();
     const p=gmPanel(st,`<div class="gm-slhead">${slMap(L)}<div><span class="gm-chip">المرحلة ${lv+1} من ${SL_LV.length}</span><h2>${L.n}</h2></div></div><p>${L.tip}</p>
       ${lv===4?`<p class="gm-small">${gmKb("K339").split(".").slice(0,2).join(".")}.</p>`:`<p class="gm-small">الخطوط المنحنية في الخلفية ترسم قوة الجاذبية: كلما غاصت حول الجرم كان شدّه أقوى.</p>`}
+      ${lv>=2?'<p class="gm-small">للتصويب الأدق ابدأ السحب من وسط الشاشة، لا من المسبار.</p>':""}
       <div class="gm-btns"><button class="btn btn-accent gm-go" type="button">جاهز</button>${lv>0||GM.sling.stars[0]?'<button class="btn gm-pick" type="button">اختر مرحلة</button>':""}</div>`,"gm-pn-sling");
     p.querySelector(".gm-go").onclick=()=>{p.remove();state="aim";};
     const pk=p.querySelector(".gm-pick");if(pk)pk.onclick=()=>gmLevels(st,SL_LV.map(l=>l.n),GM.sling.stars,i=>{lv=i;intro();});
     setTimeout(()=>{const b=p.querySelector(".gm-go");if(b)b.focus({preventScroll:true});},60);}
   /* التحكم: اسحب من المسبار (أو من أي مكان قريب) للخلف، والسرعة عكس اتجاه السحب */
-  const MAXD=120;
-  function vel(){if(!drag)return null;const vm=L.vmax||SL_VMAX;let dx=drag.sx-drag.x,dy=drag.sy-drag.y;const d=Math.hypot(dx,dy);if(d<6)return null;const k=Math.min(1,d/MAXD)*vm/d;return [dx*k,dy*k,Math.min(1,d/MAXD)];}
+  /* pullMax: طول السحبة الكاملة. المسبار قريب من أسفل الشاشة، فتقصر السحبة منه بقدر ما تحته، وتبقى 120 لمن يبدأ من وسط الشاشة */
+  const MAXD=120,pullMax=sy=>Math.max(32,Math.min(MAXD,(H-16-oy)/S-sy));
+  function vel(){if(!drag)return null;const vm=L.vmax||SL_VMAX,md=drag.m||MAXD;let dx=drag.sx-drag.x,dy=drag.sy-drag.y;const d=Math.hypot(dx,dy);if(d<6)return null;const k=Math.min(1,d/md)*vm/d;return [dx*k,dy*k,Math.min(1,d/md)];}
   cv.addEventListener("pointerdown",ev=>{if(state!=="aim"||paused)return;gmAudio();const b=cv.getBoundingClientRect(),p=toW(ev.clientX-b.left,ev.clientY-b.top);
     drag={sx:L.s[0],sy:L.s[1],x:p[0],y:p[1],id:ev.pointerId};
     if(Math.hypot(p[0]-L.s[0],p[1]-L.s[1])>90){drag.sx=p[0];drag.sy=p[1];}
+    drag.m=pullMax(drag.sy);
     cv.setPointerCapture(ev.pointerId);ev.preventDefault();});
   cv.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!==drag.id)return;const b=cv.getBoundingClientRect(),p=toW(ev.clientX-b.left,ev.clientY-b.top);
     const prev=vel();drag.x=p[0];drag.y=p[1];const v=vel();if(v&&(!prev||Math.round(v[2]*10)!==Math.round(prev[2]*10)))gmSfx("tick");});
@@ -15140,7 +15159,7 @@ function gmSling(st,hud){
   cv.addEventListener("pointercancel",()=>{drag=null;});
   let kAng=-90,kPow=.6;
   cv.tabIndex=0;cv.addEventListener("keydown",ev=>{if(state!=="aim")return;const m={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[ev.key];
-    if(m){ev.preventDefault();kAng=Math.max(-178,Math.min(-2,kAng+m[0]));kPow=Math.max(.15,Math.min(1,kPow+m[1]));const a=kAng*Math.PI/180;drag={sx:L.s[0],sy:L.s[1],x:L.s[0]-Math.cos(a)*kPow*MAXD,y:L.s[1]-Math.sin(a)*kPow*MAXD,id:-1,key:1};}
+    if(m){ev.preventDefault();kAng=Math.max(-178,Math.min(-2,kAng+m[0]));kPow=Math.max(.15,Math.min(1,kPow+m[1]));const a=kAng*Math.PI/180,md=pullMax(L.s[1]);drag={sx:L.s[0],sy:L.s[1],x:L.s[0]-Math.cos(a)*kPow*md,y:L.s[1]-Math.sin(a)*kPow*md,m:md,id:-1,key:1};}
     else if((ev.key===" "||ev.key==="Enter")&&drag&&drag.key){ev.preventDefault();const v=vel();drag=null;if(v)launch(v[0],v[1]);}});
   function launch(vx,vy){state="fly";gmSfx("launch");gmVib(15);const t0=clock;shot={o:slSim(L,vx,vy,t0,SL_TMAX,2),t:0,t0,v0:Math.hypot(vx,vy)};trail=[];rings.push({x:L.s[0],y:L.s[1],r:10,l:1,c:"#ffd796"});}
   function finish(){const o=shot.o;
@@ -15155,7 +15174,7 @@ function gmSling(st,hud){
             hinted?"استعملت التلميح، فأعلى ما تناله نجمتان.":"",s<3?"للنجوم الثلاث: صل من أول محاولة.":""].filter(Boolean),
           ask:lv>=4?["K339"]:[],againLabel:last?"العب المراحل من جديد":"المرحلة التالية",
           again:()=>{lv=last?0:lv+1;const pn=st.querySelector(".gm-pn");if(pn)pn.remove();intro();},
-          shareText:"أنهيت المرحلة "+(lv+1)+" «"+L.n+"» في «مقلاع الجاذبية» بـ"+s+" "+(s===1?"نجمة":"نجوم")+" في صالة ألعاب أفق. تقدر؟"});
+          shareText:"أنهيت المرحلة "+(lv+1)+" «"+L.n+"» في «مقلاع الجاذبية» بـ"+gmAr(s,GA.star)+" في صالة ألعاب أفق. تقدر؟"});
         p.querySelector(".gm-bst").textContent=GM.sling.stars.filter(Boolean).length+" من "+SL_LV.length+" مراحل منتهية";
         if(s<3){const r=el("button","btn gm-retry","أعد المرحلة للنجوم الثلاث");r.type="button";r.onclick=()=>{const pn=st.querySelector(".gm-pn");if(pn)pn.remove();intro();};p.querySelector(".gm-btns").append(r);}},RM?200:1100);}
     else{tries++;setHud();state="aim";
@@ -15205,7 +15224,7 @@ function gmSling(st,hud){
     const v=state==="aim"?vel():null;
     if(v){const pr=slSim(L,v[0],v[1],clock,hinted?7:(lv===4?1.6:.9),6),p=pr.pts;x.fillStyle="rgba(244,241,255,.9)";
       for(let i=0;i<p.length;i+=2){const a=1-i/p.length*.85;x.globalAlpha=a;x.beginPath();x.arc(p[i],p[i+1],2,0,7);x.fill();}x.globalAlpha=1;
-      const tx=L.s[0]-v[0]/(L.vmax||SL_VMAX)*MAXD,ty=L.s[1]-v[1]/(L.vmax||SL_VMAX)*MAXD;
+      const md=pullMax(L.s[1]),tx=L.s[0]-v[0]/(L.vmax||SL_VMAX)*md,ty=L.s[1]-v[1]/(L.vmax||SL_VMAX)*md;
       x.strokeStyle="rgba(255,215,150,.85)";x.lineWidth=2.4;x.beginPath();x.moveTo(L.s[0]-12,L.s[1]+6);x.lineTo(tx,ty);x.lineTo(L.s[0]+12,L.s[1]+6);x.stroke();
       x.fillStyle="#ffd796";x.beginPath();x.arc(tx,ty,3.4,0,7);x.fill();
       x.setTransform(dpr,0,0,dpr,0,0);gmPill(x,Math.round(v[2]*100)+"%",ox+L.s[0]*S,oy+(L.s[1]+36)*S,{fs:12,c:"#ffd796",line:"rgba(255,215,150,.4)"});x.setTransform(dpr*S,0,0,dpr*S,dpr*ox,dpr*oy);}
@@ -16971,6 +16990,10 @@ function chatSmall(q){
   if(ME_URL&&/(?:^| )(?:شخصيتي|وجهي|كوكبي|نوري)(?: |$)/.test(n)&&/(?:^| )(?:وين|اين|كيف|وش|ايش|ما|ابي|ابغي|ابغى|اغير|انقل|ارجع|اصنع|اسوي|يكبر|تكبر|راحت|ضاعت|اختفت|ليش|ماذا)(?: |$)/.test(n)&&n.split(" ").length<=8){
     const mv=/(?:انقل|جهاز|راحت|ضاعت|اختفت|ارجع|رمز)/.test(n);
     return {reply:mv?"شخصيتك محفوظة في متصفحك هذا فقط. لتنقلها أو تحفظها: المس صورتك في أعلى الصفحة، ثم صورتك على كوكبك، ثم «انقلها لجهاز آخر»، فيعطيك رمزًا قصيرًا يرجعها في أي جهاز.":"المس الدائرة في أعلى الصفحة: هناك تصنع وجهك وتغيّر ملامحك وتمشي على كوكبك. ويزيد نورك مع كل معلومة تقرؤها، ونجمة تجمعها في صالة الألعاب، واكتشاف في قاعة التجارب، وسر تجده.",chips:chatPicks(2)};}
+  /* 4.0.2: «متى البدر الجاي؟» يُحسب في الجهاز (tabFull) */
+  if(n.length<60&&new RegExp("^"+KW_WH+"(?: (?:يصير|يجي|نشوف))?(?: (?:اول|اقرب))? (?:(?:ال)?بدر|(?:ال)?قمر (?:ال)?(?:كامل|بدر)|اكتمال (?:ال)?قمر|يكتمل القمر|القمر يكتمل|يصير القمر بدر)"+KW_NX+"?$").test(n)){
+    const d=new Date(tabFull(Date.now())+108e5),h=d.getUTCHours(),W=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    return {reply:"البدر القادم يكتمل "+W[d.getUTCDay()]+" "+d.getUTCDate()+" "+M[d.getUTCMonth()]+" "+d.getUTCFullYear()+"، نحو الساعة "+(h%12||12)+":"+String(d.getUTCMinutes()).padStart(2,"0")+" "+(h<12?"صباحًا":"مساءً")+" بتوقيت السعودية، ويبدو كاملًا ليلتها.\nالمصدر: حساب يجري في جهازك بطريقة جان ميوس في كتابه «خوارزميات فلكية».",chips:["K212","K8"].map(id=>KB_BY_ID[id]&&KB_BY_ID[id].t).filter(Boolean)};}
   /* 3.20: سماء أفق وفعالياتها */
   if(SKY_URL){const s=skyAsk(n);if(s)return {reply:s,chips:chatPicks(2)};}
   /* «من أنت؟» و«كيف تشتغل؟» */
