@@ -1,0 +1,92 @@
+.up-art,.up-moon,.up-mini,.up-o{display:none}
+html.up :is(.lab-cta:has(>.up-art)) .mini-lc,html.up #mn-art>svg,html.up .mn-ph>svg,html.up .mn-orb>g.old{display:none}
+/* ورشة الصواريخ: المشهد يملأ أسفل البطاقة من الحافة إلى الحافة */
+html.up :is(.lab-cta:has(>.up-art)){position:relative;overflow:hidden}
+html.up .up-art{display:block;position:relative;direction:ltr;pointer-events:none}
+.up-ws img{display:block;width:100%;height:auto}
+.up-ws svg{position:absolute;inset:0;width:100%;height:100%}
+.up-ws i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(220,205,255,.8);animation:up-tw 3.4s ease-in-out infinite}
+.up-ws .s1{left:38%;top:7%}.up-ws .s2{left:57%;top:34%;scale:.7;animation-delay:-1.2s}.up-ws .s3{left:73%;top:44%;scale:.6;animation-delay:-2.1s}.up-ws .s4{left:94%;top:52%;scale:.8;animation-delay:-.6s}
+@keyframes up-tw{50%{opacity:.25}}
+.up-run{animation:up-in 5.5s linear infinite}@keyframes up-in{0%,100%{opacity:0}8%,88%{opacity:1}}
+@media(max-width:560px){html.up :is(.lab-cta:has(>.up-art)) .up-art{margin:0 -24px -22px}}
+@media(min-width:561px){html.up :is(.lab-cta:has(>.up-art)){grid-template-columns:minmax(0,1fr) minmax(0,360px)}html.up :is(.lab-cta:has(>.up-art)) .up-art{margin:-22px -24px -22px 0}}
+/* قمر الليلة */
+html.up .mn-art{position:relative}html.up .up-moon{display:block;width:100%;height:auto;aspect-ratio:1;scale:.86;position:relative}
+html.up .mn-art::before{content:"";position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,208,.42) 46%,rgba(196,160,255,.20) 62%,rgba(139,92,255,.08) 80%,transparent);opacity:calc(.10 + var(--il,.5)*.90);transition:opacity .5s;pointer-events:none}
+html.up .mn-scene{background:radial-gradient(60% 80% at 100% 45%,rgba(255,190,120,.0),transparent),radial-gradient(75% 95% at 26% 42%,rgba(160,120,255,.20),transparent 66%),radial-gradient(80% 120% at 100% 100%,rgba(140,80,255,.34),transparent 62%),radial-gradient(70% 90% at 0% 0%,rgba(255,116,200,.12),transparent 60%),#07061a;overflow:hidden}
+html.up .up-o{display:block}html.up .mn-orb{overflow:visible}
+html.up .up-mini{display:block;width:28px;height:28px}
+.up-ray{animation:up-ray 2.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes up-ray{0%{transform:translateX(5px);opacity:.25}50%{opacity:1}100%{transform:translateX(-5px);opacity:.25}}
+@media(prefers-reduced-motion:reduce){.up-ws i,.up-run,.up-ray{animation:none}.up-run{display:none}}
+/* الورشة 2D */
+.up-w2{width:100%;height:auto}
+.w-b{animation:w-b 2.4s ease-in-out infinite}@keyframes w-b{50%{opacity:.75}}
+.w-k{transform-box:fill-box;transform-origin:center;animation:w-k 3.8s ease-in-out infinite;animation-delay:var(--d)}@keyframes w-k{50%{transform:scale(.45);opacity:.4}}
+.w-t{animation:w-t 6s ease-in-out infinite}@keyframes w-t{50%{transform:translateY(5px)}}
+.w-s circle{transform-box:fill-box;transform-origin:center;animation:w-s 4.5s ease-in-out infinite}.w-s circle:nth-child(2n){animation-delay:-2s}@keyframes w-s{50%{transform:translateY(-2.5px) scale(1.09)}}
+.w-r{animation:up-in 6s linear infinite}
+@media(max-width:560px){html.up :is(.lab-cta:has(>.up-art)) .up-w2{width:calc(100% + 48px);max-width:none}}
+@media(prefers-reduced-motion:reduce){.w-b,.w-k,.w-t,.w-s circle{animation:none}.w-r{display:none}}
+html.up .up-3,html.d3 .up-w2{display:none}html.up.d3 .up-3{display:block}
+.sk-s{display:none}@media(prefers-reduced-motion:reduce){.sk-m{display:none}.sk-s{display:block}}
+/* أول شاشة: خط أفق الشعار تحت الاسم، والضوء ينتشر عليه مرة واحدة عند الفتح */
+.up-hz{display:none}
+html.up .up-hz{--R:max(1100px,190vw);display:block;position:relative;height:0}
+html.up .up-hz>*{position:absolute;left:50%;top:15px;pointer-events:none}
+html.up .up-hz>b{z-index:-3;width:calc(var(--R)*2);height:calc(var(--R)*2);margin-left:calc(var(--R)*-1);border-radius:50%;background:radial-gradient(300px 240px at calc(50% + 75px) 600px,rgba(40,190,255,.17),transparent),linear-gradient(#6a3fe0,#311e82 42px,#1a1149 140px,#0f0a2b 300px,#0b0822 460px);box-shadow:0 0 0 1.5px rgba(214,196,255,.42),0 0 10px 2px rgba(160,120,255,.28)}
+html.up .up-hz>i{z-index:-3;width:min(150vw,1500px);height:190px;margin-left:calc(min(150vw,1500px)/-2);translate:0 -130px;background:radial-gradient(50% 64% at 50% 68%,rgba(178,140,255,.62),rgba(139,92,255,.24) 46%,transparent 100%)}
+/* لمعة الحافة: أسطع عند الوسط */
+html.up .up-hz>b::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2.5px solid #fff;filter:drop-shadow(0 0 5px rgba(220,200,255,.9));-webkit-mask:radial-gradient(min(62vw,620px) 90px at 50% 0,#000 18%,transparent);mask:radial-gradient(min(62vw,620px) 90px at 50% 0,#000 18%,transparent)}
+html.up .hero h1{padding-bottom:.1em}html.up .hero .lede{margin-top:24px}@media(max-width:560px){html.up .hero{padding-top:26px}}
+@media(prefers-reduced-motion:no-preference){html.up .up-hz>i{animation:up-dawn 2.6s cubic-bezier(.2,.7,.2,1) var(--dd,0s) both}html.up .up-hz>b::before{animation:up-rim 2.6s cubic-bezier(.2,.7,.2,1) var(--dd,0s) both}}
+@keyframes up-dawn{from{opacity:.12;transform:scale(.35,.5) translateY(30px)}}
+@keyframes up-rim{from{opacity:.15;-webkit-mask-size:100% 100%}}
+/* الدفعة 1 */
+html.up :is(.gm-tz-art,.xp-tease .xp-tz-art)>svg:not(.up-art){display:none}
+html.up .gm-tz-art:has(>.up-art),html.up .xp-tz-art:has(>.up-art){position:relative;padding:0;overflow:hidden}
+html.up :is(.gm-tz-art,.xp-tz-art)>.up-art{position:absolute;inset:0;width:100%;height:100%}
+.up-st{display:none}
+.up-fl{transform-origin:-40px 0;animation:up-fl .5s ease-in-out infinite alternate}@keyframes up-fl{from{transform:scaleX(.82);opacity:.85}}
+.up-gl{animation:up-gl 3s ease-in-out infinite}@keyframes up-gl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.up-mv{display:none}.up-st{display:block}.up-fl,.up-gl{animation:none}}
+.up-art.off *{animation-play-state:paused!important}
+.up-top{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+/* الدفعة 2: أيقونات المواضيع */
+html.up .ic:has(>.up-ic){position:relative;overflow:hidden;background:linear-gradient(180deg,hsl(var(--h,262) 58% 11%),hsl(var(--h,262) 74% 25%))}
+html.up .ic:has(>.up-ic)>svg:not(.up-ic){display:none}
+html.up .ic>.up-ic{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.up-tw{transform-box:fill-box;transform-origin:center;animation:up-tw 3.2s ease-in-out infinite}@keyframes up-tw{50%{transform:scale(.62);opacity:.7}}
+.up-gx{animation:up-gx 48s linear infinite}@keyframes up-gx{to{transform:rotate(-360deg)}}
+.up-fy{transform-origin:12px 16.8px;animation:up-fy .45s ease-in-out infinite alternate}@keyframes up-fy{from{transform:scaleY(.72)}}
+.up-pn{stroke-dasharray:5 30;animation:up-pn 2.6s ease-out infinite}@keyframes up-pn{0%{stroke-dashoffset:5;opacity:0}20%{opacity:1}60%,100%{stroke-dashoffset:-15;opacity:0}}
+@media(prefers-reduced-motion:reduce){.up-tw,.up-gx,.up-fy,.up-pn{animation:none}.up-pn{display:none}}
+/* الدفعة 3: المهمات واللافتات والألعاب والتجارب وحياة النجم */
+html.up :is(.msn-ban,.gm-cart,.gm-feat-art,.xp-cart,.xp-pn-art,.sl-art,.sa-hero)>svg:has(~.up-art){display:none}
+html.up :is(.gm-cart,.gm-feat-art,.xp-cart,.xp-pn-art):has(>.up-art){position:relative;padding:0;overflow:hidden}
+html.up :is(.gm-cart,.gm-feat-art,.xp-cart,.xp-pn-art)>.up-art{position:absolute;inset:0;width:100%;height:100%}
+html.up .sa-hero>.up-sa{position:absolute;inset:0;width:100%;height:100%}
+.up-ping,.up-gn,.up-br,.up-rot,.up-tlt,.up-dr,.up-pl,.up-ph,.up-tk{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.up-ping{animation:up-ping 2.6s ease-out infinite}.up-gn{animation:up-gn 5s ease-in-out infinite}.up-br{animation:up-gn 5s ease-in-out infinite}
+.up-dash{animation:up-dash 1.1s linear infinite}.up-rot{animation:up-rot 14s linear infinite}.up-orb{animation:up-orb 9s linear infinite}
+.up-tlt{transform-box:view-box;transform-origin:351px 72px;animation:up-tlt 5s ease-in-out infinite}.up-dr{animation:up-dr 9s ease-in-out infinite alternate}
+.up-pl{transform-origin:50% 0;animation:up-pl .4s ease-in-out infinite alternate}.up-ph{transform-origin:100% 50%;animation:up-ph .4s ease-in-out infinite alternate}
+.up-tk{animation:up-tk 2.4s ease-in-out infinite}
+.sl-art .up-in,.sl-art .up-ot{animation:up-nud 1.8s ease-in-out infinite;transform-origin:60px 60px}.sl-art .up-ot{animation-name:up-nud2}}
+@keyframes up-ping{from{transform:scale(.8);opacity:1}to{transform:scale(2.3);opacity:0}}@keyframes up-gn{50%{opacity:.35}}
+@keyframes up-dash{to{stroke-dashoffset:-17}}@keyframes up-rot{to{transform:rotate(360deg)}}@keyframes up-orb{to{stroke-dashoffset:-100}}
+@keyframes up-tlt{50%{transform:rotate(3deg)}}@keyframes up-dr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes up-pl{from{transform:scaleY(.8)}}@keyframes up-ph{from{transform:scaleX(.75)}}@keyframes up-tk{50%{opacity:.15}}
+@keyframes up-nud{50%{transform:scale(.93)}}@keyframes up-nud2{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.up-ping,.up-orb{display:none}.up-type{clip-path:none!important}}
+@media(max-width:560px){html.up .mt-cta .up-w2{min-height:86px}}
+html.up .msn-ban>.msn-tag{z-index:2}@media(max-width:560px){html.up .lab-cta>.up-art{overflow:visible}}@media(min-width:561px){html.up .lab-cta>.up-art{--fx:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);--fy:linear-gradient(transparent,#000 16%);-webkit-mask:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask:var(--fx),var(--fy);mask-composite:intersect}}@media(min-width:700px){html.up .xp-card:first-child .xp-cart>.up-top{top:auto;height:auto}}html.up .lab-cta:has(>.up-art)>div{position:relative;z-index:1}
+html:not(.up) .up-art{display:none!important}
+html.up span.up-moon svg{display:block;width:100%;height:auto;filter:none}html.up .up-mini svg{display:block;width:100%;height:100%}
+.was{display:none;font:inherit;cursor:pointer}html.up .was{display:inline-flex}
+.was-b{position:absolute;left:max(14px,calc(50% - 470px));z-index:3;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;border:1px solid rgba(196,171,255,.45);background:rgba(20,10,52,.55);color:#efe6ff;font-weight:600;font-size:.82rem;line-height:1.5;vertical-align:middle}.was-b::before{content:"";width:9px;height:9px;border-radius:50%;background:#05030c;box-shadow:0 0 0 1.8px #ffcf8a,0 0 9px 2px rgba(255,180,90,.6)}.was-b::after{content:"";position:absolute;inset:-8px 0}
+.was-s{position:absolute;left:max(8px,calc(50% - 470px));top:58px;z-index:3;width:80px;height:80px;padding:0;border:0;border-radius:50%;background:none}.was-f{opacity:0}.was-l{animation:was-in .42s cubic-bezier(.2,.9,.3,1) both}@keyframes was-in{0%{opacity:0;transform:scale(2.3) rotate(9deg)}62%{opacity:1;transform:scale(.93)}100%{transform:none}}
+.was:focus-visible,.was-d button:focus-visible{outline:3px solid #c4abff;outline-offset:3px}
+.was-d{box-sizing:border-box;width:min(380px,calc(100vw - 32px));padding:34px 22px 22px;border:1px solid rgba(196,171,255,.35);border-radius:24px;background:linear-gradient(#1b0f4a,#0e0830);color:#f4efff;text-align:center;font-family:inherit}.was-d::backdrop{background:rgba(5,2,16,.72)}.was-d p{margin:14px 0 0;line-height:1.8}.was-d p:empty{display:none}.was-d div{display:flex;gap:10px;margin-top:18px}.was-d div button{flex:1;min-height:48px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid rgba(196,171,255,.5);background:none;color:#efe6ff}.was-d .was-p{background:#fff;color:#2a1050;border-color:#fff}.was-x{position:absolute;top:8px;left:8px;width:44px;height:44px;border:0;background:none;color:#cbbcf5;font:400 26px/1 sans-serif;cursor:pointer}
+@media(max-width:379px){.was-s{left:4px;transform-origin:0 50%;scale:.86}.was-b{left:6px;font-size:.76rem;padding-inline:9px}}@media(max-width:345px){.was-s{top:4px;scale:.72;transform-origin:0 0}.was-b{left:4px;font-size:.7rem;padding-inline:7px;gap:5px}}

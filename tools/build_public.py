@@ -62,6 +62,9 @@ import datetime
 KFD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fest')
 KF_SRC={x:open(os.path.join(KFD,'fest.'+x),encoding='utf-8').read() for x in ('js','css')}
 assert KF_SRC['js'].count('/*ALF*/0')==1;KF_SRC['js']=KF_SRC['js'].replace('/*ALF*/0',str(SKYV['alf']))  # 3.21.2: عدد الاحتفال ثابت
+# 4.0: أفق بعد الثقب الأسود (tools/up/build.py)
+_us=__import__('importlib.util').util.spec_from_file_location('up_build',os.path.join(os.path.dirname(os.path.abspath(__file__)),'up','build.py'));up=__import__('importlib.util').util.module_from_spec(_us);_us.loader.exec_module(up)
+KF_SRC['js']=up.fest(KF_SRC['js'])
 KF_END,KF_CD=[int(datetime.datetime.fromisoformat(json.load(open(os.path.join(KFD,'when.json')))[k]).timestamp()*1000) for k in ('end','count')]  # 3.21.4: للعدّ موعده
 KF_F={x:'fest/fest-%s.%s'%(hashlib.sha1(KF_SRC[x].encode()).hexdigest()[:10],x) for x in KF_SRC}
 KF='const KF_JS="",KF_CSS="",KF_END=0,KF_CD=0;'
@@ -162,7 +165,7 @@ out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG
 HJ=re.compile(r'/\*@hall\*/(.*?)/\*@/hall\*/',re.S)
 hall_js='\n'.join(HJ.findall(out[out.index('<body>'):]));hall_css='\n'.join(HJ.findall(out[:out.index('<body>')]))
 assert hall_js and hall_css and out.count('const HALL_JS="",HALL_CSS="";')==1,'build_public: the 3.18 hall markers changed; update the 3.18 part'
-out=HJ.sub('',out)
+hall_js=up.hall(hall_js);out=HJ.sub('',out);out=up.page(out,KF_CD)
 # 3.18: من لا يشغّل الكود (وبعض محركات البحث) يجد روابط صفحات المواضيع الثابتة (tools/seo.py)
 import seo as _seo
 _S,_T,_K,_ = _seo.data(src)
@@ -179,6 +182,7 @@ for p in sys.argv[1:]:
         if re.fullmatch(r'hall-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(ld,f))
     open(os.path.join(ld,os.path.basename(hj)),'w',encoding='utf-8').write('/* أفق الذكاء: صالة الألعاب وقاعة التجارب (3.18). © 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. */\n'+hall_js)
     open(os.path.join(ld,os.path.basename(hc)),'w',encoding='utf-8').write(hall_css)
+    up.write(os.path.dirname(os.path.abspath(p)))
     fd=os.path.join(os.path.dirname(os.path.abspath(p)),'fest');os.makedirs(fd,exist_ok=True)  # 3.21
     for f in os.listdir(fd):
         if re.fullmatch(r'fest-[0-9a-f]{10}\.(js|css)',f):os.remove(os.path.join(fd,f))
