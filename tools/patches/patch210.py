@@ -163,8 +163,7 @@ s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظ
 @media (prefers-reduced-motion:no-preference){.ask1-a{animation:qd-in .35s ease-out}}
 /* «شوف وش صار» في آخر الترويسة: من لم يحضر اللحظة يفهم أفق أولًا */
 html.up .hero:has(.was-b) .hero-stats{margin-bottom:42px}
-html.up .hero:has(.was-b) .hero-badge{margin-inline:auto!important}
-html.up .hero .was-b{top:auto!important;bottom:112px;left:50%;transform:translateX(-50%)}
+html.up .hero .was-b{bottom:112px;left:50%;transform:translateX(-50%)}
 .start{position:relative;max-width:640px;margin:22px auto 0;padding:12px;border-radius:20px;border:1px solid rgba(205,180,255,.34);background:rgba(255,255,255,.07);color:#fff}
 .start-top{display:flex;align-items:center;gap:8px;padding-inline-start:4px}
 .start-top h2{flex:1;min-width:0;font-size:1.05rem;line-height:1.5;color:#ffd796}
@@ -207,6 +206,11 @@ assert b.count(o)==1;b=b.replace(o,'''(<section class="hero">\\n.*?)\\n      <di
 o='content="363 معلومة موثقة بمصادرها، ومساعد «أفق» يجيبك منها، ومختبر للذكاء الاصطناعي، وورشة تبني فيها صاروخك وتطلقه. مشروع طلابي."'
 assert b.count(o)==1;b=b.replace(o,'content="موسوعة الفضاء بالعربية: اسأل سؤالًا، واقرأ جوابًا قصيرًا بمصدره. 363 معلومة موثقة بمصادرها، وألعاب، وورشة تطلق منها صاروخك. مشروع طلابي."')
 open(B,'w',encoding='utf-8').write(b)
+
+# «شوف وش صار» لم يعد بجانب الشارة، فلا حاجة إلى إبعاد أحدهما عن الآخر
+W=os.path.join(D,'..','up','gw-was.js');w=open(W,encoding='utf-8').read()
+i=w.index("\n   /* خط كبير على جوال: إن وصل الزر");j=w.index("}}\n W.fill=fill",i);w=w[:i]+w[j:]
+open(W,'w',encoding='utf-8').write(w)
 
 # الاحتفال: سطر يقول ما «الألف» لمن لا يعرفه
 F=os.path.join(D,'..','fest','fest.js');f=open(F,encoding='utf-8').read()

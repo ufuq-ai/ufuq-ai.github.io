@@ -32,9 +32,6 @@
  const open=()=>{const d=document.createElement('dialog');d.className='was-d';d.setAttribute('aria-label','كنت هنا يوم انبلع أفق');const p=document.createElement('p'),m=document.createElement('p'),u=document.createElement('div');p.textContent='كنت هنا لحظة الصفر، السبت 26 ديسمبر 2026. الختم محفوظ في جهازك وحدك.';m.setAttribute('role','status');u.append(btn('was-p','احفظه صورة',()=>save(m)),btn('was-q','شوف وش صار',again));const x=btn('was-x','×',()=>d.close());x.setAttribute('aria-label','إغلاق');d.append(x,cv(Math.min(250,innerWidth*.62)),p,u,m);d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()};
  function fill(){const bd=document.querySelector('.hero .hero-badge');if(!bd)return;const st=get()?1:0,o=document.querySelector('.was');if(o){if(+o.dataset.s===st&&o.closest('.hero'))return;o.remove()}if(!W.on||!W.on())return;
   if(st){const b=btn('was was-s','',open);b.dataset.s=1;b.setAttribute('aria-label','ختمك: كنت هنا يوم انبلع أفق');b.append(cv(80));if(fresh&&!RM)b.classList.add('was-f');bd.closest('.hero').append(b)}
-  else{const b=btn('was was-b','شوف وش صار',again);b.dataset.s=0;bd.closest('.hero').append(b);
-   /* خط كبير على جوال: إن وصل الزر إلى الشارة انتقلت الشارة إلى أول السطر، فلا يغطي أحدهما الآخر */
-   const fit=()=>{bd.style.marginInline='';if(b.isConnected&&b.offsetWidth&&b.getBoundingClientRect().right+6>bd.getBoundingClientRect().left)bd.style.marginInline='0 auto';b.style.top=bd.offsetTop+'px'};fit();
-   if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!b.isConnected||!bd.isConnected){ro.disconnect();bd.style.marginInline='';return}fit()});ro.observe(bd);ro.observe(b);ro.observe(bd.parentElement)}}}
+  else{const b=btn('was was-b','شوف وش صار',again);b.dataset.s=0;bd.closest('.hero').append(b);}}
  W.fill=fill;W.land=()=>{const b=document.querySelector('.was-s');if(b&&fresh&&!RM){b.classList.remove('was-f');void b.offsetWidth;b.classList.add('was-l');fresh=0}else if(b)b.classList.remove('was-f')};
  const v=document.querySelector('#view')||document.body;new MutationObserver(()=>fill()).observe(v,{childList:true,subtree:false});fill()})();
