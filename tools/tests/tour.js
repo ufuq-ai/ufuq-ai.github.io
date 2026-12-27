@@ -10,7 +10,7 @@ const ALL=['#home',...T.map(t=>'#topic-'+t),...'saudi glossary starlife quiz stu
  const U=await serve(who),b=await pw[eng].launch(),L=ALL.filter(x=>!only.length||only.includes(x.replace('#','')));
  const [si,sn]=(process.env.SHARD||'0/1').split('/').map(Number),mine=L.filter((_,i)=>i%sn===si);
  const one=async r=>{const n=r.replace(/[#/]+/g,x=>x==='/'?'_':'')||'home';try{
-   const c=await b.newContext({viewport:{width:390,height:700},deviceScaleFactor:1,hasTouch:true,isMobile:eng==='webkit'?undefined:true,colorScheme:'dark',serviceWorkers:'block',locale:'ar-SA',timezoneId:'Asia/Riyadh'}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+   const c=await b.newContext({viewport:{width:390,height:700},deviceScaleFactor:1,hasTouch:true,isMobile:eng==='webkit'?undefined:true,colorScheme:'dark',serviceWorkers:'block',locale:'ar-SA',timezoneId:'Asia/Riyadh'}),p=await c.newPage(),errs=[];if(process.argv[5])await p.clock.install({time:new Date(process.argv[5])});p.on('pageerror',e=>errs.push(e.message));
    await p.goto(U+r);await p.waitForTimeout(/^(sky|me)\/$/.test(r)?9000:3200);
    const img=async(k,o)=>{const x=await p.screenshot({type:'jpeg',quality:62,...o});console.log('==IMG '+n+k+'\n'+x.toString('base64')+'\n==END');};
    await img('');
@@ -21,7 +21,7 @@ const ALL=['#home',...T.map(t=>'#topic-'+t),...'saudi glossary starlife quiz stu
        heads:[...V.querySelectorAll('h1,h2,h3')].filter(vis).map(e=>Math.round(e.getBoundingClientRect().top+scrollY)+' '+e.tagName+' '+t(e)).slice(0,30),links:[...V.querySelectorAll('a[href]')].filter(vis).map(e=>e.getAttribute('href')).slice(-6)};});
    console.log('TOUR '+JSON.stringify({n,...d,errs:errs.slice(0,3)}));
    if(!/^(sky|me)\/$/.test(r)){await p.evaluate(async()=>{for(let y=0;y<Math.min(document.body.scrollHeight,7000);y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,130));}scrollTo(0,0);});await p.waitForTimeout(400);
-     await img('.full',{fullPage:true,scale:'css',quality:45,clip:{x:0,y:0,width:390,height:Math.min(d.h,4200)}});}
+     await img('.full',{fullPage:true,scale:'css',quality:58,clip:{x:0,y:0,width:390,height:Math.min(d.h,3600)}});}
    await c.close();}catch(e){console.log('EXC '+n+' '+e.message.split('\n')[0]);}};
  const q=[...mine];await Promise.all([0,1,2].map(async()=>{while(q.length)await one(q.shift());}));
  await b.close();process.exit(0);})();
