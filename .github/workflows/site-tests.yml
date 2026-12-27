@@ -455,4 +455,4 @@ jobs:
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium webkit
       - name: tour
-        run: cd tools/tests && node tour.js $ARGS
+        run: cd tools/tests && if [ "$ARGS" = shell ]; then [ "$SHARD" != 0/5 ] || node shell.js; else node tour.js $ARGS; fi
