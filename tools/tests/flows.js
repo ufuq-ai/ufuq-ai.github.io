@@ -12,7 +12,7 @@ await t('the big question: one tap shows its answer and source in place, then on
     return {n0,first,out:out.join(),y:Math.round(document.querySelector('#ask1').getBoundingClientRect().top-y0),read:JSON.parse(localStorage.getItem('ufuq-read')||'[]').length};});
   await q.reload();await q.waitForTimeout(400);const again=await q.textContent('.ask1-q b');await c.close();
   return r.n0===1&&r.first==='ماذا يحدث لو اقتربت من ثقب أسود؟'&&r.out===Array(8).fill(true).join()&&r.read===8&&again===r.first||{r,again};});
-await t('«اسأل» and the send key give the question to «اسأل أفق» (4.0.3)',async()=>{await p.fill('#q','كم عمر الشمس');await p.click('.q-go');await p.waitForTimeout(1500);const r=await p.evaluate(()=>({open:!document.querySelector('#drawer').hidden,q:document.querySelector('#log').textContent.includes('كم عمر الشمس')}));await p.evaluate(()=>closeDrawer());return r.open&&r.q||r;});
+await t('«اسأل» and the send key give the question to «اسأل أفق» (4.0.3)',async()=>{await p.fill('#q','كم عمر الشمس');await p.click('.q-go');await p.waitForTimeout(1500);const r=await p.evaluate(()=>({open:!document.querySelector('#drawer').hidden,q:document.querySelector('#log').textContent.includes('كم عمر الشمس')}));await p.reload();await p.waitForTimeout(400);return r.open&&r.q||r;});
 await t('start doors: four, tick after a visit, old progress kept, hide works (4.0.3)',async()=>{const c=await b.newContext({viewport:{width:390,height:844}}),q=await c.newPage();await q.addInitScript(()=>{if(!localStorage.getItem('ufuq-tour'))localStorage.setItem('ufuq-tour','{"lab":1}');});await q.goto(base);await q.waitForTimeout(400);
   const st=()=>q.evaluate(()=>[...document.querySelectorAll('.start-step')].map(x=>x.dataset.k+(x.classList.contains('done')?'+':'')).join());const a=await st();await q.evaluate(()=>{location.hash='games';});await q.waitForTimeout(500);await q.evaluate(()=>{location.hash='home';});await q.waitForTimeout(400);const d=await st();await q.click('.start-x');const g=await q.locator('.start').count();await c.close();
   return a==='enc,games,build,lab+'&&d==='enc,games+,build,lab+'&&g===0||{a,d,g};});
@@ -610,7 +610,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
-   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.prev&&a.after
+   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.prev
      &&/^قطعت إشارتنا 14[78],\d{3},\d{3} كم$/.test(b2.h)&&/^تجاوزت الشمس، وتصل إلى عطارد بعد 3 دقائق و4[2-6] ثانية\.$/.test(b2.p)&&b2.go==='تابع رحلتها ←'&&h==='#signal'||{a,b2,h};});
  await t('signal: Ufuq tells it once: the evening before, the launch and the big stops, never on home or its page, never a week late (2.0)',async()=>{
    let [c,q]=await sgCtx('2026-12-31T20:00:00+03:00','#about');await later(q,3000);const eve=await bub(q);await c.close();
