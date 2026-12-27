@@ -52,7 +52,8 @@ function askOne(){const box=$("#ask1");if(!box)return;const L=ASK1.map(k=>KB_BY_
     if(nx){b.append(el("small",null,"السؤال التالي"),el("b",null,nx.t));b.onclick=()=>show(n+1);}
     else{b.append(el("small",null,"أعجبتك؟"),el("b",null,"اختر موضوعًا واقرأ أكثر"));b.onclick=()=>{const g=$("#topics");if(g)g.closest("section").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});};}
     a.append(h,p,metaFor(e),b);box.replaceChildren(a);markRead(rk(e));a.focus({preventScroll:true});
-    const t=a.getBoundingClientRect().top;if(t<70)scrollBy({top:t-84,behavior:"auto"});};
+    /* الجواب الطويل يرتفع بقدر ما يُظهر زر «السؤال التالي» فوق الشريط السفلي، ولا يختفي أوله تحت الشريط العلوي */
+    const c=a.getBoundingClientRect(),d=c.top<70?c.top-84:Math.min(c.bottom-(innerHeight-(fullMQ.matches?112:24)),c.top-84);if(c.top<70||d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
   let i=L.findIndex(e=>!readSet.has(rk(e)));if(i<0)i=0;
   const b=el("button","ask1-q"),t=el("span","ask1-t");b.type="button";t.append(el("b",null,L[i].t),el("small",null,"اضغط واقرأ الجواب"));b.append(pic(L[i]),t);b.onclick=()=>show(i);box.replaceChildren(b);}
 function showResults(raw){''')
@@ -162,6 +163,7 @@ s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظ
 @media (prefers-reduced-motion:no-preference){.ask1-a{animation:qd-in .35s ease-out}}
 /* «شوف وش صار» في آخر الترويسة: من لم يحضر اللحظة يفهم أفق أولًا */
 html.up .hero:has(.was-b) .hero-stats{margin-bottom:42px}
+html.up .hero:has(.was-b) .hero-badge{margin-inline:auto!important}
 html.up .hero .was-b{top:auto!important;bottom:112px;left:50%;transform:translateX(-50%)}
 .start{position:relative;max-width:640px;margin:22px auto 0;padding:12px;border-radius:20px;border:1px solid rgba(205,180,255,.34);background:rgba(255,255,255,.07);color:#fff}
 .start-top{display:flex;align-items:center;gap:8px;padding-inline-start:4px}
