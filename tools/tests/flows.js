@@ -56,7 +56,7 @@ await t('quiz read-more link',async()=>{const q=await p.textContent('.qbox h2');
 await p.click('.qrow .link-btn');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')&&await p.locator('details.q[open]').count()===1});
 // glossary
 await p.goto(base+'#glossary');await p.waitForTimeout(200);
-await t('glossary count',async()=>{const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});  // كل المصطلحات + مصطلح اليوم
+await t('glossary (4.0.3): the term of the day and ten, then all of them',async()=>{const a=await p.locator('.term').count();await p.click('.g-all');const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return a===11&&n===N+1&&await p.locator('.g-all').count()===0||[a,n,N]});  // كل المصطلحات + مصطلح اليوم
 await t('glossary filter arabic',async()=>{await p.fill('#gloss-q','سديم');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary filter english',async()=>{await p.fill('#gloss-q','redshift');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary none',async()=>{await p.fill('#gloss-q','qqq');await p.waitForTimeout(50);return await p.locator('.terms p.muted').count()===1});
@@ -395,6 +395,11 @@ await t('sections (4.0.3): what a newcomer came for is first (questions under th
    await g('games',"!!(document.querySelector('#gm-cards').compareDocumentPosition(document.querySelector('.gm-cons'))&4)");
    await g('build',"(()=>{document.querySelector('#rw-items button').click();return /ركّبت «.+» على المنصة\\. التالي: خزان/.test(document.querySelector('#rw-hint').textContent);})()");
    await c.close();return Object.values(r).every(x=>x===true)&&Object.keys(r).length===6||r;});
+ await t('next question (4.0.3): one per answer, before the source, no loops, every id exists, and a tap opens the next one',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await q.waitForTimeout(600);
+   const r=await q.evaluate(()=>{const N=Object.entries(NEXT_Q),bad=N.filter(([a,b])=>!KB_BY_ID['K'+a]||!KB_BY_ID['K'+b]||a===b).length;let loops=0;for(const [a] of N){let x=NEXT_Q[a],i=0;while(x&&i<400){if(x===a){loops++;break;}x=NEXT_Q[x];i++;}}const A=document.querySelector('details[data-id=K20]');A.open=true;const b=A.querySelectorAll('.next-q');return {n:N.length,bad,loops,one:b.length,first:!!(b[0].compareDocumentPosition(A.querySelector('.meta'))&4)};});
+   await q.click('details[data-id=K20] .next-q');await q.waitForTimeout(900);r.open=await q.evaluate(()=>{const d=document.querySelector('details[data-id=K21]'),t=d.getBoundingClientRect().top;return d.open&&!d.hidden&&t>40&&t<200;});
+   await q.evaluate(()=>{const d=document.querySelector('details[data-id=K30]');d.hidden=false;d.open=true;d.querySelector('.next-q').click();});await q.waitForTimeout(900);r.cross=await q.evaluate(()=>location.hash+' '+!!document.querySelector('details[data-id=K148][open]'));
+   await c.close();return r.n>200&&!r.bad&&!r.loops&&r.one===1&&r.first&&r.open&&r.cross==='#topic-exploration true'||r;});
  await t('talk: the tenth visit is counted once, and said once',async()=>{const [c,q]=await fwCtx({store:{'ufuq-visits':9}});await later(q,3000);const x=await bub(q);
    await q.reload();await q.waitForTimeout(300);await later(q,3000);const y=await bub(q);
    const st=await q.evaluate(()=>[localStorage.getItem('ufuq-visits'),JSON.parse(localStorage.getItem('ufuq-fw')).seen.v10]);await c.close();

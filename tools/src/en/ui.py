@@ -135,6 +135,8 @@ PAIRS = [
     ('na.append(el("small",null,"الموضوع التالي"),el("b",null,next.name));', 'na.append(el("small",null,"Next topic"),el("b",null,next.name));'),
 
     # ---------- the questions under each topic (stage 2) ----------
+    ('el("small",null,"السؤال التالي"),el("b",null,n.t)', 'el("small",null,"Next question"),el("b",null,n.t)'),
+    ('`أظهر كل المصطلحات (${N})`', '`Show all terms (${N})`'),
     ('more.append(el("h2",null,s.name+" بالأرقام"));', 'more.append(el("h2",null,s.name+" in numbers"));'),
     ('qs.append(el("h2",null,"أسئلة عن "+s.name));', 'qs.append(el("h2",null,"Questions about "+s.name));'),
     ('const upd=()=>{prog.textContent=`قرأت ${readIn(s.id)} من ${items.length}. افتح أي سؤال لتقرأ إجابته ومصدره.`;};upd();',
