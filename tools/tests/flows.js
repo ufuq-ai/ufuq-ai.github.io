@@ -6,6 +6,11 @@ const t=async(name,fn)=>{try{const r=await fn();log.push((r===true?'ok   ':'FAIL
 await p.goto(base);await p.waitForTimeout(400);
 await t('quick chip fills search',async()=>{await p.click('.quick button');await p.waitForTimeout(100);return (await p.inputValue('#q')).length>0&&await p.locator('.res').count()>0||{q:await p.inputValue('#q'),res:await p.locator('.res').count()}});
 await t('quick chip top result relevant',async()=>{const txt=await p.textContent('.res summary b');return /ثقب|ثقوب/.test(txt)||txt});
+await t('a ready question opens its own answer with its source (4.0.3)',async()=>p.evaluate(()=>{const bs=[...document.querySelectorAll('#quick button')];return bs.length===3&&bs.every(b=>{b.click();const o=document.querySelectorAll('.res[open]');return o.length===1&&o[0]===document.querySelector('.res')&&o[0].querySelector('summary b').textContent===b.textContent&&!!o[0].querySelector('a.src-link');})||bs.map(b=>b.textContent);}));
+await t('«اسأل» and the send key give the question to «اسأل أفق» (4.0.3)',async()=>{await p.fill('#q','كم عمر الشمس');await p.click('.q-go');await p.waitForTimeout(1500);const r=await p.evaluate(()=>({open:!document.querySelector('#drawer').hidden,q:document.querySelector('#log').textContent.includes('كم عمر الشمس')}));await p.evaluate(()=>closeDrawer());return r.open&&r.q||r;});
+await t('start doors: four, tick after a visit, old progress kept, hide works (4.0.3)',async()=>{const c=await b.newContext({viewport:{width:390,height:844}}),q=await c.newPage();await q.addInitScript(()=>{if(!localStorage.getItem('ufuq-tour'))localStorage.setItem('ufuq-tour','{"lab":1}');});await q.goto(base);await q.waitForTimeout(400);
+  const st=()=>q.evaluate(()=>[...document.querySelectorAll('.start-step')].map(x=>x.dataset.k+(x.classList.contains('done')?'+':'')).join());const a=await st();await q.evaluate(()=>{location.hash='games';});await q.waitForTimeout(500);await q.evaluate(()=>{location.hash='home';});await q.waitForTimeout(400);const d=await st();await q.click('.start-x');const g=await q.locator('.start').count();await c.close();
+  return a==='enc,games,build,lab+'&&d==='enc,games+,build,lab+'&&g===0||{a,d,g};});
 await t('clear search hides results',async()=>{await p.fill('#q','');await p.waitForTimeout(50);return await p.locator('.res').count()===0});
 await t('1-char search',async()=>{await p.fill('#q','ا');await p.waitForTimeout(50);return await p.locator('.results').count()===0});
 await t('nonsense search shows ask-ufuq',async()=>{await p.fill('#q','وصفة كبسة');await p.waitForTimeout(50);return (await p.textContent('#results')).includes('اسأل أفق')});
@@ -596,7 +601,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('signal: the home card counts down, then follows the signal live, and opens its page; right after the top since 2.7.2 (2.0)',async()=>{
    const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
    const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
-     after:!!x.closest('section').nextElementSibling.matches('.qd-sec'),prev:(e=>e.id==='kf-home'?e.previousElementSibling:e)(x.closest('section').previousElementSibling).classList.contains('hero')};}); /* 3.21: مكان احتفال ليلة الألف بين الترويسة والإشارة أيامه فقط */
+     prev:!!(e=>e.id==='kf-home'?e.previousElementSibling:e)(x.closest('section').previousElementSibling).querySelector('#topics')};}); /* 4.0.3: بعد مواضيع الموسوعة، ومكان الاحتفال بينهما أيامه فقط */
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
@@ -789,7 +794,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    const [c2,q2]=await ecCtx('2027-08-02T09:00:00+03:00','#home');const d=await q2.textContent('a.ec-hcard h3');await c2.close();
    return a&&a.h==='يبدأ بعد 7 أشهر و22 يومًا'&&a.href==='#eclipse'&&a.go==='احسبه لمدينتك ←'&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&d==='يبدأ في جدة بعد 3 ساعات'||{a,h,d};});
  await t('eclipse: the «كسوف 2027» chip on home opens the eclipse page, and Jeddah\'s totality is «قرابة 6 دقائق» everywhere, never 5:55 (2.3.1)',async()=>{
-   const [c,q]=await ecCtx('2026-12-11T02:00:00+03:00','#home');const chip=q.locator('.quick button',{hasText:'كسوف 2027'});const n=await chip.count();await chip.click();await q.waitForTimeout(300);
+   const [c,q]=await ecCtx('2026-12-11T02:00:00+03:00','#home');const chip=q.locator('#view a.ec-hcard');const n=await chip.count();await chip.click();await q.waitForTimeout(300);
    const h=await q.evaluate(()=>[location.hash,document.querySelector('#view h1').textContent,!document.querySelector('#view .res')]);
    const src=await q.evaluate(()=>document.documentElement.outerHTML);await c.close();
    const six=(src.match(/في جدة قرابة 6 دقائق/g)||[]).length;
@@ -864,16 +869,16 @@ await t('speed: search works the moment the page opens, before the index is warm
  const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
  const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
  const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
- await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم» inside two phone screens, «ابدأ من هنا» inside two and a half, then poll, eclipse, and the sea week last',async()=>{
+ await t('home (4.0.3): «ابدأ من هنا» inside the first phone screen, then «سؤال اليوم», the eight topics, «إشارة أفق», poll, eclipse, and the sea week last',async()=>{
    const order=q=>q.evaluate(()=>{const kf=[...document.querySelectorAll('.kf-sec')].reduce((a,x)=>a+x.offsetHeight,0),k1=(document.querySelector('#kf-home')||{}).offsetHeight||0; /* 3.21: الترتيب الدائم يُقاس بلا بطاقات الاحتفال المؤقتة */const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
      return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
-       qd:top('#fact')-k1,start:top('#start-sec')<0?-1:top('#start-sec')-kf,H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
+       qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
        ov:document.documentElement.scrollWidth-innerWidth};});
    let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-20T12:00:00+03:00','');const e=await order(q);await c.close();
-   return a.s==='hero|sg|qd|start|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<2*a.H&&a.start<2.5*a.H&&a.duo&&a.ov<=0
-     &&d.s==='hero|sg|qd|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|sg|qd|start|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
+   return a.s==='hero|qd|مواضيع الموسوعة|sg|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<2*a.H&&a.start>0&&a.start<.75*a.H&&a.duo&&a.ov<=0
+     &&d.s===a.s&&d.start===-1&&e.s.startsWith('hero|qd|مواضيع الموسوعة|sg|ec|ما الذي يميز أفق؟|')||{a,d,e};});
  await t('«سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic',async()=>{
    const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');
    const look=()=>q.evaluate(()=>{const f=document.querySelector('#fact'),a=f.querySelector('.qd-ans'),e=KQ.find(x=>x.t===f.querySelector('h3').textContent)||{};

@@ -138,7 +138,7 @@ body=plant(body,'ar')
 # يُحمَّل الكود ويعمل (كان ينتظره كله). يُنسخ من قالب renderHome نفسه، ثم يزيله route() ويرسم الرئيسية مكانه بالنص والمكان نفسيهما.
 # وإن فُتحت صفحة أخرى (#about وغيرها) أخفاه سطر قبله (pre-off) حتى تُرسم، فلا تظهر الرئيسية لحظة. ألوانه في المصدر (#view:empty,.pre-home).
 # النسخة الإنجليزية ونسخة Claude بلا هذا: مكان الصفحة فيهما فارغ بطول الشاشة حتى تُرسم.
-m=re.search(r'view\.innerHTML=`\n  (<section class="hero">\n.*?)\n      <div id="wk-ev"></div>',body,re.S)
+m=re.search(r'view\.innerHTML=`\n  (<section class="hero">\n.*?)\n      <form class="search" id="q-form"',body,re.S)
 assert m and '${' not in m.group(1) and body.count('<main id="view"></main>')==1,'build_public: hero of renderHome changed; update the 2.2.5 part'
 body=body.replace('<main id="view"></main>','<script>if(location.hash&&!/^#(home)?$/.test(location.hash))document.documentElement.classList.add("pre-off")</script>\n'
  '<main id="view"><div class="pre-home">'+m.group(1)+'\n    </div>\n  </section></div></main>')
