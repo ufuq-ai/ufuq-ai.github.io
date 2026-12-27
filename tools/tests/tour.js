@@ -19,14 +19,14 @@ const steps=async(b,U,eng)=>{const mk=async r=>{const c=await b.newContext({view
   run('quiz','#quiz',async(p,s)=>{await W(p,2500);await p.locator('.lv').first().click();await W(p,900);await s(1);await p.locator('.opt').first().click();await W(p,900);await s(2);}),
   run('topic','#topic-blackholes',async(p,s)=>{await W(p,2500);await p.locator('details.q summary').first().click();await W(p,900);await s(1);}),
   run('myths','#myths',async(p,s)=>{await W(p,2500);await p.locator('.my-act button').first().click();await W(p,900);await s(1);}),
-  run('rocket','#rocket',async(p,s)=>{await W(p,2500);await see(p,'#rk-parts');await p.locator('#rk-parts button').nth(4).click();await W(p,900);await s(1);await p.evaluate(()=>scrollTo(0,0));await W(p,300);await p.click('#rk-go');await W(p,1500);await s(2);}),
+  run('rocket','#rocket',async(p,s)=>{await W(p,2500);await see(p,'#rk-parts');await W(p,500);await p.locator('#rk-parts button').nth(4).click();await W(p,2000);await s(1);await p.evaluate(()=>scrollTo(0,0));await W(p,300);await p.click('#rk-go');await W(p,3500);await s(2);}),
   run('hunt','#home',async(p,s)=>{await W(p,2500);await see(p,'.kf-foot');await W(p,500);await p.locator('.kf-slots button').first().click();await W(p,500);await s(1);}),
   run('sheet','#saudi',async(p,s)=>{await W(p,2500);await p.click('#dock-more');await W(p,1200);await s(1);})]);};
 (async()=>{const a2=process.argv[2]||'',only=a2.split(',').filter(Boolean),eng=(process.argv[3]||'c')==='w'?'webkit':'chromium',who=(process.argv[4]||'now')==='base'?BASE:ROOT;
  const U=await serve(who),b=await pw[eng].launch(),L=ALL.filter(x=>!only.length||only.includes(x.replace('#','')));
  const [si,sn]=(process.env.SHARD||'0/1').split('/').map(Number),mine=L.filter((_,i)=>i%sn===si);
  const one=async r=>{const n=r.replace(/[#/]+/g,x=>x==='/'?'_':'')||'home';try{
-   const c=await b.newContext({viewport:{width:390,height:700},deviceScaleFactor:1,hasTouch:true,isMobile:eng==='webkit'?undefined:true,colorScheme:'dark',serviceWorkers:'block',locale:'ar-SA',timezoneId:'Asia/Riyadh'}),p=await c.newPage(),errs=[];if(process.argv[5])await p.clock.install({time:new Date(process.argv[5])});p.on('pageerror',e=>errs.push(e.message));
+   const c=await b.newContext({viewport:{width:390,height:700},deviceScaleFactor:1,hasTouch:true,isMobile:eng==='webkit'?undefined:true,colorScheme:'dark',serviceWorkers:'block',locale:'ar-SA',timezoneId:'Asia/Riyadh'}),p=await c.newPage(),errs=[];if(process.argv[6])await p.addInitScript(l=>{try{if(!localStorage.getItem('ufuq-set'))localStorage.setItem('ufuq-set',JSON.stringify({look:l}));}catch(_){}},process.argv[6]);if(process.argv[5]&&process.argv[5]!=='-')await p.clock.install({time:new Date(process.argv[5])});p.on('pageerror',e=>errs.push(e.message));
    await p.goto(U+r);await p.waitForTimeout(/^(sky|me)\/$/.test(r)?9000:3200);
    const img=async(k,o)=>{const x=await p.screenshot({type:'jpeg',quality:62,...o});console.log('==IMG '+n+k+'\n'+x.toString('base64')+'\n==END');};
    await img('');

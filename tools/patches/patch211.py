@@ -29,7 +29,7 @@ const TOPIC_FIRST={"planets":["K20","K21","K30","K77"],"blackholes":["K33","K34"
 function topicOrder(id,L){const F=TOPIC_FIRST[id]||[],r=e=>{const i=F.indexOf(e.id);return i<0?F.length:i;};return L.map((e,i)=>[e,i]).sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1]).map(x=>x[0]);}
 function renderTopic(id){'''),
 ('{v:"≈ 4 × 10⁶ M☉", l:"كتلة القوس A*','{v:"≈ 4 ملايين شمس", ar:true, l:"كتلة القوس A*'),
-('.qs h2{font-size:1.4rem}','.qs h2,.t-more h2{font-size:1.4rem}.t-more{padding-top:0}.t-more h2{margin:0}'),
+('.qs h2{font-size:1.4rem}','.qs h2,.t-more h2{font-size:1.4rem}.t-more{padding-top:18px}.t-more h2{margin:0}'),
 
 # ---------- 2) المختبر: «اصطد كوكبًا» يبدأ بالصيد نفسه ----------
 ('$("#x-hunt").prepend(k90Cta()); /* 2.9: باب مهمة «الكوكب الثامن» */','$("#hunt").after(k90Cta()); /* 2.9: باب مهمة «الكوكب الثامن» (4.0.3: بعد الصيد، لا قبله) */'),
@@ -90,6 +90,12 @@ function renderGlossary(){'''),
 # ---------- 10) فقاعة السهر: لا تغطي أول صفحة في أول زيارة، وتقال في الصفحة التالية ----------
 ('  fwSig();fwNight();fwDay();},2500);','  fwSig();if(fwVisit!==1)fwNight();fwDay();},2500); /* 4.0.3: في أول زيارة ينتظر السهر الصفحة الثانية */'),
 
+# ---------- 11) ورشة الصواريخ: المنصة تحت الشاشة على الجوال، فالسطر تحت القطع يقول ما رُكّب وما بعده ----------
+(''':"اضغط قطعة لتضعها فوق الصاروخ، أو اسحبها إلى المنصة. ابدأ من الأسفل: محرك، ثم خزان، ثم الحمولة.";''',''':rwJust?`ركّبت «${rwJust}» على المنصة. ${(h=>!h("tank")?"التالي: خزان من «الخزانات».":!h("pay")?"التالي: حمولة من «الحمولات».":"انزل إلى «افحص ثم أطلق»، أو أضف قطعة أخرى.")(c=>stackOf().some(x=>RW_PARTS[x].cat===c))}`:"اضغط قطعة لتضعها فوق الصاروخ، أو اسحبها إلى المنصة. ابدأ من الأسفل: محرك، ثم خزان، ثم الحمولة.";rwJust="";'''),
+('    sel=null;save();bay();panel();items();\n  }\n  function bay(){','    sel=null;rwJust=P.n;save();bay();panel();items();\n  }\n  function bay(){'),
+('<p class="lab-note" id="rw-hint"></p>','<p class="lab-note" id="rw-hint" aria-live="polite"></p>'),
+('function renderWorkshop(){','let rwJust=""; /* 4.0.3: آخر قطعة رُكّبت، لسطر الإرشاد تحت القطع */\nfunction renderWorkshop(){'),
+
 # السجل
 ('ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب»."','ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب». وفي بقية الأقسام صار أول ما تراه هو ما جئت من أجله: الأسئلة تحت شرح كل موضوع، والصاروخ قبل مهمته، والصيد أول المختبر، وبطاقات الاحتفال في آخر كل قسم."'),
 ])
@@ -126,4 +132,6 @@ edit('fest/fest.js',[
 ('kfBtn("خذني إليها",()=>{location.hash=KF_WHERE[k];}','kfBtn("خذني إليها",()=>{kfTake=1;location.hash=KF_WHERE[k];}'),
 ])
 edit('fest/fest.css',[('.kf-why{margin:36px 0 -4px;','.kf-sec>.kf-why{margin-bottom:14px}.kf-why{margin:36px 0 -4px;')])
+# سماء أفق: من جاء من رابط يعرف ما هذه النجوم قبل أن يلمس
+edit('sky/app.js',[('await wait(900);hint("المسه");','await wait(900);hint("كل زيارة إلى أفق نجمة هنا. المس مكان نجمتك");')])
 print('patch211 ok')
