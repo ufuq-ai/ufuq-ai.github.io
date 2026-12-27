@@ -69,7 +69,7 @@ s=s[:i]+'''  /* 4.0.3: الأبواب بالفعل لا باسم القسم (ا�
     {k:"enc",href:"#topic-"+SECTIONS[0].id,h:HUE.astrophysics,ic:BOOK,t:"اقرأ",p:SECTIONS.length+" مواضيع عن الكون"},
     {k:"games",href:"#games",h:320,ic:PAD,t:"العب",p:"7 ألعاب فضائية"},
     {k:"build",href:"#build",h:HUE.exploration,ic:icon("exploration",22),t:"أطلق صاروخك",p:"بعد أن تركّبه بنفسك"},
-    {k:"lab",href:"#lab",h:HUE.ai,ic:'''+LAB+''',t:"اكتشف كوكبًا",p:"يختبئ في ضوء نجم"}
+    {k:"lab",href:"#lab",h:HUE.ai,ic:'''+LAB+''',t:"اصطد كوكبًا",p:"يختبئ في ضوء نجم"}
   ];
   const n=steps.filter(x=>t[x.k]).length,all=n===steps.length;
   const sec=el("div","start"+(all?" all":""));sec.id="start-sec";sec.setAttribute("role","region");sec.setAttribute("aria-labelledby","start-h");
@@ -113,12 +113,14 @@ rep('''    <h3 class="sheet-h">أقسام أفق</h3>''','''    <h3 class="sheet
 rep(''' const mark=(a,on)=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
  const sync=''',''' const mark=(a,on)=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
  /* 4.0.3: مواضيع الموسوعة أول القائمة (في العربية، ومثلها في الإنجليزية إن وُجد مكانها) */
- {const m=$("#sheet-main");if(m){m.before(el("h3","sheet-h",document.documentElement.lang==="en"?"Topics":"مواضيع الموسوعة"));SECTIONS.forEach(s=>{const a=el("a","sheet-t");a.href="#topic-"+s.id;a.dataset.d="topic-"+s.id;a.style.setProperty("--h",HUE[s.id]);const i=el("i");i.innerHTML=icon(s.id,20);a.append(i,el("b",null,s.name));m.before(a);});}}
+ {const m=$("#sheet-main");if(m){m.before(el("h3","sheet-h",document.documentElement.lang==="en"?"Topics":"مواضيع الموسوعة"));SECTIONS.forEach(s=>{const a=el("a","sheet-t");a.href="#topic-"+s.id;a.dataset.d="topic-"+s.id;a.style.setProperty("--h",HUE[s.id]);const i=el("i","ic");i.innerHTML=icon(s.id,20);a.append(i,el("b",null,s.name));m.before(a);});}}
  const sync=''')
 rep('''g.querySelector("h3").after(a);''','''$("#sheet-main").after(a);''')
 rep('''.sheet-grid a[hidden]{display:none}''','''.sheet-grid a[hidden]{display:none}
 .sheet-grid a.sheet-t{flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
-.sheet-grid a.sheet-t i{flex:none;width:34px;height:34px;margin:0;color:hsl(var(--h,262) var(--ic-cs) var(--ic-cl));background:hsl(var(--h,262) var(--ic-bs) var(--ic-bl));box-shadow:none}
+.sheet-grid a.sheet-t i{flex:none;width:34px;height:34px;margin:0;border-radius:11px;box-shadow:none}
+:root:not(.up) .sheet-t i.ic{color:hsl(var(--h,262) var(--ic-cs) var(--ic-cl));background:hsl(var(--h,262) var(--ic-bs) var(--ic-bl))}
+.sheet-grid a.sheet-t i svg:not(.up-ic){width:20px;height:20px}
 .sheet-grid a.sheet-t b{font-size:.92rem;line-height:1.4}''')
 
 # ---------- 6) دائرة الشخصية: وجه لا علامة استفهام (كانت تُقرأ زر مساعدة) ----------
@@ -161,7 +163,7 @@ s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظ
 /* الجوال: «ابدأ من هنا» يبين من أول شاشة. الأسئلة الجاهزة سطر واحد يُسحب، وطرفه المقطوع يقول إن بعده غيره */
 @media (max-width:560px){.hero .search{margin-top:14px}.hero .search input{padding-block:12px}.hero .q-go{padding:0 18px}
 .hero .quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:10px -20px 0;padding:2px 20px;scrollbar-width:none;scroll-padding-inline:20px}.hero .quick::-webkit-scrollbar{display:none}.hero .quick button{flex:none}
-.start{margin-top:12px;padding:8px 10px 10px}.start-steps{margin-top:4px}.start-step{gap:8px;padding:8px}.start-step .ic{width:36px;height:36px;border-radius:11px}.start-step b{font-size:1rem}.start-step small{font-size:.78rem;line-height:1.45}}
+.start{margin-top:12px;padding:8px 10px 10px}.start-steps{margin-top:4px}.start-step{gap:8px;padding:8px}.start-step .ic{width:36px;height:36px;border-radius:11px}.start-step b{font-size:.98rem}.start-step small{font-size:.78rem;line-height:1.45}}
 /* المواضيع على الجوال: ثمانيتها في نظرة واحدة، عمودان بلا وصف */
 .topics.two{margin-top:16px}
 @media (max-width:560px){.topics.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topics.two .topic{gap:10px;padding:12px;align-items:center}.topics.two .topic p{display:none}.topics.two .topic h3{font-size:1rem;line-height:1.45}.topics.two .topic .cnt{margin-top:2px;font-size:.78rem}.topics.two .ic{width:42px;height:42px;border-radius:12px}}
