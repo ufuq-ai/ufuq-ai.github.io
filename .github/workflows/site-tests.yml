@@ -4,6 +4,8 @@ on:
     inputs:
       only:
         default: ""
+      args:
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -427,3 +429,30 @@ jobs:
           cp base/index.html tools/tests/base.html
       - name: first-w
         run: cd tools/tests && node first.js w-
+  tour:
+    if: ${{ contains(inputs.only, '[tour]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0/5", "1/5", "2/5", "3/5", "4/5"]
+    env:
+      SHARD: ${{ matrix.shard }}
+      ARGS: ${{ inputs.args }}
+      SUB: games-guard,games-throw,games-sky,games-seasons,games-catch,games-scale,games-sling,exp-elements,exp-moon,exp-stars,exp-bh,exp-scope,exp-book
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: base
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: المتصفحات
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: tour
+        run: cd tools/tests && node tour.js $ARGS
