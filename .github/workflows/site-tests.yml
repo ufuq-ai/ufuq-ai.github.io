@@ -287,6 +287,34 @@ jobs:
           cp base/index.html tools/tests/base.html
       - name: fest
         run: cd tools/tests && node fest.js; node fest.js --only=webkit
+  fest-main:
+    if: ${{ inputs.only == '' || contains(inputs.only, '[fest-main]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: base
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: تثبيت المتصفحات للاختبار
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: تجهيز نسخ الاختبار
+        run: |
+          cp index.html tools/tests/site.html && cp index.html tools/tests/test.html && cp en/index.html tools/tests/en.html
+          mkdir -p tools/tests/vault && cp vault/* tools/tests/vault/
+          mkdir -p tools/tests/lazy && cp lazy/* tools/tests/lazy/
+          mkdir -p tools/tests/me && cp -r me/* tools/tests/me/
+          mkdir -p tools/tests/sky && cp -r sky/* tools/tests/sky/
+          mkdir -p tools/tests/fest && cp -r fest/* tools/tests/fest/
+          cp base/index.html tools/tests/base.html
+      - name: fest-main
+        run: cd base/tools/tests && node fest.js
   ask:
     if: ${{ inputs.only == '' || contains(inputs.only, '[ask]') }}
     runs-on: ubuntu-latest
