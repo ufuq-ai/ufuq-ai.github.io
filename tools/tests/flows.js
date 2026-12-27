@@ -33,9 +33,9 @@ await t('no report box',async()=>await p.locator('.report').count()===0);
 await t('ai-only hidden offline',async()=>await p.evaluate(()=>[...document.querySelectorAll('.ai-only')].every(e=>e.hidden)));
 await t('pager next',async()=>{await p.click('.pager a.next');await p.waitForTimeout(250);return (await p.evaluate(()=>location.hash))==='#topic-planets'});
 await t('scroll top on nav',async()=>(await p.evaluate(()=>scrollY))<5);
-await t('planets filter',async()=>{await p.fill('#q-filter','المريخ');await p.waitForTimeout(80);const n=await p.evaluate(()=>[...document.querySelectorAll('.qlist details')].filter(d=>!d.hidden).length);return n>=4||n});
+await t('planets filter',async()=>{await p.fill('#q-filter','المريخ');await p.waitForTimeout(80);const n=await p.evaluate(()=>[...document.querySelectorAll('.qlist>details')].filter(d=>!d.hidden).length);return n>=4||n});
 await t('planets filter none',async()=>{await p.fill('#q-filter','زززز');await p.waitForTimeout(80);return await p.evaluate(()=>[...document.querySelectorAll('.qs p.muted')].some(x=>!x.hidden&&x.textContent.includes('لا يوجد')))});
-await t('show all',async()=>{await p.fill('#q-filter','');await p.click('text=أظهر كل الأسئلة');return await p.evaluate(()=>[...document.querySelectorAll('.qlist details')].every(d=>!d.hidden))});
+await t('show all',async()=>{await p.fill('#q-filter','');await p.click('text=أظهر كل الأسئلة');return await p.evaluate(()=>[...document.querySelectorAll('.qlist>details')].every(d=>!d.hidden))});
 await t('back button',async()=>{await p.goBack();await p.waitForTimeout(250);return (await p.evaluate(()=>location.hash))==='#topic-galaxies'});
 // tools
 await p.goto(base+'#tools');await p.waitForTimeout(250);
@@ -388,7 +388,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    return x.includes('الساعة 2:14 بعد منتصف الليل')&&thru&&gone===0||{x,thru,gone};});
  await t('talk (4.0.3): on a first visit the midnight line waits for the second page',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q,3000);const x=await bub(q);await q.evaluate(()=>{location.hash='topic-planets';});await q.waitForTimeout(200);await later(q,1500);const y=await bub(q);await c.close();return x===''&&y.includes('2:14')||{x,y};});
 await t('sections (4.0.3): what a newcomer came for is first (questions under the text, hunt first in the lab, rocket before its mission, claims before the moon trial, no profile full of zeros)',async()=>{const [c,q]=await fwCtx(),r={},g=async(h,f)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(900);r[h]=await q.evaluate(f);};
-   await g('topic-blackholes',"(()=>{const y=s=>document.querySelector(s).offsetTop;const k=[...document.querySelectorAll('.qlist details')].map(d=>d.dataset.id);return k[0]==='K33'&&k.length===KQ.filter(e=>e.c==='blackholes').length&&!!(document.querySelector('.qs').compareDocumentPosition(document.querySelector('.facts'))&4);})()");
+   await g('topic-blackholes',"(()=>{const y=s=>document.querySelector(s).offsetTop;const k=[...document.querySelectorAll('.qlist>details')].map(d=>d.dataset.id);return k[0]==='K33'&&k.length===KQ.filter(e=>e.c==='blackholes').length&&!!(document.querySelector('.qs').compareDocumentPosition(document.querySelector('.facts'))&4);})()");
    await g('lab',"!!(document.querySelector('#hunt').compareDocumentPosition(document.querySelector('#x-hunt .k90-cta'))&4)");
    await g('rocket',"!!(document.querySelector('#rk-parts').compareDocumentPosition(document.querySelector('#rk-m'))&4)");
    await g('myths',"!!(document.querySelector('.my-list').compareDocumentPosition(document.querySelector('.mt-cta'))&4)");
