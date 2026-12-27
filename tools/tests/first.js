@@ -17,7 +17,10 @@ const out=async(p,n,o={})=>{const b=await p.screenshot({type:'jpeg',quality:70,.
   await run('classic-light',now,{look:'classic'},'light');await run('classic-dark',now,{look:'classic'},'dark');
   await run('small',now,null,'light',{width:360,height:640});
   await run('full',now,null,'light',P,async(p,n)=>{await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,160));}scrollTo(0,0);});await p.waitForTimeout(500);await out(p,n,{fullPage:true,scale:'css',quality:60});});
-  await run('answer',now,null,'light',P,async(p,n)=>{await p.click('#quick button');await p.waitForTimeout(900);await out(p,n);});
+  await run('answer',now,null,'light',P,async(p,n)=>{await p.click('.ask1-q');await p.waitForTimeout(900);await out(p,n);});
+  await run('next',now,null,'light',P,async(p,n)=>{await p.click('.ask1-q');await p.waitForTimeout(300);await p.click('.ask1-n');await p.waitForTimeout(700);await out(p,n);});
+  await run('was',now,null,'light',P,async(p,n)=>{await p.evaluate(()=>document.querySelector('.hero-stats').scrollIntoView({block:'center'}));await p.waitForTimeout(600);await out(p,n);});
+  if(want(B[0]+'-og')){const p=await (await b.newContext({viewport:{width:1200,height:630}})).newPage();await p.goto('file://'+path.join(ROOT,'tools/brand/og.html'));await p.waitForTimeout(500);await out(p,B[0]+'-og',{quality:88});}
   await run('ask',now,null,'light',P,async(p,n)=>{await p.fill('#q','كم عمر الشمس؟');await p.click('.q-go');await p.waitForTimeout(2600);await out(p,n);});
   await run('more',now,null,'light',P,async(p,n)=>{await p.click('#dock-more');await p.waitForTimeout(1600);await out(p,n);});
   await run('tools',now+'#tools',null,'light',P,async(p,n)=>{await p.waitForTimeout(1500);await out(p,n);});

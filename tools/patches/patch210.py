@@ -20,13 +20,13 @@ rep('''      <p class="lede">موسوعة عربية للفلك والفضاء �
       </div>
       <div class="quick" id="quick"></div>
       <div id="results"></div>
-''','''      <p class="lede"><b>اسأل عن الفضاء، ويجيبك أفق.</b>موسوعة عربية مجانية للفلك والفضاء، ومعها مساعد ذكي يجيبك بالمصدر.</p>
+''','''      <p class="lede"><b>موسوعة الفضاء بالعربية</b>اسأل سؤالًا، واقرأ جوابًا قصيرًا بمصدره.</p>
+      <div class="ask1" id="ask1"></div>
       <form class="search" id="q-form" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" autocomplete="off" enterkeyhint="send" placeholder="اكتب سؤالك عن الفضاء" aria-label="اكتب سؤالك عن الفضاء">
-        <button class="btn btn-accent q-go" type="submit">اسأل</button>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="send" placeholder="أو اكتب سؤالك أنت" aria-label="اكتب سؤالك عن الفضاء">
+        <button class="btn q-go" type="submit">اسأل</button>
       </form>
-      <div class="quick" id="quick"></div>
       <div id="results"></div>
       <div id="start-sec"></div>
       <div id="wk-ev"></div>
@@ -36,25 +36,26 @@ rep('''  ["الثقوب السوداء","الذكاء الاصطناعي","كس�
   const q=$("#q");q.addEventListener("input",()=>showResults(q.value));
   /* 2.7.2: النص الكامل ينقطع في خانة البحث على الجوال */
   if(matchMedia("(max-width:480px)").matches)q.placeholder="مثل: لماذا المريخ أحمر؟";
-''','''  /* 4.0.3: أسئلة كاملة بأرقامها، لا كلمات: الضغطة تفتح الجواب نفسه ومصدره، فيفهم الزائر أفق من أول لمسة */
-  ["K33","K1","K65"].map(k=>KB_BY_ID[k]).filter(Boolean).forEach(e=>{const b=el("button",null,e.t);b.type="button";b.onclick=()=>{$("#q").value=e.t;showResults(e.t,e.id);};quick.append(b);});
+''','''  askOne();
   const q=$("#q");q.addEventListener("input",()=>showResults(q.value));
   /* 4.0.3: «اسأل» وزر الإرسال في لوحة المفاتيح يعطيان السؤال لـ«اسأل أفق» */
   $("#q-form").onsubmit=ev=>{ev.preventDefault();const v=q.value.trim();if(v.length<2){q.focus();return;}q.blur();openDrawer(v);};
 ''')
-rep('''function showResults(raw){
-  const box=$("#results");const q=raw.trim();box.replaceChildren();
-  if(q.length<2) return;
-  const hits=searchKB(q).filter(h=>h.score>=1.5).slice(0,6);''','''function showResults(raw,first){
-  const box=$("#results");const q=raw.trim();box.replaceChildren();
-  if(q.length<2) return;
-  let hits=searchKB(q).filter(h=>h.score>=1.5).slice(0,6);
-  /* 4.0.3: السؤال الجاهز يأتي أولًا وجوابه مفتوح، وتحته ثلاثة أسئلة قريبة تكفي */
-  const top=first&&KB_BY_ID[first];if(top)hits=[{e:top},...hits.filter(h=>h.e.id!==first).slice(0,3)];''')
-rep('''    d.append(s,ans);d.addEventListener("toggle",()=>{if(d.open&&e.c!=="glossary")markRead(rk(e));});
-    wrap.append(d);''','''    d.append(s,ans);d.addEventListener("toggle",()=>{if(d.open&&e.c!=="glossary")markRead(rk(e));});
-    if(top&&e.id===first)d.open=true;
-    wrap.append(d);''')
+rep('''function showResults(raw){''','''/* 4.0.3: سؤال واحد كبير في أول الشاشة: الضغطة تفتح جوابه في مكانه ومعه مصدره، وبعده خطوة واحدة هي السؤال التالي.
+   أسئلة سمع عنها الجميع، من الموسوعة نفسها وبأرقامها. ومن قرأ بعضها يبدأ من أول سؤال لم يقرأه */
+const ASK1=["K33","K141","K65","K20","K1","K87","K34","K56"];
+function askOne(){const box=$("#ask1");if(!box)return;const L=ASK1.map(k=>KB_BY_ID[k]).filter(Boolean);if(!L.length){box.remove();return;}
+  const pic=e=>{const i=el("span","ic");i.style.setProperty("--h",HUE[e.c]);i.innerHTML=icon(e.c);return i;};
+  const show=n=>{const e=L[n],nx=L[n+1],m=/^(.{12,}?[.؛]) +(.+)$/.exec(e.a),a=el("div","ask1-a");a.tabIndex=-1;
+    const h=el("div","ask1-h");h.append(pic(e),el("h2",null,e.t));const p=el("p");if(m)p.append(el("b",null,m[1])," "+m[2]);else p.textContent=e.a;
+    const b=el("button","ask1-n");b.type="button";
+    if(nx){b.append(el("small",null,"السؤال التالي"),el("b",null,nx.t));b.onclick=()=>show(n+1);}
+    else{b.append(el("small",null,"أعجبتك؟"),el("b",null,"اختر موضوعًا واقرأ أكثر"));b.onclick=()=>{const g=$("#topics");if(g)g.closest("section").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});};}
+    a.append(h,p,metaFor(e),b);box.replaceChildren(a);markRead(rk(e));a.focus({preventScroll:true});
+    const t=a.getBoundingClientRect().top;if(t<70)scrollBy({top:t-84,behavior:"auto"});};
+  let i=L.findIndex(e=>!readSet.has(rk(e)));if(i<0)i=0;
+  const b=el("button","ask1-q"),t=el("span","ask1-t");b.type="button";t.append(el("b",null,L[i].t),el("small",null,"اضغط واقرأ الجواب"));b.append(pic(L[i]),t);b.onclick=()=>show(i);box.replaceChildren(b);}
+function showResults(raw){''')
 
 # ---------- 2) «ابدأ من هنا» في الترويسة: أربعة أبواب بدل ثلاث بطاقات طويلة في أسفل الصفحة ----------
 rep('''  <div id="start-sec"></div>
@@ -134,13 +135,34 @@ rep('''meB.append(el("span","me-in","؟"));''','''meB.append(el("span","me-in"))
 i=s.index('.start{position:relative;border-radius:20px;padding:22px;');j=s.index('.sr-only{position:absolute;width:1px;height:1px;',i)
 s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظهر، فألوانها ثابتة لا تتبع الفاتح والداكن */
 .hero .lede{font-size:1rem;line-height:1.75;text-wrap:balance}
-.hero .lede b{display:block;color:#fff;font-family:var(--f-display);font-size:clamp(1.35rem,5.6vw,1.7rem);font-weight:700;line-height:1.5;margin-bottom:2px}
+.hero .lede b{display:block;color:#fff;font-family:var(--f-display);font-size:clamp(1.45rem,6.4vw,1.9rem);font-weight:700;line-height:1.5;margin-bottom:2px}
 .hero .search{margin-top:20px}
 .hero .search input{padding-inline-end:96px;-webkit-appearance:none;appearance:none}
 .hero .search input::-webkit-search-cancel-button{display:none}
 .hero .search input::placeholder{color:#cfc5ee}
-.hero .q-go{position:absolute;top:7px;bottom:7px;inset-inline-end:7px;padding:0 20px;border-radius:12px;font-size:1rem;box-shadow:none}
-.hero .quick{margin-top:12px}
+.hero .q-go{position:absolute;top:7px;bottom:7px;inset-inline-end:7px;padding:0 20px;border-radius:12px;font-size:1rem;background:rgba(196,171,255,.22);color:#fff}
+.hero .q-go:hover{background:rgba(196,171,255,.36)}
+/* السؤال الكبير: أوضح ما يُضغط في الشاشة */
+.ask1{max-width:640px;margin:18px auto 0}
+.ask1-q{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:22px;text-align:start;color:#fff;background:linear-gradient(120deg,#7b45ff,#c13fc0);box-shadow:0 0 0 1.5px rgba(255,255,255,.28) inset,0 14px 40px rgba(150,70,255,.5);transition:transform .15s,filter .15s}
+.ask1-q:hover{filter:brightness(1.08)}.ask1-q:active{transform:scale(.985)}
+.ask1 .ic{width:56px;height:56px;border-radius:16px;flex:none}
+.ask1-t{display:block;min-width:0}
+.ask1-t b{display:block;font-family:var(--f-display);font-size:1.22rem;line-height:1.45;text-wrap:balance}
+.ask1-t small{display:block;font-size:.92rem;line-height:1.6;color:#ffe7bd;font-weight:600}
+.ask1-a{padding:16px;border-radius:22px;border:1px solid rgba(205,180,255,.45);background:rgba(18,10,50,.82);color:#e9e2ff;text-align:start}
+.ask1-a:focus{outline:none}
+.ask1-h{display:flex;align-items:center;gap:12px}.ask1-h .ic{width:42px;height:42px;border-radius:13px}
+.ask1-h h2{flex:1;min-width:0;font-size:1.15rem;line-height:1.5}
+.ask1-a p{margin-top:10px;line-height:1.85}.ask1-a p b{color:#fff}
+.ask1-a .meta{margin-top:8px}.ask1-a .meta,.ask1-a .meta span:not(.tag){color:#c9bfe8}.ask1-a .src-link{color:#d9c4ff}
+.ask1-n{display:block;width:100%;margin-top:14px;padding:11px 16px;border:0;border-radius:16px;text-align:start;color:#fff;background:linear-gradient(120deg,#7b45ff,#c13fc0)}
+.ask1-n small{display:block;font-size:.84rem;color:#ffe7bd;font-weight:600;line-height:1.5}.ask1-n b{display:block;font-family:var(--f-display);font-size:1.05rem;line-height:1.5}
+.ask1-q:focus-visible,.ask1-n:focus-visible{outline:3px solid #ffd796;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.ask1-a{animation:qd-in .35s ease-out}}
+/* «شوف وش صار» في آخر الترويسة: من لم يحضر اللحظة يفهم أفق أولًا */
+html.up .hero:has(.was-b) .hero-stats{margin-bottom:42px}
+html.up .hero .was-b{top:auto!important;bottom:112px;left:50%;transform:translateX(-50%)}
 .start{position:relative;max-width:640px;margin:22px auto 0;padding:12px;border-radius:20px;border:1px solid rgba(205,180,255,.34);background:rgba(255,255,255,.07);color:#fff}
 .start-top{display:flex;align-items:center;gap:8px;padding-inline-start:4px}
 .start-top h2{flex:1;min-width:0;font-size:1.05rem;line-height:1.5;color:#ffd796}
@@ -160,9 +182,8 @@ s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظ
 .start-step.done{border-color:rgba(79,227,161,.55)}
 .start-step:focus-visible,.start-x:focus-visible{outline:2px solid #ffd796;outline-offset:2px}
 @media (min-width:821px){.start{max-width:860px}.start-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* الجوال: «ابدأ من هنا» يبين من أول شاشة. الأسئلة الجاهزة سطر واحد يُسحب، وطرفه المقطوع يقول إن بعده غيره */
-@media (max-width:560px){.hero .search{margin-top:14px}.hero .search input{padding-block:12px}.hero .q-go{padding:0 18px}
-.hero .quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:10px -20px 0;padding:2px 20px;scrollbar-width:none;scroll-padding-inline:20px}.hero .quick::-webkit-scrollbar{display:none}.hero .quick button{flex:none}
+/* الجوال: «ابدأ من هنا» يبين من أول شاشة. */
+@media (max-width:560px){.ask1{margin-top:14px}.ask1-q{padding:14px}.hero .search{margin-top:12px}.hero .search input{padding-block:11px;font-size:1rem}.hero .q-go{padding:0 18px}html.up .hero .was-b{bottom:92px}
 .start{margin-top:12px;padding:8px 10px 10px}.start-steps{margin-top:4px}.start-step{gap:8px;padding:8px}.start-step .ic{width:36px;height:36px;border-radius:11px}.start-step b{font-size:.98rem}.start-step small{font-size:.78rem;line-height:1.45}}
 /* المواضيع على الجوال: ثمانيتها في نظرة واحدة، عمودان بلا وصف */
 .topics.two{margin-top:16px}
@@ -173,13 +194,17 @@ rep('''.start-sec{padding-bottom:0}
 
 # الإصدار وسجل التحديثات
 rep('الإصدار 4.0.2 · آخر تحديث 27 ديسمبر 2026','الإصدار 4.0.3 · آخر تحديث 28 ديسمبر 2026')
-rep('fixes:[{v:"4.0.2",date:"2026-12-27"','fixes:[{v:"4.0.3",date:"2026-12-28",text:"صار أفق أوضح من أول شاشة: ما هو، وخانة تكتب فيها سؤالك، وأسئلة جاهزة تفتح جوابها بضغطة، وتحتها «ابدأ من هنا» بأربعة أبواب. ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب»."},{v:"4.0.2",date:"2026-12-27"')
+rep('fixes:[{v:"4.0.2",date:"2026-12-27"','fixes:[{v:"4.0.3",date:"2026-12-28",text:"صار أفق أوضح من أول شاشة: ما هو، وسؤال كبير تفتح جوابه بضغطة، وخانة تكتب فيها سؤالك، وتحتهما «ابدأ من هنا» بأربعة أبواب. ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب»."},{v:"4.0.2",date:"2026-12-27"')
 open(P,'w',encoding='utf-8').write(s)
 
 # بناء النسخة العامة: أعلى الرئيسية المكتوب في الصفحة ينتهي الآن عند خانة السؤال
 B=os.path.join(D,'..','build_public.py');b=open(B,encoding='utf-8').read()
 o='''(<section class="hero">\\n.*?)\\n      <div id="wk-ev"></div>\''''
-assert b.count(o)==1;b=b.replace(o,'''(<section class="hero">\\n.*?)\\n      <form class="search" id="q-form"\'''');open(B,'w',encoding='utf-8').write(b)
+assert b.count(o)==1;b=b.replace(o,'''(<section class="hero">\\n.*?)\\n      <div class="ask1" id="ask1"\'''');
+# كرت الرابط: الوصف يبدأ بما هو أفق، لا بعدد المعلومات
+o='content="363 معلومة موثقة بمصادرها، ومساعد «أفق» يجيبك منها، ومختبر للذكاء الاصطناعي، وورشة تبني فيها صاروخك وتطلقه. مشروع طلابي."'
+assert b.count(o)==1;b=b.replace(o,'content="موسوعة الفضاء بالعربية: اسأل سؤالًا، واقرأ جوابًا قصيرًا بمصدره. 363 معلومة موثقة بمصادرها، وألعاب، وورشة تطلق منها صاروخك. مشروع طلابي."')
+open(B,'w',encoding='utf-8').write(b)
 
 # الاحتفال: سطر يقول ما «الألف» لمن لا يعرفه
 F=os.path.join(D,'..','fest','fest.js');f=open(F,encoding='utf-8').read()
