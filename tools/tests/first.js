@@ -8,8 +8,8 @@ const out=async(p,n,o={})=>{const b=await p.screenshot({type:'jpeg',quality:70,.
  const only=(process.argv[2]||'').split(',').filter(Boolean),want=n=>!only.length||only.some(x=>n.startsWith(x));
  const open=async(b,url,set,vp,scheme)=>{const c=await b.newContext({viewport:vp,deviceScaleFactor:1.5,hasTouch:true,isMobile:b._w?undefined:true,colorScheme:scheme,serviceWorkers:'block',locale:'ar-SA',timezoneId:'Asia/Riyadh'}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
    if(set)await p.addInitScript(s=>{try{if(!localStorage.getItem('ufuq-set'))localStorage.setItem('ufuq-set',JSON.stringify(s));}catch(_){}},set);
-   await p.goto(url);await p.waitForTimeout(3200);return p;};
- for(const B of ['chromium','webkit']){const b=await pw[B].launch();b._w=B==='webkit';const P={width:390,height:700};
+   await p.goto(url);await p.waitForTimeout(2600);return p;};
+ for(const B of ['chromium','webkit']){if(only.length&&!only.some(x=>x[0]===B[0]))continue;const b=await pw[B].launch();b._w=B==='webkit';const P={width:390,height:700};
   const run=async(n,url,set,scheme,vp=P,fn)=>{n=B[0]+'-'+n;if(!want(n))return;try{const p=await open(b,url,set,vp,scheme);if(fn)await fn(p,n);else await out(p,n);
      console.log(n,JSON.stringify(await p.evaluate(()=>({up:document.documentElement.className,ov:document.documentElement.scrollWidth-innerWidth,start:(e=>e&&[Math.round(e.getBoundingClientRect().top),Math.round(e.getBoundingClientRect().bottom)])(document.querySelector('#start-sec')),q:(e=>e&&Math.round(e.getBoundingClientRect().top))(document.querySelector('#q')),seen:localStorage.getItem('ufuq-gw')}))),p.errs.slice(0,3));await p.context().close();}catch(e){console.log('EXC',n,e.message.split('\n')[0]);}};
   if(old)await run('before',old,null,'light');
@@ -19,7 +19,7 @@ const out=async(p,n,o={})=>{const b=await p.screenshot({type:'jpeg',quality:70,.
   await run('full',now,null,'light',P,async(p,n)=>{await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,160));}scrollTo(0,0);});await p.waitForTimeout(500);await out(p,n,{fullPage:true,scale:'css',quality:60});});
   await run('answer',now,null,'light',P,async(p,n)=>{await p.click('#quick button');await p.waitForTimeout(900);await out(p,n);});
   await run('ask',now,null,'light',P,async(p,n)=>{await p.fill('#q','كم عمر الشمس؟');await p.click('.q-go');await p.waitForTimeout(2600);await out(p,n);});
-  await run('more',now,null,'light',P,async(p,n)=>{await p.click('#dock-more');await p.waitForTimeout(700);await out(p,n);});
+  await run('more',now,null,'light',P,async(p,n)=>{await p.click('#dock-more');await p.waitForTimeout(1600);await out(p,n);});
   await run('tools',now+'#tools',null,'light',P,async(p,n)=>{await p.waitForTimeout(1500);await out(p,n);});
   await run('ticks',now,null,'dark',P,async(p,n)=>{await p.evaluate(()=>{localStorage.setItem('ufuq-tour','{"lab":1,"build":1}');});await p.reload();await p.waitForTimeout(2500);await out(p,n);});
   await run('desk',now,null,'light',{width:1280,height:800});

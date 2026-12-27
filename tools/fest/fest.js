@@ -310,5 +310,5 @@ function kfWrap(k,force){const s=el("section","kf-sec wrap"),o=kfGet();s.dataset
 function kfRoute(h){if(!kfLeft())return;kfGarland();const k=kfKey(h);view.querySelectorAll(".kf-sec").forEach(x=>x.remove());if(!k)return;
   if(k==="home"){const H=$("#kf-home");if(!H)return;const w=el("div","wrap kf-home kf-sec"),f=el("div","kf-foot"),c=kfCard("home",f);kfHunt(c);w.append(el("p","kf-why","وصل أفق إلى ألف زيارة، وهذا احتفاله حتى 31 ديسمبر."),c);H.replaceChildren(w);/* العد وحده في شاشته، بعد «سؤال اليوم» */const q=$("#fact"),z=q&&q.closest("section");if(z&&kfWait()){const e=el("div","wrap kf-home kf-sec");e.append(kfCount());z.after(e);}return;}
   const c=kfWrap(k),hd=view.querySelector(".page-head,.sa-hero"),h1=view.querySelector("h1");
-  if(k==="quiz")view.append(c);else if(hd)hd.after(c);else if(h1&&h1.nextElementSibling&&h1.nextElementSibling.matches("p")){c.classList.remove("wrap");h1.nextElementSibling.after(c);}else view.append(c);}
+  if(k==="quiz"||k==="tools")view.append(c);else if(hd)hd.after(c);else if(h1&&h1.nextElementSibling&&h1.nextElementSibling.matches("p")){c.classList.remove("wrap");h1.nextElementSibling.after(c);}else view.append(c);}
 kfTick.t=setInterval(kfTick,250);

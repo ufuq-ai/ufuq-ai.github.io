@@ -66,10 +66,10 @@ LAB=re.search(r'\{k:"lab",href:"#lab",h:HUE\.ai,ic:(\'<svg.*?</svg>\')',old,re.S
 s=s[:i]+'''  /* 4.0.3: الأبواب بالفعل لا باسم القسم (اقرأ، العب…)، والمفاتيح القديمة lab وbuild وenc كما هي فلا يضيع ما جرّبه الزائر */
   const PAD='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.3" r="1" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.7" r="1" fill="currentColor" stroke="none"/></svg>';
   const steps=[
-    {k:"enc",href:"#topic-"+SECTIONS[0].id,h:HUE.astrophysics,ic:BOOK,t:"اقرأ",p:SECTIONS.length+" مواضيع، من القمر إلى الثقوب السوداء"},
-    {k:"games",href:"#games",h:320,ic:PAD,t:"العب",p:"سبع ألعاب عن الفضاء"},
-    {k:"build",href:"#build",h:HUE.exploration,ic:icon("exploration",22),t:"ابنِ صاروخًا",p:"ركّبه قطعة قطعة، ثم أطلقه"},
-    {k:"lab",href:"#lab",h:HUE.ai,ic:'''+LAB+''',t:"اصطد كوكبًا",p:"مختبئًا في ضوء نجمه"}
+    {k:"enc",href:"#topic-"+SECTIONS[0].id,h:HUE.astrophysics,ic:BOOK,t:"اقرأ",p:SECTIONS.length+" مواضيع عن الكون"},
+    {k:"games",href:"#games",h:320,ic:PAD,t:"العب",p:"7 ألعاب فضائية"},
+    {k:"build",href:"#build",h:HUE.exploration,ic:icon("exploration",22),t:"أطلق صاروخك",p:"بعد أن تركّبه بنفسك"},
+    {k:"lab",href:"#lab",h:HUE.ai,ic:'''+LAB+''',t:"اكتشف كوكبًا",p:"يختبئ في ضوء نجم"}
   ];
   const n=steps.filter(x=>t[x.k]).length,all=n===steps.length;
   const sec=el("div","start"+(all?" all":""));sec.id="start-sec";sec.setAttribute("role","region");sec.setAttribute("aria-labelledby","start-h");
@@ -158,6 +158,10 @@ s=s[:i]+'''/* 4.0.3: أول شاشة. الترويسة داكنة في كل مظ
 .start-step.done{border-color:rgba(79,227,161,.55)}
 .start-step:focus-visible,.start-x:focus-visible{outline:2px solid #ffd796;outline-offset:2px}
 @media (min-width:821px){.start{max-width:860px}.start-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* الجوال: «ابدأ من هنا» يبين من أول شاشة. الأسئلة الجاهزة سطر واحد يُسحب، وطرفه المقطوع يقول إن بعده غيره */
+@media (max-width:560px){.hero .search{margin-top:14px}.hero .search input{padding-block:12px}.hero .q-go{padding:0 18px}
+.hero .quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:10px -20px 0;padding:2px 20px;scrollbar-width:none;scroll-padding-inline:20px}.hero .quick::-webkit-scrollbar{display:none}.hero .quick button{flex:none}
+.start{margin-top:12px;padding:8px 10px 10px}.start-steps{margin-top:4px}.start-step{gap:8px;padding:8px}.start-step .ic{width:36px;height:36px;border-radius:11px}.start-step b{font-size:1rem}.start-step small{font-size:.78rem;line-height:1.45}}
 /* المواضيع على الجوال: ثمانيتها في نظرة واحدة، عمودان بلا وصف */
 .topics.two{margin-top:16px}
 @media (max-width:560px){.topics.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topics.two .topic{gap:10px;padding:12px;align-items:center}.topics.two .topic p{display:none}.topics.two .topic h3{font-size:1rem;line-height:1.45}.topics.two .topic .cnt{margin-top:2px;font-size:.78rem}.topics.two .ic{width:42px;height:42px;border-radius:12px}}
@@ -179,6 +183,8 @@ assert b.count(o)==1;b=b.replace(o,'''(<section class="hero">\\n.*?)\\n      <fo
 F=os.path.join(D,'..','fest','fest.js');f=open(F,encoding='utf-8').read()
 o='c=kfCard("home",f);kfHunt(c);w.append(c);'
 assert f.count(o)==1;f=f.replace(o,'c=kfCard("home",f);kfHunt(c);w.append(el("p","kf-why","وصل أفق إلى ألف زيارة، وهذا احتفاله حتى 31 ديسمبر."),c);');open(F,'w',encoding='utf-8').write(f)
+# «جرّب»: أدوات الصفحة أولًا، وبطاقة الاحتفال في آخرها
+f=open(F,encoding='utf-8').read();o='if(k==="quiz")view.append(c);';assert f.count(o)==1;f=f.replace(o,'if(k==="quiz"||k==="tools")view.append(c);');open(F,'w',encoding='utf-8').write(f)
 C=os.path.join(D,'..','fest','fest.css');c=open(C,encoding='utf-8').read()
 c=c.replace('.kf-home{display:grid;gap:16px}','.kf-home{display:grid;gap:16px}.kf-why{margin:36px 0 -4px;text-align:center;font-weight:600}',1);assert '.kf-why' in c;open(C,'w',encoding='utf-8').write(c)
 print('patch210 ok')
