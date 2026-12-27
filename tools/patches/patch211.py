@@ -133,5 +133,5 @@ edit('fest/fest.js',[
 ])
 edit('fest/fest.css',[('.kf-why{margin:36px 0 -4px;','.kf-sec>.kf-why{margin-bottom:14px}.kf-why{margin:36px 0 -4px;')])
 # سماء أفق: من جاء من رابط يعرف ما هذه النجوم قبل أن يلمس
-edit('sky/app.js',[('await wait(900);hint("المسه");','await wait(900);hint("كل زيارة إلى أفق نجمة هنا. المس مكان نجمتك");')])
+edit('sky/app.js',[('await wait(900);hint("المسه");','await wait(900);hint("كل زيارة إلى أفق نجمة. المس مكانك");')])
 print('patch211 ok')

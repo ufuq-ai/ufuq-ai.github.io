@@ -1002,7 +1002,7 @@ const hop=()=>{to("jump",.34,180,out).then(()=>to("jump",0,230,x=>x*x)).then(squ
 /* ---------- ١. سماء فاضية، ومكان واحد ينتظر ---------- */
 function openView(){V.tgt=me.A.slice();V.yaw=Math.atan2(me.A[0],me.A[2])+.15;V.pitch=.035;V.roll=-.62;V.dist=3.1;V.ox=0;V.oy=.17;}
 async function intro(){mode="intro";busy=true;foc=null;who=S;S.lit=0;seg.a=0;seg.g=false;$("#dock").hidden=true;panel();label();hint();build();pose(0,true);openView();Object.assign(V,{gal:0,wave:0,mo:0,cnt:NS+40,al:1,dim:1,day:-1,rg:extent(),bir:0,birA:0,hero:0,bh:0,gr:1,lit:0,ck:1,cl:0,cx:0,ch:.31,face:Math.PI,jump:0,sq:1,wv:0,happy:0,stage:S.stage,flash:0,shake:0,shA:0,sp:0,hb:0,eye:0,meA:0,ln:1,lx:0,ly:-.5});V.cy=feet();padV=.6;
-  await wait(900);$("#spot").classList.add("on");await wait(500);big("هنا مكان نجمتك",null,0,"low");await wait(900);hint("كل زيارة إلى أفق نجمة هنا. المس مكان نجمتك");
+  await wait(900);$("#spot").classList.add("on");await wait(500);big("هنا مكان نجمتك",null,0,"low");await wait(900);hint("كل زيارة إلى أفق نجمة. المس مكانك");
   await new Promise(r=>{const b=$("#spot");b.onclick=()=>{b.onclick=null;r();};});audio();padT=0;sfx.tap();vib(20);hint();bigOff();const p=scr(me.A);burst(p[0],p[1],26,220,rgb());$("#spot").classList.remove("on");
   to("face",0,900);to("ly",0,900);squash();await wait(250);choose();}
 /* القدمان على الكثيب مهما كان مقاس الشاشة */
