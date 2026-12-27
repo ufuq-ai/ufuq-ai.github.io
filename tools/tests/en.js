@@ -101,7 +101,7 @@ await t('topic: pager next',async()=>{await p.click('.pager a.next');await p.wai
 await page('#glossary');
 await t('glossary: no Arabic on screen',clean);
 await t('glossary: fits the phone',fits);
-await t('glossary: all terms + term of the day',async()=>{const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});
+await t('glossary: all terms + term of the day',async()=>{await p.click('.g-all');const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});
 await t('glossary: sorted A to Z',async()=>{const a=await p.$$eval('.term:not(.g-spot) h3',x=>x.map(e=>e.textContent));const s=[...a].sort((x,y)=>x.localeCompare(y,'en'));return a.join('|')===s.join('|')||a.slice(0,5)});
 await t('glossary: Arabic names marked',async()=>await p.evaluate(()=>[...document.querySelectorAll('.term .en')].every(e=>e.lang==='ar'&&e.dir==='rtl')));
 await t('glossary: letters A to Z',async()=>{const l=await p.$$eval('.g-letters button',x=>x.slice(1).map(e=>e.textContent).join(''));return /^[A-Z]+$/.test(l)||l});
@@ -110,7 +110,7 @@ await t('glossary: search arabic',async()=>{await p.fill('#gloss-q','سديم');
 await t('glossary: none',async()=>{await p.fill('#gloss-q','qqq');await p.waitForTimeout(50);return (await p.textContent('.terms p.muted'))==='No term by that name yet. Try another word.'});
 await t('glossary: letter filter',async()=>{await p.fill('#gloss-q','');await p.click('.g-letters button:has-text("Q")');const a=await p.$$eval('.term h3',x=>x.map(e=>e.textContent));return a.length>0&&a.every(x=>x[0]==='Q')||a});
 await t('glossary: count line',async()=>/^\d+ terms?$/.test(await p.textContent('.g-count'))||await p.textContent('.g-count'));
-await page('#glossary');
+await page('#glossary');await p.click('.g-all');
 await t('glossary: links between terms',async()=>{const n=await p.locator('.term .g-x').count();return n>=40||n});
 await t('glossary: plural links ("galaxies")',async()=>await p.evaluate(()=>[...document.querySelectorAll('.term .g-x')].some(b=>/^galaxies$/i.test(b.textContent))));
 await t('glossary: a link jumps to its term',async()=>{const b=p.locator('.term:not(.g-spot) .g-x').first();const name=(await b.getAttribute('title')).replace(/^Show the term “|”$/g,'');await b.click();await p.waitForTimeout(500);

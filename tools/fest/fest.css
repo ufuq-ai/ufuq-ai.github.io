@@ -4,7 +4,7 @@
 .kf-gar i{position:absolute;width:9px;height:11px;margin:-1px 0 0 -4.5px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:var(--c);box-shadow:0 0 9px 1px var(--c),0 0 20px 2px var(--c);animation:kf-tw 2.6s var(--d) ease-in-out infinite}
 @keyframes kf-tw{50%{opacity:.38;box-shadow:0 0 4px 0 var(--c)}}
 .kf-sec{padding-block:18px 6px}
-.kf-home{display:grid;gap:16px}
+.kf-home{display:grid;gap:16px}.kf-sec>.kf-why{margin-bottom:14px}.kf-why{margin:36px 0 -4px;text-align:center;font-weight:600}
 .kf{position:relative;overflow:hidden;border-radius:30px;background:#1a1142;color:#f6f2ff;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(150,120,230,.55);-webkit-user-select:none;user-select:none;text-align:start}
 .kf-st{position:relative}
 .kf canvas{display:block;width:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent}

@@ -213,7 +213,7 @@
    "deep": "The radius of the event horizon of a non-spinning black hole comes from the Schwarzschild formula: r = 2GM/c², which is about 3 kilometers for every solar mass. If the Sun were squeezed into a ball with a radius of 3 km, it would become a black hole, but it never will, because it does not have enough mass. General relativity describes a black hole with just three properties: mass, spin and charge. What happens at its center, where the equations predict a “singularity” of infinite density, is an open question waiting for a theory that unites relativity and quantum mechanics.",
    "facts": [
     {
-     "v": "≈ 4 × 10⁶ M☉",
+     "v": "≈ 4 million Suns",
      "l": "Mass of Sagittarius A*, the black hole at the center of the Milky Way"
     },
     {
@@ -242,7 +242,8 @@
     "deep": "يُحسب نصف قطر أفق الحدث لثقب أسود غير دوّار من علاقة شفارتزشيلد: r = 2GM/c²، أي نحو 3 كيلومترات لكل كتلة شمسية. فلو انضغطت الشمس إلى كرة نصف قطرها 3 كم لصارت ثقبًا أسود، لكنها لن تفعل لأن كتلتها أقل من اللازم. وتصف النسبية العامة الثقب الأسود بثلاث خصائص فقط: الكتلة والدوران والشحنة. أما ما يحدث في مركزه، حيث تتنبأ المعادلات بـ«متفردة» ذات كثافة لا نهائية، فمسألة مفتوحة تنتظر نظرية تجمع النسبية وميكانيكا الكم.",
     "facts": [
      {
-      "v": "≈ 4 × 10⁶ M☉",
+      "v": "≈ 4 ملايين شمس",
+      "ar": true,
       "l": "كتلة القوس A*، الثقب الأسود في مركز درب التبانة"
      },
      {

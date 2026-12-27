@@ -4,8 +4,18 @@ const p=await b.newPage({viewport:{width:400,height:860},colorScheme:'light'});a
 p.on('pageerror',e=>log.push('JS ERROR: '+e.message));
 const t=async(name,fn)=>{try{const r=await fn();log.push((r===true?'ok   ':'FAIL ')+name+(r===true?'':' -> '+JSON.stringify(r)));}catch(e){log.push('EXC  '+name+' -> '+e.message.split('\n')[0]);}};
 await p.goto(base);await p.waitForTimeout(400);
-await t('quick chip fills search',async()=>{await p.click('.quick button');await p.waitForTimeout(100);return (await p.inputValue('#q')).length>0&&await p.locator('.res').count()>0||{q:await p.inputValue('#q'),res:await p.locator('.res').count()}});
-await t('quick chip top result relevant',async()=>{const txt=await p.textContent('.res summary b');return /ثقب|ثقوب/.test(txt)||txt});
+await t('typing searches at once',async()=>{await p.fill('#q','الثقوب السوداء');await p.waitForTimeout(100);return (await p.inputValue('#q')).length>0&&await p.locator('.res').count()>0||{q:await p.inputValue('#q'),res:await p.locator('.res').count()}});
+await t('top result relevant',async()=>{const txt=await p.textContent('.res summary b');return /ثقب|ثقوب/.test(txt)||txt});
+await t('the big question: one tap shows its answer and source in place, then one next step, eight in a row, then the topics (4.0.3)',async()=>{const c=await b.newContext({viewport:{width:390,height:700}}),q=await c.newPage();await q.goto(base);await q.waitForTimeout(400);
+  const r=await q.evaluate(()=>{const out=[],y0=document.querySelector('#ask1').getBoundingClientRect().top;const n0=document.querySelectorAll('.ask1 button').length,first=document.querySelector('.ask1-q b').textContent;document.querySelector('.ask1-q').click();
+    for(let i=0;i<8;i++){const a=document.querySelector('.ask1-a'),e=KB_BY_ID[ASK1[i]],nx=KB_BY_ID[ASK1[i+1]];out.push(a.querySelector('h2').textContent===e.t&&a.querySelector('p').textContent===e.a&&!!a.querySelector('a.src-link')&&a.querySelectorAll('.ask1-n').length===1&&a.querySelector('.ask1-n b').textContent===(nx?nx.t:'اختر موضوعًا واقرأ أكثر'));if(i<7)a.querySelector('.ask1-n').click();}
+    return {n0,first,out:out.join(),y:Math.round(document.querySelector('#ask1').getBoundingClientRect().top-y0),read:JSON.parse(localStorage.getItem('ufuq-read')||'[]').length};});
+  await q.reload();await q.waitForTimeout(400);const again=await q.textContent('.ask1-q b');await c.close();
+  return r.n0===1&&r.first==='ماذا يحدث لو اقتربت من ثقب أسود؟'&&r.out===Array(8).fill(true).join()&&r.read===8&&again===r.first||{r,again};});
+await t('«اسأل» and the send key give the question to «اسأل أفق» (4.0.3)',async()=>{await p.fill('#q','كم عمر الشمس');await p.click('.q-go');await p.waitForTimeout(1500);const r=await p.evaluate(()=>({open:!document.querySelector('#drawer').hidden,q:document.querySelector('#log').textContent.includes('كم عمر الشمس')}));await p.reload();await p.waitForTimeout(400);return r.open&&r.q||r;});
+await t('start doors: four, tick after a visit, old progress kept, hide works (4.0.3)',async()=>{const c=await b.newContext({viewport:{width:390,height:844}}),q=await c.newPage();await q.addInitScript(()=>{if(!localStorage.getItem('ufuq-tour'))localStorage.setItem('ufuq-tour','{"lab":1}');});await q.goto(base);await q.waitForTimeout(400);
+  const st=()=>q.evaluate(()=>[...document.querySelectorAll('.start-step')].map(x=>x.dataset.k+(x.classList.contains('done')?'+':'')).join());const a=await st();await q.evaluate(()=>{location.hash='games';});await q.waitForTimeout(500);await q.evaluate(()=>{location.hash='home';});await q.waitForTimeout(400);const d=await st();await q.click('.start-x');const g=await q.locator('.start').count();await c.close();
+  return a==='enc,games,build,lab+'&&d==='enc,games+,build,lab+'&&g===0||{a,d,g};});
 await t('clear search hides results',async()=>{await p.fill('#q','');await p.waitForTimeout(50);return await p.locator('.res').count()===0});
 await t('1-char search',async()=>{await p.fill('#q','ا');await p.waitForTimeout(50);return await p.locator('.results').count()===0});
 await t('nonsense search shows ask-ufuq',async()=>{await p.fill('#q','وصفة كبسة');await p.waitForTimeout(50);return (await p.textContent('#results')).includes('اسأل أفق')});
@@ -23,9 +33,9 @@ await t('no report box',async()=>await p.locator('.report').count()===0);
 await t('ai-only hidden offline',async()=>await p.evaluate(()=>[...document.querySelectorAll('.ai-only')].every(e=>e.hidden)));
 await t('pager next',async()=>{await p.click('.pager a.next');await p.waitForTimeout(250);return (await p.evaluate(()=>location.hash))==='#topic-planets'});
 await t('scroll top on nav',async()=>(await p.evaluate(()=>scrollY))<5);
-await t('planets filter',async()=>{await p.fill('#q-filter','المريخ');await p.waitForTimeout(80);const n=await p.evaluate(()=>[...document.querySelectorAll('.qlist details')].filter(d=>!d.hidden).length);return n>=4||n});
+await t('planets filter',async()=>{await p.fill('#q-filter','المريخ');await p.waitForTimeout(80);const n=await p.evaluate(()=>[...document.querySelectorAll('.qlist>details')].filter(d=>!d.hidden).length);return n>=4||n});
 await t('planets filter none',async()=>{await p.fill('#q-filter','زززز');await p.waitForTimeout(80);return await p.evaluate(()=>[...document.querySelectorAll('.qs p.muted')].some(x=>!x.hidden&&x.textContent.includes('لا يوجد')))});
-await t('show all',async()=>{await p.fill('#q-filter','');await p.click('text=أظهر كل الأسئلة');return await p.evaluate(()=>[...document.querySelectorAll('.qlist details')].every(d=>!d.hidden))});
+await t('show all',async()=>{await p.fill('#q-filter','');await p.click('text=أظهر كل الأسئلة');return await p.evaluate(()=>[...document.querySelectorAll('.qlist>details')].every(d=>!d.hidden))});
 await t('back button',async()=>{await p.goBack();await p.waitForTimeout(250);return (await p.evaluate(()=>location.hash))==='#topic-galaxies'});
 // tools
 await p.goto(base+'#tools');await p.waitForTimeout(250);
@@ -46,7 +56,7 @@ await t('quiz read-more link',async()=>{const q=await p.textContent('.qbox h2');
 await p.click('.qrow .link-btn');await p.waitForTimeout(300);return (await p.evaluate(()=>location.hash)).startsWith('#topic-')&&await p.locator('details.q[open]').count()===1});
 // glossary
 await p.goto(base+'#glossary');await p.waitForTimeout(200);
-await t('glossary count',async()=>{const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return n===N+1||[n,N]});  // كل المصطلحات + مصطلح اليوم
+await t('glossary (4.0.3): the term of the day and ten, then all of them',async()=>{const a=await p.locator('.term').count();await p.click('.g-all');const n=await p.locator('.term').count(),N=await p.evaluate(()=>TERMS.length);return a===11&&n===N+1&&await p.locator('.g-all').count()===0||[a,n,N]});  // كل المصطلحات + مصطلح اليوم
 await t('glossary filter arabic',async()=>{await p.fill('#gloss-q','سديم');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary filter english',async()=>{await p.fill('#gloss-q','redshift');await p.waitForTimeout(50);return await p.locator('.term').count()===1});
 await t('glossary none',async()=>{await p.fill('#gloss-q','qqq');await p.waitForTimeout(50);return await p.locator('.terms p.muted').count()===1});
@@ -370,12 +380,26 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const a=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const s1=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').talk);
    const b2=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const c2=await q.getAttribute('#set-talk','aria-checked');await c.close();
    return a==='true'&&s1===false&&b2==='false'&&c2==='true'||{a,s1,b2,c2};});
- await t('talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});
+ await t('talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-visits':1}});
    await later(q,3000);const x=await bub(q);
    const thru=await q.evaluate(()=>{const r=document.querySelector('.fw-bub').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
      return getComputedStyle(document.querySelector('.fw')).pointerEvents==='none'&&!(e&&e.closest('.fw'))&&r.right<=innerWidth&&r.left>=0;});
    await later(q,12000);const gone=await q.locator('.fw-bub').count();await c.close();
    return x.includes('الساعة 2:14 بعد منتصف الليل')&&thru&&gone===0||{x,thru,gone};});
+ await t('talk (4.0.3): on a first visit the midnight line waits for the second page',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q,3000);const x=await bub(q);await q.evaluate(()=>{location.hash='topic-planets';});await q.waitForTimeout(200);await later(q,1500);const y=await bub(q);await c.close();return x===''&&y.includes('2:14')||{x,y};});
+await t('sections (4.0.3): what a newcomer came for is first (questions under the text, hunt first in the lab, rocket before its mission, claims before the moon trial, no profile full of zeros)',async()=>{const [c,q]=await fwCtx(),r={},g=async(h,f)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(900);r[h]=await q.evaluate(f);};
+   await g('topic-blackholes',"(()=>{const y=s=>document.querySelector(s).offsetTop;const k=[...document.querySelectorAll('.qlist>details')].map(d=>d.dataset.id);return k[0]==='K33'&&k.length===KQ.filter(e=>e.c==='blackholes').length&&!!(document.querySelector('.qs').compareDocumentPosition(document.querySelector('.facts'))&4);})()");
+   await g('lab',"!!(document.querySelector('#hunt').compareDocumentPosition(document.querySelector('#x-hunt .k90-cta'))&4)");
+   await g('rocket',"!!(document.querySelector('#rk-parts').compareDocumentPosition(document.querySelector('#rk-m'))&4)");
+   await g('myths',"!!(document.querySelector('.my-list').compareDocumentPosition(document.querySelector('.mt-cta'))&4)");
+   await g('games',"!!(document.querySelector('#gm-cards').compareDocumentPosition(document.querySelector('.gm-cons'))&4)");
+   await g('build',"(()=>{document.querySelector('#rw-items button').click();return /ركّبت «.+» على المنصة\\. التالي: خزان/.test(document.querySelector('#rw-hint').textContent);})()");
+   await c.close();return Object.values(r).every(x=>x===true)&&Object.keys(r).length===6||r;});
+ await t('next question (4.0.3): one per answer, before the source, no loops, every id exists, and a tap opens the next one',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await q.waitForTimeout(600);
+   const r=await q.evaluate(()=>{const N=Object.entries(NEXT_Q),bad=N.filter(([a,b])=>!KB_BY_ID['K'+a]||!KB_BY_ID['K'+b]||a===b).length;let loops=0;for(const [a] of N){let x=NEXT_Q[a],i=0;while(x&&i<400){if(x===a){loops++;break;}x=NEXT_Q[x];i++;}}const A=document.querySelector('details[data-id=K20]');A.open=true;const b=A.querySelectorAll('.next-q');return {n:N.length,bad,loops,one:b.length,first:!!(b[0].compareDocumentPosition(A.querySelector('.meta'))&4)};});
+   await q.click('details[data-id=K20] .next-q');await q.waitForTimeout(900);r.open=await q.evaluate(()=>{const d=document.querySelector('details[data-id=K21]'),t=d.getBoundingClientRect().top;return d.open&&!d.hidden&&t>40&&t<200;});
+   await q.evaluate(()=>{const d=document.querySelector('details[data-id=K30]');d.hidden=false;d.open=true;d.querySelector('.next-q').click();});await q.waitForTimeout(900);r.cross=await q.evaluate(()=>location.hash+' '+!!document.querySelector('details[data-id=K148][open]'));
+   await c.close();return r.n>200&&!r.bad&&!r.loops&&r.one===1&&r.first&&r.open&&r.cross==='#topic-exploration true'||r;});
  await t('talk: the tenth visit is counted once, and said once',async()=>{const [c,q]=await fwCtx({store:{'ufuq-visits':9}});await later(q,3000);const x=await bub(q);
    await q.reload();await q.waitForTimeout(300);await later(q,3000);const y=await bub(q);
    const st=await q.evaluate(()=>[localStorage.getItem('ufuq-visits'),JSON.parse(localStorage.getItem('ufuq-fw')).seen.v10]);await c.close();
@@ -384,7 +408,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    await q.locator('#view details.q summary').first().click();await q.waitForTimeout(150);await later(q,1000);const x=await bub(q);await c.close();return x.includes('قرأت 25 معلومة')||x;});
  await t('talk: the end of a long page',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await q.keyboard.press('End');await q.waitForTimeout(200);await later(q,200);
    const x=await bub(q);await c.close();return x.includes('وصلت إلى آخر الصفحة')||x;});
- await t('talk: scrolling down fast by hand',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});await q.mouse.move(200,400);
+ await t('talk: scrolling down fast by hand',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});await q.click('.g-all');await q.evaluate(()=>scrollTo(0,0));await later(q,200);await q.mouse.move(200,400);
    for(let i=0;i<12;i++){await q.mouse.wheel(0,700);await q.waitForTimeout(25);}await later(q,200);const x=await bub(q);await c.close();return x.includes('على مهلك')||x;});
  await t('talk: still there after three quiet minutes, and half an hour later',async()=>{const [c,q]=await fwCtx();await q.clock.fastForward(181000);await later(q,100);const x=await bub(q);await later(q,12000);
    await q.clock.fastForward(1800000-193100+1000);await later(q,100);const y=await bub(q);await c.close();return x.includes('ما زلت هنا')&&y.includes('نصف ساعة')||{x,y};});
@@ -544,7 +568,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('talk: silent in red night mode, and turning it on hides the bubble at once',async()=>{
    const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-set':{red:true}}});await later(q,3000);const x=await bub(q);
    const v=await q.evaluate(()=>localStorage.getItem('ufuq-visits'));await c.close();
-   const [c2,q2]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q2,3000);const y=await bub(q2);
+   const [c2,q2]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-visits':1}});await later(q2,3000);const y=await bub(q2);
    await q2.click('#set-open');await q2.waitForTimeout(100);await q2.click('#set-red');const n=await q2.locator('.fw-bub').count();await c2.close();
    return x===''&&v==='1'&&y.includes('الساعة 2:14')&&n===0||{x,v,y,n};});
  await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
@@ -596,11 +620,11 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('signal: the home card counts down, then follows the signal live, and opens its page; right after the top since 2.7.2 (2.0)',async()=>{
    const [c,q]=await sgCtx('2026-12-08T22:59:00+03:00','#home');const card=q.locator('#view a.sg-card');
    const a=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return x&&{h:x.querySelector('h3').textContent,href:x.getAttribute('href'),go:x.querySelector('.sg-go').textContent,
-     after:!!x.closest('section').nextElementSibling.matches('.qd-sec'),prev:(e=>e.id==='kf-home'?e.previousElementSibling:e)(x.closest('section').previousElementSibling).classList.contains('hero')};}); /* 3.21: مكان احتفال ليلة الألف بين الترويسة والإشارة أيامه فقط */
+     prev:!!(e=>e.id==='kf-home'?e.previousElementSibling:e)(x.closest('section').previousElementSibling).querySelector('#topics')};}); /* 4.0.3: بعد مواضيع الموسوعة، ومكان الاحتفال بينهما أيامه فقط */
    await q.clock.setSystemTime(new Date('2027-01-01T00:08:12+03:00'));await later(q,1100);
    const b2=await q.evaluate(()=>{const x=document.querySelector('#view a.sg-card');return {h:x.querySelector('h3').textContent,p:x.querySelector('p').textContent,go:x.querySelector('.sg-go').textContent};});
    await card.click();await q.waitForTimeout(300);const h=await q.evaluate(()=>location.hash);await c.close();
-   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.prev&&a.after
+   return a&&a.h==='رسالتنا إلى الكون تنطلق بعد 23 يومًا وساعة'&&a.href==='#signal'&&a.go==='اعرف أكثر ←'&&a.prev
      &&/^قطعت إشارتنا 14[78],\d{3},\d{3} كم$/.test(b2.h)&&/^تجاوزت الشمس، وتصل إلى عطارد بعد 3 دقائق و4[2-6] ثانية\.$/.test(b2.p)&&b2.go==='تابع رحلتها ←'&&h==='#signal'||{a,b2,h};});
  await t('signal: Ufuq tells it once: the evening before, the launch and the big stops, never on home or its page, never a week late (2.0)',async()=>{
    let [c,q]=await sgCtx('2026-12-31T20:00:00+03:00','#about');await later(q,3000);const eve=await bub(q);await c.close();
@@ -789,7 +813,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    const [c2,q2]=await ecCtx('2027-08-02T09:00:00+03:00','#home');const d=await q2.textContent('a.ec-hcard h3');await c2.close();
    return a&&a.h==='يبدأ بعد 7 أشهر و22 يومًا'&&a.href==='#eclipse'&&a.go==='احسبه لمدينتك ←'&&h[0]==='#eclipse'&&h[1]==='كسوف الشمس الكلي 2027'&&d==='يبدأ في جدة بعد 3 ساعات'||{a,h,d};});
  await t('eclipse: the «كسوف 2027» chip on home opens the eclipse page, and Jeddah\'s totality is «قرابة 6 دقائق» everywhere, never 5:55 (2.3.1)',async()=>{
-   const [c,q]=await ecCtx('2026-12-11T02:00:00+03:00','#home');const chip=q.locator('.quick button',{hasText:'كسوف 2027'});const n=await chip.count();await chip.click();await q.waitForTimeout(300);
+   const [c,q]=await ecCtx('2026-12-11T02:00:00+03:00','#home');const chip=q.locator('#view a.ec-hcard');const n=await chip.count();await chip.click();await q.waitForTimeout(300);
    const h=await q.evaluate(()=>[location.hash,document.querySelector('#view h1').textContent,!document.querySelector('#view .res')]);
    const src=await q.evaluate(()=>document.documentElement.outerHTML);await c.close();
    const six=(src.match(/في جدة قرابة 6 دقائق/g)||[]).length;
@@ -864,16 +888,16 @@ await t('speed: search works the moment the page opens, before the index is warm
  const later=async(q,ms)=>{await q.clock.runFor(ms);await q.waitForTimeout(60);};
  const gc=q=>q.evaluate(()=>window.__gc.filter(x=>/^visit-/.test(x.path)).map(x=>x.path).join(','));
  const go=async(q,h)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(250);};
- await t('home (2.4, 2.7.2): «إشارة أفق» right after the top, then «سؤال اليوم» inside two phone screens, «ابدأ من هنا» inside two and a half, then poll, eclipse, and the sea week last',async()=>{
+ await t('home (4.0.3): «ابدأ من هنا» inside the first phone screen, then «سؤال اليوم», the eight topics, «إشارة أفق», poll, eclipse, and the sea week last',async()=>{
    const order=q=>q.evaluate(()=>{const kf=[...document.querySelectorAll('.kf-sec')].reduce((a,x)=>a+x.offsetHeight,0),k1=(document.querySelector('#kf-home')||{}).offsetHeight||0; /* 3.21: الترتيب الدائم يُقاس بلا بطاقات الاحتفال المؤقتة */const top=s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().top):-1;};
      return {s:[...document.querySelectorAll('#view>section')].slice(0,8).map(x=>x.classList.contains('hero')?'hero':x.id==='start-sec'?'start':((x.className.match(/\b(qd|sg|poll|ec|sea)-sec\b/)||[])[1]||(x.querySelector('h2')||{}).textContent||'?')).join('|'),
-       qd:top('#fact')-k1,start:top('#start-sec')<0?-1:top('#start-sec')-kf,H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
+       qd:top('#fact'),start:top('#start-sec'),H:innerHeight,duo:!!document.querySelector('#view .duo #sky')&&!!document.querySelector('#view .duo .quiz-card')&&!document.querySelector('#view .trio'),
        ov:document.documentElement.scrollWidth-innerWidth};});
    let [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');const a=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home',{tourOff:true});const d=await order(q);await c.close();
    [c,q]=await vCtx('2026-12-20T12:00:00+03:00','');const e=await order(q);await c.close();
-   return a.s==='hero|sg|qd|start|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<2*a.H&&a.start<2.5*a.H&&a.duo&&a.ov<=0
-     &&d.s==='hero|sg|qd|poll|ec|sea|ما الذي يميز أفق؟|من أين تبدأ؟'&&e.s==='hero|sg|qd|start|ec|ما الذي يميز أفق؟|من أين تبدأ؟|?'||{a,d,e};});
+   return a.s==='hero|qd|مواضيع الموسوعة|sg|poll|ec|sea|ما الذي يميز أفق؟'&&a.qd>0&&a.qd<2*a.H&&a.start>0&&a.start<.75*a.H&&a.duo&&a.ov<=0
+     &&d.s===a.s&&d.start===-1&&e.s.startsWith('hero|qd|مواضيع الموسوعة|sg|ec|ما الذي يميز أفق؟|')||{a,d,e};});
  await t('«سؤال اليوم» (2.4): the question first; one tap shows the answer and its source, marks it read and counts once; «سؤال آخر» hides it again; its link opens the question in its topic',async()=>{
    const [c,q]=await vCtx('2026-12-11T21:00:00+03:00','#home');
    const look=()=>q.evaluate(()=>{const f=document.querySelector('#fact'),a=f.querySelector('.qd-ans'),e=KQ.find(x=>x.t===f.querySelector('h3').textContent)||{};
