@@ -380,12 +380,21 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
    const a=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const s1=await q.evaluate(()=>JSON.parse(localStorage.getItem('ufuq-set')||'{}').talk);
    const b2=await q.getAttribute('#set-talk','aria-checked');await q.click('#set-talk');const c2=await q.getAttribute('#set-talk','aria-checked');await c.close();
    return a==='true'&&s1===false&&b2==='false'&&c2==='true'||{a,s1,b2,c2};});
- await t('talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});
+ await t('talk: 2:14 after midnight, the bubble says so, never blocks a click, then goes away',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-visits':1}});
    await later(q,3000);const x=await bub(q);
    const thru=await q.evaluate(()=>{const r=document.querySelector('.fw-bub').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
      return getComputedStyle(document.querySelector('.fw')).pointerEvents==='none'&&!(e&&e.closest('.fw'))&&r.right<=innerWidth&&r.left>=0;});
    await later(q,12000);const gone=await q.locator('.fw-bub').count();await c.close();
    return x.includes('الساعة 2:14 بعد منتصف الليل')&&thru&&gone===0||{x,thru,gone};});
+ await t('talk (4.0.3): on a first visit the midnight line waits for the second page',async()=>{const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q,3000);const x=await bub(q);await q.evaluate(()=>{location.hash='topic-planets';});await q.waitForTimeout(200);await later(q,1500);const y=await bub(q);await c.close();return x===''&&y.includes('2:14')||{x,y};});
+await t('sections (4.0.3): what a newcomer came for is first (questions under the text, hunt first in the lab, rocket before its mission, claims before the moon trial, no profile full of zeros)',async()=>{const [c,q]=await fwCtx(),r={},g=async(h,f)=>{await q.evaluate(h=>{location.hash=h;},h);await q.waitForTimeout(900);r[h]=await q.evaluate(f);};
+   await g('topic-blackholes',"(()=>{const y=s=>document.querySelector(s).offsetTop;const k=[...document.querySelectorAll('.qlist details')].map(d=>d.dataset.id);return k[0]==='K33'&&k.length===KQ.filter(e=>e.c==='blackholes').length&&!!(document.querySelector('.qs').compareDocumentPosition(document.querySelector('.facts'))&4);})()");
+   await g('lab',"!!(document.querySelector('#hunt').compareDocumentPosition(document.querySelector('#x-hunt .k90-cta'))&4)");
+   await g('rocket',"!!(document.querySelector('#rk-parts').compareDocumentPosition(document.querySelector('#rk-m'))&4)");
+   await g('myths',"!!(document.querySelector('.my-list').compareDocumentPosition(document.querySelector('.mt-cta'))&4)");
+   await g('games',"!!(document.querySelector('#gm-cards').compareDocumentPosition(document.querySelector('.gm-cons'))&4)");
+   await g('build',"(()=>{document.querySelector('#rw-items button').click();return /ركّبت «.+» على المنصة\\. التالي: خزان/.test(document.querySelector('#rw-hint').textContent);})()");
+   await c.close();return Object.values(r).every(x=>x===true)&&Object.keys(r).length===6||r;});
  await t('talk: the tenth visit is counted once, and said once',async()=>{const [c,q]=await fwCtx({store:{'ufuq-visits':9}});await later(q,3000);const x=await bub(q);
    await q.reload();await q.waitForTimeout(300);await later(q,3000);const y=await bub(q);
    const st=await q.evaluate(()=>[localStorage.getItem('ufuq-visits'),JSON.parse(localStorage.getItem('ufuq-fw')).seen.v10]);await c.close();
@@ -554,7 +563,7 @@ await t('no-count row lets it come back',async()=>{await p.click('#set-open');aw
  await t('talk: silent in red night mode, and turning it on hides the bubble at once',async()=>{
    const [c,q]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-set':{red:true}}});await later(q,3000);const x=await bub(q);
    const v=await q.evaluate(()=>localStorage.getItem('ufuq-visits'));await c.close();
-   const [c2,q2]=await fwCtx({time:'2026-12-07T02:14:00+03:00'});await later(q2,3000);const y=await bub(q2);
+   const [c2,q2]=await fwCtx({time:'2026-12-07T02:14:00+03:00',store:{'ufuq-visits':1}});await later(q2,3000);const y=await bub(q2);
    await q2.click('#set-open');await q2.waitForTimeout(100);await q2.click('#set-red');const n=await q2.locator('.fw-bub').count();await c2.close();
    return x===''&&v==='1'&&y.includes('الساعة 2:14')&&n===0||{x,v,y,n};});
  await t('talk: lines that take turns, so the end of the page says something new next time',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});const r=[];
