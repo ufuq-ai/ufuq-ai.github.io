@@ -585,6 +585,7 @@ function renderGames(sub){
     <ul class="sl-src" id="gm-src"></ul>
     <p class="sl-fine">نتائجك وأوسمتك محفوظة في متصفحك فقط، ولا تُرسل إلى أي مكان. في «مقلاع الجاذبية» قوة الجاذبية مكبّرة لتناسب الشاشة، وفي «رمية الكواكب» تجاهلنا مقاومة الهواء، وفي «حارس الأرض» مسارات الكويكبات مبسطة بخطوط مستقيمة. أما مواقع النجوم والجاذبية وطول النهار فحقيقية.</p>
   </div></section>`;
+  if(!rk.s&&!tried)$("#gm-badges").closest(".wrap").prepend(view.querySelector(".gm-cons")); /* 4.0.3: ملف كله أصفار لا يسبق الألعاب */
   const sky=gmSky(view.querySelector(".gm-sky"));
   labOff=()=>{sky();gmClose();};
   $("#gm-snd").onclick=ev=>{GM.snd=!GM.snd;gmSave();const b=ev.currentTarget;b.setAttribute("aria-pressed",GM.snd);b.innerHTML=`${gmSndIcon(GM.snd)} الصوت ${GM.snd?"شغّال":"مطفأ"}`;if(GM.snd)gmSfx("ok",2);};
@@ -1847,18 +1848,18 @@ function renderExp(sub){
     </a></div></section>`:""}
 
   <section class="sec xp-sec"><div class="wrap narrow">
+    <h2 class="xp-h2">التجارب</h2>
+    <p class="muted xp-sub">${full===5?"أكملت التجارب الخمس كلها.":full?"أكملت "+full+" من 5 تجارب.":"خمس تجارب، في كل واحدة ثلاثة اكتشافات."}</p>
+    <div class="xp-cards" id="xp-cards"></div>
+  </div></section>
+
+  <section class="sec xp-sec"><div class="wrap narrow">
     <h2 class="xp-h2">كيف تعمل التجربة</h2>
     <ol class="xp-how">
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></svg></i><b>توقّع</b><span>تفتح لك المهمة بسؤال، فتختار ما تظنه قبل أن ترى الجواب.</span></li>
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M8.5 3h7"/></svg></i><b>جرّب</b><span>حرّك وغيّر في المختبر حتى تصل إلى الحالة المطلوبة.</span></li>
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.6L20.5 9l-4.3 4 1.1 6L12 16.2 6.7 19l1.1-6-4.3-4 5.9-.4z"/></svg></i><b>اكتشف</b><span>يُختم الاكتشاف في دفترك مع التفسير، وهل أصاب توقعك.</span></li>
     </ol>
-  </div></section>
-
-  <section class="sec xp-sec"><div class="wrap narrow">
-    <h2 class="xp-h2">التجارب</h2>
-    <p class="muted xp-sub">${full===5?"أكملت التجارب الخمس كلها.":full?"أكملت "+full+" من 5 تجارب.":"خمس تجارب، في كل واحدة ثلاثة اكتشافات."}</p>
-    <div class="xp-cards" id="xp-cards"></div>
   </div></section>
 
   <section class="sec xp-sec"><div class="wrap narrow">
@@ -1891,6 +1892,7 @@ function renderExp(sub){
     <p class="sl-fine">تقدمك ودفترك محفوظان في متصفحك فقط، ولا يُرسلان إلى أي مكان. الرسوم بمقياس يناسب الشاشة، أما الأرقام فحقيقية من مصادرها.</p>
   </div></section>`;
   const sp=xpSpecHero(view.querySelector(".xp-spec"));labOff=()=>{sp();xpClose();};
+  if(!n)$("#xp-badges").closest(".wrap").prepend(view.querySelector(".xp-cons2")); /* 4.0.3 */
   $("#xp-snd").onclick=ev=>{GM.snd=!GM.snd;gmSave();const b=ev.currentTarget;b.setAttribute("aria-pressed",GM.snd);b.innerHTML=`${gmSndIcon(GM.snd)} الصوت ${GM.snd?"شغّال":"مطفأ"}`;if(GM.snd)gmSfx("ok",2);};
   const cards=$("#xp-cards");XP_LIST.forEach(x=>{const c=xpCount(x.k),a=el("a","xp-card xp-c-"+x.k+(c===3?" full":""));a.href="#exp-"+x.k;const fresh=!XP.seen[x.k];
     a.innerHTML=`<div class="xp-cart" aria-hidden="true">${xpCardArt(x.k)}${UP.a("xp",x.k)}${fresh?'<span class="xp-ribbon">لم تدخلها بعد</span>':c===3?'<span class="xp-ribbon xp-rb-ok">مكتملة</span>':""}</div>

@@ -83,7 +83,7 @@ h2{font:800 1.45rem/1.4 var(--f-d);margin:38px 0 6px}.sub{color:var(--muted);mar
 .tag{display:inline-block;font:700 .74rem/1 var(--f-d);color:var(--gold);border:1px solid currentColor;border-radius:999px;padding:5px 9px;margin-inline-start:6px;vertical-align:3px}
 dl.terms{display:grid;gap:10px;margin:0}
 .terms div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.terms dt{font:700 1.05rem/1.6 var(--f-d)}.terms dt small{font:500 .82rem/1 var(--f-b);color:var(--muted);margin-inline-start:8px;direction:ltr;unicode-bidi:isolate}
+.terms dt{font:700 1.05rem/1.6 var(--f-d)}.terms dt small{font:500 .82rem/1 var(--f-b);color:var(--muted);margin-right:8px;direction:ltr;unicode-bidi:isolate}
 .terms dd{margin:4px 0 0}
 .topics{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .topics a{display:inline-block;text-decoration:none;background:var(--accent-soft);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .92rem/1.2 var(--f-d)}
@@ -169,6 +169,9 @@ def build(src, root=ROOT):
     pages = []
     for t in SECTIONS:
         facts = [r for r in KB if r[1] == t['id']]
+        first = re.search(r'"%s":(\[[^\]]*\])' % t['id'], re.search(r'const TOPIC_FIRST=(\{.*?\});', src).group(1))  # 4.0.3: ترتيب صفحة الموضوع في أفق نفسه
+        first = json.loads(first.group(1)) if first else []
+        facts.sort(key=lambda r: first.index(r[0]) if r[0] in first else len(first))
         terms = [x for x in TERMS if x[3] == t['id']]
         stats = ''.join('<li><b>%s</b><span>%s</span></li>' % (e(f['v']), e(f['l'])) for f in t.get('facts', []))
         qs = []

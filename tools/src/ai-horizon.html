@@ -210,7 +210,7 @@ button{cursor:pointer}
 .simp-out.thinking{color:var(--muted)}
 
 .qs{padding-block:20px 10px}
-.qs h2{font-size:1.4rem}
+.qs h2,.t-more h2{font-size:1.4rem}.t-more{padding-top:0}.t-more h2{margin:0}
 .qlist{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .qs .filter{margin-top:14px}
 .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
@@ -1032,6 +1032,7 @@ html:has(.set[open]){overflow:hidden}
 .rights li{line-height:1.8}
 
 /* rocket anatomy */
+.rk.rk-1{padding-bottom:10px}
 .rk{padding-block:26px 60px;display:flex;flex-direction:column;gap:14px}
 .rk-grid{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);grid-template-areas:"fig info" "fig parts";grid-template-rows:auto 1fr;gap:14px 20px;align-items:start}
 .rk-fig{grid-area:fig}.rk-info{grid-area:info}.rk-parts{grid-area:parts;align-content:flex-start}
@@ -1516,6 +1517,9 @@ button.my-tag:hover,button.my-tag:focus-visible{background:rgba(79,227,161,.12)}
 .g-chips button,.g-letters button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
 .g-letters{gap:4px}
 .g-letters button{min-width:34px;justify-content:center;padding:3px 9px;font-weight:700}
+@media (max-width:560px){.g-chips,.g-letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;-webkit-mask-image:linear-gradient(to left,#000 86%,transparent);mask-image:linear-gradient(to left,#000 86%,transparent)}
+.g-chips::-webkit-scrollbar,.g-letters::-webkit-scrollbar{display:none}.g-chips button,.g-letters button{flex:none;white-space:nowrap}
+[dir="ltr"] :is(.g-chips,.g-letters){-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}}
 .g-chips button:hover,.g-letters button:hover{border-color:var(--accent)}
 .g-chips button[aria-pressed="true"],.g-letters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .g-chips small{opacity:.7;font-family:var(--f-mono);font-size:.75rem}
@@ -4282,7 +4286,7 @@ const SECTIONS = [
     "تتكوّن الثقوب السوداء النجمية حين ينهار قلب نجم ضخم على نفسه في نهاية حياته، ويصحب ذلك غالبًا انفجار مستعر أعظم. أما الثقوب الفائقة الكتلة فتوجد في مراكز معظم المجرات الكبيرة، وما زال أصلها الدقيق موضع بحث.",
     "لا نرى الثقب الأسود مباشرة، بل نرصد أثره: حركة النجوم حوله، والغاز الساخن المتوهج قبل سقوطه فيه، والموجات الثقالية حين يندمج ثقبان."],
    facts:[
-    {v:"≈ 4 × 10⁶ M☉", l:"كتلة القوس A*، الثقب الأسود في مركز درب التبانة"},
+    {v:"≈ 4 ملايين شمس", ar:true, l:"كتلة القوس A*، الثقب الأسود في مركز درب التبانة"},
     {v:"2019", l:"أول صورة لثقب أسود (M87*) التقطها تلسكوب أفق الحدث"},
     {v:"2015", l:"أول رصد مباشر لموجات ثقالية، صادرة عن اندماج ثقبين أسودين (مرصد LIGO)"},
     {v:"مفتوح", ar:true, l:"كيف نمت الثقوب الفائقة الكتلة بهذه السرعة في الكون المبكر؟", k:"سؤال مفتوح"}]},
@@ -5956,6 +5960,9 @@ function showResults(raw){
 }
 
 let topicLevel = store.get("ufuq-level","easy");
+/* 4.0.3: أول الأسئلة ما سمع عنه الجميع، ثم البقية بترتيبها. وصفحات topic/ تقرأ القائمة نفسها (seo.py) */
+const TOPIC_FIRST={"planets":["K20","K21","K30","K77"],"blackholes":["K33","K34","K234","K235","K355"],"astrophysics":["K322","K70","K245","K249","K307"],"exploration":["K363","K50","K141","K328","K361"]};
+function topicOrder(id,L){const F=TOPIC_FIRST[id]||[],r=e=>{const i=F.indexOf(e.id);return i<0?F.length:i;};return L.map((e,i)=>[e,i]).sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1]).map(x=>x[0]);}
 function renderTopic(id){
   const i=SECTIONS.findIndex(s=>s.id===id); if(i<0){renderHome();return;}
   const s=SECTIONS[i]; setNav("");
@@ -5987,15 +5994,17 @@ function renderTopic(id){
   listen.onclick=()=>toggleSpeak(listen,()=>[s.name,...[...body.querySelectorAll("p")].map(p=>p.textContent)]);
   art.append(bar,body);
 
+  /* 4.0.3: الأرقام والرحلات بعد الأسئلة، فمن جاء بسؤال يجده تحت الشرح مباشرة */
+  const more=el("article","wrap narrow article t-more");more.append(el("h2",null,s.name+" بالأرقام"));
   const facts=el("div","facts");
   s.facts.forEach(f=>{const d=el("div","fact");d.append(el("span","v"+(f.ar?" ar":""),f.v),el("span","l",f.l));if(f.k)d.append(el("span",tagCls(f.k),f.k));facts.append(d);});
-  art.append(facts,el("p","legend","الأرقام بلا وسم قياسات أو أحداث موثقة. «تقدير» قيمة تقريبية، و«استنتاج» ناتج عن نموذج علمي، و«سؤال مفتوح» لم يُحسم بعد."));
-  if(s.id==="exploration")art.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، ثم قُد صاروخك في «مهمة الإطلاق»: عبر أقصى ضغط، وأعد مرحلته الأولى إلى المنصة، وأوصله إلى المدار."));
-  if(s.id==="astrophysics"||s.id==="blackholes")art.append(slCta()); /* 3.8 */
-  if(s.id==="ai")art.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));
+  more.append(facts,el("p","legend","الأرقام بلا وسم قياسات أو أحداث موثقة. «تقدير» قيمة تقريبية، و«استنتاج» ناتج عن نموذج علمي، و«سؤال مفتوح» لم يُحسم بعد."));
+  if(s.id==="exploration")more.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، ثم قُد صاروخك في «مهمة الإطلاق»: عبر أقصى ضغط، وأعد مرحلته الأولى إلى المنصة، وأوصله إلى المدار."));
+  if(s.id==="astrophysics"||s.id==="blackholes")more.append(slCta()); /* 3.8 */
+  if(s.id==="ai")more.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));
 
   const qs=el("section","wrap narrow qs");
-  const items=KQ.filter(e=>e.c===s.id);
+  const items=topicOrder(s.id,KQ.filter(e=>e.c===s.id));
   qs.append(el("h2",null,"أسئلة عن "+s.name));
   const prog=el("p","muted");prog.style.fontSize=".9rem";qs.append(prog);
   const upd=()=>{prog.textContent=`قرأت ${readIn(s.id)} من ${items.length}. افتح أي سؤال لتقرأ إجابته ومصدره.`;};upd();
@@ -6043,7 +6052,7 @@ function renderTopic(id){
   const pa=el("a");pa.href="#topic-"+prev.id;pa.append(el("small",null,"الموضوع السابق"),el("b",null,prev.name));
   const na=el("a","next");na.href="#topic-"+next.id;na.append(el("small",null,"الموضوع التالي"),el("b",null,next.name));
   pager.append(pa,na);
-  view.append(head,art,qs,pager);
+  view.append(head,art,qs,more,pager);
 
   if(pendingOpen){const d=view.querySelector(`details[data-id="${pendingOpen}"]`);pendingOpen=null;
     if(d){expandAll();d.hidden=false;d.open=true;requestAnimationFrame(()=>{d.scrollIntoView({block:"center"});const t=d.getBoundingClientRect().top;if(t<0)scrollTo(0,Math.max(0,scrollY+t-12));});return true;} /* 3.18: المعلومة الطويلة تبدأ من أعلاها (K13 في الإنجليزية كان أعلاه فوق الشاشة) */}
@@ -6054,6 +6063,8 @@ const G_NOLINK=new Set(["التصنيف"]);
 const glossKey=t=>t.replace(/^ال/,"");
 const glossLetter=t=>{const c=glossKey(t)[0]||"";return "أإآ".includes(c)?"ا":c;};
 const glossEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* 4.0.3: المختار يبقى ظاهرًا في سطر المواضيع الذي يُسحب */
+function rowTo(r){requestAnimationFrame(()=>{const a=r.querySelector('[aria-pressed="true"]');if(!a||r.scrollWidth<=r.clientWidth)return;const x=a.getBoundingClientRect(),y=r.getBoundingClientRect();r.scrollLeft+=x.left+x.width/2-y.left-y.width/2;});}
 function renderGlossary(){
   setNav("glossary");
   view.replaceChildren();
@@ -6097,7 +6108,7 @@ function renderGlossary(){
       if(id!=="all"){b.style.setProperty("--h",HUE[id]);const ic=el("span","g-ic");ic.innerHTML=icon(id,15);b.append(ic);}
       b.append(el("span",null,label),el("small",null,String(n)));b.onclick=()=>{cat=id;letter="";paintChips();refresh();};chips.append(b);};
     mk("all","الكل",N);cats.forEach(id=>mk(id,CAT_NAMES[id],all.filter(t=>t.c===id).length));
-    letters.replaceChildren();
+    rowTo(chips);letters.replaceChildren();
     const pool=all.filter(t=>cat==="all"||t.c===cat),ls=[...new Set(pool.map(t=>glossLetter(t.ar)))];
     const lb=(l,label)=>{const b=el("button",null,label);b.type="button";b.setAttribute("aria-pressed",String(letter===l));if(l)b.setAttribute("aria-label","الحرف "+l);
       b.onclick=()=>{letter=letter===l?"":l;paintChips();refresh();};letters.append(b);};
@@ -6319,7 +6330,7 @@ function renderPath(){
   setNav("path");
   view.replaceChildren();
   const w=el("section","wrap narrow path");
-  w.append(el("span","kick","صفحة خاصة"),el("h1",null,"طريقك إلى الفضاء"),
+  w.append(el("span","kick","من موسوعة أفق"),el("h1",null,"طريقك إلى الفضاء"),
     el("p","muted","كيف يصبح الإنسان رائد فضاء؟ وماذا تستطيع أن تفعل من الآن، من أي بلد كنت؟ كل ما في هذه الصفحة من معلومات الموسوعة الموثقة، ومع كل معلومة مصدرها."));
   const sec=(t,sub)=>{const s=el("section","pt-sec");s.append(el("h2",null,t));if(sub)s.append(el("p","muted",sub));w.append(s);return s;};
   /* رواد عرب سبقوك */
@@ -6381,7 +6392,7 @@ function renderStudents(){
   setNav("students");
   view.replaceChildren();
   const w=el("section","wrap narrow path");
-  w.append(el("span","kick","صفحة خاصة"),el("h1",null,"للطلاب: واجبك وبحثك"),
+  w.append(el("span","kick","من موسوعة أفق"),el("h1",null,"للطلاب: واجبك وبحثك"),
     el("p","muted","تكتب بحثًا أو تحل واجبًا عن الفضاء؟ كل معلومة هنا موثقة بمصدرها الرسمي. ابحث عنها، وانسخها مع مصدرها، ثم اكتبها في بحثك بأسلوبك."));
   const sec=(t,sub)=>{const x=el("section","pt-sec");x.append(el("h2",null,t));if(sub)x.append(el("p","muted",sub));w.append(x);return x;};
   /* ابحث */
@@ -6436,7 +6447,7 @@ function renderTeachers(){
   setNav("teachers");
   view.replaceChildren();
   const w=el("section","wrap narrow path");
-  w.append(el("span","kick","صفحة خاصة"),el("h1",null,"للمعلمين: أدوات للفصل"),
+  w.append(el("span","kick","من موسوعة أفق"),el("h1",null,"للمعلمين: أدوات للفصل"),
     el("p","muted","اختبارات وبطاقات جاهزة للطباعة، من أسئلة الموسوعة ومعلوماتها الموثقة. استخدامها في الفصل مجاني، مع ذكر «أفق الذكاء» مصدرًا."));
   const sec=(t,sub)=>{const x=el("section","pt-sec");x.append(el("h2",null,t));if(sub)x.append(el("p","muted",sub));w.append(x);return x;};
   /* اختبار */
@@ -6756,7 +6767,7 @@ function renderMyths(){
     reveal.push(()=>{if(ans.hidden)show(null);});
     li.append(top,act,ans);list.append(li);});
   all.onclick=()=>{reveal.forEach(f=>f());all.hidden=true;};
-  w.append(mtCta(),bar,list,done);view.append(w);upd();
+  w.append(bar,list,done,mtCta());view.append(w);upd();
 }
 function renderQuiz(){
   setNav("quiz");
@@ -6775,13 +6786,13 @@ function renderQuiz(){
   }
   function start(){
     clearInterval(timer);timer=0;box.replaceChildren();
-    box.append(el("span","kick","اختبر نفسك"),el("h2",null,"اختر موضوعًا ومستوى"),el("p","muted",`${QUIZ.length} سؤالًا من معلومات الموسوعة الموثقة. خمسة أسئلة في كل جولة، ومع كل إجابة شرح قصير ورابط للمعلومة.`));
+    box.append(el("span","kick","اختبر نفسك"),el("h2",null,"اختر مستوى وابدأ"),el("p","muted","خمسة أسئلة في كل جولة، ومع كل إجابة شرح قصير ورابط للمعلومة."));
     const tp=el("div","g-chips q-topics");tp.setAttribute("role","group");tp.setAttribute("aria-label","الموضوع");
     const mk=(id,label,n)=>{const b=el("button");b.type="button";b.setAttribute("aria-pressed",String(topic===id));
       if(id!=="all"){b.style.setProperty("--h",HUE[id]);const ic=el("span","g-ic");ic.innerHTML=icon(id,15);b.append(ic);}
       b.append(el("span",null,label),el("small",null,String(n)));b.onclick=()=>{topic=id;store.set("ufuq-quiz-topic",id);start();};tp.append(b);};
     mk("all","كل المواضيع",QUIZ.length);SECTIONS.forEach(s=>{const n=QUIZ.filter(q=>qTopic(q)===s.id).length;if(n)mk(s.id,s.name,n);});
-    box.append(tp);
+    box.append(tp);rowTo(tp);
     const P=pool(),best=getBest(),g=el("div","lv-grid");
     QLEVELS.forEach(([id,name,n])=>{const qs=n?P.filter(q=>q[5]===n):P;const b=el("button","lv");b.type="button";
       b.append(el("b",null,name),el("small",null,qs.length?(n?qCount(qs.length):"من كل المستويات"):"لا أسئلة بعد"));
@@ -6883,7 +6894,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
- {v:"4.0",date:"2026-12-26",title:"أفق بعد الثقب الأسود",fixes:[{v:"4.0.3",date:"2026-12-28",text:"صار أفق أوضح من أول شاشة: ما هو، وسؤال كبير تفتح جوابه بضغطة، وخانة تكتب فيها سؤالك، وتحتهما «ابدأ من هنا» بأربعة أبواب. ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب»."},{v:"4.0.2",date:"2026-12-27",text:"جرّبنا كل ما يُلمس في أفق كما يفعل الزائر، وأصلحنا ما وجدناه: السحبة في «مقلاع الجاذبية» تبلغ القوة كاملة، والسحب بين النجوم في «ارسم الكوكبة» يعمل لكل خط، وزر «التالي» في «ميزان الكون» يظهر وحده، و«تحدي اليوم» يكمل من حيث توقفت. وصار «اسأل أفق» يعطيك موعد الكسوف والبدر القادمين."},{v:"4.0.1",date:"2026-12-27",text:"تحديث أسبوعي: البدر العملاق في 22 يناير في «أحداث قادمة»، وذروة شهب الربعيات حدثًا للأسبوع، وثلاث معلومات جديدة عن حمّام رواد الفضاء وزيادة طولهم في الفضاء وما يحدث للإنسان في الفضاء بلا بدلة، وثلاثة تعليقات جديدة في «وضع المزح»."}],items:["وصل العدّ إلى الصفر، فابتلع ثقب أسود الموقع كله، ثم أشرق أفق برسومات جديدة. ومن فاته المشهد يعيده من زر «شوف وش صار» أعلى الصفحة الرئيسية.","أعدنا رسم رسومات أفق كلها بالهوية نفسها: بطاقات الصفحة الرئيسية، والأيقونات، والمهمات، والألعاب، والتجارب، والأدوات. والضوء فيها يأتي من خط الأفق الذي في الشعار.","صار لكل سر مخفي مشهد ظهور خاص به. طريقة اكتشافه كما هي، وما وجدته قبل التحديث محفوظ في جهازك.","من كان في أفق لحظة الصفر يجد ختمًا في الصفحة الرئيسية: «كنت هنا يوم انبلع أفق»."]},
+ {v:"4.0",date:"2026-12-26",title:"أفق بعد الثقب الأسود",fixes:[{v:"4.0.3",date:"2026-12-28",text:"صار أفق أوضح من أول شاشة: ما هو، وسؤال كبير تفتح جوابه بضغطة، وخانة تكتب فيها سؤالك، وتحتهما «ابدأ من هنا» بأربعة أبواب. ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب». وفي بقية الأقسام صار أول ما تراه هو ما جئت من أجله: الأسئلة تحت شرح كل موضوع، والصاروخ قبل مهمته، والصيد أول المختبر، وبطاقات الاحتفال في آخر كل قسم."},{v:"4.0.2",date:"2026-12-27",text:"جرّبنا كل ما يُلمس في أفق كما يفعل الزائر، وأصلحنا ما وجدناه: السحبة في «مقلاع الجاذبية» تبلغ القوة كاملة، والسحب بين النجوم في «ارسم الكوكبة» يعمل لكل خط، وزر «التالي» في «ميزان الكون» يظهر وحده، و«تحدي اليوم» يكمل من حيث توقفت. وصار «اسأل أفق» يعطيك موعد الكسوف والبدر القادمين."},{v:"4.0.1",date:"2026-12-27",text:"تحديث أسبوعي: البدر العملاق في 22 يناير في «أحداث قادمة»، وذروة شهب الربعيات حدثًا للأسبوع، وثلاث معلومات جديدة عن حمّام رواد الفضاء وزيادة طولهم في الفضاء وما يحدث للإنسان في الفضاء بلا بدلة، وثلاثة تعليقات جديدة في «وضع المزح»."}],items:["وصل العدّ إلى الصفر، فابتلع ثقب أسود الموقع كله، ثم أشرق أفق برسومات جديدة. ومن فاته المشهد يعيده من زر «شوف وش صار» أعلى الصفحة الرئيسية.","أعدنا رسم رسومات أفق كلها بالهوية نفسها: بطاقات الصفحة الرئيسية، والأيقونات، والمهمات، والألعاب، والتجارب، والأدوات. والضوء فيها يأتي من خط الأفق الذي في الشعار.","صار لكل سر مخفي مشهد ظهور خاص به. طريقة اكتشافه كما هي، وما وجدته قبل التحديث محفوظ في جهازك.","من كان في أفق لحظة الصفر يجد ختمًا في الصفحة الرئيسية: «كنت هنا يوم انبلع أفق»."]},
  {v:"3.21",date:"2026-12-24",title:"ليلة الألف",fixes:[{v:"3.21.6",date:"2026-12-26",text:"تأخر موعد العدّ ساعتين: صار السبت 26 ديسمبر 2026، الساعة 11 مساءً بتوقيت السعودية. ونعتذر لكل من انتظر الساعة 9."},{v:"3.21.5",date:"2026-12-25",text:"صارت الصفحة المفتوحة عندك وقت العدّ تأخذ آخر نسخة من الموقع وحدها، ولا تتحدث وأنت تكتب أو تلعب."},{v:"3.21.4",date:"2026-12-25",text:"قدّمنا موعد العدّ في الصفحة الرئيسية: صار السبت 26 ديسمبر 2026، الساعة 9 مساءً بتوقيت السعودية. واحتفال الألف باقٍ حتى 31 ديسمبر."},{v:"3.21.3",date:"2026-12-25",text:"أعدنا رسم مشاهد احتفال الألف كلها بأسلوب رسومات أفق البسيط، وبقي اللعب والعدّ كما كانا. وصارت الألعاب النارية تنفجر بعد كل فوز."},{v:"3.21.2",date:"2026-12-24",text:"صارت «سماء أفق» 1,024 نجمة، ولكل دولة في كوكبتها عدد زياراتها كما سجّله العدّاد."},{v:"3.21.1",date:"2026-12-24",text:"بطاقات الاحتفال تأخذ مكانها من أول لحظة، فلا تقفز الصفحة وأنت تفتحها."}],items:["تجاوز أفق 1,000 زيارة، فاحتفلت السماء: 999 نجمة تنتظر، ثم تأتي النجمة الألف، وشخصيتك تحتفل تحت الألعاب النارية.","في كل قسم فعالية تلعبها بإصبعك: فوانيس تشعلها، وتلسكوب تضبطه، واسمك تكتبه بالضوء، وغيرها. حتى 31 ديسمبر.","أطلق صاروخ الألف من الرئيسية ينفتح عرض من 1,001 ضوء، واحد لكل زيارة.","صيد الألف: عشر قطع مخفية في أقسام أفق، ولكل قطعة لغز. ومن يجمعها ينفتح له احتفال خاص في السماء.","وعدّ تنازلي إلى شيء لا نقول ما هو."]},
  {v:"3.20",date:"2026-12-24",title:"سماء أفق",items:["سماء فيها نجمة لكل زيارة سجّلها عدّاد أفق منذ انطلاقه. أشعل نجمتك بينها: تبقى في جهازك فقط، وتكبر مما تفعله في أفق.","كل نجمة تحمل سؤالًا من الموسوعة، وجوابه نور لنجمتك. وكل ليلة نجمة واحدة تلمع أكثر من غيرها.","كوكبات من الدول التي زارت أفق، بأعدادها كما سجّلها العدّاد.","فعاليات في يومها: احتفال في الأيام الوطنية، وشهب تلتقطها في ليالي الزخات. وشبّة ودلّة عند الكثبان، وكوكبة ترسمها وتسمّيها أنت."]},
  {v:"3.19",date:"2026-12-24",title:"وجهك في أفق",items:["صار لك وجه في أفق: اصنع شخصيتك من السماء (نجم، أو قمر، أو كوكب بحلقات، أو ثقب أسود، أو مذنّب، أو مجرّة)، واختر لون نورها ونظرتها وما تلبسه. بلا حساب ولا اسم.","لكل شخصية كوكب صغير تمشي عليه، فيه مكتبة وصالة وقاعة ومرصد وقبو، وفوقه قمر الليلة بطوره.","تكبر شخصيتك من كل ما تفعله في أفق: معلومة تقرؤها، ونجمة تجمعها، واكتشاف، وسر. وما فعلته من قبل محسوب لك.","صورتك في أعلى كل صفحة، ولك بطاقة تحفظها، ورمز قصير ينقل شخصيتك إلى جهاز آخر."]},
@@ -7422,7 +7433,7 @@ function renderEclipse(){
   view.innerHTML=`
   <section class="page-head"><div class="wrap"><h1>كسوف الشمس الكلي 2027</h1><p class="muted">${past
     ?`يوم ${EC_DAY} مرّ ظل القمر فوق غرب السعودية وجنوبها: كان الكسوف كليًا في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وجزئيًا في بقية المملكة. ومرّ قبلها فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال. اختر دولتك ومدينتك لترى كيف بدا في سمائها.`
-    :`يوم ${EC_DAY} يمر ظل القمر فوق غرب السعودية وجنوبها، فيصير النهار كالليل دقائق في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وترى بقية المملكة كسوفًا جزئيًا. وقبل السعودية يمر ظله فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال، ويُرى جزئيًا في بقية الدول العربية. اختر دولتك ومدينتك لترى ما سيحدث في سمائها بالضبط.`}</p></div></section>
+    :`يوم ${EC_DAY} يصير النهار كالليل دقائق في جدة ومكة وغرب السعودية وجنوبها. اختر مدينتك لترى ما سيحدث في سمائها بالضبط.`}</p></div></section>
   <section class="sec"><div class="wrap narrow">
     <div class="sg-live ec-live" id="ec-live"></div>
     <div class="ec-pick">
@@ -7481,6 +7492,7 @@ function renderEclipse(){
     <p class="ec-src">${ecSrc(["wx"])}</p>
     <h2 class="ec-h">عن هذا الكسوف</h2>
     <ul class="ec-list">
+      ${past?"":"<li>يكون كليًا في جدة ومكة والطائف والباحة وأبها وجازان ونجران، وجزئيًا في بقية المملكة. وقبل السعودية يمر ظل القمر فوق المغرب والجزائر وتونس وليبيا ومصر، وبعدها فوق اليمن والصومال، ويُرى جزئيًا في بقية الدول العربية.</li>"}
       <li>أطول كسوف كلي فيه 6 دقائق و23 ثانية، في مصر غرب نهر النيل بين أسيوط وسوهاج.</li>
       <li>عرض مسار الكسوف الكلي عند منتصفه نحو 258 كم. ويمر ظل القمر من المحيط الأطلسي عبر جنوب إسبانيا وشمال أفريقيا ومصر، ثم البحر الأحمر والسعودية واليمن والصومال، حتى المحيط الهندي.</li>
       <li>هو من عائلة «ساروس 136»: كسوفات متشابهة تعود كل 18 سنة و11 يومًا. قبله كسوف 22 يوليو 2009، وأطول كلي فيه 6 دقائق و39 ثانية، وبعده كسوف 12 أغسطس 2045.</li>
@@ -7719,8 +7731,8 @@ function renderAbout(){
   <section class="page-head"><div class="wrap"><h1>عن المشروع</h1><p class="muted">مشروع يجمع بين الذكاء الاصطناعي وعلوم الفلك والفضاء.</p></div></section>
   <section class="wrap about">
     <div class="prose">
-      <p>يشهد العالم تطورًا تقنيًا متسارعًا، وأصبح الذكاء الاصطناعي من أهم التقنيات التي تسهم في تطوير العلوم والمعرفة، ومن أبرز المجالات التي تستفيد منه علوم الفلك والفضاء.</p>
       <p><b>أفق الذكاء</b> مشروع معرفي وتقني يهدف إلى إنشاء موسوعة إلكترونية عربية تهتم بعلوم الفلك والفضاء والفيزياء الفلكية، مع توظيف الذكاء الاصطناعي في تنظيم المعلومات وتبسيط المفاهيم العلمية، لتصبح المعرفة أسهل وأوضح للطلاب والباحثين وكل المهتمين.</p>
+      <p>يشهد العالم تطورًا تقنيًا متسارعًا، وأصبح الذكاء الاصطناعي من أهم التقنيات التي تسهم في تطوير العلوم والمعرفة، ومن أبرز المجالات التي تستفيد منه علوم الفلك والفضاء.</p>
       <h2>أهدافنا</h2>
       <ul class="goals">
         <li>نشر الثقافة العلمية والفلكية باللغة العربية.</li><li>تسهيل الوصول إلى المعلومات العلمية الموثوقة.</li><li>توظيف الذكاء الاصطناعي في التعليم والبحث.</li><li>تشجيع الطلاب على الاستكشاف والابتكار.</li><li>تبسيط المفاهيم العلمية المعقدة.</li><li>إنشاء محتوى عربي متخصص في علوم الفضاء.</li><li>تعزيز الاهتمام بالعلوم والتقنية الحديثة.</li>
@@ -10846,7 +10858,7 @@ function renderLab(){
         <button class="btn btn-ghost" id="h-new" type="button">نجم جديد</button>
       </div>
       <div class="step-h"><span class="step-n">1</span><h3>ابحث بعينك</h3></div>
-      <p class="lab-note">هذا سطوع نجم على مدى 60 يومًا، وكل نقطة قياس واحد. حين يمر كوكب أمام النجم يخفت ضوؤه قليلًا ثم يعود. اضغط على كل مكان ترى فيه خفوتًا، واضغط على العلامة مرة أخرى لتحذفها.</p>
+      <p class="lab-note">هذا ضوء نجم على مدى 60 يومًا. حين يمر كوكب أمامه يخفت قليلًا ثم يعود. اضغط على كل مكان ترى فيه خفوتًا.</p>
       <div class="lc"><canvas id="h-lc" role="img" aria-label="منحنى ضوء النجم. اضغط على الرسم لتعلّم مكان خفوت."></canvas></div>
       <div class="lab-key" id="h-key"><span>المحور الأفقي: الأيام · المحور الرأسي: السطوع</span></div>
       <div class="lab-row"><span class="lab-note" id="h-marks"></span><span class="sp"></span><button class="btn btn-ghost" id="h-clear" type="button">امسح علاماتي</button><button class="btn btn-accent" id="h-run" type="button">شغّل الخوارزمية</button></div>
@@ -10937,7 +10949,7 @@ function renderLab(){
   </section>`;
   const cv=$("#h-lc"),pg=$("#h-pg"),fd=$("#h-fd"),runB=$("#h-run"),newB=$("#h-new"),clrB=$("#h-clear"),resBox=$("#h-res"),panels=$("#h-panels"),foldBox=$("#h-fold");
   $("#h-story").onclick=()=>goTo(KB_BY_ID.K172);
-  $("#x-hunt").prepend(k90Cta()); /* 2.9: باب مهمة «الكوكب الثامن» */
+  $("#hunt").after(k90Cta()); /* 2.9: باب مهمة «الكوكب الثامن» (4.0.3: بعد الصيد، لا قبله) */
   let lv=store.get("ufuq-hunt-lv","easy");if(!HUNT_LV[lv])lv="easy";
   let star=null,marks=[],res=null,st=null,scanning=false,born=0,alive=true,raf=0;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10952,7 +10964,7 @@ function renderLab(){
     $("#h-key").innerHTML="<span>المحور الأفقي: الأيام · المحور الرأسي: السطوع</span>";
     drawLC();paintMarks();
   }
-  function paintMarks(){$("#h-marks").textContent=marks.length?`علّمت ${arN(marks.length,W_PLACE)}.`:"لم تعلّم أي مكان بعد.";}
+  function paintMarks(){$("#h-marks").textContent=marks.length?`علّمت ${arN(marks.length,W_PLACE)}. اضغط العلامة مرة أخرى لتحذفها.`:"لم تعلّم أي مكان بعد.";}
   const tol=G=>Math.max(.5,Math.min(.9,14/(G.pw/G.span)));
   const nearTruth=(m,G)=>star.centers.some(c=>Math.abs(c-m)<=Math.max(tol(G),star.planet?star.planet.D:0));
   function drawLC(){
@@ -11278,8 +11290,7 @@ function renderRocket(){
     <p class="muted">من الداخل إلى الرحلة: أجزاء صاروخ فالكون 9، الصاروخ الذي حمل ريانة برناوي وعلي القرني إلى محطة الفضاء الدولية. ثم قُد صاروخك في «مهمة الإطلاق» من المنصة إلى المدار.</p>
     <button class="btn btn-ghost skm-go" id="rk-go" type="button">ابدأ مهمة الإطلاق ↓</button>
   </div></section>
-  <section class="wrap k90 skm" id="rk-m"></section>
-  <section class="wrap rk">
+  <section class="wrap rk rk-1">
     <div class="lab-card">
       <div class="lab-top"><div class="step-h"><span class="step-n">1</span><h3>اضغط أي جزء</h3></div>
         <div class="seg" id="rk-cfg" role="group" aria-label="نوع الحمولة"><button type="button" data-c="crew">رواد</button><button type="button" data-c="sat">قمر صناعي</button></div></div>
@@ -11290,6 +11301,9 @@ function renderRocket(){
       </div>
       <p class="legend rk-legend">الرسم مبسط وليس بمقياس دقيق. وتقسيم الأجزاء إلى أربعة أنظمة مأخوذ من دليل ناسا للمبتدئين.</p>
     </div>
+  </section>
+  <section class="wrap k90 skm" id="rk-m"></section>
+  <section class="wrap rk">
     <div class="lab-card">
       <div class="step-h"><span class="step-n">2</span><h3>رحلة إلى المدار: أكسيوم 2 دقيقة بدقيقة</h3></div>
       <div class="lc fl-box" id="fl-fig"></div>
@@ -12075,7 +12089,7 @@ function renderSaudi(){
   <section class="sa-hero">
     ${saBanner()}
     <div class="wrap sa-hero-in">
-      <span class="kick">صفحة خاصة</span>
+      <span class="kick">من موسوعة أفق</span>
       <h1>السعودية والفضاء</h1>
       <p>من أول رائد فضاء عربي عام 1985، إلى القمر الصناعي «شمس» الذي انطلق مع رحلة أرتميس 2 عام 2026. رحلة المملكة في الفضاء، وكنوز سمائها وأرضها.</p>
       <div class="sa-stats">
@@ -14372,6 +14386,7 @@ function renderGames(sub){
     <ul class="sl-src" id="gm-src"></ul>
     <p class="sl-fine">نتائجك وأوسمتك محفوظة في متصفحك فقط، ولا تُرسل إلى أي مكان. في «مقلاع الجاذبية» قوة الجاذبية مكبّرة لتناسب الشاشة، وفي «رمية الكواكب» تجاهلنا مقاومة الهواء، وفي «حارس الأرض» مسارات الكويكبات مبسطة بخطوط مستقيمة. أما مواقع النجوم والجاذبية وطول النهار فحقيقية.</p>
   </div></section>`;
+  if(!rk.s&&!tried)$("#gm-badges").closest(".wrap").prepend(view.querySelector(".gm-cons")); /* 4.0.3: ملف كله أصفار لا يسبق الألعاب */
   const sky=gmSky(view.querySelector(".gm-sky"));
   labOff=()=>{sky();gmClose();};
   $("#gm-snd").onclick=ev=>{GM.snd=!GM.snd;gmSave();const b=ev.currentTarget;b.setAttribute("aria-pressed",GM.snd);b.innerHTML=`${gmSndIcon(GM.snd)} الصوت ${GM.snd?"شغّال":"مطفأ"}`;if(GM.snd)gmSfx("ok",2);};
@@ -15634,18 +15649,18 @@ function renderExp(sub){
     </a></div></section>`:""}
 
   <section class="sec xp-sec"><div class="wrap narrow">
+    <h2 class="xp-h2">التجارب</h2>
+    <p class="muted xp-sub">${full===5?"أكملت التجارب الخمس كلها.":full?"أكملت "+full+" من 5 تجارب.":"خمس تجارب، في كل واحدة ثلاثة اكتشافات."}</p>
+    <div class="xp-cards" id="xp-cards"></div>
+  </div></section>
+
+  <section class="sec xp-sec"><div class="wrap narrow">
     <h2 class="xp-h2">كيف تعمل التجربة</h2>
     <ol class="xp-how">
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></svg></i><b>توقّع</b><span>تفتح لك المهمة بسؤال، فتختار ما تظنه قبل أن ترى الجواب.</span></li>
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M8.5 3h7"/></svg></i><b>جرّب</b><span>حرّك وغيّر في المختبر حتى تصل إلى الحالة المطلوبة.</span></li>
       <li><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.6L20.5 9l-4.3 4 1.1 6L12 16.2 6.7 19l1.1-6-4.3-4 5.9-.4z"/></svg></i><b>اكتشف</b><span>يُختم الاكتشاف في دفترك مع التفسير، وهل أصاب توقعك.</span></li>
     </ol>
-  </div></section>
-
-  <section class="sec xp-sec"><div class="wrap narrow">
-    <h2 class="xp-h2">التجارب</h2>
-    <p class="muted xp-sub">${full===5?"أكملت التجارب الخمس كلها.":full?"أكملت "+full+" من 5 تجارب.":"خمس تجارب، في كل واحدة ثلاثة اكتشافات."}</p>
-    <div class="xp-cards" id="xp-cards"></div>
   </div></section>
 
   <section class="sec xp-sec"><div class="wrap narrow">
@@ -15678,6 +15693,7 @@ function renderExp(sub){
     <p class="sl-fine">تقدمك ودفترك محفوظان في متصفحك فقط، ولا يُرسلان إلى أي مكان. الرسوم بمقياس يناسب الشاشة، أما الأرقام فحقيقية من مصادرها.</p>
   </div></section>`;
   const sp=xpSpecHero(view.querySelector(".xp-spec"));labOff=()=>{sp();xpClose();};
+  if(!n)$("#xp-badges").closest(".wrap").prepend(view.querySelector(".xp-cons2")); /* 4.0.3 */
   $("#xp-snd").onclick=ev=>{GM.snd=!GM.snd;gmSave();const b=ev.currentTarget;b.setAttribute("aria-pressed",GM.snd);b.innerHTML=`${gmSndIcon(GM.snd)} الصوت ${GM.snd?"شغّال":"مطفأ"}`;if(GM.snd)gmSfx("ok",2);};
   const cards=$("#xp-cards");XP_LIST.forEach(x=>{const c=xpCount(x.k),a=el("a","xp-card xp-c-"+x.k+(c===3?" full":""));a.href="#exp-"+x.k;const fresh=!XP.seen[x.k];
     a.innerHTML=`<div class="xp-cart" aria-hidden="true">${xpCardArt(x.k)}${fresh?'<span class="xp-ribbon">لم تدخلها بعد</span>':c===3?'<span class="xp-ribbon xp-rb-ok">مكتملة</span>':""}</div>
@@ -18023,7 +18039,7 @@ setTimeout(()=>{const [y,m,d]=fwYmd(),n=y-2026;
   if(fwGone)fwSay("gone",fwGoneT(fwGone));
   if(k){fwSay("v"+v,FW_T[k].replace("{n}",fwNum(v)),1);return;}
   if(fwGone)return;
-  fwSig();fwNight();fwDay();},2500);
+  fwSig();if(fwVisit!==1)fwNight();fwDay();},2500); /* 4.0.3: في أول زيارة ينتظر السهر الصفحة الثانية */
 /* إشارة أفق (2.0): جملة في آخر 24 ساعة قبل الانطلاق، وجملة لكل محطة كبيرة (لها b في SG) في الأيام السبعة بعد وصولها،
    لأحدثها فقط، ومرة واحدة أبدًا. لا تقال في صفحتها ولا في الرئيسية (بطاقتها تعرضها، فتُحسب مقروءة)، ولا في النسخة الإنجليزية */
 function fwSig(){if(document.documentElement.lang==="en"||!fwOn())return;const now=Date.now(),s=(now-SG_T0)/1000;let k,t;

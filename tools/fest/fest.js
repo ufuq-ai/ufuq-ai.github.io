@@ -272,7 +272,7 @@ function kfFly(b,n){const S=b.S,c=S.c,x0=S.w*.5,y0=S.h*.44;S.light(x0,"#ffb23d",
 function kfAfter(k,b,u,p,n,fresh){if(k==="home"){kfHunt(b);return;}
   if(n>=10){p.textContent="اكتمل الألف! 10 قطع، 1,000 نجمة";const a=kfBtn("افتح احتفالك في السماء",()=>{location.href=kfSky("alf");},"gold");u.append(a);return;}
   p.textContent=fresh?"قطعة "+n+" من 10. معك "+(n*100)+" نجمة":"هذه القطعة معك";if(k!=="home")u.append(kfBtn("أين التالية؟",()=>kfHint(p,u),"soft"));}
-function kfHint(p,u){const o=kfGet(),k=KF_K.find(x=>!o.p.includes(x));if(!k)return;p.textContent=KF_SC[k].rid;u.replaceChildren(kfBtn("خذني إليها",()=>{location.hash=KF_WHERE[k];},"soft"));}
+function kfHint(p,u){const o=kfGet(),k=KF_K.find(x=>!o.p.includes(x));if(!k)return;p.textContent=KF_SC[k].rid;u.replaceChildren(kfBtn("خذني إليها",()=>{kfTake=1;location.hash=KF_WHERE[k];},"soft"));}
 /* شريط الصيد في الرئيسية: عشر نجوم، ولكل واحدة لغز */
 function kfHunt(b){const f=b.querySelector(".kf-foot"),o=kfGet(),n=o.p.length;if(!f)return;f.replaceChildren();const r=el("div","kf-row"),g=el("div","kf-slots"),q=el("p","kf-rid"),u=el("div","kf-ui");r.append(el("b",null,"صيد الألف"),el("span",null,n>=10?"1,000 نجمة":n?(n*100)+" من 1,000":"10 قطع مخفية"));q.setAttribute("role","status");
   const pick=(k,x)=>{g.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===x));const has=kfGet().p.includes(k);q.textContent=has?"هذه معك: "+KF_SC[k].t+".":KF_SC[k].rid;};
@@ -307,8 +307,8 @@ function kfGarland(){const t=document.querySelector("header.top");if(!t||t.query
 const kfKey=h=>!h||h==="home"?"home":h.startsWith("topic-")?"topic":KF_SC[h]&&h!=="any"&&h!=="topic"?h:/^(games|exp)-|^(khalid|turki|wow|vault|panel)$/.test(h)?"":"any";
 function kfBar(k){const D=KF_SC[k],o=kfGet(),b=el("button","kf-bar"),im=el("img"),s=el("span"),has=o.p.includes(k);b.type="button";im.src=kfFace();im.alt="";s.append(D.t,el("small",null,has?"قطعتها معك. العبها مرة أخرى":D.piece?"هنا قطعة من صيد الألف":"احتفل هنا"));b.append(im,s);b.onclick=()=>{const q=kfGet();delete q.off[k];kfPut(q);const c=kfWrap(k,true);b.closest(".kf-sec").replaceWith(c);};return b;}
 function kfWrap(k,force){const s=el("section","kf-sec wrap"),o=kfGet();s.dataset.k=k;if(!force&&(o.off[k]||o.p.includes(k))){s.append(kfBar(k));return s;}const c=kfCard(k),x=el("button","kf-x","×");x.type="button";x.setAttribute("aria-label","صغّر الاحتفال هنا");x.onclick=()=>{const q=kfGet();q.off[k]=1;kfPut(q);s.replaceChildren(kfBar(k));};c.append(x);s.append(c);return s;}
+const kfWhy=()=>el("p","kf-why","وصل أفق إلى ألف زيارة، وهذا احتفاله حتى 31 ديسمبر.");let kfTake=0;
 function kfRoute(h){if(!kfLeft())return;kfGarland();const k=kfKey(h);view.querySelectorAll(".kf-sec").forEach(x=>x.remove());if(!k)return;
-  if(k==="home"){const H=$("#kf-home");if(!H)return;const w=el("div","wrap kf-home kf-sec"),f=el("div","kf-foot"),c=kfCard("home",f);kfHunt(c);w.append(el("p","kf-why","وصل أفق إلى ألف زيارة، وهذا احتفاله حتى 31 ديسمبر."),c);H.replaceChildren(w);/* العد وحده في شاشته، بعد «سؤال اليوم» */const q=$("#fact"),z=q&&q.closest("section");if(z&&kfWait()){const e=el("div","wrap kf-home kf-sec");e.append(kfCount());z.after(e);}return;}
-  const c=kfWrap(k),hd=view.querySelector(".page-head,.sa-hero"),h1=view.querySelector("h1");
-  if(k==="quiz"||k==="tools")view.append(c);else if(hd)hd.after(c);else if(h1&&h1.nextElementSibling&&h1.nextElementSibling.matches("p")){c.classList.remove("wrap");h1.nextElementSibling.after(c);}else view.append(c);}
+  if(k==="home"){const H=$("#kf-home");if(!H)return;const w=el("div","wrap kf-home kf-sec"),f=el("div","kf-foot"),c=kfCard("home",f);kfHunt(c);w.append(kfWhy(),c);H.replaceChildren(w);/* العد وحده في شاشته، بعد «سؤال اليوم» */const q=$("#fact"),z=q&&q.closest("section");if(z&&kfWait()){const e=el("div","wrap kf-home kf-sec");e.append(kfCount());z.after(e);}return;}
+  const c=kfWrap(k);if(!c.querySelector(".kf-bar"))c.prepend(kfWhy());view.append(c);if(kfTake){kfTake=0;setTimeout(()=>c.isConnected&&c.scrollIntoView({block:"center"}),350);}}
 kfTick.t=setInterval(kfTick,250);

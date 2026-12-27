@@ -127,14 +127,15 @@ PAIRS = [
     ('el("p","legend","الأرقام بلا وسم قياسات أو أحداث موثقة. «تقدير» قيمة تقريبية، و«استنتاج» ناتج عن نموذج علمي، و«سؤال مفتوح» لم يُحسم بعد.")',
      'el("p","legend","Numbers without a tag are measurements or documented events. “Estimate” is an approximate value, “Inference” comes from a scientific model, and “Open question” is not settled yet.")'),
     # the rocket and the lab are not in English yet
-    ('  if(s.id==="astrophysics"||s.id==="blackholes")art.append(slCta()); /* 3.8 */\n', ''),
-    ('  if(s.id==="exploration")art.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، ثم قُد صاروخك في «مهمة الإطلاق»: عبر أقصى ضغط، وأعد مرحلته الأولى إلى المنصة، وأوصله إلى المدار."));\n', ''),
-    ('  if(s.id==="ai")art.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));\n', ''),
+    ('  if(s.id==="astrophysics"||s.id==="blackholes")more.append(slCta()); /* 3.8 */\n', ''),
+    ('  if(s.id==="exploration")more.append(rocketCta("جرّبها بنفسك","تشريح الصاروخ","اضغط أي جزء من صاروخ فالكون 9 لتعرف وظيفته، ثم قُد صاروخك في «مهمة الإطلاق»: عبر أقصى ضغط، وأعد مرحلته الأولى إلى المنصة، وأوصله إلى المدار."));\n', ''),
+    ('  if(s.id==="ai")more.append(labCta("جرّبها بنفسك","اصطد كوكبًا في مختبر الذكاء","ابحث عن كوكب مختبئ في ضوء نجم، ثم قارن نفسك بخوارزمية تبحث في البيانات نفسها."));\n', ''),
     ('pager.setAttribute("aria-label","المواضيع");', 'pager.setAttribute("aria-label","Topics");'),
     ('pa.append(el("small",null,"الموضوع السابق"),el("b",null,prev.name));', 'pa.append(el("small",null,"Previous topic"),el("b",null,prev.name));'),
     ('na.append(el("small",null,"الموضوع التالي"),el("b",null,next.name));', 'na.append(el("small",null,"Next topic"),el("b",null,next.name));'),
 
     # ---------- the questions under each topic (stage 2) ----------
+    ('more.append(el("h2",null,s.name+" بالأرقام"));', 'more.append(el("h2",null,s.name+" in numbers"));'),
     ('qs.append(el("h2",null,"أسئلة عن "+s.name));', 'qs.append(el("h2",null,"Questions about "+s.name));'),
     ('const upd=()=>{prog.textContent=`قرأت ${readIn(s.id)} من ${items.length}. افتح أي سؤال لتقرأ إجابته ومصدره.`;};upd();',
      'const upd=()=>{prog.textContent=`You have read ${readIn(s.id)} of ${items.length}. Open any question to read its answer and its source.`;};upd();'),
