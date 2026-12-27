@@ -408,7 +408,7 @@ await t('sections (4.0.3): what a newcomer came for is first (questions under th
    await q.locator('#view details.q summary').first().click();await q.waitForTimeout(150);await later(q,1000);const x=await bub(q);await c.close();return x.includes('قرأت 25 معلومة')||x;});
  await t('talk: the end of a long page',async()=>{const [c,q]=await fwCtx({hash:'#topic-planets'});await q.keyboard.press('End');await q.waitForTimeout(200);await later(q,200);
    const x=await bub(q);await c.close();return x.includes('وصلت إلى آخر الصفحة')||x;});
- await t('talk: scrolling down fast by hand',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});await q.mouse.move(200,400);
+ await t('talk: scrolling down fast by hand',async()=>{const [c,q]=await fwCtx({hash:'#glossary'});await q.click('.g-all');await q.evaluate(()=>scrollTo(0,0));await later(q,200);await q.mouse.move(200,400);
    for(let i=0;i<12;i++){await q.mouse.wheel(0,700);await q.waitForTimeout(25);}await later(q,200);const x=await bub(q);await c.close();return x.includes('على مهلك')||x;});
  await t('talk: still there after three quiet minutes, and half an hour later',async()=>{const [c,q]=await fwCtx();await q.clock.fastForward(181000);await later(q,100);const x=await bub(q);await later(q,12000);
    await q.clock.fastForward(1800000-193100+1000);await later(q,100);const y=await bub(q);await c.close();return x.includes('ما زلت هنا')&&y.includes('نصف ساعة')||{x,y};});
