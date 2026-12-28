@@ -4,10 +4,10 @@ permissions: {contents: read}
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: {node-version: 22}
-      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium
-      - run: cd tools/tests && node diag.js
+      - run: npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit
+      - run: cd tools/tests && (node fest.js; node fest.js --only=webkit)
