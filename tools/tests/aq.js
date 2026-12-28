@@ -12,9 +12,11 @@ const bad=await p.evaluate(()=>{const o=[],num=s=>(s.match(/\d[\d,.]*\d|\d/g)||[
   const N=new Set(num(e.a.replace(/[\u200b-\u200f\u2060-\u2064\ufeff]/g,'')));for(const r of rows.split('|'))for(const n of num(r))if(!N.has(n))o.push(id+': '+r);}return o;});
 bad.forEach(x=>console.log('FAIL رقم في الجدول ليس في نص المعلومة:',x));
 const L=fs.readFileSync(path.join(__dirname,'ask_hold.txt'),'utf8').split('\n').filter(l=>/^[A-Z]\|/.test(l)).map(l=>{const [k,ids,...r]=l.split('|'),t=r.join('|').split(' >> ');
-  return {k,ex:ids==='-'?[]:ids.split(',').map(x=>x[0]==='N'?'K'+(380+ +x.slice(1)):x),q:t.pop(),ctx:t[0]||null};});
-const R=await p.evaluate(L=>L.map(x=>{let c=null;if(x.ctx){const a=aqUnderstand(x.ctx,null);c={n:a.n,id:a.top.id,topic:aqTopic(a.top.id,a.n)};}const r=aqUnderstand(x.q,c);return r&&aqAns(r)?r.top.id:null;}),L);
-let r=0,w=0,n=0,m=0,o=0;L.forEach((x,i)=>{const g=R[i];if(x.ex.length){n++;if(!g){if(v)console.log('ASK ',x.q);}else if(x.ex.includes(g))r++;else{w++;if(v)console.log('WRONG',x.q,'->',g);}}else{m++;if(g){o++;if(v)console.log('MADE',x.q,'->',g);}}});
+  const f=z=>z.split(',').map(x=>x[0]==='N'?'K'+(380+ +x.slice(1)):x);
+  /* D: سؤالان في سطر، وجوابهما «أول+ثاني» */
+  return {k,ex:ids==='-'?[]:ids.includes('+')?ids.split('+').map(f):f(ids),two:ids.includes('+'),q:t.pop(),ctx:t[0]||null};});
+const R=await p.evaluate(L=>L.map(x=>{let c=null;if(x.ctx){const a=aqUnderstand(x.ctx,null);c={n:a.n,id:a.top.id,topic:aqTopic(a.top.id,a.n)};}const r=aqUnderstand(x.q,c),t=r&&aqTwoPick(x.q,c,r);if(t)return t.both?t.R.map(z=>z.top.id):[t.R[t.one].top.id];return r&&aqAns(r)?[r.top.id]:null;}),L);
+let r=0,w=0,n=0,m=0,o=0;L.forEach((x,i)=>{const g=R[i];if(x.ex.length){n++;if(!g){if(v)console.log('ASK ',x.q);}else if(x.two?g.every(i=>x.ex.some(s=>s.includes(i))):g.every(i=>x.ex.includes(i))){if(x.two&&g.length<2){if(v)console.log('HALF',x.q);}else r++;}else{w++;if(v)console.log('WRONG',x.q,'->',g);}}else{m++;if(g){o++;if(v)console.log('MADE',x.q,'->',g);}}});
 console.log('UNSEEN right '+r+'/'+n+' ('+(100*r/n).toFixed(1)+'%)  wrong '+w+' ('+(100*w/n).toFixed(1)+'%)  answered with no answer in the encyclopedia '+o+'/'+m);
 const f=bad.length||r/n<MIN_RIGHT||w/n>MAX_WRONG;console.log(f?'AQ FAILED':'AQ OK');await b.close();process.exit(f?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

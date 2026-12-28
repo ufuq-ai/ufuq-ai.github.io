@@ -1,5 +1,5 @@
 # 4.2 «اسأل أفق» يفهمك (28 ديسمبر 2026). من جذر المستودع: python3 tools/patches/patch214.py
-# مخ جديد يفهم العامية والأخطاء الإملائية والأسئلة التي تكمّل ما قبلها، و40 معلومة، وشكل جديد للجواب.
+# مخ جديد يفهم العامية والأخطاء الإملائية والأسئلة التي تكمّل ما قبلها، و66 معلومة، وشكل جديد للجواب.
 # التدريب وملفاته في tools/ai/aq/ (اقرأ README هناك)، والمعلومات في patch214_facts.json وpatch214_facts_en.json.
 import json,os,re,sys
 H=os.path.dirname(os.path.abspath(__file__));RT=os.path.join(H,'..','..');P=os.path.join(RT,'tools','src','ai-horizon.html')
@@ -43,7 +43,7 @@ s=s[:m.start(2)]+K187A+s[m.end(2):]
 # 5) الإصدار 4.2
 rep('الإصدار 4.1 · آخر تحديث 28 ديسمبر 2026','الإصدار 4.2 · آخر تحديث 28 ديسمبر 2026')
 rep('const CHANGELOG=[\n','''const CHANGELOG=[
- {v:"4.2",date:"2026-12-28",title:"«اسأل أفق» يفهمك",items:["صار «اسأل أفق» يفهم كلامك كما تكتبه: بالفصحى أو العامية، وبأخطاء الكتابة، وبسؤال قصير يكمل ما قبله مثل «وكم حجمه؟». دربناه من جديد على آلاف الأسئلة، ويعمل كله داخل جهازك.","وإن لم يتأكد من قصدك سألك: «هل تقصد واحدًا من هذه؟»، وإن لم يعرف الجواب قال لا أعرف، ولم يخمّن.","والجواب صار أوضح على الجوال: الخلاصة أولًا بخط كبير، ثم بقية الشرح، ثم المصدر، ثم أسئلة تكمل بها.","وفي الموسوعة 40 معلومة جديدة عن أسئلة يسألها الناس كثيرًا: لماذا السماء زرقاء، ولماذا يبدو القمر كأنه يمشي معنا، وماذا يحدث لو اختفى القمر أو الشمس، والسفر عبر الزمن، والثقوب الدودية، وأكبر نجم معروف، وراتب رائد الفضاء، وغيرها."]},
+ {v:"4.2",date:"2026-12-28",title:"«اسأل أفق» يفهمك",items:["صار «اسأل أفق» يفهم كلامك كما تكتبه: بالفصحى أو العامية، وبأخطاء الكتابة، وبسؤال قصير يكمل ما قبله مثل «وكم حجمه؟». دربناه من جديد على آلاف الأسئلة، ويعمل كله داخل جهازك.","وإن لم يتأكد من قصدك سألك: «هل تقصد واحدًا من هذه؟»، وإن لم يعرف الجواب قال لا أعرف، ولم يخمّن.","ولو كتبت سؤالين في سطر واحد، مثل «كم يبعد القمر وكم حجمه؟»، يقسمهما ويجيب كل واحد.","وافتح «كيف فكّر أفق؟» تحت أي جواب لترى خلايا مخه وهي تعمل على سؤالك: كل نقطة خلية حقيقية، والذهبية هي التي دفعت نحو الجواب.","والجواب صار أوضح على الجوال: الخلاصة أولًا بخط كبير، ثم بقية الشرح، ثم المصدر، ثم أسئلة تكمل بها.","وفي الموسوعة 66 معلومة جديدة عن أسئلة يسألها الناس كثيرًا: لماذا السماء زرقاء، ولماذا يبدو القمر كأنه يمشي معنا، وماذا يحدث لو اختفى القمر أو الشمس، والسفر عبر الزمن، وأكبر ثقب أسود معروف، ونجم سهيل، ولون الشمس الحقيقي، وأبولو 13، وغيرها."]},
 ''')
 open(P,'w',encoding='utf-8').write(s)
 # 6) البناء: رابطا المخ ببصمتهما
@@ -61,13 +61,13 @@ if os.path.exists(AQJ) and os.path.exists(AQN):
 else:
     print('build_public: تنبيه: ai/aq.json أو ai/aq.bin غير موجود، فـ«اسأل أفق» بالبحث القديم')
 # 3.19 «وجهك في أفق»: صفحة شخصية الزائر me/""")
-rb('380 معلومة موثقة بمصادرها، وألعاب','420 معلومة موثقة بمصادرها، وألعاب')
+rb('380 معلومة موثقة بمصادرها، وألعاب','446 معلومة موثقة بمصادرها، وألعاب')
 open(B,'w',encoding='utf-8').write(b)
 # 7) الإنجليزية
 C=os.path.join(RT,'tools','src','en','content.json');c=json.load(open(C,encoding='utf-8'));E=json.loads(rd('patch214_facts_en.json'))
 c['facts']+=[{"id":k,"t":E[k][0],"a":E[k][1],"ar":{"t":v['t'],"a":v['a'],"tag":v['tag']}} for k,v in F.items()]
 k=[f for f in c['facts'] if f['id']=='K187'][0];k['ar']['a']=K187A
 k['a']="Ufuq works with a method called “retrieval-augmented generation” (RAG): it first searches the encyclopedia's sourced facts, then answers from them. In the Arabic edition, a small brain trained on thousands of questions, in formal and everyday Arabic and with spelling mistakes, reads your question and gives each fact a probability. If the probability is high enough, it shows the fact as it is, with its source; if it is not sure, it asks you what you mean; and if it does not find the answer, it tells you so. All of this happens on your own device, so your question is not sent anywhere. This English edition matches the keywords in your question. In the edition of Ufuq inside Claude, it sends the best facts to a language model, which writes an answer from them and cites their numbers. The “How did Ufuq think?” button under each answer shows the steps."
-c['sources'].update({'StarDate (مرصد ماكدونالد)':'StarDate (McDonald Observatory)','ناسا (مركز غودارد)':'NASA Goddard','متحف سميثسونيان للطيران والفضاء':'Smithsonian National Air and Space Museum','المعهد الأمريكي للفيزياء':'American Institute of Physics','ناسا والمعهد الوطني الأمريكي للمعايير':'NASA and NIST','وزارة الطاقة الأمريكية':'U.S. Department of Energy','جامعة بورتسموث':'University of Portsmouth','مجلة Quanta':'Quanta Magazine','إحصاء الفلكي جوناثان ماكدويل':"Jonathan McDowell's satellite statistics",'موقع الوظائف الحكومي الأمريكي':'USAJOBS','الموقع الرسمي لستيفن هوكينغ':"Stephen Hawking's official website",'جامعة شيكاغو':'University of Chicago','ورقة مصفوفة التلسكوب في Science':'Telescope Array paper in Science','أرشيف الأمن القومي (جامعة جورج واشنطن)':'National Security Archive (George Washington University)','متاحف غرينتش الملكية':'Royal Museums Greenwich'})
+c['sources'].update({'الجمعية الأمريكية لتقدم العلوم':'American Association for the Advancement of Science','مركز الشمس في جامعة ستانفورد':'Stanford Solar Center','سيرن':'CERN','أرشيف ناسا للكواكب الخارجية':'NASA Exoplanet Archive','فلكية جدة (صحيفة اليوم)':'Jeddah Astronomy Society (Alyaum newspaper)','StarDate (مرصد ماكدونالد)':'StarDate (McDonald Observatory)','ناسا (مركز غودارد)':'NASA Goddard','متحف سميثسونيان للطيران والفضاء':'Smithsonian National Air and Space Museum','المعهد الأمريكي للفيزياء':'American Institute of Physics','ناسا والمعهد الوطني الأمريكي للمعايير':'NASA and NIST','وزارة الطاقة الأمريكية':'U.S. Department of Energy','جامعة بورتسموث':'University of Portsmouth','مجلة Quanta':'Quanta Magazine','إحصاء الفلكي جوناثان ماكدويل':"Jonathan McDowell's satellite statistics",'موقع الوظائف الحكومي الأمريكي':'USAJOBS','الموقع الرسمي لستيفن هوكينغ':"Stephen Hawking's official website",'جامعة شيكاغو':'University of Chicago','ورقة مصفوفة التلسكوب في Science':'Telescope Array paper in Science','أرشيف الأمن القومي (جامعة جورج واشنطن)':'National Security Archive (George Washington University)','متاحف غرينتش الملكية':'Royal Museums Greenwich'})
 open(C,'w',encoding='utf-8').write(json.dumps(c,ensure_ascii=False,indent=1)+'\n')
 print('patch214 ok')

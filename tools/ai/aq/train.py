@@ -1,7 +1,7 @@
 import sys,random,json,re,time,numpy as np,torch,torch.nn as nn,torch.nn.functional as F,collections
 import data as D,aug,neg,grid
 from py_norm import aqn,grams
-torch.set_num_threads(int(__import__('os').environ.get('TH','4')));random.seed(5);torch.manual_seed(5)
+torch.set_num_threads(int(__import__('os').environ.get('TH','4')));ENV=__import__('os').environ;HID=int(ENV.get('HID','256'));SEED=int(ENV.get('SEED','5'));random.seed(SEED);torch.manual_seed(SEED);np.random.seed(SEED)
 SKIP=set(sys.argv[2].split(',')) if len(sys.argv)>2 else set()
 EP=int(sys.argv[3]) if len(sys.argv)>3 else 14
 DIM=int(sys.argv[4]) if len(sys.argv)>4 else 96
@@ -14,9 +14,9 @@ def addr(L,w):
 BK=D.bank();addr(BK,1.);addr(grid.rows(),.35);addr(grid.rows_en(),.5)
 for k in('train','facts'):addr(D.full(k),1.)
 for k in('train_out','out'):addr(D.full(k),1.)
-addr([(q,[]) for q in neg.OFF+neg.SPACE],1.5);addr([(q,[]) for q in neg.synth(6000)],.35);addr(D.askcases(),1.5);addr(D.en_titles(),.6);addr(D.natural(),1.2);[addr(x,1.2) for x in D.hold1()]
+addr([(q,[]) for q in neg.OFF+neg.SPACE],1.5);addr(neg.REL,1.2);addr([(q,[]) for q in neg.synth(6000)],.35);addr(D.askcases(),1.5);addr(D.en_titles(),.6);addr(D.natural(),1.2);[addr(x,1.2) for x in D.hold1()]
 if __import__('os').environ.get('ALL'):[addr(D.full(k),1.) for k in ('blind','blind2','blind_out','blind2_out')]
-ENT=json.load(open('ents.json'));AL=sorted([(a,e[0]) for e in ENT for a in e[1:]],key=lambda x:-len(x[0]))
+ENT=json.load(open(IN+'ents.json'));AL=sorted([(a,e[0]) for e in ENT for a in e[1:]],key=lambda x:-len(x[0]))
 def ctxform(q):
     n=' '+aqn(q)+' '
     for a,e in AL:
@@ -58,7 +58,7 @@ def enc(s):return [VI[g] for g in grams(s) if g in VI] or [0]
 class M(nn.Module):
     def __init__(s,n,d,c):
         super().__init__();s.e=nn.Embedding(n+1,d);nn.init.normal_(s.e.weight,0,.1);s.a=nn.Embedding(n+1,1);nn.init.zeros_(s.a.weight)
-        s.h=nn.Linear(d,256);s.o=nn.Linear(256,d);s.c=nn.Parameter(torch.randn(c,d)*.1);s.b=nn.Parameter(torch.zeros(c));s.n1=nn.LayerNorm(d);s.sc=nn.Parameter(torch.tensor(2.5));s.dp=nn.Dropout(.15)
+        s.h=nn.Linear(d,HID);s.o=nn.Linear(HID,d);s.c=nn.Parameter(torch.randn(c,d)*.1);s.b=nn.Parameter(torch.zeros(c));s.n1=nn.LayerNorm(d);s.sc=nn.Parameter(torch.tensor(2.5));s.dp=nn.Dropout(.15)
     def vec(s,x,off):
         w=torch.exp(s.a(x).squeeze(1).clamp(-4,4));v=F.embedding_bag(x,s.e.weight,off,mode='sum',per_sample_weights=w)
         v=s.n1(v);h=s.dp(v);return F.normalize(v+s.o(s.dp(F.gelu(s.h(h)))),dim=1)
