@@ -4777,6 +4777,176 @@
     "a": "بحسب المتحف الوطني للطيران والفضاء التابع لمؤسسة سميثسونيان، الخروج إلى الفضاء بلا بدلة قرار قاتل. فغياب الضغط على الجلد يجعل الجسم يتمدد وينتفخ، لكنه لا ينفجر لأن الجلد مرن. ويفقد الجسم حرارته بالإشعاع إلى الفضاء حتى يبلغ في النهاية درجات التجمد، ويغلي اللعاب على اللسان، ويُصاب الجلد بحروق شمس شديدة.",
     "tag": ""
    }
+  },
+  {
+   "id": "K364",
+   "t": "How long does a massive blue star live?",
+   "a": "A blue star with about 25 times the mass of the Sun lives only about 7 million years, according to the Geneva models of how stars evolve: about 6.3 million years burning hydrogen, then about 700 thousand years burning helium. If it spins fast, its life stretches to about 8.5 million years. It has more fuel than the Sun, but it burns that fuel far faster, and that is why big stars die first.",
+   "ar": {
+    "t": "كم يعيش النجم الأزرق الضخم؟",
+    "a": "النجم الأزرق الذي كتلته نحو 25 ضعف كتلة الشمس يعيش نحو 7 ملايين سنة فقط، بحسب نماذج جنيف لتطور النجوم: نحو 6.3 ملايين يحرق فيها الهيدروجين، ثم نحو 700 ألف يحرق فيها الهيليوم. وإذا كان يدور بسرعة طال عمره إلى نحو 8.5 ملايين. وقوده أكثر من وقود الشمس، لكنه يحرقه أسرع بكثير، ولهذا تموت النجوم الكبيرة أولًا.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K365",
+   "t": "Has any red dwarf died yet?",
+   "a": "No, as far as we know. NASA says red dwarfs may live for up to about 14 trillion years, far longer than the age of the universe today, which is about 13.8 billion years. So not enough time has passed for even one of them to run out of fuel. When they do, trillions of years from now, scientists expect them to fade quietly and become white dwarfs made of helium.",
+   "ar": {
+    "t": "هل مات أي قزم أحمر حتى الآن؟",
+    "a": "لا، بحسب ما نعرف. تقول ناسا إن الأقزام الحمراء قد تعيش حتى نحو 14 تريليون سنة، أي أطول بكثير من عمر الكون اليوم، وهو نحو 13.8 مليار سنة. فلم يمر وقت يكفي لينتهي وقود واحد منها. وحين تنتهي بعد تريليونات السنين، يتوقع العلماء أن تخبو بهدوء وتصير أقزامًا بيضاء من الهيليوم.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K366",
+   "t": "Why does a red dwarf shrink in its childhood?",
+   "a": "Because very small stars take a long time to settle. In a model of a star with 9% of the Sun's mass, its diameter shrinks by about 35% between the ages of 100 million years and one billion years, and about a quarter of its light is left. Some red dwarfs may need a billion years to settle. After that they hardly change for longer than the age of the universe.",
+   "ar": {
+    "t": "لماذا ينكمش القزم الأحمر في طفولته؟",
+    "a": "لأن النجوم الصغيرة جدًا تأخذ وقتًا طويلًا حتى تستقر. في نموذج لنجم كتلته 9% من كتلة الشمس، يصغر قطره نحو 35% بين عمر 100 مليون سنة وعمر مليار سنة، ويبقى من نوره نحو الربع. وقد تحتاج بعض الأقزام الحمراء إلى مليار سنة حتى تستقر. بعدها تكاد لا تتغير زمنًا أطول من عمر الكون.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K367",
+   "t": "When will the Sun become a red giant, and how big will it get?",
+   "a": "In the model by Schröder and Smith (2008), hydrogen runs out in the Sun's core when the Sun is about 10 billion years old, and then the Sun slowly swells. It reaches its largest size as a red giant at an age of 12.17 billion years, about 7.6 billion years from now, when it will be about 256 times as wide as it is today. In this model it swallows Mercury and Venus, and most likely Earth. Other models give slightly different numbers.",
+   "ar": {
+    "t": "متى تصير الشمس عملاقًا أحمر؟ وكم يكبر حجمها؟",
+    "a": "بحسب نموذج شرودر وسميث (2008)، ينفد الهيدروجين في قلب الشمس حين يبلغ عمرها نحو 10 مليارات سنة، ثم تنتفخ ببطء. وتبلغ أكبر حجم لها كعملاق أحمر عند عمر 12.17 مليار سنة، أي بعد نحو 7.6 مليار سنة من الآن، فيصير قطرها نحو 256 ضعف قطرها اليوم. وفي هذا النموذج تبتلع عطارد والزهرة، وغالبًا الأرض. ونماذج أخرى تعطي أرقامًا مختلفة قليلًا.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K368",
+   "t": "What are the oldest traces of life on Earth?",
+   "a": "The clearest are in Western Australia: layered rocks called stromatolites, about 3.48 billion years old, which the researchers studying them think were most likely built by microbes. Greenland has older shapes, about 3.7 billion years old, but scientists disagree about them: some see them as made by life, and others say pressure and heat bent the rock until it looked that way.",
+   "ar": {
+    "t": "ما أقدم آثار الحياة على الأرض؟",
+    "a": "أوضحها في غرب أستراليا: طبقات صخرية تسمى «ستروماتوليت» عمرها نحو 3.48 مليار سنة، ويرى باحثوها أن كائنات دقيقة بنتها على الأرجح. وفي غرينلاند أشكال أقدم، عمرها نحو 3.7 مليار سنة، لكن العلماء مختلفون فيها: بعضهم يراها من الحياة، وبعضهم يقول إن الصخر تشوّه بالضغط والحرارة فشابهها.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K369",
+   "t": "When did Earth's air fill with oxygen?",
+   "a": "Oxygen began to build up in Earth's air about 2.5 to 2.3 billion years ago, in what is called the Great Oxidation Event. Before that, the air held almost none. So there has been oxygen in the air for more than half of Earth's life, and for roughly the first half there was no air we could breathe.",
+   "ar": {
+    "t": "متى امتلأ هواء الأرض بالأكسجين؟",
+    "a": "بدأ الأكسجين يتراكم في هواء الأرض قبل نحو 2.5 إلى 2.3 مليار سنة، في ما يسمى «حدث الأكسدة العظيم». قبل ذلك كان في الهواء أقل القليل منه. فأكثر من نصف عمر الأرض مضى والأكسجين في هوائها، ونحو نصفه الأول تقريبًا بلا هواء نتنفسه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K370",
+   "t": "Did the whole Earth ever freeze?",
+   "a": "Most likely yes. About 717 million years ago a huge freeze began in which glaciers covered Earth from pole to pole, called “Snowball Earth”. Harvard researchers suggest that giant volcanoes threw material high into the air that blocked sunlight. Ice grew, and because ice reflects light, the cold grew too, until it could not be stopped.",
+   "ar": {
+    "t": "هل تجمّدت الأرض كلها يومًا؟",
+    "a": "على الأرجح نعم. قبل نحو 717 مليون سنة بدأ تجمد هائل غطت فيه الأنهار الجليدية الأرض من القطب إلى القطب، ويسمى «الأرض كرة الثلج». ويقترح باحثون من هارفارد أن براكين ضخمة نثرت في أعالي الجو ما حجب ضوء الشمس، فزاد الجليد، والجليد يعكس الضوء فيزيد البرد حتى صار لا يتوقف.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K371",
+   "t": "When did the first cell with a nucleus appear?",
+   "a": "The oldest clear fossils of cells with a nucleus are about 1.65 billion years old, from northern China and northern Australia. Your body, and the bodies of all animals and plants, are made of this kind of cell. Fossils made of many cells, about 1.63 billion years old, were found in China, so complex cells began to join together early.",
+   "ar": {
+    "t": "متى ظهرت أول خلية لها نواة؟",
+    "a": "أقدم أحافير واضحة لخلايا لها نواة عمرها نحو 1.65 مليار سنة، من شمال الصين وشمال أستراليا. ومن هذا النوع من الخلايا جسمك وأجسام كل الحيوانات والنباتات. ووُجدت في الصين أحافير متعددة الخلايا عمرها نحو 1.63 مليار سنة، فالخلايا المعقدة بدأت تجتمع مبكرًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K372",
+   "t": "Are new stars born from the remains of dead ones?",
+   "a": "Yes. NASA says the material that supernovas and other stars scatter enriches clouds of gas with new elements, and then becomes part of the next generation of stars. That is why the Sun and its planets contain heavy elements made by stars that lived and died before them.",
+   "ar": {
+    "t": "هل تولد نجوم جديدة من بقايا نجوم ماتت؟",
+    "a": "نعم. تقول ناسا إن المادة التي تنثرها المستعرات العظمى وغيرها تُغني سحب الغاز بعناصر جديدة، ثم تدخل في تكوين الجيل التالي من النجوم. ولهذا في الشمس وكواكبها عناصر ثقيلة صنعتها نجوم عاشت وماتت قبلها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K373",
+   "t": "What is “Your Star Lives”, and how does time pass in it?",
+   "a": "It is a page on AI Horizon, in Arabic for now, where you choose a star that is born right then and lives on while you are away. Each of your days equals 100 million years of its life: the massive one lives for an hour and 40 minutes and then explodes, the Sun-like one lives 123 days, and the small one lives 383 years. It does not die because you were away, but because its fuel ran out. Its type and time of birth are kept on your device only, so add AI Horizon to your home screen or keep the star's code so you don't lose it.",
+   "ar": {
+    "t": "ما «نجمتك تعيش»؟ وكيف يمشي الوقت فيها؟",
+    "a": "صفحة في أفق تختار فيها نجمة تولد الآن، وتعيش وأنت غائب. كل يوم عندك يساوي 100 مليون سنة من عمرها: النجمة الضخمة تعيش ساعة و40 دقيقة ثم تنفجر، والتي مثل الشمس 123 يومًا، والصغيرة 383 سنة. ولا تموت لأنك غبت، بل لأن وقودها انتهى. ونحفظ نوعها ووقت ولادتها في جهازك فقط، فثبّت أفق على شاشتك أو احتفظ بكودها حتى لا تضيع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K374",
+   "t": "What is the oldest rock on Earth?",
+   "a": "One of the oldest we know of is rock in northwestern Canada, about 4 billion years old, which means Earth was then in the first 600 million years of its life. Whatever came before was melted again or buried, because Earth's surface renews itself. Older mineral grains have been found, 4.4 billion years old, but they are tiny grains, not a whole rock.",
+   "ar": {
+    "t": "ما أقدم صخرة على الأرض؟",
+    "a": "من أقدم ما نعرفه صخر في شمال غرب كندا عمره نحو 4 مليارات سنة، أي أن الأرض كانت في أول 600 مليون سنة من عمرها. أما ما قبله فأعيد صهره أو دُفن، لأن سطح الأرض يتجدد. ووُجدت حبات معدن أقدم منه عمرها 4.4 مليار سنة، لكنها حبات صغيرة لا صخرة كاملة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K375",
+   "t": "When did water appear on Earth?",
+   "a": "Very early, most likely. In Australia scientists found tiny crystals of zircon that are 4.4 billion years old, and the oxygen in them carries a sign of liquid water. That is less than 200 million years after Earth was born. This is worked out from the chemistry of the crystals, since no one saw that water.",
+   "ar": {
+    "t": "متى ظهر الماء على الأرض؟",
+    "a": "مبكرًا جدًا على الأرجح. وجد العلماء في أستراليا بلورات صغيرة من الزركون عمرها 4.4 مليار سنة، وفي أكسجينها أثر يدل على ماء سائل. أي بعد أقل من 200 مليون سنة من ولادة الأرض. وهذا استنتاج من كيمياء البلورات، فلا أحد رأى ذلك الماء.",
+    "tag": "استنتاج"
+   }
+  },
+  {
+   "id": "K376",
+   "t": "When will Earth's oceans evaporate?",
+   "a": "In about a billion years, according to models of the Sun. The Sun slowly gets brighter, by about 1% every 110 million years, and once it is 10% brighter Earth will heat up and its oceans will begin to evaporate. This is an estimate, because clouds and air may speed it up or delay it.",
+   "ar": {
+    "t": "متى تتبخر محيطات الأرض؟",
+    "a": "بعد نحو مليار سنة بحسب نماذج الشمس. فسطوعها يزيد ببطء، نحو 1% كل 110 ملايين سنة، ولما يزيد 10% ترتفع حرارة الأرض وتبدأ محيطاتها تتبخر. وهذا تقدير، لأن الغيوم والهواء قد يسرّعان ذلك أو يؤخرانه.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K377",
+   "t": "What was the Cambrian explosion?",
+   "a": "It was a time when animals in the sea became varied quickly, by the scale of Earth's age. The Cambrian period began about 539 million years ago, and in its first tens of millions of years most of the major groups of animals appeared, among them the trilobites, which later died out. It was not a real explosion, just a name for how fast the variety grew.",
+   "ar": {
+    "t": "ما الانفجار الكمبري؟",
+    "a": "هو زمن تنوّعت فيه الحيوانات في البحر بسرعة بمقياس عمر الأرض. بدأ العصر الكمبري قبل نحو 539 مليون سنة، وفي أول عشرات الملايين منه ظهرت أغلب المجموعات الكبيرة من الحيوانات، ومنها «ثلاثيات الفصوص» التي انقرضت لاحقًا. وهو ليس انفجارًا حقيقيًا، بل اسم لسرعة التنوّع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K378",
+   "t": "When did the dinosaurs live?",
+   "a": "The oldest we know of are about 230 million years old, and the dinosaurs that could not fly died out about 66 million years ago. So they lived on Earth for more than 160 million years. Humans appeared about 65 million years after them, so the two never met. Today's birds are their descendants.",
+   "ar": {
+    "t": "متى عاشت الديناصورات؟",
+    "a": "أقدم ما نعرفه منها عمره نحو 230 مليون سنة، وانقرضت الديناصورات غير الطائرة قبل نحو 66 مليون سنة. فعاشت على الأرض أكثر من 160 مليون سنة. والبشر ظهروا بعدها بنحو 65 مليون سنة، فلم يلتقوا أبدًا. والطيور اليوم من نسلها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K379",
+   "t": "When did humans appear on Earth?",
+   "a": "The oldest known fossils of our species, Homo sapiens, are about 300 thousand years old and were found in Morocco. That is very little in Earth's life: if its whole age were a single day, we would appear in roughly the last 6 seconds.",
+   "ar": {
+    "t": "متى ظهر الإنسان على الأرض؟",
+    "a": "أقدم أحافير معروفة لنوعنا، الإنسان العاقل، عمرها نحو 300 ألف سنة، ووُجدت في المغرب. وهذا قليل جدًا في عمر الأرض: لو صار عمرها كله يومًا واحدًا، لظهرنا في آخر 6 ثوانٍ منه تقريبًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K380",
+   "t": "How long does a planet like Jupiter need to form?",
+   "a": "Ten million years at most, roughly. The Spitzer telescope looked at young stars like the Sun, and around the ones past that age it did not find enough gas to make a planet like Jupiter. So gas planets either form early or not at all. Earth needed longer, tens of millions of years.",
+   "ar": {
+    "t": "كم يحتاج كوكب مثل المشتري حتى يتكوّن؟",
+    "a": "عشرة ملايين سنة على الأكثر تقريبًا. رصد تلسكوب سبيتزر نجومًا شابة تشبه الشمس، ولم يجد حول ما تجاوز منها هذه المدة غازًا يكفي لصنع كوكب مثل المشتري. فالكواكب الغازية إما تتكوّن مبكرًا أو لا تتكوّن. أما الأرض فاحتاجت زمنًا أطول، عشرات الملايين من السنين.",
+    "tag": "تقدير"
+   }
   }
  ],
  "sources": {
@@ -4859,6 +5029,15 @@
   "مجلة سكاي آند تلسكوب": "Sky & Telescope",
   "جامعة نبراسكا-لينكولن": "University of Nebraska-Lincoln",
   "جامعة ولاية بنسلفانيا": "Penn State University",
-  "المتحف الوطني للطيران والفضاء (سميثسونيان)": "Smithsonian National Air and Space Museum"
+  "المتحف الوطني للطيران والفضاء (سميثسونيان)": "Smithsonian National Air and Space Museum",
+  "نماذج جنيف (إكستروم وزملاؤه، 2012)": "Geneva models (Ekström et al., 2012)",
+  "شابرييه وباراف، 1997": "Chabrier & Baraffe, 1997",
+  "شرودر وسميث، 2008": "Schröder & Smith, 2008",
+  "ناسا (علم الأحياء الفلكي)": "NASA Astrobiology",
+  "جامعة هارفارد": "Harvard University",
+  "أفق الذكاء": "AI Horizon",
+  "المتحف الأمريكي للتاريخ الطبيعي": "American Museum of Natural History",
+  "هيئة المسح الجيولوجي الأمريكية": "U.S. Geological Survey",
+  "ناسا (مختبر الدفع النفاث)": "NASA Jet Propulsion Laboratory"
  }
 }

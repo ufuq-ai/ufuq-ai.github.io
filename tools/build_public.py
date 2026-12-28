@@ -57,6 +57,13 @@ SKYV=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky
 _MON='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split()
 _DAY=lambda v:'%d %s'%(int(v[8:]),_MON[int(v[5:7])-1])
 body=body.replace(SKY,'const SKY_URL="sky/",SKY_N=%d,SKY_C=%d,SKY_FROM="%s",SKY_TO="%s";'%(SKYV['n'],SKYV['countries'],_DAY(SKYV['from']),_DAY(SKYV['to'])+' '+SKYV['to'][:4]))
+# «نجمتك تعيش»: star/ من tools/star/، وأسماء محطاتها وصورها الصغيرة للرئيسية من ملفاتها نفسها
+_sd=os.path.join(os.path.dirname(os.path.abspath(__file__)),'star');_dj=open(os.path.join(_sd,'data.js'),encoding='utf-8').read();_st={}
+for _k,_b in re.findall(r'^ (red|sun|blue):\[\n(.*?)\](?:,\n|\};)',_dj[_dj.index('const ST='):],re.M|re.S):_st[_k]=[[float(a),t] for a,t in re.findall(r'\{id:"\w+",d:([\d.]+),t:"([^"]+)"',_b)]
+assert [len(_st[k]) for k in ('blue','sun','red')]==[4,17,8],'star: تغيّر شكل المحطات في data.js'
+LF='const LIFE_URL="",LIFE_ST={},LIFE_IMG={};'
+assert body.count(LF)==1
+body=body.replace(LF,'const LIFE_URL="star/",LIFE_ST=%s,LIFE_IMG=%s;'%(json.dumps(_st,ensure_ascii=False,separators=(',',':')),open(os.path.join(_sd,'thumbs-s.json')).read()))
 # 3.21: ليلة الألف. ملفا fest/ ببصمة في الاسم، ونهاية الاحتفال والعدّ في سطر واحد: tools/fest/when.json
 import datetime
 KFD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fest')
@@ -156,7 +163,7 @@ BAR=('<script>try{var u=JSON.parse(localStorage.getItem("ufuq-set")||"{}")||{},d
 out=('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+SIG+'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
  '<meta name="author" content="خالد يزيد العنزي، تركي عبدالكريم الدغيمان"><meta name="copyright" content="© 2026 خالد يزيد العنزي وتركي عبدالكريم الدغيمان. جميع الحقوق محفوظة.">'
  '<meta name="description" content="أفق الذكاء: موسوعة عربية لعلوم الفلك والفضاء ودور الذكاء الاصطناعي فيها، ببحث فوري ومواضيع وأدوات ومختبر واختبارات.">'
- '<meta name="theme-color" content="#0b0822"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="ar" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="en" href="https://ufuq-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://ufuq-ai.github.io/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أفق"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="أفق الذكاء"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://ufuq-ai.github.io/"><meta property="og:title" content="أفق الذكاء · موسوعة عربية للفلك والفضاء"><meta property="og:description" content="موسوعة الفضاء بالعربية: اسأل سؤالًا، واقرأ جوابًا قصيرًا بمصدره. 363 معلومة موثقة بمصادرها، وألعاب، وورشة تطلق منها صاروخك. مشروع طلابي."><meta property="og:image" content="https://ufuq-ai.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="أفق الذكاء: موسوعة عربية للفلك والفضاء والذكاء الاصطناعي"><meta name="twitter:card" content="summary_large_image">'
+ '<meta name="theme-color" content="#0b0822"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="canonical" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="ar" href="https://ufuq-ai.github.io/"><link rel="alternate" hreflang="en" href="https://ufuq-ai.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://ufuq-ai.github.io/"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أفق"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta property="og:type" content="website"><meta property="og:site_name" content="أفق الذكاء"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://ufuq-ai.github.io/"><meta property="og:title" content="أفق الذكاء · موسوعة عربية للفلك والفضاء"><meta property="og:description" content="موسوعة الفضاء بالعربية: اسأل سؤالًا، واقرأ جوابًا قصيرًا بمصدره. 380 معلومة موثقة بمصادرها، وألعاب، وورشة تطلق منها صاروخك. مشروع طلابي."><meta property="og:image" content="https://ufuq-ai.github.io/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="أفق الذكاء: موسوعة عربية للفلك والفضاء والذكاء الاصطناعي"><meta name="twitter:card" content="summary_large_image">'
  +SPLASH+BAR+LDJSON+
  '<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
  +head+'</head><body>'+body+GUARD+COPYSRC+SW+GC+'</body></html>')
@@ -205,10 +212,12 @@ for p in sys.argv[1:]:
         sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'me'))
         import build as me_build
         print('me/ (facts, bytes):',me_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
-        import importlib.util
+        import importlib.util;ROOT0=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         _sp=importlib.util.spec_from_file_location('sky_build',os.path.join(os.path.dirname(os.path.abspath(__file__)),'sky','build.py'));sky_build=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(sky_build)
         print('sky/ (visits, bytes):',sky_build.build(src,extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
-        SEO=SEO+['me/','sky/']
+        _sp=importlib.util.spec_from_file_location('star_build',os.path.join(os.path.dirname(os.path.abspath(__file__)),'star','build.py'));star_build=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(star_build)
+        print('star/ (bytes):',star_build.build(ROOT0,os.path.join(ROOT0,'star'),extra=SIG+GC+SW.replace('register("sw.js")','register("../sw.js")')))
+        SEO=SEO+['me/','sky/','star/']
 last=max(re.findall(r'date:"(\d{4}-\d{2}-\d{2})"',cl))
 SITEMAP=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
  '  <url>\n    <loc>https://ufuq-ai.github.io/</loc>\n    <lastmod>'+last+'</lastmod>\n  </url>\n'

@@ -54,6 +54,8 @@ jobs:
         run: cd tools/tests && node me.js --webkit | tee -a ../../results.txt
       - name: سماء أفق (3.20، كروم وسفاري)
         run: cd tools/tests && (node sky.js; node sky.js --only=webkit) | tee -a ../../results.txt
+      - name: نجمتك تعيش (4.1، كروم وسفاري)
+        run: cd tools/tests && (node star.js; node star.js --only=webkit) | tee -a ../../results.txt
       - name: احتفال الألف وصيده والعدّ ولحظة نهايته (3.21)
         run: cd tools/tests && (node fest.js; node fest.js --only=webkit) | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
