@@ -1039,7 +1039,7 @@ await t('speed: search works the moment the page opens, before the index is warm
    const src=fs.readFileSync(path.join(ROOT,'tools/src/ai-horizon.html'),'utf8'),site=fs.readFileSync(path.join(process.cwd(),'site.html'),'utf8');
    return en===''&&src.includes('const MINI_URL="",MINI_VER=""')&&/const MINI_URL="ai\/",MINI_VER="[0-9a-f]{12}"/.test(site)||{en};});
  await t('offline file (2.6) leaves ai/ to the page and keeps the saved small brain',async()=>{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
-   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v5"')&&sw.includes('"./me/"')&&sw.includes('"./sky/"')||'sw.js';});
+   return sw.includes('u.pathname.startsWith("/ai/")')&&sw.includes('k !== MINI')&&sw.includes('MINI = "ufuq-mini"')&&sw.includes('const CACHE = "ufuq-v6"')&&sw.includes('"./me/"')&&sw.includes('"./sky/"')&&sw.includes('"./star/"')||'sw.js';});
  await t('privacy line names the small brain (2.6)',async()=>{await p.goto(base+'#about');await p.waitForTimeout(200);const tx=await p.textContent('#view');
    return tx.includes('و«مخ أفق الصغير» في «اسأل أفق» يفهم سؤالك داخل جهازك، فلا يُرسل سؤالك إلى أي مكان، ونعدّ فقط كم مرة حُمّل وكم مرة وجد جوابًا')||tx.slice(0,100);});}
 // 2.6 «اصنع ذكاءك بنفسك» (#myai): نموذج لغوي صغير يتعلم من الصفر في المتصفح (المخ رقم 1 يتعلم بالطريقة نفسها كل مرة)
@@ -1151,7 +1151,7 @@ await t('3.17 team pages: locked until found, 4 taps do nothing, 5 fast taps ope
   await p.goto(base+'#khalid');await p.waitForTimeout(250);const kb=await p.evaluate(()=>!!document.querySelector('.tm-khalid.tm-both'));
   await p.screenshot({path:'shots/chromium-tm3-khalid-both.jpg',fullPage:true,quality:70});
   await p.evaluate(()=>localStorage.removeItem('ufuq-team'));await p.emulateMedia({reducedMotion:'no-preference'});
-  const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===5&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')&&k.more===true
+  const ok=locked==='#home'&&four==='#home'&&k.h==='#khalid'&&k.h1==='خالد يزيد العنزي'&&!k.both&&k.fit&&k.stats.length===3&&k.stats.every(n=>n>0)&&k.orbit===6&&/خالد/.test(k.title)&&/1 من/.test(k.prog||'')&&k.more===true
     &&tr.h==='#turki'&&tr.h1==='تركي عبدالكريم الدغيمان'&&tr.both&&tr.whole&&tr.story===4&&tr.said&&tr.fit&&kb;
   return ok||{locked,four,k,tr,kb};});
 console.log(log.join('\n'));await b.close();})();

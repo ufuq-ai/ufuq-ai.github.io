@@ -4871,10 +4871,10 @@
   {
    "id": "K373",
    "t": "What is “Your Star Lives”, and how does time pass in it?",
-   "a": "It is a page on AI Horizon, in Arabic for now, where you choose a star that is born right then and lives on while you are away. Each of your days equals 100 million years of its life: the massive blue one lives for an hour and 40 minutes and then explodes, the Sun-like one lives 123 days, and the small red one lives 383 years. It does not die because you were away, but because its fuel ran out. Its type and time of birth are kept on your device only, so add AI Horizon to your home screen or keep the star's code so you don't lose it.",
+   "a": "It is a page on AI Horizon, in Arabic for now, where you choose a star that is born right then and lives on while you are away. Each of your days equals 100 million years of its life: the massive one lives for an hour and 40 minutes and then explodes, the Sun-like one lives 123 days, and the small one lives 383 years. It does not die because you were away, but because its fuel ran out. Its type and time of birth are kept on your device only, so add AI Horizon to your home screen or keep the star's code so you don't lose it.",
    "ar": {
     "t": "ما «نجمتك تعيش»؟ وكيف يمشي الوقت فيها؟",
-    "a": "صفحة في أفق تختار فيها نجمة تولد الآن، وتعيش وأنت غائب. كل يوم عندك يساوي 100 مليون سنة من عمرها: الزرقاء الضخمة تعيش ساعة و40 دقيقة ثم تنفجر، والتي مثل الشمس 123 يومًا، والحمراء الصغيرة 383 سنة. ولا تموت لأنك غبت، بل لأن وقودها انتهى. ونحفظ نوعها ووقت ولادتها في جهازك فقط، فثبّت أفق على شاشتك أو احتفظ بكودها حتى لا تضيع.",
+    "a": "صفحة في أفق تختار فيها نجمة تولد الآن، وتعيش وأنت غائب. كل يوم عندك يساوي 100 مليون سنة من عمرها: النجمة الضخمة تعيش ساعة و40 دقيقة ثم تنفجر، والتي مثل الشمس 123 يومًا، والصغيرة 383 سنة. ولا تموت لأنك غبت، بل لأن وقودها انتهى. ونحفظ نوعها ووقت ولادتها في جهازك فقط، فثبّت أفق على شاشتك أو احتفظ بكودها حتى لا تضيع.",
     "tag": ""
    }
   },
@@ -4944,7 +4944,7 @@
    "a": "Ten million years at most, roughly. The Spitzer telescope looked at young stars like the Sun, and around the ones past that age it did not find enough gas to make a planet like Jupiter. So gas planets either form early or not at all. Earth needed longer, tens of millions of years.",
    "ar": {
     "t": "كم يحتاج كوكب مثل المشتري حتى يتكوّن؟",
-    "a": "عشرة ملايين سنة على الأكثر تقريبًا. رصد تلسكوب سبيتزر نجومًا شابة تشبه الشمس، ولم يجد حول ما تجاوز منها هذا العمر غازًا يكفي لصنع كوكب مثل المشتري. فالكواكب الغازية إما تتكوّن مبكرًا أو لا تتكوّن. أما الأرض فاحتاجت زمنًا أطول، عشرات الملايين من السنين.",
+    "a": "عشرة ملايين سنة على الأكثر تقريبًا. رصد تلسكوب سبيتزر نجومًا شابة تشبه الشمس، ولم يجد حول ما تجاوز منها هذه المدة غازًا يكفي لصنع كوكب مثل المشتري. فالكواكب الغازية إما تتكوّن مبكرًا أو لا تتكوّن. أما الأرض فاحتاجت زمنًا أطول، عشرات الملايين من السنين.",
     "tag": "تقدير"
    }
   }
