@@ -102,7 +102,7 @@ function aqTopic(id,n){const v=AQ.EV.get(id),q=n?aqEnts(n):[],t=v?aqEnts(v.tt.tr
 function aqParts(q){const P=String(q).split(/[؟?!.،؛,\n]+|\s(?=و(?:كم|متى|ليش|ليه|كيف|وش|ايش|وين|هل|لماذا|ما)\s)/).map(aqN).filter(x=>x.split(" ").length>=2);return P.length>1?P.slice(0,6):[];}
 /* ctx: {n: السؤال السابق كما فُهم، topic} */
 function aqUnderstand(q,ctx){
-  let n=aqN(q);const n0=n;let m;while((m=n.match(AQ_LEAD))&&n.length>m[0].length)n=n.slice(m[0].length);
+  let n=aqN(q);if(ctx&&/^\S+$/.test(n)){const z=n.replace(/^و?بال/,"وال").replace(/^و?لل/,"وال");if(z!==n&&aqEnts(z).length)n=z;}const n0=n;let m;while((m=n.match(AQ_LEAD))&&n.length>m[0].length)n=n.slice(m[0].length);
   if(!n)return null;
   const W=n.split(" "),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),T=aqTok(n);let A=aqRank(n);if(W.length>=8&&A.top.s<.25)for(const p of aqParts(q)){const x=aqRank(p);if((aqTypes(p.split(" ")).length||aqEnts(p).length)&&x.top.s>=.8&&x.top.s>A.top.s+.3)A=x;}
   /* «المشتري أكبر ولا زحل؟»: مقارنة، وجوابها في جدول الكواكب. و«الشمس أكبر ولا الأرض؟» في معلومة الشمس */
@@ -117,14 +117,14 @@ function aqUnderstand(q,ctx){
     const X=Es.length===1?Es[0]:!Es.length&&E.length===1&&/^وال/.test(n0)?E[0]:"";
     if(X&&!bare.length&&!aqTypes(W).length&&W.length<=3&&ctx.n&&X!==ctx.topic){let ap=0;
       /* الجواب السابق من جدول الكواكب؟ فالسؤال نفسه عن كوكب ثانٍ جوابه في الجدول نفسه */
-      if(/^K34[0-5]$/.test(ctx.id)&&AQ_PLN.has(X)&&!(X==="القمر"&&/K34[124]/.test(ctx.id))){const t={id:ctx.id,p:1,s:.95,f:null},nn=aqN(aqAliases(ctx.topic).reduce((z,a)=>z.split(a).join(" "),ctx.n)).replace(/\s+/g," ").trim()+" "+aqN(X);return Object.assign({},A,{n:nn,E:aqEnts(nn),top:t,c:[t],via:"swap",alone:A});}
+      if(/^K34[0-5]$/.test(ctx.id)&&AQ_PLN.has(X)&&!(X==="القمر"&&/K34[124]/.test(ctx.id))){const t={id:ctx.id,p:1,s:.95,f:null},nn=(" "+ctx.n+" ").split(" ").filter(w=>!aqEnts(w).some(e=>AQ_PLN.has(e))).join(" ").trim()+" "+aqN(X);return Object.assign({},A,{n:nn,E:aqEnts(nn),top:t,c:[t],via:"swap",alone:A});}
       let s=" "+ctx.n+" ",ok=0;for(const a of aqAliases(ctx.topic))for(const p of ["","و","ب","ل"]){let x=p+a;if(p==="ل"&&a.startsWith("ال"))x="لل"+a.slice(2);if(!ok&&s.includes(" "+x+" ")){const b=aqN(X);s=s.replace(" "+x+" "," "+(p==="ل"&&b.startsWith("ال")?"لل"+b.slice(2):p+b)+" ");ok=1;}}
       if(!ok&&ctx.n.split(" ").length<=6){s=" "+ctx.n+" "+aqN(X);ok=ap=1;}
       if(ok){const B=aqRank(s.replace(/\s+/g," ").trim());const v=B.top&&AQ.EV.get(B.top.id);if(v&&(B.top.id!==ctx.id||aqIn(v.a,ctx.topic)&&aqIn(v.a,X))&&aqIn(ap?v.tt:v.txt+v.a,X)&&B.top.s>=.3){R=B;via="swap";}
         /* فهمنا السؤال («كم قمر للمريخ») وما عندنا جوابه: نقولها، ولا نجيب عن غيره */
         else if(!ap&&v&&!AQ_GEN.has(ctx.topic)&&aqTypes(ctx.n.split(" ")).length){R=B;B.top.s=Math.min(B.top.s,.1);via="swap";}}}
     /* «كم حجمه؟»: نكمل السؤال بالموضوع */
-    else if((!Es.length||ref)&&(T.length<=4)&&!(E.length&&!W.some(aqPron)&&A.top.s>=.2)){
+    else if((!Es.length||ref)&&(T.length<=4)&&!(E.length&&!ref&&!W.some(aqPron)&&(A.top.s>=.2||W.length>2))){
       const pr=W.some(aqPron),wa=/^و(?:كم|متي|ليش|ليه|كيف|وش|ايش|وين|اين|هل|مين|من|ماذا|لماذا|اي)/.test(n0),B=aqRank(n+" "+aqN(ctx.topic));
       let v=B.top&&AQ.EV.get(B.top.id);const on=v&&(aqIn(v.txt+v.a,ctx.topic)||v.tt.includes(" "+aqN(ctx.topic)+" "));
       /* الجواب وحده عن شي ما ذكره السؤال؟ يعني إنه تخمين */
@@ -134,7 +134,7 @@ function aqUnderstand(q,ctx){
       if(B.top&&B.top.id===ctx.id){B.top.s*=.55;B.c.sort((a,b)=>b.s-a.s);B.top=B.c[0];}
       /* «يوجع؟» كلمة ما نعرفها، و«طيب متى» وجوابنا بلا وقت: ما نجيب بالتخمين */
       if(v){const ty=aqTypes(W),x=aqN(v.e.a);if(bare.length||/ (?:مره|مرات|واحد|وحده)$/.test(n0)?(bare.every(t=>!t.known||W.length===1&&t.f.length)&&!ty.length||W.length<=2&&/ (?:مره|مرات|واحد|وحده)$/.test(n0)):ty.length===1&&(ty[0]==="@متي"&&!/\d{4}|[0-9] (?:سنه|سنوات|مليار\S* سنه|مليون سنه|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)|ليله|بعد نحو/.test(x)||ty[0]==="@كم"&&!/\d/.test(x)))B.top.s=Math.min(B.top.s,.1);}
-      if(on&&(!A.top||A.top.s<.3||B.top.s>=A.top.s+(ref&&B.top.id===A.top.id?-.4:pr?-.6:guess&&!ref?-.35:wa?0:.1))){R=B;via="topic";}}}
+      if(on&&(!A.top||A.top.s<.3||B.top.s>=A.top.s+(ref&&B.top.id===A.top.id?-2:pr?-.6:guess&&!ref?-.35:wa?0:.1))){R=B;via="topic";}}}
   return Object.assign(R,{via,alone:A});}
 /* ===== في الموقع ===== الملفان ai/aq.json وai/aq.bin (يكتبهما tools/ai/aq/build.sh) يُجلبان مع بنك الصيغ عند فتح «اسأل أفق».
    إن لم يصلا (شبكة ضعيفة، أو نسخة بلا AQ_URL) يبقى البحث القديم بالكلمات مكانه. ولا يُرسل السؤال إلى أي مكان */
@@ -172,7 +172,15 @@ const AQ_PLT={K340:[x=>"قطر "+x+": ","عطارد 4,879 كيلومترًا|ا�
 function aqPlanet(id,R){const P=AQ_PLT[id];if(!P)return "";const E=aqEnts(R.n).filter(x=>x!=="الشمس"&&P[1].split("|").some(r=>r.startsWith(x+" ")));
   const z=x=>P[1].split("|").find(r=>r.startsWith(x+" ")).slice(x.length+1),k=x=>parseFloat(z(x).replace(/,/g,"").replace(/^\D+/,""))*(z(x).includes("تحت الصفر")?-1:1);return E.slice(0,2).sort((a,b)=>k(b)-k(a)).map(x=>P[0](x)+z(x)).join("\n");}
 /* معلومات عن موضوع الجواب للأسئلة التالية: ما في عنوانها اسمه، والأقرب مكانًا في الموسوعة أولًا */
+let AQ_NR=null;
+/* الأقرب معنى: كلمات مشتركة نادرة، ومعها قرب المعلومتين في المخ نفسه */
+function aqNear(e){if(!AQ_NR){const M=AQ.T.C,df={},wd=(s)=>new Set(aqN(s).split(" ").filter(w=>w.length>2).map(aqStem)),E=KB.map(x=>({x,W:wd(x.t+" "+x.k+" "+x.a),H:wd(x.t+" "+x.k)}));
+    for(const o of E)o.W.forEach(w=>df[w]=(df[w]||0)+1);const wt=w=>{const v=Math.log(KB.length/df[w]);return v>2?v*v:0;};
+    for(const o of E){let s=0;o.W.forEach(w=>s+=wt(w));o.n=Math.sqrt(s)||1;const i=AQ.ids.indexOf(o.x.id);o.v=[];let q=0;if(i>=0)for(let k=0;k<M.c;k++){const y=M.q[i*M.c+k];o.v.push(y);q+=y*y;}q=Math.sqrt(q)||1;o.v=o.v.map(y=>y/q);}AQ_NR={E,wt};}
+  const {E,wt}=AQ_NR,a=E.find(o=>o.x===e);if(!a)return [];
+  return E.filter(o=>o!==a&&o.x.c!=="glossary").map(o=>{let s=0;a.W.forEach(w=>{if(o.W.has(w))s+=wt(w)*(a.H.has(w)&&o.H.has(w)?1.5:a.H.has(w)||o.H.has(w)?1:.4);});return [s/(a.n*o.n)+.5*a.v.reduce((z,y,k)=>z+y*(o.v[k]||0),0),o.x];}).sort((x,y)=>y[0]-x[0]).slice(0,14).map(x=>x[1]);}
 function aqMore(topic,e,n,skip){const L=[],i0=e?KB.indexOf(e):0,ok=x=>x!==e&&x.t.length<=70&&!CHAT.seen.has(x.id)&&!(skip&&skip.includes(x))&&x.c!=="glossary";
+  if(e&&AQ.ok){const o=aqNear(e).filter(ok).slice(0,n);if(o.length===n)return o;}
   if(topic)KB.forEach((x,i)=>{const v=AQ.EV.get(x.id);if(v&&ok(x)&&aqAliases(topic).length&&aqIn(v.tt,topic))L.push([Math.abs(i-i0),x]);});
   L.sort((a,b)=>a[0]-b[0]);const out=L.slice(0,n).map(x=>x[1]);
   if(out.length<n&&e){const s=KB.filter(x=>x.c===e.c),i=s.indexOf(e);for(let d=1;out.length<n&&d<10;d++)[s[i+d],s[i-d]].forEach(x=>{if(x&&out.length<n&&ok(x)&&!out.includes(x))out.push(x);});}
@@ -212,7 +220,7 @@ function aqTurn(bubble,q,lead){
     bubble.classList.remove("thinking");bubble.replaceChildren();bubble.classList.add("aqa");if(lead)bubble.append(aqP("lead",lead));bubble.append(aqP("aq-q","ماذا تريد أن تعرف عن "+E[0]+"؟"));
     CHAT.aq={n,id:"",topic:E[0]};CHAT.subj={ent:"",s:E[0]};CHAT.last={e:null,q:raw,rel:[],subj:CHAT.subj,ask:1};aqOpts(bubble,AQ_BARE[E[0]].split(" ").map(i=>KB_BY_ID[i]).filter(Boolean));askCount("ask");return;}
   if(two&&!R.via&&E.length===1&&AQ_BARE[E[0]]&&!Tw.length&&!aqTypes(W).length&&R.top.s<.7){const e=KB_BY_ID[AQ_BARE[E[0]].split(" ")[0]];CHAT.subj=chatSubj(raw);return aqAnswer(bubble,aqHits(e.t,null),e.t,lead);}
-  let ld=lead;if(R.via==="topic"&&CHAT.aq)ld=(lead?lead+" ":"")+"نكمل عن "+CHAT.aq.topic+":";else if(R.via==="swap")ld=(lead?lead+" ":"")+"السؤال نفسه عن "+(E.find(x=>x!==CHAT.aq.topic)||"")+":";
+  let ld=lead;if(R.via==="topic"&&CHAT.aq)ld=(lead?lead+" ":"")+"نكمل عن "+CHAT.aq.topic+":";else if(R.via==="swap")ld=(lead?lead+" ":"")+"السؤال نفسه عن "+(E.find(x=>x!==CHAT.aq.topic)||R.E[R.E.length-1]||"")+":";
   if(R.via&&aqAns(R)&&L&&L.e&&L.e.id===R.top.id&&!aqPlanet(R.top.id,R)){const m=aqMore(CHAT.aq.topic,L.e,3).map(e=>e.t);const P=aqSents(L.e.a),b=P[aqBest(L.e,R)].replace(AQ_AND,"").trim();return reply("هذا في جوابي السابق: "+b+(m.length?"\nوهذه أسئلة قريبة:":""),m);}
   CHAT.subj=chatSubj(R.via==="topic"&&CHAT.aq?CHAT.aq.topic:raw);
   aqAnswer(bubble,hits,raw,ld);}

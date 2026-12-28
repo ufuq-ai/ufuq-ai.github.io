@@ -121,6 +121,10 @@ jobs:
           cd tools/tests; export ASK_IMG=1; a=0
           node ask_ui.js | tee ask_ui.txt || a=1
           node ask_ui.js --webkit | tee -a ask_ui.txt || a=1
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          python3 ../preview/ask.py /tmp/pv origin/main
+          node preview_ui.js /tmp/pv || a=1
+          node preview_ui.js /tmp/pv --webkit || a=1
           exit $a
       - name: رفع الصور
         if: ${{ always() }}

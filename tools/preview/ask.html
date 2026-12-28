@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>«اسأل أفق» قبل وبعد</title>
+<meta name="claude:search" content="معاينة خاصة لـ«اسأل أفق»، مساعد موسوعة أفق الذكاء للفلك. تكتب سؤالك بالعامية فيجيبك المساعد الجديد، وزر «القديم» يسأل النسخة الحالية السؤال نفسه للمقارنة. شكلها ليلي بنفسجي، وفيها قائمة أسئلة جاهزة للتجربة.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#0b0822;overflow:hidden;color-scheme:dark}body{display:flex;flex-direction:column;height:100dvh}
+#b{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(4px + env(safe-area-inset-top,0px)) 12px 4px;font:500 15px/1.3 system-ui,"SF Arabic",sans-serif;color:#cfc4f5}
+button{font:inherit;color:inherit;border:0;background:none;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#s{display:flex;background:#1a1240;border-radius:999px}#s button[aria-pressed=true]{background:linear-gradient(100deg,#7b46ff,#c23fbd);color:#fff;font-weight:700}
+#p{font:inherit;font-size:16px;color:#fff;background:#1a1240;border:1px solid #4a3a8c;border-radius:999px;min-height:44px;padding:0 12px;flex:1;min-width:0;max-width:260px}button:focus-visible,#p:focus-visible{outline:2px solid #c4abff;outline-offset:2px}
+#w{flex:1;position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0822}iframe[hidden]{display:none}</style></head>
+<body><div id="b"><div id="s" role="group" aria-label="القديم أو الجديد"><button type="button" data-v="before" aria-pressed="false">القديم</button><button type="button" data-v="after" aria-pressed="true">الجديد</button></div>
+<select id="p" aria-label="أسئلة جاهزة"><option value="">أسئلة جاهزة</option></select></div>
+<div id="w"><iframe id="after" title="«اسأل أفق» الجديد" src="after.html" allow="fullscreen; clipboard-write"></iframe><iframe id="before" title="«اسأل أفق» الحالي" hidden allow="fullscreen; clipboard-write"></iframe></div>
+<script>{
+const $=i=>document.getElementById(i),F={after:$('after'),before:$('before')},S=[...document.querySelectorAll('#s button')],rdy={},wait={};let cur='after',H=[];
+/* كل سطر محادثة: السؤال، ثم ما يكمله */
+const Q=['ليش السما زرقا','المشتري اكبر ولا زحل','وش هو الثقب الاسود > كيف صوروه','كم حراره عطارد > والزهره > وليش','كم واحد مشى على القمر','وش بيصير لو اختفت الشمس','لييييش بلوتو مو كوكب','نقدر نرجع بالزمن؟','كم عمر ميسي','الشمس'];
+const p=$('p');Q.forEach(q=>{const o=document.createElement('option');o.value=q;o.textContent=q.replace(/ > /g,'، ');p.append(o)});
+const send=(v,L)=>{if(!L.length)return;if(rdy[v])F[v].contentWindow.postMessage({ask:L},'*');else wait[v]=L};
+const last=()=>{const a=H.slice(-1);return a.length&&a[0].split(/\s+/).length<=3?H.slice(-2):a};
+const show=v=>{const same=v===cur;cur=v;S.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));for(const k in F)F[k].hidden=k!==v;if(v==='before'&&!F.before.getAttribute('src'))F.before.src='before.html';return same};
+S.forEach(b=>b.onclick=()=>{if(!show(b.dataset.v))send(cur,last())});
+p.onchange=()=>{if(!p.value)return;const L=p.value.split(' > ');H=L.slice();send(cur,L);p.value=''};
+addEventListener('message',e=>{const v=Object.keys(F).find(k=>F[k].contentWindow===e.source);if(!v||!e.data)return;
+ if(e.data.ready){rdy[v]=1;if(wait[v]){send(v,wait[v]);wait[v]=null}}
+ if(e.data.asked&&v===cur)H.push(String(e.data.asked).slice(0,300))});
+}</script></body></html>
