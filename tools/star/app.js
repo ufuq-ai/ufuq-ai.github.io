@@ -38,7 +38,8 @@ function frame(ts){requestAnimationFrame(frame);if(document.hidden)return;const 
     if(++n%50===0&&n<700){const a0=performance.now();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));const c0=performance.now()-a0;cost=cost?cost*.5+c0*.5:c0;if(cost>19&&q>.42){q*=.80;cost=0;resize();}}}
   else fall(s,R,cy);
   G.draw({col:V.tint||(V.bh>4?[.62,.5,1]:s.A),amt:V.amt*(V.bh>4?.55:1),x:W/2,y:cy,t:RM?3:t,to:V.era,from:V.from,k:V.ek,moon:V.moon,d:V.d,ring:V.ringA>.02?V.ring*sc:0,ringA:V.ringA,rock:V.rock,seven:V.seven,hop:V.hop,peek:V.peek,veil:V.veil});}
-let FB="";function fall(s,R,cy){/* الصورة ثابتة المقاس وتُكبَّر بالتحويل وحده، فلا يعاد رسمها كل لقطة */const i=$("#fb"),h=!V.t||R<1;if(i.hidden!==h)i.hidden=h;if(!FB)document.body.style.background="linear-gradient(#0b0822,#2a1266 60%,#07051a)";if(V.t&&FB!==V.t){FB=V.t;i.src=IMG[V.t];}else FB=FB||"-";if(!h)i.style.transform="translate("+W/2+"px,"+cy+"px) translate(-50%,-50%) scale("+(R/64).toFixed(3)+")";}
+let FB="";const NIL="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function fall(s,R,cy){/* الصورة ثابتة المقاس وتُكبَّر بالتحويل وحده، فلا يعاد رسمها كل لقطة. والثقب والقزم دائرتان */const i=$("#fb"),e=V.bh>1?"bh":V.wd>.5?"wd":"",r=e==="bh"?V.bh*Math.min(Math.min(W,520)/390,H/760):R,h=!V.t||r<1;if(i.hidden!==h)i.hidden=h;if(!FB)document.body.style.background="linear-gradient(#0b0822,#2a1266 60%,#07051a)";const k=V.t?V.t+e:"-";if(FB!==k){FB=k;i.className=e;if(V.t)i.src=e?NIL:IMG[V.t];}if(!h)i.style.transform="translate("+W/2+"px,"+cy+"px) translate(-50%,-50%) scale("+(r/64).toFixed(3)+")";}
 /* حركات */
 const TW=new Set();function tick(ts){for(const w of [...TW]){w.s=w.s||ts;const k=clamp((ts-w.s)/w.ms,0,1);w.f(w.e(k));if(k>=1){TW.delete(w);w.r();}}}
 const E={l:x=>x,io,o:x=>1-Math.pow(1-x,3),i:x=>x*x*x,b:x=>1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
