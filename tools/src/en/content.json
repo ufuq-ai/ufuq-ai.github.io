@@ -5307,6 +5307,46 @@
     "a": "ليس اليوم. سيحتاج إلى مسكن يحميه من الإشعاع والبرد، وإلى أكسجين وماء يصنعهما هناك، وقد يغيب الطاقم سنتين إلى ثلاث. وأثبت جهاز MOXIE في مركبة بيرسيفيرانس أن صنع الأكسجين على المريخ ممكن، لكن بكمية صغيرة جدًا حتى الآن.",
     "tag": ""
    }
+  },
+  {
+   "id": "K417",
+   "t": "Why can't we see the stars during the day?",
+   "a": "Because Earth's air scatters sunlight across the whole sky, so the sky becomes brighter than the faint light of the stars. The stars are above us in the daytime too, but we cannot pick them out against that glare.",
+   "ar": {
+    "t": "لماذا لا نرى النجوم في النهار؟",
+    "a": "لأن هواء الأرض يشتت ضوء الشمس في السماء كلها، فتصير السماء أسطع من ضوء النجوم الخافت. فالنجوم موجودة فوقنا في النهار أيضًا، لكننا لا نستطيع تمييزها وسط هذا السطوع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K418",
+   "t": "Where does the Sun go at night, and what causes day and night?",
+   "a": "The Sun does not go anywhere; we are the ones who turn. The Earth spins, so when your place faces the Sun it is day for you, and when it turns away from it night falls, while it is day for others on the other side of the Earth.",
+   "ar": {
+    "t": "أين تذهب الشمس في الليل؟ وكيف يحدث الليل والنهار؟",
+    "a": "لا تذهب الشمس إلى أي مكان، بل نحن من ندور. تدور الأرض حول نفسها، فحين يواجه مكانك الشمس يكون النهار عندك، وحين يبتعد عنها يصير الليل، ويكون النهار عند غيرك في الجهة الأخرى من الأرض.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K419",
+   "t": "Why does the Moon seem to follow us?",
+   "a": "Because it is very far away. When you move in a car, trees and houses rush past because they are close to you, but the Moon's place hardly changes in your eyes however far you go, so it looks as if it is following you.",
+   "ar": {
+    "t": "لماذا يبدو القمر كأنه يمشي معنا؟",
+    "a": "لأنه بعيد جدًا. حين تتحرك بالسيارة تمر بك الأشجار والبيوت سريعًا لأنها قريبة منك، أما القمر فلا يكاد يتغير مكانه في عينك مهما مشيت، فيبدو كأنه يلحقك.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K420",
+   "t": "Why are planets round?",
+   "a": "Because of gravity. A planet's gravity pulls its material toward the center equally from all sides, so it becomes a sphere. But its spin makes it slightly wider around the middle: Saturn is 10.7% thicker there, and Jupiter 6.9%.",
+   "ar": {
+    "t": "لماذا الكواكب كروية؟",
+    "a": "بسبب الجاذبية. فجاذبية الكوكب تشدّ مادته نحو المركز بالتساوي من كل الجهات، فيصير كرة. لكن دورانه يجعله أعرض قليلًا عند الوسط: زحل أعرض هناك بنسبة 10.7%، والمشتري بنسبة 6.9%.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -5399,6 +5439,7 @@
   "المتحف الأمريكي للتاريخ الطبيعي": "American Museum of Natural History",
   "هيئة المسح الجيولوجي الأمريكية": "U.S. Geological Survey",
   "ناسا (مختبر الدفع النفاث)": "NASA Jet Propulsion Laboratory",
+  "StarDate (مرصد ماكدونالد)": "StarDate (McDonald Observatory)",
   "ناسا (مركز غودارد)": "NASA Goddard",
   "متحف سميثسونيان للطيران والفضاء": "Smithsonian National Air and Space Museum",
   "المعهد الأمريكي للفيزياء": "American Institute of Physics",

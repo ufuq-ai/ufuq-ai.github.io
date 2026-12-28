@@ -15,3 +15,4 @@
 .aq-opt:active{transform:scale(.985)}.aq-opt:hover{background:color-mix(in srgb,var(--sky-accent) 18%,transparent)}.aq-opt:focus-visible{outline:3px solid #ffd796;outline-offset:2px}
 .aq-opt.no{min-height:44px;border-style:dashed;border-color:var(--sky-line);background:none;color:var(--sky-muted);font-size:.9rem}.aq-opt.no::after{content:none}
 .msg .aq-go{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;padding:8px 18px;border-radius:999px;background:var(--sky-accent);color:#170f30;font-weight:700;text-decoration:none}
+.msg .aq-lead.long{font-size:1.04rem;line-height:1.8}

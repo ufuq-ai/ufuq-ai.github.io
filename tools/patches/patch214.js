@@ -91,12 +91,13 @@ function aqRank(n){const r=aqCands(n);r.c.forEach(c=>c.s=c.nw||aqScore(c.f));con
 const AQ_REF=new Set("فيه فيها عنه عنها له لها منه منها عليه عليها عنده عندها حوله حولها هو هي هذا هذي هذه هناك داخله جواه جواها داخلها وراه فوقه واحد واحده وحده هم فيهم عليهم عندهم الجاي الجايه القادم القادمه اكثرهم منهم".split(" "));
 function aqPron(w){if(AQ_REF.has(w)||w[0]==="و"&&AQ_REF.has(w.slice(1)))return true;const m=w.match(/^(?:و|ب|ل)?(.{3,}?)(?:ها|هم|ه)$/);if(!m||/^(?:ال|وال|بال|لل)/.test(w))return false;
   const b=m[1];return AQ_VOC.has(b)&&!AQ_VOC.has("ال"+w.replace(/^و/,""))||/(?:وه|وها|ونه|ونها|نه|نها)$/.test(w)&&w.length>=5||b.endsWith("ت")&&AQ_VOC.has(b.slice(0,-1)+"ه")||AQ_VOC.has(b)&&/ها$/.test(w);}
+const AQ_PLN=new Set(["عطارد","الزهرة","الأرض","المريخ","المشتري","زحل","أورانوس","نبتون","بلوتو","القمر"]);
 const AQ_LEAD=/^(?:طيب|طب|اوك|اوكي|زين|حلو|تمام|يا افق|افق|و|بالنسبه|ل|عن|وعن|ماذا عن|وماذا عن|وش عن|وايش عن|كيف عن) +/;
 /* موضوع الجواب: عن مين كان الكلام */
 function aqTopic(id,n){const v=AQ.EV.get(id),q=n?aqEnts(n):[],t=v?aqEnts(v.tt.trim()):[],sp=x=>x.filter(e=>!AQ_GEN.has(e));
   if(v&&id[0]==="G")return v.e.t;
   const both=sp(q).filter(e=>v&&(aqIn(v.txt,e)||aqIn(v.a,e))),gen=n&&!/(?:اكبر|اصغر|اقرب|ابعد|احر|ابرد|اسرع|اول|اضخم|اطول|اقصر|المع)/.test(n)?q.find(e=>v&&aqIn(v.tt,e)):"";
-  return both[0]||gen||sp(t)[0]||sp(q)[0]||t[0]||q[0]||"";}
+  return both[0]||sp(q).find(e=>v&&v.tt.includes(aqN(e).replace(/^ال/,"")))||gen||sp(t)[0]||sp(q)[0]||t[0]||q[0]||"";}
 /* سؤال طويل فيه حكاية: يُجرَّب كل جزء منه وحده، ويفوز الجزء الواضح إن كان الكل غير واضح */
 function aqParts(q){const P=String(q).split(/[؟?!.،؛,\n]+|\s(?=و(?:كم|متى|ليش|ليه|كيف|وش|ايش|وين|هل|لماذا|ما)\s)/).map(aqN).filter(x=>x.split(" ").length>=2);return P.length>1?P.slice(0,6):[];}
 /* ctx: {n: السؤال السابق كما فُهم، topic} */
@@ -104,23 +105,36 @@ function aqUnderstand(q,ctx){
   let n=aqN(q);const n0=n;let m;while((m=n.match(AQ_LEAD))&&n.length>m[0].length)n=n.slice(m[0].length);
   if(!n)return null;
   const W=n.split(" "),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),T=aqTok(n);let A=aqRank(n);if(W.length>=8&&A.top.s<.25)for(const p of aqParts(q)){const x=aqRank(p);if((aqTypes(p.split(" ")).length||aqEnts(p).length)&&x.top.s>=.8&&x.top.s>A.top.s+.3)A=x;}
+  /* «المشتري أكبر ولا زحل؟»: مقارنة، وجوابها في جدول الكواكب. و«الشمس أكبر ولا الأرض؟» في معلومة الشمس */
+  if(Es.length===2&&W.length<=9&&Es.every(e=>AQ_PLN.has(e)||e==="القمر"||e==="الشمس")){const c=[[/(?:^| )(?:اكبر|اصغر|حجم)(?: |$)/,"K340"],[/(?:^| )(?:احر|ابرد|اسخن|ادفا|حراره)(?: |$)/,"K344"],[/(?:^| )(?:جاذبيه|جاذبيته|اثقل)(?: |$)/,"K345"],[!Es.includes("القمر")&&!/(?:^| )(?:لنا|عنا|منا|للارض|عن الارض)(?: |$)/.test(n)?/(?:^| )(?:ابعد|اقرب)(?: |$)/:/^$/,"K341"]].find(x=>x[0].test(n)),sun=Es.includes("الشمس"),cm=/(?:^| )(?:ولا|او|ام|من|و\S+|بين)(?: |$)/.test(n);
+    const id=c&&cm&&(!sun?c[1]:c[1]==="K340"?"K70":"");if(id&&AQ.EV.get(id)){A.top={id,p:1,s:.95,f:null};A.c=[A.top,...A.c.filter(x=>x.id!==id)];}}
   let R=A,via="";
   if(ctx&&ctx.topic&&W.length<=8){
-    const bare=T.filter(t=>!aqEnts(t.w).length);
+    const bare=T.filter(t=>!aqEnts(t.w).length&&!aqTypes([t.w]).length);
+    /* «وكم يبعد عن الشمس؟» بعد زحل: الشمس مرجع، والكلام عن زحل */
+    const ref=Es.length===1&&(Es[0]==="الشمس"||Es[0]==="الأرض")&&Es[0]!==ctx.topic&&AQ_PLN.has(ctx.topic)&&W.length<=6&&/(?:^| )(?:عن|حول|من|علي|الي) (?:الشمس|الارض)$|(?:^| )(?:للشمس|للارض|عنا)$/.test(n);
     /* «والمريخ؟»: السؤال السابق نفسه عن شي ثاني */
     const X=Es.length===1?Es[0]:!Es.length&&E.length===1&&/^وال/.test(n0)?E[0]:"";
     if(X&&!bare.length&&!aqTypes(W).length&&W.length<=3&&ctx.n&&X!==ctx.topic){let ap=0;
+      /* الجواب السابق من جدول الكواكب؟ فالسؤال نفسه عن كوكب ثانٍ جوابه في الجدول نفسه */
+      if(/^K34[0-5]$/.test(ctx.id)&&AQ_PLN.has(X)&&!(X==="القمر"&&/K34[124]/.test(ctx.id))){const t={id:ctx.id,p:1,s:.95,f:null},nn=aqN(aqAliases(ctx.topic).reduce((z,a)=>z.split(a).join(" "),ctx.n)).replace(/\s+/g," ").trim()+" "+aqN(X);return Object.assign({},A,{n:nn,E:aqEnts(nn),top:t,c:[t],via:"swap",alone:A});}
       let s=" "+ctx.n+" ",ok=0;for(const a of aqAliases(ctx.topic))for(const p of ["","و","ب","ل"]){let x=p+a;if(p==="ل"&&a.startsWith("ال"))x="لل"+a.slice(2);if(!ok&&s.includes(" "+x+" ")){const b=aqN(X);s=s.replace(" "+x+" "," "+(p==="ل"&&b.startsWith("ال")?"لل"+b.slice(2):p+b)+" ");ok=1;}}
       if(!ok&&ctx.n.split(" ").length<=6){s=" "+ctx.n+" "+aqN(X);ok=ap=1;}
-      if(ok){const B=aqRank(s.replace(/\s+/g," ").trim());const v=B.top&&AQ.EV.get(B.top.id);if(v&&(B.top.id!==ctx.id||aqIn(v.a,ctx.topic)&&aqIn(v.a,X))&&aqIn(ap?v.tt:v.txt+v.a,X)&&B.top.s>=.3){R=B;via="swap";}}}
+      if(ok){const B=aqRank(s.replace(/\s+/g," ").trim());const v=B.top&&AQ.EV.get(B.top.id);if(v&&(B.top.id!==ctx.id||aqIn(v.a,ctx.topic)&&aqIn(v.a,X))&&aqIn(ap?v.tt:v.txt+v.a,X)&&B.top.s>=.3){R=B;via="swap";}
+        /* فهمنا السؤال («كم قمر للمريخ») وما عندنا جوابه: نقولها، ولا نجيب عن غيره */
+        else if(!ap&&v&&!AQ_GEN.has(ctx.topic)&&aqTypes(ctx.n.split(" ")).length){R=B;B.top.s=Math.min(B.top.s,.1);via="swap";}}}
     /* «كم حجمه؟»: نكمل السؤال بالموضوع */
-    else if(!Es.length&&(T.length<=4)&&!(E.length&&!W.some(aqPron)&&A.top.s>=.2)){
+    else if((!Es.length||ref)&&(T.length<=4)&&!(E.length&&!W.some(aqPron)&&A.top.s>=.2)){
       const pr=W.some(aqPron),wa=/^و(?:كم|متي|ليش|ليه|كيف|وش|ايش|وين|اين|هل|مين|من|ماذا|لماذا|اي)/.test(n0),B=aqRank(n+" "+aqN(ctx.topic));
       let v=B.top&&AQ.EV.get(B.top.id);const on=v&&(aqIn(v.txt+v.a,ctx.topic)||v.tt.includes(" "+aqN(ctx.topic)+" "));
       /* الجواب وحده عن شي ما ذكره السؤال؟ يعني إنه تخمين */
       const av=A.top&&AQ.EV.get(A.top.id),guess=!av||aqEnts(av.tt.trim()).some(e=>!E.includes(e))||av.e.id[0]==="G";
+      /* «ومتى؟» والوقت مذكور في الجواب السابق نفسه */
+      const p=AQ.EV.get(ctx.id);if(!bare.length&&!Es.length&&aqTypes(W).join()==="@متي"&&p&&/(?:^|[^\d,.])(?:1[0-9]|20)\d\d(?![\d,])/.test(p.e.a)){R=Object.assign({},A,{top:{id:ctx.id,p:1,s:.9,f:null},c:[{id:ctx.id,p:1,s:.9,f:null}]});return Object.assign(R,{via:"topic",alone:A});}
       if(B.top&&B.top.id===ctx.id){B.top.s*=.55;B.c.sort((a,b)=>b.s-a.s);B.top=B.c[0];}
-      if(on&&(!A.top||A.top.s<.3||B.top.s>=A.top.s+(pr?-.6:guess?-.35:wa?0:.1))){R=B;via="topic";}}}
+      /* «يوجع؟» كلمة ما نعرفها، و«طيب متى» وجوابنا بلا وقت: ما نجيب بالتخمين */
+      if(v){const ty=aqTypes(W),x=aqN(v.e.a);if(bare.length||/ (?:مره|مرات|واحد|وحده)$/.test(n0)?(bare.every(t=>!t.known||W.length===1&&t.f.length)&&!ty.length||W.length<=2&&/ (?:مره|مرات|واحد|وحده)$/.test(n0)):ty.length===1&&(ty[0]==="@متي"&&!/\d{4}|[0-9] (?:سنه|سنوات|مليار\S* سنه|مليون سنه|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)|ليله|بعد نحو/.test(x)||ty[0]==="@كم"&&!/\d/.test(x)))B.top.s=Math.min(B.top.s,.1);}
+      if(on&&(!A.top||A.top.s<.3||B.top.s>=A.top.s+(ref&&B.top.id===A.top.id?-.4:pr?-.6:guess&&!ref?-.35:wa?0:.1))){R=B;via="topic";}}}
   return Object.assign(R,{via,alone:A});}
 /* ===== في الموقع ===== الملفان ai/aq.json وai/aq.bin (يكتبهما tools/ai/aq/build.sh) يُجلبان مع بنك الصيغ عند فتح «اسأل أفق».
    إن لم يصلا (شبكة ضعيفة، أو نسخة بلا AQ_URL) يبقى البحث القديم بالكلمات مكانه. ولا يُرسل السؤال إلى أي مكان */
@@ -138,13 +152,16 @@ function aqHits(q,ctx){aqReadyUp();if(!AQ_OK)return null;q=kRoute(q);const R=aqU
   const h=R.c.map(c=>({e:KB_BY_ID[c.id],score:c.s>=AQ_T.ans?5:c.s>=AQ_T.ask?2.5:1,rank:c.s*10,cov:c.s,str:1,wk:0,aq:c.s})).filter(x=>x.e);h.aq=R;return h.length?h:null;}
 /* الجملة التي فيها الجواب: أكثرها من كلمات السؤال النادرة، ومع «كم» رقم، ومع «متى» تاريخ، ومع «ليش» سبب */
 function aqSents(a){const p=[],re=/[.!؟?]+\s+/g;let s=0,m;while((m=re.exec(a))){p.push(a.slice(s,m.index+m[0].length));s=m.index+m[0].length;}if(s<a.length)p.push(a.slice(s));return p;}
-function aqBest(e,R){const P=aqSents(e.a);if(P.length<2)return 0;const T=R.T.filter(t=>t.known&&!aqEnts(t.w).length),ty=R.ty||[],mx=Math.max(3,...R.T.map(t=>t.wt));
+/* السؤال هو عنوان المعلومة نفسه؟ جوابه أول جملة فيها. وإلا نقدّم الجملة التي فيها المطلوب */
+function aqSame(e,R){const W=aqN(e.t).split(" "),tt=aqTypes(W),S=new Set(W.map(aqStem));const T=R.T.filter(t=>t.known),s0=aqN(aqSents(e.a)[0]);if((R.ty||[]).some(t=>t==="@كم"&&!/\d/.test(s0)||t==="@متي"&&!/\d{4}|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر|مليار|مليون/.test(s0)||/@(?:كم|متي|ليش|كيف)/.test(t)&&!tt.includes(t)))return false;let a=0,b=0;for(const t of T){a+=t.wt;b+=t.wt*aqHas(S,t);}return !a||b/a>=.6;}
+function aqBest(e,R){const P=aqSents(e.a);if(P.length<2)return 0;if(e.id==="K70"&&/اكبر|اصغر|حجم|قطر/.test(R.n))return 1;if(aqSame(e,R))return 0;const T=R.T.filter(t=>t.known&&!aqEnts(t.w).length),ty=R.ty||[],mx=Math.max(3,...R.T.map(t=>t.wt));
   const sc=P.map((s,i)=>{const S=new Set(aqN(s).split(" ").map(aqStem));let v=0;for(const t of T)v+=t.wt*aqHas(S,t);const x=aqN(s);
-    if(ty.includes("@كم")&&/\d/.test(s)||ty.includes("@متي")&&/\d{4}|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر|بعد نحو|مليار|مليون/.test(x)||ty.includes("@ليش")&&/(?:^| )(?:لان\S*|بسبب|سبب\S*|يعود|ولهذا|لذلك)/.test(x))v+=1.2*mx;
+    if(ty.includes("@كم")&&/\d/.test(s.replace(/(?:أبولو|أرتميس|فالكون|فوييجر) \d+|\d+ (?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)|(?:1[4-9]|20)\d\d(?![\d,.])/g,""))||ty.includes("@متي")&&/\d{4}|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر|بعد نحو|مليار|مليون/.test(x)||ty.includes("@ليش")&&/(?:^| )(?:لان\S*|بسبب|سبب\S*|يعود|ولهذا|لذلك)/.test(x))v+=1.2*mx;if(ty.includes("@متي")&&/(?:1[4-9]|20)\d\d/.test(x))v+=(/20[3-9]\d|202[7-9]/.test(x)?1.7:.5)*mx;
     return v-(i?.35*mx:0);});
   let b=0;sc.forEach((v,i)=>{if(v>sc[b])b=i;});return sc[b]>0?b:0;}
 /* جملة تبدأ بما يربطها بما قبلها («وهي…»، «لذلك…») لا تصلح أول الجواب، ولا تُسحب جملة تعتمد عليها التي بعدها */
-const AQ_LINK=/^[\s«"(]*(?:و(?!قود|حدة|كالة|ادي|زن|صل|يليام|يب)|ف(?!وي|الكون|وق|ي |كل|لكي|ير)|ثم|لكن|أما|بل |هذ|تلك|ذلك|لذلك|لهذا|وهكذا|هكذا|كما|أي |بعدها|حينها|هو |هي |هناك|منها|مثل|حتى|إلا|بهذ|بإ)/;
+const AQ_ZW="[\\s\\u200b-\\u200f\\u2060-\\u2064\\ufeff«\"(]*",AQ_AND=new RegExp("^"+AQ_ZW+"(?:ثم |و(?=[\\u200b-\\u200f\\u2060-\\u2064\\ufeff]*(?!جود|قود|حدة|كالة|ادي |زن |ليام|يليام|يب |فق |قت |سط |جه |قع |رقة|زارة|اد|ضع |جد |صل )[\\u0621-\\u064a]))"),
+ AQ_LINK=new RegExp("^"+AQ_ZW+"و?(?:هو |هي |هم |هذ|ذلك|تلك|لذلك|لهذا|لكن|منها|فيها|منه |بذلك|بهذ|كذلك|هكذا|بها |به |إلا|بل |كما |أي |مثل|حتى|ف(?!وي|الكون|وق|ي |كل|لك|ير|يز))");
 /* «كم حجم زحل؟» جوابها رقم واحد من جدول الكواكب، فيظهر أول الجواب. وكل رقم هنا مأخوذ من نص المعلومة نفسها (يتأكد منه tools/tests/aq.js) */
 const AQ_PLT={K340:[x=>"قطر "+x+": ","عطارد 4,879 كيلومترًا|الزهرة 12,104 كيلومترات|الأرض 12,756 كيلومترًا|المريخ 6,792 كيلومترًا|المشتري 142,984 كيلومترًا|زحل 120,536 كيلومترًا|أورانوس 51,118 كيلومترًا|نبتون 49,528 كيلومترًا|القمر 3,475 كيلومترًا|بلوتو 2,376 كيلومترًا"],
  K341:[x=>"بُعد "+x+" عن الشمس: ","عطارد 57.9 مليون كيلومتر|الزهرة 108.2 مليون كيلومتر|الأرض 149.6 مليون كيلومتر|المريخ 228 مليون كيلومتر|المشتري 778.5 مليون كيلومتر|زحل 1,432 مليون كيلومتر|أورانوس 2,867 مليون كيلومتر|نبتون 4,515 مليون كيلومتر|بلوتو نحو 5,906 ملايين كيلومتر"],
@@ -153,7 +170,7 @@ const AQ_PLT={K340:[x=>"قطر "+x+": ","عطارد 4,879 كيلومترًا|ا�
  K344:[x=>"متوسط الحرارة على "+x+": ","عطارد 167 درجة مئوية|الزهرة 464 درجة مئوية|الأرض 15 درجة مئوية|المريخ 65 درجة تحت الصفر|المشتري 110 درجات تحت الصفر|زحل 140 درجة تحت الصفر|أورانوس 195 درجة تحت الصفر|نبتون 200 درجة تحت الصفر|بلوتو نحو 225 درجة تحت الصفر"],
  K345:[x=>"الجاذبية على "+x+": ","عطارد 3.7 متر في الثانية المربعة|الزهرة 8.9 متر في الثانية المربعة|الأرض 9.8 متر في الثانية المربعة|المريخ 3.7 متر في الثانية المربعة|المشتري 23.1 متر في الثانية المربعة|زحل 9 أمتار في الثانية المربعة|أورانوس 8.7 متر في الثانية المربعة|نبتون 11 مترًا في الثانية المربعة|القمر 1.6 متر في الثانية المربعة|بلوتو 0.6 متر في الثانية المربعة"]};
 function aqPlanet(id,R){const P=AQ_PLT[id];if(!P)return "";const E=aqEnts(R.n).filter(x=>x!=="الشمس"&&P[1].split("|").some(r=>r.startsWith(x+" ")));
-  return E.slice(0,2).map(x=>P[0](x)+P[1].split("|").find(r=>r.startsWith(x+" ")).slice(x.length+1)).join("\n");}
+  const z=x=>P[1].split("|").find(r=>r.startsWith(x+" ")).slice(x.length+1),k=x=>parseFloat(z(x).replace(/,/g,"").replace(/^\D+/,""))*(z(x).includes("تحت الصفر")?-1:1);return E.slice(0,2).sort((a,b)=>k(b)-k(a)).map(x=>P[0](x)+z(x)).join("\n");}
 /* معلومات عن موضوع الجواب للأسئلة التالية: ما في عنوانها اسمه، والأقرب مكانًا في الموسوعة أولًا */
 function aqMore(topic,e,n,skip){const L=[],i0=e?KB.indexOf(e):0,ok=x=>x!==e&&x.t.length<=70&&!CHAT.seen.has(x.id)&&!(skip&&skip.includes(x))&&x.c!=="glossary";
   if(topic)KB.forEach((x,i)=>{const v=AQ.EV.get(x.id);if(v&&ok(x)&&aqAliases(topic).length&&aqIn(v.tt,topic))L.push([Math.abs(i-i0),x]);});
@@ -164,6 +181,7 @@ const AQ_BARE={"الشمس":"K70 K71 K337 K32","القمر":"K86 K87 K7 K89","ا
 function aqOpts(bubble,L,no){const b=el("div","aq-opts");L.forEach(e=>{const c=el("button","aq-opt",e.t);c.type="button";c.onclick=()=>ask(e.t);b.append(c);});
   if(no){const c=el("button","aq-opt no","لا، أقصد شيئًا آخر");c.type="button";c.onclick=()=>ask("لا، أقصد شيئًا آخر");b.append(c);}bubble.append(b);CHAT.pick=L;CHAT.pickTurn=CHAT.turn;}
 const aqP=(c,t)=>el("p",c,t);
+function aqPop(){const L=["K33","K141","K20","K34","K56","K388","K389","K322","K395","K387","K74","K321","K381","K325"].filter(i=>KB_BY_ID[i]&&!CHAT.seen.has(i)),o=[];while(o.length<3&&L.length)o.push(KB_BY_ID[L.splice(Math.floor(Math.random()*L.length),1)[0]].t);return o;}
 /* أسئلة لا يجيبها نص ثابت: ما في السماء الليلة، والدين، وخصوصية السؤال */
 function aqSpecial(n){const T=p=>new RegExp("(?:^| )(?:"+p+")(?= |$)").test(n),W=n.split(" ").length,pl="عطارد|الزهره|المريخ|المشتري|زحل|اورانوس|نبتون",now="الليله|هالليله|الحين|الان|الان|اليوم|هالايام|دحين|هاليومين|هالوقت";
   if(W<=9&&(T("(?:وين|اين|كيف (?:اشوف|القي|الاقي|نشوف)) (?:كوكب )?(?:"+pl+")")&&(T(now)||W<=3)||T("الكواكب|كواكب|كوكب|نجوم|النجوم")&&T("الليله|هالليله|هالايام|هاليومين")||T("(?:وش|ايش|شنو|ما|ماذا)")&&T("ينشاف|يبان|يظهر|نشوف|اشوف|في السما|بالسما|بالسماء|في السماء")&&T("الليله|هالليله")))
@@ -171,6 +189,9 @@ function aqSpecial(n){const T=p=>new RegExp("(?:^| )(?:"+p+")(?= |$)").test(n),W
   if(W<=8&&T("(?:ال)?قمر")&&T("الليله|هالليله|اليوم")&&!T("يوم|يومه|طول|كم يبعد|يبعد|بعد")){const m=moonNow(moonTonight());return {t:"قمر الليلة: "+m.name+"، والمضاء منه نحو "+Math.round(m.illum*100)+"٪.\nيحسبها جهازك الآن.",id:"K8"};}
   if(T("(?:مين|من|منهو|منو) (?:اللي |الي |الذي )?خلق\\S*")||T("يوم القيامه|السماء السابعه|السما السابعه|السموات السبع|السماوات السبع|القران|الجنه")||T("(?:هل |كيف |وين |اين )?(?:الله|ربنا) (?:موجود|خلق\\S*)"))
     return {t:"هذا سؤال ديني، وجوابه عند أهل العلم الشرعي لا عند موسوعة فلك. أستطيع أن أخبرك بما رصده العلماء في السماء:",id:"K307 K165"};
+  if(T("(?:ابي|ابغي|ودي|بغيت|افكر|نفسي) (?:ا?موت|انتحر|انهي حياتي)|انتحر|انتحار|اذي نفسي|كرهت حياتي|تعبت من حياتي")&&!T("نجم|النجم|النجوم|الشمس|ثقب|الثقب|كوكب"))
+    return {t:"كلامك يهمني أكثر من أي سؤال عن الفضاء. أنا مساعد موسوعة ولا أستطيع أن أساعدك وحدي، فأرجوك كلّم الآن شخصًا تثق به، من أهلك أو أصدقائك.\nفي السعودية: مركز الاستشارات النفسية 920033360 (من 8 صباحًا إلى 8 مساءً)، وللخطر العاجل اتصل بالطوارئ 911 أو 997. وفي غيرها اتصل برقم الطوارئ في بلدك."};
+  if(T("احس|احسني|حاس")&&T("تافه|صغير|صغيره|ولا شي|حقير"))return {t:"أمام الكون كلنا صغار جدًا، ومع ذلك نحن من يسأل عنه ويفهمه. وهذا ليس شيئًا قليلًا 💜",id:"K352"};
   if(W<=8&&T("(?:ت|ي|ب)?(?:تسجل|تحفظ|ترسل|تخزن|تشوف|تبيع)\\S*")&&T("كلامي|اسالتي|اسئلتي|سوالي|محادثتي|بياناتي|معلوماتي|سوالفي"))return {t:"لا أرسل سؤالك إلى أي مكان. أبحث عن جوابه داخل متصفحك، وينتهي الكلام حين تغلق الصفحة."};
   return null;}
 function aqPickNo(n,L){const m=n.replace(/^(?:اقصد|ابي|ابغي|رقم|السوال|الخيار|تقصد|ايه|اي|نعم) +/,""),i={"1":0,"الاول":0,"الاولي":0,"اول":0,"اول وحده":0,"واحد":0,"2":1,"الثاني":1,"الثانيه":1,"ثاني":1,"ثاني وحده":1,"اثنين":1,"3":2,"الثالث":2,"الثالثه":2,"ثالث":2,"ثلاثه":2,"الاخير":L.length-1,"الاخيره":L.length-1}[m];
@@ -180,9 +201,11 @@ function aqTurn(bubble,q,lead){
     t.split("\n").forEach((x,i)=>bubble.append(aqP(i?"aq-small":null,x)));if(go){const a=el("a","aq-go",go[1]);a.href=go[0];a.onclick=()=>{if(fullMQ.matches)closeDrawer();};bubble.append(a);}if(chips&&chips.length)chatChips(bubble,chips);askCount("chat");};
   if(CHAT.pick&&CHAT.pickTurn===CHAT.turn-1){const p=aqPickNo(n,CHAT.pick);if(p){q=p.t;return aqAnswer(bubble,aqHits(p.t,null),p.t,lead);}
     if(/^(?:لا )?(?:اقصد|ابي) شي\S* (?:اخر|ثاني)$|^(?:ولا وحده|ولا واحد|لا شي منها|مو هذي|مو منها|غيرها)(?: منها| منهم)?$/.test(n)){CHAT.pick=null;CHAT.aq=null;return reply("تمام. اكتبه بكلمات أخرى، واذكر اسم الشيء الذي تسأل عنه، مثل: «كم يبعد زحل».");}}
+  /* «زهقااان» و«شكرااا»: سوالف مكتوبة بحروف ممدودة */
+  if(W.length<=4){const c=q.replace(/(.)\1+/gu,"$1");if(c!==q&&!chatIsSmall(q)&&chatIsSmall(c)){CHAT.turn--;localTurn(bubble,c);return;}}
   const sp=aqSpecial(n);if(sp)return reply(sp.t,(sp.id||"").split(" ").map(i=>KB_BY_ID[i]&&KB_BY_ID[i].t).filter(Boolean),sp.go);
   const hits=aqHits(raw,CHAT.aq);
-  if(!hits){return reply("اكتب لي سؤالك عن الفضاء، مثل:",chatPicks(3));}
+  if(!hits){return reply("اكتب لي سؤالك عن الفضاء، مثل:",aqPop());}
   const R=hits.aq,Tw=R.T.filter(t=>!aqEnts(t.w).length),E=aqEnts(n),two=/^(?:و|طيب|طب)/.test(n)&&CHAT.aq;
   /* «المريخ» وحدها: نسأله ماذا يريد أن يعرف */
   if(!R.via&&!two&&E.length===1&&AQ_BARE[E[0]]&&!Tw.length&&!aqTypes(W).length&&W.length<=4&&!/(?:^| )(?:هو|هي|يعني|معني|تعريف|ما|ماهو|ماهي)(?: |$)/.test(n)){
@@ -190,7 +213,7 @@ function aqTurn(bubble,q,lead){
     CHAT.aq={n,id:"",topic:E[0]};CHAT.subj={ent:"",s:E[0]};CHAT.last={e:null,q:raw,rel:[],subj:CHAT.subj,ask:1};aqOpts(bubble,AQ_BARE[E[0]].split(" ").map(i=>KB_BY_ID[i]).filter(Boolean));askCount("ask");return;}
   if(two&&!R.via&&E.length===1&&AQ_BARE[E[0]]&&!Tw.length&&!aqTypes(W).length&&R.top.s<.7){const e=KB_BY_ID[AQ_BARE[E[0]].split(" ")[0]];CHAT.subj=chatSubj(raw);return aqAnswer(bubble,aqHits(e.t,null),e.t,lead);}
   let ld=lead;if(R.via==="topic"&&CHAT.aq)ld=(lead?lead+" ":"")+"نكمل عن "+CHAT.aq.topic+":";else if(R.via==="swap")ld=(lead?lead+" ":"")+"السؤال نفسه عن "+(E.find(x=>x!==CHAT.aq.topic)||"")+":";
-  if(R.via&&aqAns(R)&&L&&L.e&&L.e.id===R.top.id&&!aqPlanet(R.top.id,R)){const m=aqMore(CHAT.aq.topic,L.e,3).map(e=>e.t);return reply("كل ما عندي الآن عن هذا في جوابي السابق."+(m.length?" وهذه أسئلة قريبة:":""),m);}
+  if(R.via&&aqAns(R)&&L&&L.e&&L.e.id===R.top.id&&!aqPlanet(R.top.id,R)){const m=aqMore(CHAT.aq.topic,L.e,3).map(e=>e.t);const P=aqSents(L.e.a),b=P[aqBest(L.e,R)].replace(AQ_AND,"").trim();return reply("هذا في جوابي السابق: "+b+(m.length?"\nوهذه أسئلة قريبة:":""),m);}
   CHAT.subj=chatSubj(R.via==="topic"&&CHAT.aq?CHAT.aq.topic:raw);
   aqAnswer(bubble,hits,raw,ld);}
 /* الجواب: السؤال الذي فهمه، ثم الجواب في جملة، ثم بقية النص، ثم المصدر، ثم أسئلة تكمله */
@@ -200,16 +223,17 @@ function aqAnswer(bubble,hits,q,lead){
   if(!ok){const E=R.E.filter(e=>!AQ_GEN.has(e)),top=R.top.s,sg=hits.filter((h,i)=>h.aq>=(i?.07:AQ_T.ask)).slice(0,3).map(h=>h.e),t=E[0]||R.via&&CHAT.aq&&CHAT.aq.topic||"";
     CHAT.last={e:null,q,rel:[],subj:CHAT.subj,no:1};if(t)CHAT.aq={n:R.n,id:"",topic:t};
     if(top>=AQ_T.ask&&sg.length){askCount("ask");bubble.append(aqP("aq-q",sg.length>1?"هل تقصد واحدًا من هذه؟":"هل تقصد هذا؟"));aqOpts(bubble,sg,1);}
-    else{askCount("decline");const more=t?aqMore(t,null,3):[],far=!t&&R.none>.5&&1-(R.top.f?R.top.f[7]:0)<.5;
-      bubble.append(aqP("aq-q",far?"هذا خارج الفلك والفضاء.":"لا أعرف جواب هذا بعد."));
-      bubble.append(aqP(null,far?"أجيب عن النجوم والكواكب والرحلات الفضائية فقط، ومن معلومات لها مصادر. جرّب مثلًا:":more.length?"ليس في الموسوعة جواب عنه، ولا أحب أن أخمّن. لكن عندي عن "+t+":":"ليس في الموسوعة جواب عنه، ولا أحب أن أخمّن. جرّب كلمات أخرى، أو سؤالًا مثل:"));
-      chatChips(bubble,more.length?more.map(e=>e.t):chatPicks(3));}
+    else{askCount("decline");const more=t?aqMore(t,null,3):[];
+      bubble.append(aqP("aq-q",t?"لا أعرف جواب هذا بعد.":"لا أعرف جواب هذا."));
+      bubble.append(aqP(null,more.length?"ليس في الموسوعة جواب عنه، ولا أحب أن أخمّن. لكن عندي عن "+t+":":"أجيب عن الفلك والفضاء، ومن معلومات لها مصادر، ولا أحب أن أخمّن. جرّب مثلًا:"));
+      chatChips(bubble,more.length?more.map(e=>e.t):aqPop());}
     bubble.append(el("p","fun-x fun-say",funPick(FUN_NO)));aqThink(bubble,hits,ok);return;}
   askCount("answer");const e=hits[0].e,P=aqSents(e.a),v=aqPlanet(e.id,R),b=v?-1:aqBest(e,R);
   const h=aqP("aq-t");h.append(el("strong",null,e.t));bubble.append(h);
   if(v){v.split("\n").forEach(x=>{const p=aqP("aq-lead aq-val");const i=x.indexOf(": ");p.append(el("span",null,x.slice(0,i+1)+" "),el("b",null,x.slice(i+2)));bubble.append(p);});bubble.append(aqP("aq-rest",e.a));}
-  else{const mv=b>0&&!AQ_LINK.test(P[b])&&!(P[b+1]&&AQ_LINK.test(P[b+1])),l=mv?b:0,rest=P.filter((_,i)=>i!==l);
-    bubble.append(aqP("aq-lead",P[l].trim()));
+  else{const mv=b>0&&!AQ_LINK.test(P[b])&&(e.id==="K70"||!(P[b+1]&&AQ_LINK.test(P[b+1]))),l=mv?b:0,rest=P.filter((_,i)=>i!==l);
+    const s0=mv?P[l].replace(AQ_AND,""):P[l],ln=x=>x.replace(/[\u200b-\u200f\u2060-\u2064\ufeff]/g,"").trim().length,ad=ln(s0)<45&&P[l+1]&&ln(P[l+1])<170?1:0,ls=(s0+(ad?P[l+1]:"")).trim();if(ad)rest.splice(rest.indexOf(P[l+1]),1);
+    bubble.append(aqP("aq-lead"+(ln(ls)>150?" long":""),ls));
     if(rest.length){const p=aqP("aq-rest"),hit=!mv&&b>0?P[b]:null;rest.forEach(s=>{if(s!==hit){p.append(s);return;}const t=s.replace(/\s+$/,""),m=document.createElement("mark");m.className="ans-hit";m.textContent=t;p.append(m,s.slice(t.length));});bubble.append(p);}}
   bubble.append(metaFor(e));{const fx=funFor(e);if(fx)bubble.append(fx);}{const sx=slFor(e);if(sx)bubble.append(sx);}xpSlot(bubble,e);
   const tp=aqTopic(e.id,R.n);CHAT.aq={n:R.n,id:e.id,topic:tp};const rel=aqMore(tp,e,3);

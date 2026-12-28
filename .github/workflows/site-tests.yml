@@ -118,7 +118,10 @@ jobs:
       - name: «اسأل أفق» على الجوال (كروم وسفاري)
         run: |
           set -o pipefail
-          cd tools/tests && (node ask_ui.js | tee ask_ui.txt; a=$?; node ask_ui.js --webkit | tee -a ask_ui.txt; exit $((a+$?)))
+          cd tools/tests; export ASK_IMG=1; a=0
+          node ask_ui.js | tee ask_ui.txt || a=1
+          node ask_ui.js --webkit | tee -a ask_ui.txt || a=1
+          exit $a
       - name: رفع الصور
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

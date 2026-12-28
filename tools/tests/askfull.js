@@ -39,7 +39,7 @@ console.log('ENTRIES WITH EVERY QUESTION ANSWERED '+full.length+'/'+ent.length);
 console.log('OUT OF SCOPE declined '+(O.length-made.length)+'/'+O.length+'  answered '+made.length);
 if(BF.length){const bw=BF.filter(r=>!r.pass&&r.got!=='none').length,bm=BF.filter(r=>r.got==='none').length;
   console.log('BLIND (second, harder) '+(BF.length-bw-bm)+'/'+BF.length+' ('+pct((BF.length-bw-bm)/BF.length)+'%)  missed '+bm+'  wrong '+bw+'   out declined '+BO.filter(r=>r.pass).length+'/'+BO.length);}
-for(const [k,ko,nm] of [['blind2','b2out','BLIND2 (long questions, never trained on)'],['train','tout','TRAIN (decision layer trained on these)']]){const A=res.filter(r=>r.kind===k),Z=res.filter(r=>r.kind===ko);if(!A.length)continue;
+for(const [k,ko,nm] of [['blind2','b2out','BLIND2 (long questions, trained on since 4.2: the unseen set is aq.js)'],['train','tout','TRAIN (decision layer trained on these)']]){const A=res.filter(r=>r.kind===k),Z=res.filter(r=>r.kind===ko);if(!A.length)continue;
   const w=A.filter(r=>!r.pass&&r.got!=='none').length,m=A.filter(r=>r.got==='none').length;console.log(nm+' '+(A.length-w-m)+'/'+A.length+' ('+pct((A.length-w-m)/A.length)+'%)  missed '+m+'  wrong '+w+'   out declined '+Z.filter(r=>r.pass).length+'/'+Z.length);}
 const pqn=res.filter(r=>r.via==='pq').length;console.log('picked by phrasings: '+pqn+', by the decision layer: '+res.filter(r=>r.via==='ml').length+', by the old rule: '+res.filter(r=>r.via==='old').length);
 if(errs.length)console.log('ERR',errs);
