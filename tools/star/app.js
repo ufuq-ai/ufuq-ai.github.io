@@ -116,11 +116,13 @@ async function live(fresh){const j=++job,s=me();sceneFor(s.t,dayOf(s));warm(s.t,
 
 /* يرسم المشاهد القادمة قبل وقتها، قطعة كل مرة، فلا تتلعثم الصفحة */
 let WQ=[],WT=0;function warm(t,a,b){const L=ERA[t],n=L.findIndex(x=>x[0]>b);WQ=[...new Set(L.filter((x,i)=>x[0]<=b&&(L[i+1]?L[i+1][0]:1e9)>=a).concat(n<0?[]:L.slice(n,n+2)).map(x=>x[1]))];if(!WT)WT=setTimeout(warmStep,60);}
+/* قبل أن يجري العمر: ننتظر رسوم ما سيمر به، قطعة كل لقطة، ولا نطيل على جهاز بطيء */
+async function ready(L,cap=1600){const t0=performance.now();for(const e of L)while(performance.now()-t0<cap&&G.warm(e))await wait(1);}
 function warmStep(){WT=0;while(WQ.length){if(G.warm(WQ[0])){WT=setTimeout(warmStep,45);return;}WQ.shift();}}
 
 /* ===== 5) الرجوع: الوقت يجري من آخر مرة رآها، ويقف عند كل محطة تنتظره ===== */
 function pose(s,d){V.t=s.t;V.R=1;V.disc=1;V.cloud=0;V.sky=1;V.amt=1;V.tint=null;V.fl=[0,0,0,0];const e=died(s.t,d);V.bh=s.t==="blue"&&e?34:0;V.wd=s.t==="sun"&&e?1:0;V.births=s.t==="blue"&&d>=1?1:0;V.sh=[1,0,0,3];V.d=d;if(s.t==="blue"&&e)V.R=0;V.from=null;V.era=eraAt(s.t,d);V.ek=1;V.moon=V.mg=s.t==="sun"&&d>=.6&&d<121.6?1:0;V.seven=V.sg=s.t==="red"&&d>=76&&d<80?1:0;}
-async function run(a,b,ms,j){/* العمر يجري أمامه، والأرض معه */const s=me(),Q=eras(s.t,a,b);ms=Math.max(ms,Math.min(5200,Q.length*420));let qi=1;const h=el("h1"),n=el("span","n"),u=el("span","u");h.append(n,u);const f=k=>{V.d=lerp(a,b,k);const z=ageLive(V.d);n.textContent=z[0];u.textContent=z[1];skyFor(s.t,V.d);while(qi<Q.length&&V.d>=lerp(a,b,io(Q[qi][0]))-1e-9){const nx=qi+1<Q.length?Q[qi+1][0]:1;era(Q[qi][1],clamp((nx-Q[qi][0])*ms,120,800));qi++;}};f(0);await say({k:"وأنت غائب",h});await tw(ms,k=>{if(alive(j))f(k);},io);}
+async function run(a,b,ms,j){/* العمر يجري أمامه، والأرض معه */const s=me(),Q=eras(s.t,a,b);ms=Math.max(ms,Math.min(5200,Q.length*420));let qi=1;const h=el("h1"),n=el("span","n"),u=el("span","u");h.append(n,u);const f=k=>{V.d=lerp(a,b,k);const z=ageLive(V.d);n.textContent=z[0];u.textContent=z[1];skyFor(s.t,V.d);while(qi<Q.length&&V.d>=lerp(a,b,io(Q[qi][0]))-1e-9){const nx=qi+1<Q.length?Q[qi+1][0]:1;era(Q[qi][1],clamp((nx-Q[qi][0])*ms,120,800));qi++;}};f(0);await say({k:"وأنت غائب",h});await ready(Q.map(x=>x[1]));if(!alive(j))return;await tw(ms,k=>{if(alive(j))f(k);},io);}
 async function resume(){const j=++job,s=me();if(!s)return intro();const D=dayOf(s);let at=Math.min(s.seen,D);warm(s.t,at,D);
   if(V.t!==s.t||Math.abs(V.d-at)>1e-3||V.nt){V.nt=null;pose(s,at);}
   const q0=ST[s.t].filter(z=>z.d>s.ack&&z.d<=D),gap=(D-at)*DAY;const R0=starAt(s.t,at).R;
