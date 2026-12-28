@@ -80,7 +80,7 @@ jobs:
         run: |
           cd base/tools/tests
           cp ../../index.html site.html && cp ../../index.html test.html && cp ../../en/index.html en.html
-          mkdir -p vault && cp ../../vault/* vault/
+          for d in vault lazy me sky fest star; do [ -d ../../$d ] && mkdir -p $d && cp -r ../../$d/. $d/; done
           echo "== main: flows ==" | tee -a ../../../results.txt
           node flows.js | grep -v '^ok' | tee -a ../../../results.txt
           echo "== main: en ==" | tee -a ../../../results.txt
@@ -102,3 +102,36 @@ jobs:
             results.txt
             tools/tests/shots/
           retention-days: 7
+  # 4.2: «اسأل أفق» كما يراه الزائر على الجوال (المخ يُجلب كما في الموقع)، مع صور كل جواب
+  ask-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: تثبيت المتصفحات للاختبار
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: «اسأل أفق» على الجوال (كروم وسفاري)
+        run: |
+          set -o pipefail
+          cd tools/tests; export ASK_IMG=1; a=0
+          node ask_ui.js | tee ask_ui.txt || a=1
+          node ask_ui.js --webkit | tee -a ask_ui.txt || a=1
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          python3 ../preview/ask.py /tmp/pv origin/main
+          node preview_ui.js /tmp/pv || a=1
+          node preview_ui.js /tmp/pv --webkit || a=1
+          exit $a
+      - name: رفع الصور
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ask-ui
+          path: |
+            tools/tests/ask_ui.txt
+            tools/tests/shots/
+          retention-days: 3

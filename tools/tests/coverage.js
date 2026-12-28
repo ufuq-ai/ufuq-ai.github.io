@@ -25,6 +25,7 @@ await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
 await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),raw);
 {const f=path.join(ROOT,'ai','askm.json');if(fs.existsSync(f))await p.evaluate(t=>window.pmSetModel&&pmSetModel(JSON.parse(t)),fs.readFileSync(f,'utf8'));}
+await require('./aqload.js')(p); // 4.2: المخ الجديد
 const tw=Object.fromEntries(Object.entries(twins).map(([k,v])=>[k,[...v]]));
 const t0=Date.now();
 const res=await p.evaluate(([bank,tw,only])=>{const ask=q=>{const pk=kbPick(searchKB(q));return pk?pk.e.id:'none'};

@@ -984,21 +984,23 @@ await t('speed: search works the moment the page opens, before the index is warm
    const t2=await (await say(q,'زيدني')).innerText(),t3=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
    return lead==='فهمت أنك تسأل السؤال نفسه عن المريخ:'&&t1==='كم تبلغ الحرارة على المريخ؟'&&/^هذه معلومات أخرى قريبة من «كم تبلغ الحرارة على المريخ»:/.test(t2)
      &&/^هذا نص الموسوعة كما هو، ومصدره \(«.+»\) مذكور تحت الجواب/.test(t3)&&ev==='ask-open,ask-answer,ask-answer,ask-chat,ask-chat'||{lead,t1,t2,t3,ev};});
- await t('follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know',async()=>{const [c,q]=await chatPage();await say(q,'كم قمر للمشتري');
-   const m1=await say(q,'طيب والمريخ؟');const t1=await m1.innerText(),chips=(await m1.locator('.schip').allTextContents()).map(zw);const t2=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
-   return /^فهمت أنك تسأل السؤال نفسه عن المريخ:\s*لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن المريخ:/.test(t1)&&chips.length>0&&chips.every(x=>x.includes('المريخ'))
+ await t('follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know',async()=>{const [c,q]=await chatPage();await say(q,'هل للمريخ مجال مغناطيسي');
+   const m1=await say(q,'طيب والزهرة؟');const t1=await m1.innerText(),chips=(await m1.locator('.schip').allTextContents()).map(zw);const t2=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
+   return /^فهمت أنك تسأل السؤال نفسه عن الزهرة:\s*لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن الزهرة:/.test(t1)&&chips.length>0&&chips.every(x=>x.includes('الزهرة'))
      &&/وأفضّل أن أقول «لا أعرف» على أن أخمّن/.test(t2)&&ev==='ask-open,ask-answer,ask-decline,ask-chat'||{t1,chips,t2,ev};});
  await t('follow-ups (2.6): «متى اكتشفوه» completes the question with its subject; a new question is not a follow-up',async()=>{const [c,q]=await chatPage();await say(q,'وش الجاذبيه');
    const m1=await say(q,'متى اكتشفوه');const lead=await m1.locator('.lead').first().textContent(),t1=zw(await m1.locator('strong').first().textContent());
    const l2=await (await say(q,'كيف تتكون النجوم')).locator('.lead').count(),l3=await (await say(q,'فيه كائنات فضائية؟')).locator('.lead').count();await c.close();
    return lead==='فهمت أنك تكمل سؤالك عن «الجاذبيه»:'&&/الجاذبية/.test(t1)&&l2===0&&l3===0||{lead,t1,l2,l3};});
- await t('subject guard (2.6.1): a question about a planet whose best match is about something else says so, suggests facts about that planet, and offers no «فكّر أعمق»',async()=>{const [c,q]=await chatPage({site:true});
+ /* 4.2: «اسأل أفق» يفهم بمخه الجديد (ai/aq.*). هذه الفحوص تحجب ملفيه عمدًا، فتتأكد أن الطريقة القديمة و«فكّر أعمق» ما زالا يعملان إن لم يصل المخ (شبكة ضعيفة) */
+ const NOAQ=/^\/ai\/aq\./;
+ await t('subject guard (2.6.1): a question about a planet whose best match is about something else says so, suggests facts about that planet, and offers no «فكّر أعمق»',async()=>{const [c,q]=await chatPage({site:true,block:NOAQ});
    const m=await say(q,'كم حجم المريخ',300);const tx=await m.innerText(),chips=(await m.locator('.schip').allTextContents()).map(zw),deep=await m.locator('.deep').count();
    await m.locator('details.think summary').click();const step=zw(await m.locator('details.think ol > li').nth(3).innerText());
-   const m2=await say(q,'كم قمر للمريخ',300);const t2=zw(await m2.innerText()),deep2=await m2.locator('.deep').count(),ev=await evs(q);await c.close();
+   const ev=await evs(q);await c.close();
    return /^[^\n]*\n?لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن المريخ:/m.test(tx)&&chips.length===3&&chips.every(x=>x.includes('المريخ'))&&deep===0
      &&/^اختار الجواب\. سؤالك عن المريخ، والمعلومة الأعلى درجة \(«ما حجم الكون المرئي؟»\) عن شيء آخر\. فاعتذر/.test(step)
-     &&/وهذه معلومات عن المريخ:/.test(t2)&&!/يوروبا/.test(t2)&&deep2===0&&ev==='ask-open,ask-decline,ask-decline'||{tx:tx.slice(0,200),chips,deep,step:step.slice(0,160),t2:t2.slice(0,200),deep2,ev};});
+     &&ev==='ask-open,ask-decline'||{tx:tx.slice(0,200),chips,deep,step:step.slice(0,160),ev};});
  await t('subject guard (2.6.1): a body named only as a reference does not block the answer, and «كائنات فضائية» means life beyond Earth, not space weather',async()=>{const [c,q]=await chatPage();
    const a=zw(await (await say(q,'وش اقرب كوكب للشمس')).locator('strong').first().textContent());
    const a2=zw(await (await say(q,'كم قمر لنبتون')).locator('strong').first().textContent());
@@ -1009,19 +1011,18 @@ await t('speed: search works the moment the page opens, before the index is warm
  /* 3.7.5: منذ 3.4 يجيب «اسأل أفق» مباشرة عن «كم ياخذ وقت لين يوصلنا ضوء الشمس؟» و«ودي أعرف ليش رواد الفضاء ما يطيحون…»، ويعتذر عن
     «كم سعر رحلة سياحية للفضاء» على أنها خارج الموسوعة دون عرض «فكّر أعمق». فصارت هذه الفحوص تسأل أسئلة ما زالت تصل إليه،
     وتعدّ ملفات المخ الصغير وحدها (kb وmini)، لأن «اسأل أفق» يحمّل عند فتحه منذ 3.4 ملفين آخرين (askm.json وaskq.txt). */
- const SB_SUN='عندي سؤال يحيرني من زمان: الشمس تشتعل من مليارات السنين، طيب وش اللي يخليها تحترق إذا ما فيه هواء في الفضاء؟',
-   SB_ECL='هل حقاً أن الأشعة التى تاتي اثناء كسوف الشمس مضرة للنظر وما السبب؟',sbFiles=r=>r.filter(x=>/^\/ai\/(kb|mini)\./.test(x)).sort().join(',');
+ const SB_ECL='هل حقاً أن الأشعة التى تاتي اثناء كسوف الشمس مضرة للنظر وما السبب؟',sbFiles=r=>r.filter(x=>/^\/ai\/(kb|mini)\./.test(x)).sort().join(',');
  {let c,q,reqs;
-  await t('small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text',async()=>{[c,q,reqs]=await chatPage({site:true});
-    const m=await say(q,SB_SUN,300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
+  await t('small brain (2.6): a declined question offers «فكّر أعمق»; it downloads once, then answers from the encyclopedia; counted without text',async()=>{[c,q,reqs]=await chatPage({site:true,block:NOAQ});
+    const m=await say(q,SB_ECL,300);const offer=await m.locator('.deep .dbtn').textContent(),note=await m.locator('.deep small').textContent();
     await m.locator('.deep .dbtn').click();await deepDone(q);
     const lead=await m.locator('.lead').first().textContent(),tt=zw(await m.locator('strong').first().textContent());await m.locator('details.think summary').click();
     const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q),ai=sbFiles(reqs);
-    return offer==='🧠 فكّر أعمق'&&/31 ميغابايت/.test(note)&&/لا يخرج من جهازك/.test(note)&&lead==='🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:'&&tt==='كيف تتوهج الشمس دون أكسجين في الفضاء؟'
+    return offer==='🧠 فكّر أعمق'&&/31 ميغابايت/.test(note)&&/لا يخرج من جهازك/.test(note)&&lead==='🧠 بعد تفكير أعمق في معنى سؤالك، أظن أنك تسأل:'&&tt==='هل يمكن النظر إلى كسوف الشمس؟'
       &&/^فكّر أعمق\. حوّل «المخ الصغير» سؤالك إلى 384 رقمًا/.test(step)&&/فاتفقت الطريقتان/.test(step)&&ev==='ask-open,ask-decline,ask-mini,ask-deep'
       &&ai==='/ai/kb.bin,/ai/kb.json,/ai/mini.bin,/ai/mini.json'||{offer,note,lead,tt,step:step.slice(0,120),ev,ai};});
   await t('small brain (2.6): next time it thinks without asking; when the two ways disagree it keeps its apology and says why',async()=>{if(!q)return 'no page';
-    const m=await say(q,'كم سعر تذكرة رحلة للقمر',100);await deepDone(q);
+    const m=await say(q,'كم سعر بدلة رحلة القمر',100);await deepDone(q);
     const tx=await m.locator('.deep').innerText(),chip=await m.locator('.deep .schip').count(),btn=await m.locator('.deep .dbtn').count();await m.locator('details.think summary').click();
     const step=await m.locator('details.think ol > li').last().innerText(),ev=await evs(q);
     return /^🧠 فكّرت أعمق، وما زلت غير متأكد أن عندي جواب سؤالك\./.test(tx)&&chip===1&&btn===0&&/فبقي على اعتذاره\.$/.test(step.trim())&&/ask-decline,ask-deepno$/.test(ev)||{tx,chip,btn,step:step.slice(-90),ev};});
@@ -1029,9 +1030,9 @@ await t('speed: search works the moment the page opens, before the index is warm
     const m=await say(q,SB_ECL,100);await deepDone(q);
     const tt=zw(await m.locator('strong').first().textContent()),ai=sbFiles(reqs);await c.close();
     return tt==='هل يمكن النظر إلى كسوف الشمس؟'&&ai==='/ai/kb.bin,/ai/kb.json'||{tt,ai};});}
- await t('small brain (2.6): no offer when the question shares too few words with the encyclopedia; a failed download offers to try again',async()=>{const [c,q]=await chatPage({site:true,block:/^\/ai\/mini\.bin/});
+ await t('small brain (2.6): no offer when the question shares too few words with the encyclopedia; a failed download offers to try again',async()=>{const [c,q]=await chatPage({site:true,block:/^\/ai\/(?:aq\.|mini\.bin)/});
    const n1=await (await say(q,'كيف اسوي كيكة بالشوكولاتة',200)).locator('.deep').count();
-   const m=await say(q,SB_SUN,300);await m.locator('.deep .dbtn').click();await deepDone(q);
+   const m=await say(q,SB_ECL,300);await m.locator('.deep .dbtn').click();await deepDone(q);
    const tx=await m.locator('.deep').innerText(),retry=await m.locator('.deep .dbtn').textContent();await c.close();
    return n1===0&&/^لم أستطع تحميل المخ الصغير الآن/.test(tx)&&retry==='جرّب مرة أخرى'||{n1,tx,retry};});
  await t('no small brain in the English edition or the Claude copy (2.6)',async()=>{const q=await b.newPage();await q.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());

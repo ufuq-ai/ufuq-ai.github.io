@@ -14,6 +14,7 @@ await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
 await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),fs.readFileSync(path.join(__dirname,'..','..','ai','askq.txt'),'utf8'));
 {const f=path.join(__dirname,'..','..','ai','askm.json');if(fs.existsSync(f))await p.evaluate(t=>window.pmSetModel&&pmSetModel(JSON.parse(t)),fs.readFileSync(f,'utf8'));} // 3.4: طبقة القرار
+await require('./aqload.js')(p); // 4.2: المخ الجديد
 const cases=[...D.facts.map(c=>[...c,'fact']),...D.out.map(c=>[...c,'out']),...(D.blind||[]).map(c=>[...c,'blind']),...(D.blind_out||[]).map(c=>[...c,'bout']),...(D.blind2||[]).map(c=>[...c,'blind2']),...(D.blind2_out||[]).map(c=>[...c,'b2out']),...(D.train||[]).map(c=>[...c,'train']),...(D.train_out||[]).map(c=>[...c,'tout'])];
 const t0=Date.now();
 const res=await p.evaluate(cases=>cases.map(([q,exp,kind])=>{
@@ -38,7 +39,7 @@ console.log('ENTRIES WITH EVERY QUESTION ANSWERED '+full.length+'/'+ent.length);
 console.log('OUT OF SCOPE declined '+(O.length-made.length)+'/'+O.length+'  answered '+made.length);
 if(BF.length){const bw=BF.filter(r=>!r.pass&&r.got!=='none').length,bm=BF.filter(r=>r.got==='none').length;
   console.log('BLIND (second, harder) '+(BF.length-bw-bm)+'/'+BF.length+' ('+pct((BF.length-bw-bm)/BF.length)+'%)  missed '+bm+'  wrong '+bw+'   out declined '+BO.filter(r=>r.pass).length+'/'+BO.length);}
-for(const [k,ko,nm] of [['blind2','b2out','BLIND2 (long questions, never trained on)'],['train','tout','TRAIN (decision layer trained on these)']]){const A=res.filter(r=>r.kind===k),Z=res.filter(r=>r.kind===ko);if(!A.length)continue;
+for(const [k,ko,nm] of [['blind2','b2out','BLIND2 (long questions, trained on since 4.2: the unseen set is aq.js)'],['train','tout','TRAIN (decision layer trained on these)']]){const A=res.filter(r=>r.kind===k),Z=res.filter(r=>r.kind===ko);if(!A.length)continue;
   const w=A.filter(r=>!r.pass&&r.got!=='none').length,m=A.filter(r=>r.got==='none').length;console.log(nm+' '+(A.length-w-m)+'/'+A.length+' ('+pct((A.length-w-m)/A.length)+'%)  missed '+m+'  wrong '+w+'   out declined '+Z.filter(r=>r.pass).length+'/'+Z.length);}
 const pqn=res.filter(r=>r.via==='pq').length;console.log('picked by phrasings: '+pqn+', by the decision layer: '+res.filter(r=>r.via==='ml').length+', by the old rule: '+res.filter(r=>r.via==='old').length);
 if(errs.length)console.log('ERR',errs);
