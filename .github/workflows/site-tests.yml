@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [data, flows, en, games, games_ui, exp, exp_ui, seo, me, me-webkit, sky, sky-webkit, fest, fest-main, ask, coverage]
+        n: [data, flows, en, games, games_ui, exp, exp_ui, seo, me, me-webkit, sky, sky-webkit, fest, fest-main, ask, askdiff, coverage]
         include:
           - {n: data, c: "node data.js"}
           - {n: flows, c: "node flows.js"}
@@ -31,6 +31,7 @@ jobs:
           - {n: fest, c: "node fest.js"}
           - {n: fest-main, c: "cd ../../base/tools/tests && node fest.js"}
           - {n: ask, c: "echo == base; node ask.js --fast base.html | tail -6; echo == PR; node ask.js --fast | tail -6"}
+          - {n: askdiff, c: "for f in base.html site.html; do node ask.js --fast -v $f | grep -E '^(ok  |MISS|MADE|WRNG) ' > /tmp/$f.txt || true; done; echo == DIFF; diff /tmp/base.html.txt /tmp/site.html.txt || true"}
           - {n: coverage, c: "node coverage.js; node chat.js"}
     runs-on: ubuntu-latest
     timeout-minutes: 45
