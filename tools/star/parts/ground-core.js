@@ -102,21 +102,19 @@ function Ground(c,W,H,HZ,DPR){
  const MS={},mk1=e=>e==="dry"?"dry"+Math.round(clamp(D,55,64)):e,mesh1=e=>MS[mk1(e)]||(MS[mk1(e)]=mesh(e));
  function still(x,e){/* كل ما لا يتحرك في المشهد */base(x,G[e]);line(x);land(x,mesh1(e));if(STAT[e])STAT[e](x,1);}
  let B={k:"",cv:null},warm=null;const TOP=Math.max(0,Math.floor(HZ-215*S)),BH=Math.min(H,Math.ceil(HZ+92*S))-TOP;
- const ck=e=>e+"|"+ST.map(v=>Math.round(v*24)).join()+"|"+Math.round(AM*20)+(e==="dry"?"|"+Math.round(clamp(D,55,64)):"");
- function bake(e){const k=ck(e);if(B.k===k)return B;const cv=B.cv||mk(Math.ceil(W*Q),Math.ceil(BH*Q)),x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(Q,0,0,Q,0,-TOP*Q);still(x,e);B={k,cv};return B;}
+ const ck=e=>e+"|"+ST.map(v=>Math.round(v*24)).join()+"|"+Math.round(AM*36)+(e==="dry"?"|"+Math.round(clamp(D,55,64)):"");
+ function bake(e){const k=ck(e);if(B.k===k)return B;const cv=B.cv||mk(Math.ceil(W*Q),Math.ceil(BH*Q)),x=cv.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(Q,0,0,Q,0,-TOP*Q);still(x,e);B={k,cv};return B;}
 
  /* قمر مرسوم: يبدأ ملتهبًا وقريبًا، ثم يبرد ويبتعد */
  function moon(k,d){if(k<=0)return;const n=clamp(Math.log10(Math.max(d,.6)/.6)/1.9,0,1),r=lerp(33,11,n)*Math.min(W,520)/390,x=W*.83,y=H*.155,hot=clamp(1-(d-.6)/1.1,0,1);c.save();c.globalAlpha*=k;const h=c.createRadialGradient(x,y,r*.6,x,y,r*2.3);h.addColorStop(0,css(mix3([.72,.66,1],[1,.42,.2],hot),.30));h.addColorStop(1,"rgba(120,90,255,0)");c.fillStyle=h;c.fillRect(x-r*3,y-r*3,r*6,r*6);c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=css(mix3([.80,.77,.95],[.92,.40,.22],hot));c.fill();c.save();c.clip();c.fillStyle=css(mix3([.62,.58,.84],[.55,.13,.16],hot),.75);for(const [a,b,q] of [[-.35,-.25,.26],[.28,.10,.34],[-.12,.48,.2],[.42,-.48,.16],[-.62,.30,.15]]){c.beginPath();c.arc(x+a*r,y+b*r,q*r,0,7);c.fill();}c.fillStyle="rgba(24,12,72,.55)";c.beginPath();c.arc(x+r*.42,y-r*.22,r*1.12,0,7);c.rect(x+r*2,y-r*2,-r*4,r*4);c.fill("evenodd");c.restore();c.restore();}
  /* كواكب ترابيست-1 السبعة */
  function seven(k){if(k<=0)return;const C=["#c77a6a","#e0a37a","#8fb0e8","#7fc4d8","#9aa7e8","#b79be8","#cfc6ee"],R0=[5.4,7.2,5.2,6.2,6.8,7.1,5];c.save();c.globalAlpha*=k;for(let i=0;i<7;i++){const x=W*(.10+.80*i/6),y=HZ*.20-Math.sin(i/6*Math.PI)*HZ*.08,r=R0[i]*S;c.beginPath();c.arc(x,y,r,0,7);c.fillStyle="#150a3c";c.fill();c.save();c.clip();const dx=SX-x,dy=HZ*.6-y,l=Math.hypot(dx,dy);c.beginPath();c.arc(x+dx/l*r*.55,y+dy/l*r*.55,r,0,7);c.fillStyle=C[i];c.fill();c.restore();}c.restore();}
- let lastK="",calm=0;
  return {Y,S,hit:HIT,draw(o){ST=o.col;AM=o.amt;SX=o.x;SY=o.y;T=o.t;D=o.d||0;c.clearRect(0,0,W,H);const a=o.from,b=o.to,k=o.k==null?1:o.k;c.save();
    moon(o.moon||0,D);seven(o.seven||0);
    if(o.ring){c.save();c.globalAlpha=o.ringA==null?.9:o.ringA;c.setLineDash([4,7]);c.lineCap="round";c.lineWidth=1.8;c.strokeStyle="#f0e6ff";c.beginPath();c.arc(o.x,o.y,o.ring,0,7);c.stroke();c.restore();}
    const fx=(e,g)=>{if(LIVE[e])LIVE[e](c,g,o);};
    if(k<1&&a&&a!==b){const g=io(k),A=G[a],Bb=G[b],mx={haze:mix3(A.haze,Bb.haze,g),amb:mix3(A.amb,Bb.amb,g)};base(c,mx);line(c);if(BACK[a])BACK[a](c,1-ss(0,.6,k),o);if(BACK[b])BACK[b](c,ss(.4,1,k),o);land(c,mesh1(a),mesh1(b),g);if(STAT[a]!==STAT[b]){if(STAT[a])STAT[a](c,1-ss(0,.5,k));if(STAT[b])STAT[b](c,ss(.42,1,k));}else if(STAT[b])STAT[b](c,1);fx(a,1-ss(0,.5,k));fx(b,ss(.45,1,k));}
-   else{const q=ck(b);if(BACK[b])BACK[b](c,1,o);if(q===lastK)calm++;else{calm=0;lastK=q;}
-    if(calm>3||B.k===q){const z=bake(b);c.drawImage(z.cv,0,TOP,W,BH);if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}}else still(c,b);fx(b,1);}
+   else{/* المشهد الساكن يُرسم مرة في صورة (في ذاكرة المعالج)، ولا يُعاد إلا إذا تغير نوره */if(BACK[b])BACK[b](c,1,o);const z=bake(b);c.drawImage(z.cv,0,TOP,W,BH);if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}fx(b,1);}
    if(o.rock!=null)comet(o.rock);
    if(o.veil){/* تعتيم بالضرب حتى لا يخضرّ لون الحمم، ثم أرض داكنة للكلام */const hv=82*Math.max(1,S),g=c.createLinearGradient(0,HZ,0,HZ+hv),q=c.createLinearGradient(0,HZ,0,HZ+hv);g.addColorStop(0,"#fff");g.addColorStop(.14,"#ece6f6");g.addColorStop(.52,"#4a4066");g.addColorStop(1,"#0a0720");q.addColorStop(0,"rgba(7,4,26,0)");q.addColorStop(.4,"rgba(7,4,26,.10)");q.addColorStop(1,"#07041a");c.save();c.beginPath();c.moveTo(-2,Y(0));for(let i=0;i<=W+6;i+=6)c.lineTo(i,Y(i));c.lineTo(W+4,H+2);c.lineTo(-2,H+2);c.clip();c.globalCompositeOperation="multiply";c.fillStyle=g;c.fillRect(0,HZ,W,hv+1);c.globalCompositeOperation="source-over";c.fillStyle=q;c.fillRect(0,HZ,W,H-HZ);c.restore();}
    if(o.peek>.01&&LENS.peek)LENS.peek(o.peek);
