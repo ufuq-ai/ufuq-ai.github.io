@@ -623,7 +623,7 @@ function Ground(c,W,H,HZ,DPR){
  const ck=e=>e+"|"+ST.map(v=>Math.round(v*24)).join()+"|"+Math.round(AM*36)+(e==="dry"?"|"+Math.round(clamp(D,55,64)):"");
  function bake(e){const k=ck(e);if(B.k===k)return B;const cv=B.cv||mk(Math.ceil(W*Q),Math.ceil(BH*Q)),x=cv.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(Q,0,0,Q,0,-TOP*Q);still(x,e);B={k,cv};return B;}
 
- const floor=()=>{if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}},QM=Math.min(Q,1.6);let MO=null;
+ const floor=()=>{if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}},QM=Math.min(Q,1.35);let MO=null;
  function morph(){if(!MO){MO=mk(Math.ceil(W*QM),Math.ceil(BH*QM));}const x=MO.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,MO.width,MO.height);x.setTransform(QM,0,0,QM,0,-TOP*QM);return x;}
 
  /* قمر مرسوم: يبدأ ملتهبًا وقريبًا، ثم يبرد ويبتعد */
