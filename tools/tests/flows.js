@@ -984,9 +984,9 @@ await t('speed: search works the moment the page opens, before the index is warm
    const t2=await (await say(q,'زيدني')).innerText(),t3=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
    return lead==='فهمت أنك تسأل السؤال نفسه عن المريخ:'&&t1==='كم تبلغ الحرارة على المريخ؟'&&/^هذه معلومات أخرى قريبة من «كم تبلغ الحرارة على المريخ»:/.test(t2)
      &&/^هذا نص الموسوعة كما هو، ومصدره \(«.+»\) مذكور تحت الجواب/.test(t3)&&ev==='ask-open,ask-answer,ask-answer,ask-chat,ask-chat'||{lead,t1,t2,t3,ev};});
- await t('follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know',async()=>{const [c,q]=await chatPage();await say(q,'كم قمر للمشتري');
-   const m1=await say(q,'طيب والمريخ؟');const t1=await m1.innerText(),chips=(await m1.locator('.schip').allTextContents()).map(zw);const t2=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
-   return /^فهمت أنك تسأل السؤال نفسه عن المريخ:\s*لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن المريخ:/.test(t1)&&chips.length>0&&chips.every(x=>x.includes('المريخ'))
+ await t('follow-ups (2.6): no fact about that planet → says so, suggests facts about it, and «متأكد؟» says it does not know',async()=>{const [c,q]=await chatPage();await say(q,'هل للمريخ مجال مغناطيسي');
+   const m1=await say(q,'طيب والزهرة؟');const t1=await m1.innerText(),chips=(await m1.locator('.schip').allTextContents()).map(zw);const t2=await (await say(q,'متأكد؟')).innerText(),ev=await evs(q);await c.close();
+   return /^فهمت أنك تسأل السؤال نفسه عن الزهرة:\s*لم أجد في الموسوعة جوابًا عن هذا بعد\. وهذه معلومات عن الزهرة:/.test(t1)&&chips.length>0&&chips.every(x=>x.includes('الزهرة'))
      &&/وأفضّل أن أقول «لا أعرف» على أن أخمّن/.test(t2)&&ev==='ask-open,ask-answer,ask-decline,ask-chat'||{t1,chips,t2,ev};});
  await t('follow-ups (2.6): «متى اكتشفوه» completes the question with its subject; a new question is not a follow-up',async()=>{const [c,q]=await chatPage();await say(q,'وش الجاذبيه');
    const m1=await say(q,'متى اكتشفوه');const lead=await m1.locator('.lead').first().textContent(),t1=zw(await m1.locator('strong').first().textContent());
