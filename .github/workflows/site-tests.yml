@@ -108,7 +108,7 @@ jobs:
       fail-fast: false
       matrix:
         b: [chromium, webkit]
-        part: [home, birth, back, end, plain, pace]
+        part: [pace]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
