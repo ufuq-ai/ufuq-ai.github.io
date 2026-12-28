@@ -18,4 +18,5 @@ open(ROOT+'ai/askq.txt','w',encoding='utf-8').write('\n'.join('|'.join([i]+by[i]
 # ملفات الموقع: النموذج وطبقة القرار وأسماء الأجرام والتوائم في ملفين
 f=sys.argv[1] if len(sys.argv)>1 else 'full'
 j=json.load(open(f+'.json'));[j.__setitem__(k,json.load(open(IN+v+'.json'))) for k,v in (('dec','dec'),('ents','ents'),('tw','tw'))]
+j['dx']=open(IN+'dict.txt',encoding='utf-8').read().strip() # القاموس
 json.dump(j,open(ROOT+'ai/aq.json','w'),ensure_ascii=False,separators=(',',':'));import shutil;shutil.copy(f+'.bin',ROOT+'ai/aq.bin')

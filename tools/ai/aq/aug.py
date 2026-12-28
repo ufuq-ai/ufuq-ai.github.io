@@ -75,3 +75,35 @@ def story(q):
     if r<.45:return random.choice(ST1)+random.choice([' و','، ',' ','. '])+q
     if r<.85:return q+random.choice([' ','، ','؟ '])+random.choice(ST2)
     return random.choice(ST1)+' '+q+' '+random.choice(ST2)
+
+# قاموس أفق (in/dict.txt): كلمة من السؤال تتبدل بمرادفها قبل بقية التبديلات
+import os as _os
+DICT=_os.environ.get('DICT',_os.path.dirname(_os.path.abspath(__file__))+'/in/dict.txt')
+if DICT:
+    from py_norm import aqn as _n
+    DD={}
+    for _l in open(DICT,encoding='utf-8'):
+        _h,_r=_l.strip().split('=');DD[_h]=[x.replace('_',' ') for x in _r.split(' ')]
+    _P=re.compile('^(وال|بال|لل|ال|و|ب|ل)(?=..)');_S=re.compile('(ها|ه|ات)$')
+    def _find(x):
+        if x in DD:return '',x,''
+        m=_P.match(x)
+        if m and x[len(m[0]):] in DD:return m[0],x[len(m[0]):],''
+        m=_S.search(x)
+        if m and len(x)-len(m[0])>=3 and x[:-len(m[0])] in DD:return '',x[:-len(m[0])],m[0]
+    # المصطلح المركّب لا تُبدل كلماته: «الثقب الأسود» لا يصير «الفتحة الداكنة»
+    _K=re.compile('ثق[وب]+ (?:ال)?(?:اسود|سود\\S*|ابيض|دود\\S*)|(?:ماده|طاقه) (?:ال)?(?:مظلم\\S*|سودا\\S*)|درب التبانه|قمر (?:ال)?(?:صناعي|عملاق)|اقمار (?:ال)?(?:صناعيه|اصطناعيه)|ذكاء \\S+|(?:قزم|عملاق) (?:ال)?(?:ابيض|بني|احمر|ازرق|اصفر)|سنه (?:ال)?ضوي\\S*|شفق \\S+|علم الفلك|ليله القدر|الكوكب الاحمر|البقعه الحمرا\\S*|نجم الشمال|النجم القطبي|الانفجار (?:الكبير|العظيم)')
+    def _lock(n):
+        k=set()
+        for m in _K.finditer(n):
+            a=n[:m.start()].count(' ');k.update(range(a,a+m[0].count(' ')+1))
+        return k
+    def dword(q):
+        n=_n(q);w=n.split();k=_lock(n);L=[(i,)+f for i,f in ((i,_find(x)) for i,x in enumerate(w)) if f and i not in k]
+        random.shuffle(L)
+        for i,p,y,e in L[:1 if random.random()<.65 else 2]:
+            r=random.choice(DD[y])
+            if ' ' in r and (p or e):continue
+            w[i]=p+r+e
+        return ' '.join(w)
+    OPS.insert(0,(dword,float(_os.environ.get('DP','.5'))))

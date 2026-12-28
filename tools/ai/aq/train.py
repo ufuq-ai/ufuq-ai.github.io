@@ -1,6 +1,7 @@
 import sys,random,json,re,time,numpy as np,torch,torch.nn as nn,torch.nn.functional as F,collections
 import data as D,aug,neg,grid
 from py_norm import aqn,grams
+IN=D.IN
 torch.set_num_threads(int(__import__('os').environ.get('TH','4')));ENV=__import__('os').environ;HID=int(ENV.get('HID','256'));SEED=int(ENV.get('SEED','5'));random.seed(SEED);torch.manual_seed(SEED);np.random.seed(SEED)
 SKIP=set(sys.argv[2].split(',')) if len(sys.argv)>2 else set()
 EP=int(sys.argv[3]) if len(sys.argv)>3 else 14

@@ -23,3 +23,4 @@
 /* خلايا المخ على السؤال */
 .aq-cells{margin:12px auto 4px;text-align:center}.aq-cells canvas{display:block;width:280px;max-width:100%;height:auto;aspect-ratio:1;margin:0 auto}
 .aq-cells small{display:block;margin-top:8px;font-size:.82rem;line-height:1.75;color:var(--sky-muted)}
+.think .tk-dx{display:block;margin-top:8px;color:var(--sky-muted)}

@@ -57,7 +57,13 @@ function aqEvidence(kb,raw){
   const N=kb.length;AQ.df=df;AQ.N=N;AQ.unk=Math.log((N+1)/.5);AQ.idf=x=>Math.log((N+1)/((df.get(x)||0)+.5));AQ.keys=[...df.keys()];AQ.fz=new Map();}
 /* كلمة ما تعرفها الموسوعة: أقرب كلمة لها بحرف واحد */
 function aqFuzzy(x){let r=AQ.fz.get(x);if(r)return r;r=[];if(!AQ.df.has(x)&&x.length>=4&&!/^[a-z0-9.]+$/.test(x))for(const k of AQ.keys)if(k.length>=3&&aqD1(x,k))r.push(k);AQ.fz.set(x,r);return r;}
-function aqTok(n){return n.split(" ").filter(w=>w&&!AQ_LOW.has(w)).map(w=>{const s=aqStem(w),f=aqFuzzy(s),known=AQ.df.has(s)||f.length>0;return {w,s,f,wt:known?Math.min(AQ.idf(s),...(f.map(AQ.idf))):AQ.unk,known};});}
+/* القاموس (ai/aq.json: dx): كلمة ما مرّت على المخ ولا على الموسوعة تُجرَّب بمرادفها المعروف. «ما قُطر» كلمة معروفة، فلا نلمسها */
+const AQ_DP=["وال","بال","فال","كال","لل","ال","و","ب","ل","ف"],AQ_DS=["","ها","هم","ه","ات","ين"];
+function aqDxLoad(t){AQ.DX=new Map();for(const l of String(t).split("\n")){const [h,r]=l.split("=");if(r)for(const w of r.split(" "))if(!w.includes("_")){const a=AQ.DX.get(w)||AQ.DX.set(w,[]).get(w);if(!a.includes(h))a.push(h);}}}
+function aqDxW(w){if(AQ_LOW.has(w)||aqEnts(w).length)return null;
+  for(const p of ["",...AQ_DP]){if(!w.startsWith(p)||w.length-p.length<2)continue;const b=w.slice(p.length);for(const s of AQ_DS){if(s&&(!b.endsWith(s)||b.length-s.length<2))continue;const r=AQ.DX.get(s?b.slice(0,-s.length):b);if(r)return r.map(x=>p+x+(s==="ات"||s==="ين"?"":s));}}
+  return null;}
+function aqTok(n){return n.split(" ").filter(w=>w&&!AQ_LOW.has(w)).map(w=>{const s=aqStem(w),kn=AQ.df.has(s),h=AQ.DX&&aqDxW(w);let f=h?[...new Set(h.map(aqStem).filter(x=>x!==s&&AQ.df.has(x)))]:[];if(!f.length&&!kn)f=aqFuzzy(s);const known=kn||f.length>0;return {w,s,f,wt:kn?AQ.idf(s):known?Math.min(AQ.idf(s),...f.map(AQ.idf)):AQ.unk,known};});}
 function aqHas(set,t){if(set.has(t.s))return 1;for(const x of t.f)if(set.has(x))return .85;if(t.s.length>=3)for(const x of set)if(x.length>=3&&Math.abs(x.length-t.s.length)<=2&&(x.startsWith(t.s)||t.s.startsWith(x)))return .6;return 0;}
 /* الأجرام والأشياء اللي يتكلم عنها السؤال */
 let AQ_ENT=[];
@@ -115,11 +121,16 @@ function aqTopic(id,n){const v=AQ.EV.get(id);let q=n?aqEnts(n):[];/* «كم يب
   return both[0]||sp(q).find(e=>v&&v.tt.includes(aqN(e).replace(/^ال/,"")))||gen||sp(t)[0]||sp(q)[0]||t[0]||q[0]||"";}
 /* سؤال طويل فيه حكاية: يُجرَّب كل جزء منه وحده، ويفوز الجزء الواضح إن كان الكل غير واضح */
 function aqParts(q){const P=String(q).split(/[؟?!.،؛,\n]+|\s(?=و(?:كم|متى|ليش|ليه|كيف|وش|ايش|وين|هل|لماذا|ما)\s)/).map(aqN).filter(x=>x.split(" ").length>=2);return P.length>1?P.slice(0,6):[];}
+function aqDx(n){if(!AQ.DX)return [];const W=n.split(" "),R=W.map(w=>AQ.V.has("#"+w)&&AQ_VOC.has(w)?null:aqDxW(w)),k=R.map((r,i)=>r?i:-1).filter(i=>i>=0);if(!k.length||k.length>3)return [];let L=[[]];
+  for(const i of k)L=L.flatMap(a=>R[i].slice(0,3).map(x=>[...a,[i,x]]));return L.slice(0,6).map(a=>{const w=[...W];for(const [i,x] of a)w[i]=x;return {q:w.join(" "),d:a.map(([i,x])=>[W[i],x])};});}
+/* لا يُسأل القاموس إلا إن لم يفهم المخ وحده، ولا يُقبل إلا إن صار الجواب واضحًا */
+const AQ_DT={ok:.75,up:.2};
+function aqDxRank(n,A){if(A.top.s>=AQ_T.ans)return A;let b=null;for(const v of aqDx(n)){const x=aqRank(v.q);if(x.top.s>=AQ_DT.ok&&x.top.s>=A.top.s+AQ_DT.up&&(!b||x.top.s>b.top.s)){b=x;b.dx=v.d;}}return b||A;}
 /* ctx: {n: السؤال السابق كما فُهم، topic} */
 function aqUnderstand(q,ctx){
   let n=aqBareQ(aqN(q));if(ctx&&ctx.topic&&AQ_PLN.has(ctx.topic)&&!aqTypes(n.split(" ")).length)n=aqFixPl(n);if(ctx&&/^\S+$/.test(n)){const z=n.replace(/^و?بال/,"وال").replace(/^و?لل/,"وال");if(z!==n&&aqEnts(z).length)n=z;}const n0=n;let m;while((m=n.match(AQ_LEAD))&&n.length>m[0].length)n=n.slice(m[0].length);
   if(!n)return null;
-  const W=n.split(" "),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),T=aqTok(n);let A=aqRank(n);if(W.length>=8&&A.top.s<.25)for(const p of aqParts(q)){const x=aqRank(p);if((aqTypes(p.split(" ")).length||aqEnts(p).length)&&x.top.s>=.8&&x.top.s>A.top.s+.3)A=x;}
+  const W=n.split(" "),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),T=aqTok(n);let A=aqRank(n);if(W.length>=8&&A.top.s<.25)for(const p of aqParts(q)){const x=aqRank(p);if((aqTypes(p.split(" ")).length||aqEnts(p).length)&&x.top.s>=.8&&x.top.s>A.top.s+.3)A=x;}A=aqDxRank(n,A);
   /* «المشتري أكبر ولا زحل؟»: مقارنة، وجوابها في جدول الكواكب. و«الشمس أكبر ولا الأرض؟» في معلومة الشمس */
   if(Es.length===2&&W.length<=9&&Es.every(e=>AQ_PLN.has(e)||e==="القمر"||e==="الشمس")){const c=[[/(?:^| )(?:اكبر|اصغر|حجم)(?: |$)/,"K340"],[/(?:^| )(?:احر|ابرد|اسخن|ادفا|حراره)(?: |$)/,"K344"],[/(?:^| )(?:جاذبيه|جاذبيته|اثقل)(?: |$)/,"K345"],[!Es.includes("القمر")&&!/(?:^| )(?:لنا|عنا|منا|للارض|عن الارض)(?: |$)/.test(n)?/(?:^| )(?:ابعد|اقرب)(?: |$)/:/^$/,"K341"]].find(x=>x[0].test(n)),sun=Es.includes("الشمس"),cm=/(?:^| )(?:ولا|او|ام|من|و\S+|بين)(?: |$)/.test(n);
     const id=c&&cm&&(!sun?c[1]:c[1]==="K340"?"K70":"");if(id&&AQ.EV.get(id)){A.top={id,p:1,s:.95,f:null};A.c=[A.top,...A.c.filter(x=>x.id!==id)];}}
@@ -156,7 +167,7 @@ function aqUnderstand(q,ctx){
 const AQ_URL="",AQ_BIN="";let AQ_OK=0,AQ_P=null;
 function aqReadyUp(){if(!AQ.ok||!ASKQ_RAW||AQ_OK===ASKQ_RAW)return;aqEvidence(KB,ASKQ_RAW);
   AQ.TT=new Map(KB.map(e=>[aqN(e.t),e.id]));const k=new Set(AQ.ids);AQ.NEW=KB.filter(e=>!k.has(e.id)).map(e=>e.id);AQ_OK=ASKQ_RAW;}
-function aqSetModel(m,b){aqLoad(m,b);AQ_DEC=m.dec;aqEntInit(m.ents);AQ.TW=m.tw;AQ_OK=0;aqReadyUp();}
+function aqSetModel(m,b){aqLoad(m,b);AQ_DEC=m.dec;aqEntInit(m.ents);AQ.TW=m.tw;m.dx&&aqDxLoad(m.dx);AQ_OK=0;aqReadyUp();}
 function aqFetch(){if(AQ.ok||!AQ_URL)return Promise.resolve();
   return AQ_P||(AQ_P=Promise.all([fetch(AQ_URL),fetch(AQ_BIN)]).then(([a,b])=>{if(!a.ok||!b.ok)throw new Error("aq "+a.status);return Promise.all([a.json(),b.arrayBuffer()]);})
     .then(([m,b])=>new Promise(r=>setTimeout(()=>{aqSetModel(m,b);r();},0))).catch(()=>{AQ_P=null;}));}
@@ -328,11 +339,14 @@ function aqCells(R){const box=el("div","aq-cells"),cv=el("canvas");let Z;try{Z=a
       else dot(u,o?ro*(.85+a*.5):ro*.72,o?"rgba(177,140,255,"+(.2+.8*a)+")":"rgba(140,124,200,.2)");}};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)draw(1);else{draw(0);let t0=0;const f=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1100);draw(k);if(k<1&&cv.isConnected)requestAnimationFrame(f);};requestAnimationFrame(f);}
   return box;}
+function aqDxUsed(L){const o=[];for(const r of L){const v=r.top&&AQ.EV.get(r.top.id);if(r.dx)o.push(...r.dx);else if(AQ.DX&&v)for(const t of r.T){const h=AQ_VOC.has(t.w)||v.q.has(t.s)?null:aqDxW(t.w),x=h&&h.find(x=>v.all.has(aqStem(x)));if(x)o.push([t.w,x]);}}return o.slice(0,2);}
 /* «كيف فكّر أفق؟» */
 function aqThink(bubble,hits,ok,two){const R=hits.aq,d=el("details","think");d.append(el("summary",null,"كيف فكّر أفق؟"));const ol=el("ol"),l1=el("li"),l2=el("li"),l3=el("li"),T=el("div","tk");
   l1.append(el("b",null,"فهم سؤالك. "),R.via==="topic"?"كمّله من كلامنا قبل قليل، فصار:":R.via==="swap"?"بدّل الموضوع في سؤالك السابق، فصار:":"وحّد كتابة الحروف، وانتبه للكلمات المهمة:");
   const tk=(r,t)=>{r.n.split(" ").forEach(w=>t.append(el(AQ_LOW.has(w)?"s":"span",null,w)));l1.append(t);};
   if(two){l1.replaceChildren(el("b",null,"قسّم كلامك. "),"وجد فيه سؤالين، ففهم كل واحد وحده:");two.R.forEach(r=>tk(r,el("div","tk")));}else tk(R,T);
+  /* كلمة فهمها من القاموس */
+  const dx=aqDxUsed(two?two.R:[R]);if(dx.length)l1.append(el("small","tk-dx","ومن قاموسه: "+dx.map(([a,b])=>"«"+a+"» مثل «"+b+"»").join("، و")+"."));
   l2.append(el("b",null,"رشّح الأقرب. "),"في جهازك مخ صغير تدرّب على آلاف الأسئلة بالفصحى والعامية وبأخطاء الكتابة، يعطي كل معلومة من "+arN(KB.length,W_INFO)+" احتمالًا:");
   (two?[two.h[0][0],two.h[1][0]]:hits.slice(0,3)).forEach(h=>{const r=el("div","hit"+(h.aq<AQ_T.ask?" weak":""));r.append(el("span",null,h.e.t),el("b",null,Math.round(h.aq*100)+"%"));const b=el("span","bar2"),i=el("i");i.style.width=Math.max(3,h.aq*100)+"%";b.append(i);r.append(b);l2.append(r);});
   l3.append(el("b",null,"قرّر. "),ok?"احتمال الأولى كافٍ، فعرض نصها كما هو، ولم يؤلف شيئًا من عنده.":R.top.s>=AQ_T.ask?"لم يتأكد من قصدك، فسألك بدل أن يخمّن.":"لم يجد جوابًا يثق به، فقال لا أعرف.");
