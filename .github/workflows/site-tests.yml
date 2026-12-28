@@ -80,7 +80,7 @@ jobs:
         run: |
           cd base/tools/tests
           cp ../../index.html site.html && cp ../../index.html test.html && cp ../../en/index.html en.html
-          mkdir -p vault && cp ../../vault/* vault/
+          for d in vault lazy me sky fest star; do [ -d ../../$d ] && mkdir -p $d && cp -r ../../$d/. $d/; done
           echo "== main: flows ==" | tee -a ../../../results.txt
           node flows.js | grep -v '^ok' | tee -a ../../../results.txt
           echo "== main: en ==" | tee -a ../../../results.txt
