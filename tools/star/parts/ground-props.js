@@ -1,5 +1,5 @@
  /* ===== أدوات الحركة ===== */
- const STAT={},LIVE={},BACK={},LENS={},HIT={};
+ const STAT={},LIVE={},LENS={},HIT={};
  const soft=()=>spr("soft",()=>{const k=mk(96,96),x=k.getContext("2d"),g=x.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,96,96);return k;});
  const tint=(col)=>spr("t"+col.map(v=>v*20|0),()=>{const k=mk(96,96),x=k.getContext("2d");x.drawImage(soft(),0,0);x.globalCompositeOperation="source-in";x.fillStyle=rgb(col);x.fillRect(0,0,96,96);return k;});
  const blob=(x,px,py,r,col,a)=>{if(a<=.004||r<=0)return;const g=x.globalAlpha;x.globalAlpha=g*Math.min(1,a);x.drawImage(tint(col),px-r,py-r,r*2,r*2);x.globalAlpha=g;};

@@ -105,6 +105,9 @@ function Ground(c,W,H,HZ,DPR){
  const ck=e=>e+"|"+ST.map(v=>Math.round(v*24)).join()+"|"+Math.round(AM*36)+(e==="dry"?"|"+Math.round(clamp(D,55,64)):"");
  function bake(e){const k=ck(e);if(B.k===k)return B;const cv=B.cv||mk(Math.ceil(W*Q),Math.ceil(BH*Q)),x=cv.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(Q,0,0,Q,0,-TOP*Q);still(x,e);B={k,cv};return B;}
 
+ const floor=()=>{if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}},QM=Math.min(Q,1.6);let MO=null;
+ function morph(){if(!MO){MO=mk(Math.ceil(W*QM),Math.ceil(BH*QM));}const x=MO.getContext("2d",{willReadFrequently:true});x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,MO.width,MO.height);x.setTransform(QM,0,0,QM,0,-TOP*QM);return x;}
+
  /* قمر مرسوم: يبدأ ملتهبًا وقريبًا، ثم يبرد ويبتعد */
  function moon(k,d){if(k<=0)return;const n=clamp(Math.log10(Math.max(d,.6)/.6)/1.9,0,1),r=lerp(33,11,n)*Math.min(W,520)/390,x=W*.83,y=H*.155,hot=clamp(1-(d-.6)/1.1,0,1);c.save();c.globalAlpha*=k;const h=c.createRadialGradient(x,y,r*.6,x,y,r*2.3);h.addColorStop(0,css(mix3([.72,.66,1],[1,.42,.2],hot),.30));h.addColorStop(1,"rgba(120,90,255,0)");c.fillStyle=h;c.fillRect(x-r*3,y-r*3,r*6,r*6);c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=css(mix3([.80,.77,.95],[.92,.40,.22],hot));c.fill();c.save();c.clip();c.fillStyle=css(mix3([.62,.58,.84],[.55,.13,.16],hot),.75);for(const [a,b,q] of [[-.35,-.25,.26],[.28,.10,.34],[-.12,.48,.2],[.42,-.48,.16],[-.62,.30,.15]]){c.beginPath();c.arc(x+a*r,y+b*r,q*r,0,7);c.fill();}c.fillStyle="rgba(24,12,72,.55)";c.beginPath();c.arc(x+r*.42,y-r*.22,r*1.12,0,7);c.rect(x+r*2,y-r*2,-r*4,r*4);c.fill("evenodd");c.restore();c.restore();}
  /* كواكب ترابيست-1 السبعة */
@@ -113,8 +116,8 @@ function Ground(c,W,H,HZ,DPR){
    moon(o.moon||0,D);seven(o.seven||0);
    if(o.ring){c.save();c.globalAlpha=o.ringA==null?.9:o.ringA;c.setLineDash([4,7]);c.lineCap="round";c.lineWidth=1.8;c.strokeStyle="#f0e6ff";c.beginPath();c.arc(o.x,o.y,o.ring,0,7);c.stroke();c.restore();}
    const fx=(e,g)=>{if(LIVE[e])LIVE[e](c,g,o);};
-   if(k<1&&a&&a!==b){const g=io(k),A=G[a],Bb=G[b],mx={haze:mix3(A.haze,Bb.haze,g),amb:mix3(A.amb,Bb.amb,g)};base(c,mx);line(c);if(BACK[a])BACK[a](c,1-ss(0,.6,k),o);if(BACK[b])BACK[b](c,ss(.4,1,k),o);land(c,mesh1(a),mesh1(b),g);if(STAT[a]!==STAT[b]){if(STAT[a])STAT[a](c,1-ss(0,.5,k));if(STAT[b])STAT[b](c,ss(.42,1,k));}else if(STAT[b])STAT[b](c,1);fx(a,1-ss(0,.5,k));fx(b,ss(.45,1,k));}
-   else{/* المشهد الساكن يُرسم مرة في صورة (في ذاكرة المعالج)، ولا يُعاد إلا إذا تغير نوره */if(BACK[b])BACK[b](c,1,o);const z=bake(b);c.drawImage(z.cv,0,TOP,W,BH);if(TOP+BH<H){c.fillStyle="#07041a";c.fillRect(0,TOP+BH-1,W,H-TOP-BH+1);}fx(b,1);}
+   if(k<1&&a&&a!==b){const g=io(k),A=G[a],Bb=G[b],mx={haze:mix3(A.haze,Bb.haze,g),amb:mix3(A.amb,Bb.amb,g)};/* الأرض وهي تتشكل: آلاف الأوجه كل لقطة، فتُرسم أصغر وفي ذاكرة المعالج، ثم صورة واحدة إلى الشاشة */const x=morph();base(x,mx);line(x);land(x,mesh1(a),mesh1(b),g);if(STAT[a]!==STAT[b]){if(STAT[a])STAT[a](x,1-ss(0,.5,k));if(STAT[b])STAT[b](x,ss(.42,1,k));}else if(STAT[b])STAT[b](x,1);c.drawImage(MO,0,TOP,W,BH);floor();fx(a,1-ss(0,.5,k));fx(b,ss(.45,1,k));}
+   else{/* المشهد الساكن يُرسم مرة في صورة (في ذاكرة المعالج)، ولا يُعاد إلا إذا تغير نوره */const z=bake(b);c.drawImage(z.cv,0,TOP,W,BH);floor();fx(b,1);}
    if(o.rock!=null)comet(o.rock);
    if(o.veil){/* تعتيم بالضرب حتى لا يخضرّ لون الحمم، ثم أرض داكنة للكلام */const hv=82*Math.max(1,S),g=c.createLinearGradient(0,HZ,0,HZ+hv),q=c.createLinearGradient(0,HZ,0,HZ+hv);g.addColorStop(0,"#fff");g.addColorStop(.14,"#ece6f6");g.addColorStop(.52,"#4a4066");g.addColorStop(1,"#0a0720");q.addColorStop(0,"rgba(7,4,26,0)");q.addColorStop(.4,"rgba(7,4,26,.10)");q.addColorStop(1,"#07041a");c.save();c.beginPath();c.moveTo(-2,Y(0));for(let i=0;i<=W+6;i+=6)c.lineTo(i,Y(i));c.lineTo(W+4,H+2);c.lineTo(-2,H+2);c.clip();c.globalCompositeOperation="multiply";c.fillStyle=g;c.fillRect(0,HZ,W,hv+1);c.globalCompositeOperation="source-over";c.fillStyle=q;c.fillRect(0,HZ,W,H-HZ);c.restore();}
    if(o.peek>.01&&LENS.peek)LENS.peek(o.peek);
