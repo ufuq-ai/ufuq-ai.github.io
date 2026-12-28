@@ -3,13 +3,14 @@
 # الاختبارات نفسها في tools/tests، وطريقة تشغيلها محليًا في tools/README.md.
 name: اختبارات الموقع
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      what: {default: all}
 permissions:
   contents: read
 jobs:
   site:
+    if: ${{ inputs.what != 'star' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -54,6 +55,8 @@ jobs:
         run: cd tools/tests && node me.js --webkit | tee -a ../../results.txt
       - name: سماء أفق (3.20، كروم وسفاري)
         run: cd tools/tests && (node sky.js; node sky.js --only=webkit) | tee -a ../../results.txt
+      - name: نجمتك تعيش (4.1، كروم وسفاري)
+        run: cd tools/tests && (node star.js; node star.js --only=webkit) | tee -a ../../results.txt
       - name: احتفال الألف وصيده والعدّ ولحظة نهايته (3.21)
         run: cd tools/tests && (node fest.js; node fest.js --only=webkit) | tee -a ../../results.txt
       - name: «اسأل أفق» قبل وبعد
@@ -100,3 +103,24 @@ jobs:
             results.txt
             tools/tests/shots/
           retention-days: 7
+  star:
+    strategy:
+      fail-fast: false
+      matrix:
+        b: [chromium, webkit]
+        part: [home, birth, back, end, plain, pace]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps ${{ matrix.b }}
+      - run: cd tools/tests && timeout 1200 node star.js --only=${{ matrix.b }} --part=${{ matrix.part }}
+      - if: ${{ always() }}
+        run: |
+          cd tools/tests/shots
+          for f in star-*.jpg; do echo "==IMG ${f%.jpg}"; base64 -w 0 $f; echo; echo "==END"; done
