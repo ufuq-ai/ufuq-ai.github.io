@@ -70,7 +70,7 @@ function Ground(c,W,H,HZ,DPR){
  /* ===== أشكال تُنفخ بالضوء ===== */
  const Q=Math.min(DPR,2.5),mst=()=>mix3(ST,[1,.92,.88],.30);
  function puff(w,h,parts,o={}){/* parts: [مسار، لون، نصف قطر الانتفاخ] بإحداثيات أصلها موضع القدم */const q=Q*(o.s||1),ox=o.ox==null?w/2:o.ox,oy=o.oy==null?h-2:o.oy,PW=Math.ceil(w*q),PH=Math.ceil(h*q),out=mk(PW,PH),x=out.getContext("2d"),lx=(o.lx||-1)*.72,ly=-.52,lz=.46,amb=o.amb||[.30,.24,.60],st=o.st||mst();
-  const tmp=mk(PW,PH),fc=mk(PW,PH),rc=mk(PW,PH),t=tmp.getContext("2d");
+  const tmp=mk(PW,PH),fc=mk(PW,PH),rc=mk(PW,PH),t=tmp.getContext("2d",{willReadFrequently:true});
   for(const [d,col,bul,opt={}] of parts){const pw=PW,ph=PH;t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,pw,ph);t.setTransform(q,0,0,q,ox*q,oy*q);t.fillStyle="#fff";if(typeof d==="string")t.fill(new Path2D(d));else{t.strokeStyle="#fff";t.lineCap="round";t.lineJoin="round";d(t);}
    const im=t.getImageData(0,0,pw,ph),a=im.data,n=pw*ph,ds=new Float32Array(n);const B=(bul||8)*q;
    let bx=pw,by=ph,ex=0,ey=0;for(let y=0,i=0;y<ph;y++)for(let v=0;v<pw;v++,i++)if(a[i*4+3]>0){if(a[i*4+3]>127)ds[i]=1e4;if(v<bx)bx=v;if(v>ex)ex=v;if(y<by)by=y;if(y>ey)ey=y;}ex=Math.min(pw,ex+1);ey=Math.min(ph,ey+1);

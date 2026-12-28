@@ -12,6 +12,8 @@ def build(root,out,tr=False,extra=''):
     app=R('app.js').replace('/*TRY*/false','true' if tr else 'false').replace('/*IMG*/{}',R('thumbs.json'))
     if not tr:
         app,n=re.subn(r'/\* للمعاينة: [^\n]*\nif\(TRY\)[^\n]*\n','',app);assert n==1,'star/build: سطر المعاينة'
+        for a,b in (('let OFF=TRY?+store.get("ufuq-life-off")||0:0;','const OFF=0;'),('const TRY=false, IMG=','const IMG=')):
+            assert app.count(a)==1,a;app=app.replace(a,b)
     ground=R('parts/ground-core.js').replace(' //@@PROPS@@\n',R('parts/ground-props.js'))  # المحرك، وفي وسطه الرسومات
     pg=R('page.html')
     for a,b in (('<!--HEAD-->',head),('/*FRAG*/',R('scene.frag')),('/*DATA*/',R('data.js')),('/*GROUND*/',ground),('/*APP*/',app)):

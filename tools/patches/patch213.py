@@ -39,7 +39,7 @@ rep('  let t=0;const set0=store.set;','''  if(LIFE_URL){const l=el("a");l.href=L
 # «حياة نجم»: هناك يقرؤها، وهنا يعيشها
 rep('    <ol class="sl-road" id="sl-road"></ol>','    <ol class="sl-road" id="sl-road"></ol>\n    ${LIFE_URL?`<p style="text-align:center;margin-top:22px"><a class="btn btn-accent" href="${LIFE_URL}">ولّد نجمة تعيش هذا كله ←</a></p>`:""}')
 rep('/* المواضيع على الجوال: ثمانيتها في نظرة واحدة','''/* «نجمتك تعيش» في الرئيسية */
-.lf{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:10px 12px;border-radius:16px;text-align:start;text-decoration:none;color:#fff;border:1px solid rgba(255,215,150,.42);background:linear-gradient(100deg,rgba(110,60,220,.50),rgba(40,20,100,.55))}
+.lf{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:10px 12px;border-radius:16px;text-align:start;text-decoration:none;color:#fff;border:1px solid rgba(255,215,150,.42);background:linear-gradient(100deg,#432595,#1f1150)}
 .lf-t{flex:1;min-width:0}.lf b{display:block;font-family:var(--f-display);font-size:1.12rem;line-height:1.45}.lf small{display:block;font-size:.88rem;line-height:1.55;color:#ddd3fa}.lf small.new{color:#ffd796;font-weight:600}.lf>i{flex:none;font-style:normal;color:#ffd796;font-size:1.2rem}
 .lf-i{flex:none;width:46px;height:46px;position:relative}.lf-i svg{display:block;width:46px;height:46px}.lf:active{transform:scale(.985)}.lf:focus-visible{outline:3px solid #ffd796;outline-offset:3px}
 .lf.solo{margin-top:18px}.start .lf{margin:6px 0 8px}.lf.mine{margin-top:16px}html.up .lf.mine .lf-i{display:none}html.up .lf.mine{padding-inline:16px}
