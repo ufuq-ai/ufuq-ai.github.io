@@ -69,8 +69,8 @@ function Ground(c,W,H,HZ,DPR){
 
  /* ===== أشكال تُنفخ بالضوء ===== */
  const Q=Math.min(DPR,2.5),mst=()=>mix3(ST,[1,.92,.88],.30);
- function puff(w,h,parts,o={}){/* parts: [مسار، لون، نصف قطر الانتفاخ] بإحداثيات أصلها موضع القدم */const q=Q*(o.s||1)*(o.r||1),ox=o.ox==null?w/2:o.ox,oy=o.oy==null?h-2:o.oy,PW=Math.ceil(w*q),PH=Math.ceil(h*q),out=mk(PW,PH),x=out.getContext("2d"),lx=(o.lx||-1)*.72,ly=-.52,lz=.46,amb=o.amb||[.30,.24,.60],st=o.st||mst();
-  /* الثلاث تُقرأ وتُكتب كثيرًا، فتبقى في ذاكرة المعالج */const wr={willReadFrequently:true},tmp=mk(PW,PH),fc=mk(PW,PH),rc=mk(PW,PH),t=tmp.getContext("2d",wr);
+ function puff(w,h,parts,o={}){/* parts: [مسار، لون، نصف قطر الانتفاخ] بإحداثيات أصلها موضع القدم */const q=Q*(o.s||1)*(o.r||1),ox=o.ox==null?w/2:o.ox,oy=o.oy==null?h-2:o.oy,PW=Math.ceil(w*q),PH=Math.ceil(h*q),wr={willReadFrequently:true},out=mk(PW,PH),x=out.getContext("2d",wr),lx=(o.lx||-1)*.72,ly=-.52,lz=.46,amb=o.amb||[.30,.24,.60],st=o.st||mst();
+  /* كلها تُقرأ وتُكتب كثيرًا، فتبقى في ذاكرة المعالج */const tmp=mk(PW,PH),fc=mk(PW,PH),rc=mk(PW,PH),t=tmp.getContext("2d",wr);
   for(const [d,col,bul,opt={}] of parts){const pw=PW,ph=PH;t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,pw,ph);t.setTransform(q,0,0,q,ox*q,oy*q);t.fillStyle="#fff";if(typeof d==="string")t.fill(new Path2D(d));else{t.strokeStyle="#fff";t.lineCap="round";t.lineJoin="round";d(t);}
    const im=t.getImageData(0,0,pw,ph),a=im.data,n=pw*ph,ds=new Float32Array(n);const B=(bul||8)*q;
    let bx=pw,by=ph,ex=0,ey=0;for(let y=0,i=0;y<ph;y++)for(let v=0;v<pw;v++,i++)if(a[i*4+3]>0){if(a[i*4+3]>127)ds[i]=1e4;if(v<bx)bx=v;if(v>ex)ex=v;if(y<by)by=y;if(y>ey)ey=y;}ex=Math.min(pw,ex+1);ey=Math.min(ph,ey+1);
@@ -89,7 +89,7 @@ function Ground(c,W,H,HZ,DPR){
     /* حافة النور من جهة النجم */for(let y=by;y<ey;y++)for(let i=bx;i<ex;i++){const k=y*pw+i;let v=0;if(ds[k]&&ds[k]<1.7*q){const e=Math.max(1,Math.round(q)),nx=hh[y*pw+Math.max(0,i-e)]-hh[y*pw+Math.min(pw-1,i+e)],ny=hh[Math.max(0,y-e)*pw+i]-hh[Math.min(ph-1,y+e)*pw+i],l=Math.hypot(nx,ny)||1;v=clamp(((nx*lx+ny*ly)/l-.35)*1.5,0,.85)*al*(ds[k]<1.1*q?1:.45);}a[k*4]=Math.min(1,st[0]*.75+.30)*255;a[k*4+1]=Math.min(1,st[1]*.75+.30)*255;a[k*4+2]=Math.min(1,st[2]*.75+.30)*255;a[k*4+3]=Math.min(a[k*4+3],v*255);}
     t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,pw,ph);rc.getContext("2d",wr).putImageData(im,0,0);z.drawImage(rc,0,0);t.drawImage(f,0,0);}
    x.drawImage(tmp,0,0);if(opt.over){x.save();x.setTransform(q,0,0,q,ox*q,oy*q);opt.over(x);x.restore();}}
-  /* ظلها */const sh=mk(PW,PH),y=sh.getContext("2d");y.drawImage(out,0,0);y.globalCompositeOperation="source-in";y.fillStyle="#07041c";y.fillRect(0,0,PW,PH);return{cv:out,sh,w:w*(o.s||1),h:h*(o.s||1),ox:ox*(o.s||1),oy:oy*(o.s||1)};}
+  /* ظلها */const sh=mk(PW,PH),y=sh.getContext("2d",wr);y.drawImage(out,0,0);y.globalCompositeOperation="source-in";y.fillStyle="#07041c";y.fillRect(0,0,PW,PH);return{cv:out,sh,w:w*(o.s||1),h:h*(o.s||1),ox:ox*(o.s||1),oy:oy*(o.s||1)};}
  function put(x,s,px,py,o={}){const k=o.k==null?1:o.k;if(k<=.01)return;const z=(o.z||1)*S,fl=o.fl?-1:1;x.save();x.translate(px,py);if(!o.ns){x.save();x.globalAlpha*=.42*Math.min(1,k)*AM;x.transform(z*fl,0,((px-cx)/HW*-.62),-.30*z*k,0,-1);x.drawImage(s.sh,-s.ox,-s.oy,s.w,s.h);x.restore();}x.globalAlpha*=o.a==null?1:o.a;x.scale(z*fl,z*k);if(o.r)x.rotate(o.r);x.drawImage(s.cv,-s.ox,-s.oy,s.w,s.h);x.restore();}
  const C={};const spr=(k,f)=>C[k]||(C[k]=f());
  const LX=p=>p<0?1:-1; /* النجم في الوسط: ما على اليمين يضيئه يساره */
