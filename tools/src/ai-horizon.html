@@ -18676,7 +18676,7 @@ function askWords(p){
   return out;
 }
 async function askReveal(bubble,fill,q){
-  if(!ASK_ANIM()){fill();log.scrollTop=log.scrollHeight;return;}
+  if(!ASK_ANIM()){fill();askFollow(bubble,{follow:true});return;}
   const ac=new AbortController(),sig=ac.signal,st={follow:true};ctl=ac;
   const stop=()=>ac.abort(),unf=()=>{st.follow=false;};
   log.addEventListener("wheel",unf,{passive:true});log.addEventListener("touchmove",unf,{passive:true});

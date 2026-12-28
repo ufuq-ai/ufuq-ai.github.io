@@ -9,7 +9,7 @@ INJ='''<script>/* للمعاينة فقط: تفتح «اسأل أفق» مباش
 document.getElementById("ask-form").addEventListener("submit",()=>add(document.getElementById("ask-input").value),true);
 document.getElementById("drawer").addEventListener("click",e=>{const b=e.target.closest(".schip,.aq-opt");if(b&&!b.classList.contains("no"))add(b.textContent);},true);
 let busy=Promise.resolve();addEventListener("message",e=>{if(e.source!==parent||!e.data||!Array.isArray(e.data.ask))return;if(drawer.hidden)openDrawer();for(const q of e.data.ask)busy=busy.then(()=>ask(String(q))).catch(()=>{});});
-const go=()=>setTimeout(()=>{openDrawer();parent.postMessage({ready:1},"*");},300);document.readyState==="complete"?go():addEventListener("load",go);}
+const go=()=>setTimeout(()=>{openDrawer();document.activeElement.blur();parent.postMessage({ready:1},"*");},300);document.readyState==="complete"?go():addEventListener("load",go);}
 </script>'''
 def fix(s):
     n=s.count('(location.hostname||"")');assert n>=3,n

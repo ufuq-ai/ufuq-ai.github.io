@@ -34,6 +34,7 @@ rep('  const lead=sm&&sm.lead||"",qq=sm&&sm.rest||q,f=chatFollow(qq),L=CHAT.last
 rep("  if(f&&!f.q){\n    if(!L.e){","  if(AQ_OK&&f&&!f.q&&!f.first&&!f.sure&&L&&L.ask){aqTurn(bubble,L.subj?L.subj.s:qq,lead);return;}\n  if(f&&!f.q){\n    if(!L.e){")
 rep("  if(f){const h2=searchKB(f.q)","  if(AQ_OK){aqTurn(bubble,qq,lead);return;}\n  if(f){const h2=searchKB(f.q)")
 rep('+(MINI_URL?" وإذا لم أفهم سؤالك من كلماته، يفكّر «مخي الصغير» في معناه.":"")','+(AQ_OK?" وأفهم العامية وأخطاء الكتابة، وإن لم أتأكد من قصدك سألتك.":MINI_URL?" وإذا لم أفهم سؤالك من كلماته، يفكّر «مخي الصغير» في معناه.":"")')
+rep("if(!ASK_ANIM()){fill();log.scrollTop=log.scrollHeight;return;}","if(!ASK_ANIM()){fill();askFollow(bubble,{follow:true});return;}") # بلا حركة: يبقى السؤال وأول الجواب ظاهرين
 # 3) الشكل
 rep(".d-form{display:flex;gap:8px;align-items:flex-end}",rd('patch214.css').rstrip('\n')+"\n.d-form{display:flex;gap:8px;align-items:flex-end}")
 # 4) «كيف يعمل أفق؟» بعد التغيير
@@ -60,7 +61,7 @@ if os.path.exists(AQJ) and os.path.exists(AQN):
 else:
     print('build_public: تنبيه: ai/aq.json أو ai/aq.bin غير موجود، فـ«اسأل أفق» بالبحث القديم')
 # 3.19 «وجهك في أفق»: صفحة شخصية الزائر me/""")
-rb('380 معلومة موثقة بمصادرها، وألعاب','419 معلومة موثقة بمصادرها، وألعاب')
+rb('380 معلومة موثقة بمصادرها، وألعاب','420 معلومة موثقة بمصادرها، وألعاب')
 open(B,'w',encoding='utf-8').write(b)
 # 7) الإنجليزية
 C=os.path.join(RT,'tools','src','en','content.json');c=json.load(open(C,encoding='utf-8'));E=json.loads(rd('patch214_facts_en.json'))
