@@ -14,6 +14,7 @@ await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
 await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),fs.readFileSync(path.join(__dirname,'..','..','ai','askq.txt'),'utf8'));
 {const f=path.join(__dirname,'..','..','ai','askm.json');if(fs.existsSync(f))await p.evaluate(t=>window.pmSetModel&&pmSetModel(JSON.parse(t)),fs.readFileSync(f,'utf8'));} // 3.4: طبقة القرار
+await require('./aqload.js')(p); // 4.2: المخ الجديد
 const cases=[...D.facts.map(c=>[...c,'fact']),...D.out.map(c=>[...c,'out']),...(D.blind||[]).map(c=>[...c,'blind']),...(D.blind_out||[]).map(c=>[...c,'bout']),...(D.blind2||[]).map(c=>[...c,'blind2']),...(D.blind2_out||[]).map(c=>[...c,'b2out']),...(D.train||[]).map(c=>[...c,'train']),...(D.train_out||[]).map(c=>[...c,'tout'])];
 const t0=Date.now();
 const res=await p.evaluate(cases=>cases.map(([q,exp,kind])=>{

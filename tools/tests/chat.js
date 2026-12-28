@@ -48,6 +48,7 @@ await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
 {const f=path.join(ROOT,'ai','askq.txt');if(fs.existsSync(f))await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),fs.readFileSync(f,'utf8'));}
 {const f=path.join(ROOT,'ai','askm.json');if(fs.existsSync(f))await p.evaluate(t=>window.pmSetModel&&pmSetModel(JSON.parse(t)),fs.readFileSync(f,'utf8'));}
+await require('./aqload.js')(p); // 4.2: المخ الجديد
 if(!(await p.evaluate(()=>typeof chatParse==='function'))){console.log('CHAT: هذه النسخة قبل 3.9 (لا chatParse)');await b.close();return;}
 
 // ===== 1) الحارس =====
@@ -57,7 +58,7 @@ fs.readFileSync(path.join(ROOT,'ai','askq.txt'),'utf8').split('\n').forEach(l=>{
 {const A=fs.readFileSync(path.join(__dirname,'ask.js'),'utf8');for(const m of A.matchAll(/\["[^"\]]{2,12}","([^"]+)",\s*(\[[^\]]*\]|"[^"]*")\]/g))add(m[1],null);}
 const G=await p.evaluate(list=>{
   const out={n:list.length,small:[],strip:[],changed:[],first:[],ctx:[]};
-  const reset=()=>{CHAT.last=null;CHAT.subj=null;CHAT.offer=null;CHAT.name="";CHAT.asked="";};
+  const reset=()=>{CHAT.last=null;CHAT.aq=null;CHAT.pick=null;CHAT.subj=null;CHAT.offer=null;CHAT.name="";CHAT.asked="";};
   const pick=q=>{const k=kbPick(searchKB(q.replace(GLOSS_TAIL,"")));return k?k.e.id:"none";};
   const sunQ="كم عمر الشمس",sun=kbPick(searchKB(sunQ));
   for(const [q,id] of list){
@@ -81,7 +82,7 @@ show('small talk (not K187)',badSmall);if(verbose)show('cut',G.strip);show('answ
 let pass=0,fail=0;
 for(const c of CONVS){
   const res=await p.evaluate(async turns=>{const log=document.querySelector('#log');log.replaceChildren();
-    CHAT.last=null;CHAT.subj=null;CHAT.offer=null;CHAT.name="";CHAT.asked="";CHAT.seen.clear();const out=[];
+    CHAT.last=null;CHAT.aq=null;CHAT.pick=null;CHAT.subj=null;CHAT.offer=null;CHAT.name="";CHAT.asked="";CHAT.seen.clear();const out=[];
     for(const [q] of turns){const before=CHAT.last;await ask(q);await new Promise(r=>setTimeout(r,20));const m=[...log.querySelectorAll('.msg.bot')].pop();
       const cl=m.cloneNode(true);cl.querySelectorAll('details,.note').forEach(x=>x.remove());
       out.push({text:cl.textContent.replace(/[\u200B\u2060-\u2064]/g,'').replace(/\s+/g,' ').trim(),think:!!m.querySelector('details.think'),

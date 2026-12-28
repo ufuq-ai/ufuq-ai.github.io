@@ -102,3 +102,29 @@ jobs:
             results.txt
             tools/tests/shots/
           retention-days: 7
+  # 4.2: «اسأل أفق» كما يراه الزائر على الجوال (المخ يُجلب كما في الموقع)، مع صور كل جواب
+  ask-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: تثبيت المتصفحات للاختبار
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium webkit
+      - name: «اسأل أفق» على الجوال (كروم وسفاري)
+        run: |
+          set -o pipefail
+          cd tools/tests && (node ask_ui.js | tee ask_ui.txt; a=$?; node ask_ui.js --webkit | tee -a ask_ui.txt; exit $((a+$?)))
+      - name: رفع الصور
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ask-ui
+          path: |
+            tools/tests/ask_ui.txt
+            tools/tests/shots/
+          retention-days: 3

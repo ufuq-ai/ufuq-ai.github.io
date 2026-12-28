@@ -367,6 +367,23 @@ button{cursor:pointer}
 .msg .deep .dbtn:focus-visible{outline:2px solid var(--sky-accent);outline-offset:2px}
 .msg .deep progress{display:block;width:100%;height:6px;margin-top:8px;accent-color:var(--sky-accent)}
 .msg .deep .schip{margin-top:6px}
+/* 4.2: شكل جواب «اسأل أفق»: السؤال الذي فهمه صغيرًا، ثم الجواب كبيرًا، ثم بقية النص */
+.msg.aqa{padding:14px 16px 12px}
+.msg.aqa .lead{margin-bottom:4px}
+.aq-t{color:var(--sky-muted);font-size:.86rem;line-height:1.6}.msg .aq-t strong{color:inherit;font-weight:500}
+.msg .aq-lead{margin-top:4px;font-size:1.17rem;line-height:1.75;font-weight:600;color:#fff}
+.msg .aq-val span{display:block;font-size:.95rem;font-weight:500;color:var(--sky-fg)}.msg .aq-val b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1.35;color:#ffd796;font-weight:700}
+.msg .aq-rest{margin-top:8px;font-size:.95rem;line-height:1.85;color:var(--sky-fg)}
+.msg.aqa .meta{margin-top:10px;padding-top:9px;border-top:1px solid var(--sky-line)}
+.msg .aq-next{margin-top:12px;font-size:.84rem;color:var(--sky-muted)}
+.msg .aq-small{margin-top:8px;font-size:.86rem;color:var(--sky-muted)}
+.msg .aq-q{font-size:1.1rem;line-height:1.7;font-weight:600;color:#fff}
+.aq-opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.aq-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sky-accent) 55%,transparent);background:color-mix(in srgb,var(--sky-accent) 10%,transparent);color:var(--sky-fg);font:inherit;font-size:.96rem;line-height:1.6;text-align:start;cursor:pointer}
+.aq-opt::after{content:"←";margin-inline-start:auto;color:var(--sky-accent)}
+.aq-opt:active{transform:scale(.985)}.aq-opt:hover{background:color-mix(in srgb,var(--sky-accent) 18%,transparent)}.aq-opt:focus-visible{outline:3px solid #ffd796;outline-offset:2px}
+.aq-opt.no{min-height:44px;border-style:dashed;border-color:var(--sky-line);background:none;color:var(--sky-muted);font-size:.9rem}.aq-opt.no::after{content:none}
+.msg .aq-go{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;padding:8px 18px;border-radius:999px;background:var(--sky-accent);color:#170f30;font-weight:700;text-decoration:none}
 .d-form{display:flex;gap:8px;align-items:flex-end}
 .d-form textarea{flex:1;min-width:0;resize:none;background:rgba(255,255,255,.07);border:1px solid var(--sky-line);border-radius:12px;padding:10px 14px;color:var(--sky-fg);line-height:1.6;max-height:140px}
 .d-form textarea::placeholder{color:#958db5}
@@ -4158,7 +4175,7 @@ html.xp-pr .a2hs{display:none!important}
     <p class="copy">بُني باستخدام Claude من Anthropic، والفكرة والتخطيط من الفريق. <a href="#about" id="built-link">كيف بُني الموقع؟</a></p>
     <p class="copy">كل جديد أفق تجده هنا في الموقع، في <a href="#changelog" id="news-link">سجل التحديثات</a>.</p>
     <small>المعلومات مبسطة لأغراض تعليمية، ومع كل معلومة رابط لمصدرها.</small>
-    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 4.1 · آخر تحديث 28 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
+    <a class="ver-link" href="#changelog" title="سجل التحديثات"><small class="ver">الإصدار 4.2 · آخر تحديث 28 ديسمبر 2026</small><span class="sr-only"> (سجل التحديثات)</span></a>
   </div>
 </footer>
 
@@ -4652,7 +4669,7 @@ const KB_RAW = [
 ["K184", "ai", "لماذا لا يقود البشر مركبات المريخ لحظة بلحظة؟", "قياده عن بعد المريخ تاخر الاشارات مسافه تاخير سائق مركبات", "لأن المريخ يبعد عنا في المتوسط نحو 225 مليون كيلومتر، فتتأخر الإشارات بين الكوكبين ولا يمكن التحكم بالمركبة لحظة بلحظة. لذلك يخطط السائقون البشر منذ 28 عامًا المسار مسبقًا، بنقاط لا تزيد المسافة بينها عن نحو 100 متر، ثم يرسلونها عبر شبكة الفضاء العميق.", "", "ناسا"],
 ["K185", "ai", "كيف يتنبأ الذكاء الاصطناعي بالعواصف الشمسية؟", "عواصف شمسيه مغناطيسيه dagger داغر تنبؤ طقس الفضاء رياح شمسيه", "طوّر باحثون بدعم من ناسا نموذج تعلّم عميق اسمه DAGGER، تعلّم من قياسات الرياح الشمسية التي سجلتها أقمار صناعية مثل ACE وWind، ومن الاضطرابات المغناطيسية التي سجلتها محطات أرضية حول العالم. يتنبأ بالاضطرابات المغناطيسية قبل حدوثها بنحو 30 دقيقة في أي مكان على الأرض، ويُخرج توقعه في أقل من ثانية ويحدّثه كل دقيقة. وهذا الوقت يكفي لحماية شبكات الكهرباء والأقمار الصناعية.", "", "ناسا"],
 ["K186", "ai", "هل يخطئ الذكاء الاصطناعي في الفلك؟", "اخطاء الذكاء الاصطناعي يخطئ خطا انذار كاذب ثقه حدود تحقق false positive", "نعم. فهو يتعلم من أمثلته، وقد يرى نمطًا حيث لا يوجد شيء. حتى الشبكة العصبية التي وجدت Kepler-90i أنتجت كثيرًا من الإنذارات الكاذبة إلى جانب الكواكب المحتملة، كما قال أحد باحثيها. لذلك يستخدمه العلماء لترشيح الإشارات وترتيبها، ثم يتحققون منها بالرصد والتحليل.", "", "ناسا"],
-["K187", "ai", "كيف يعمل أفق، مساعد هذه الموسوعة؟", "كيف يعمل افق كيف تشتغل كيف تجاوب كيف تفكر rag بحث معزز بالاسترجاع افق نفسه مساعد الموسوعه فكر اعمق مخ افق الصغير", "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع»: يبحث أولًا في معلومات الموسوعة الموثقة، ثم يجيب منها. حين تسأله يحوّل سؤالك إلى كلمات مفتاحية، ويعطي كل معلومة درجة تطابق، ويعرض لك المعلومة الأعلى درجة كما هي إذا غطّت كلمات سؤالك المهمة بما يكفي. وإذا لم يجد الجواب بالكلمات، يعرض عليك «فكّر أعمق»، فيحوّل «مخ أفق الصغير» سؤالك إلى أرقام تمثل معناه داخل جهازك، ويختار المعلومة الأقرب إليه في المعنى، وإلا أخبرك أنه لم يجد الجواب. وفي نسخة أفق داخل Claude يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى هذه الخطوات.", "", "arXiv (ورقة لويس وزملائه 2020)"],
+["K187", "ai", "كيف يعمل أفق، مساعد هذه الموسوعة؟", "كيف يعمل افق كيف تشتغل كيف تجاوب كيف تفكر rag بحث معزز بالاسترجاع افق نفسه مساعد الموسوعه فكر اعمق مخ افق الصغير", "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع»: يبحث أولًا في معلومات الموسوعة الموثقة، ثم يجيب منها. حين تسأله، يقرأ سؤالك مخ صغير تدرّب على آلاف الأسئلة بالفصحى والعامية وبأخطاء الكتابة، ويعطي كل معلومة احتمالًا. فإن كان الاحتمال كافيًا عرض نص المعلومة كما هو مع مصدرها، وإن لم يتأكد سألك ماذا تقصد، وإن لم يجد الجواب قال لك ذلك. وكل هذا يحدث داخل جهازك، فلا يُرسل سؤالك إلى أي مكان. وفي نسخة أفق داخل Claude يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى الخطوات.", "", "arXiv (ورقة لويس وزملائه 2020)"],
 ["K188", "exploration", "مما يتكوّن الصاروخ؟", "اجزاء الصاروخ تشريح الصاروخ مكونات الصاروخ انظمه rocket parts anatomy", "يقسم مهندسو ناسا الصاروخ إلى أربعة أنظمة: نظام الهيكل، وهو الإطار والجلد الخارجي والزعانف، ويُصنع من مواد قوية وخفيفة كالتيتانيوم والألومنيوم. ونظام الحمولة، وهي ما يحمله الصاروخ من أقمار صناعية أو مركبات مأهولة. ونظام التوجيه، من مستشعرات وحواسيب على متنه، وتُوجَّه الصواريخ الحديثة غالبًا بإمالة فوهة المحرك. ونظام الدفع، وهو أكبر أجزاء الصاروخ: خزانات الوقود والمؤكسد والمضخات والمحركات.", "", "ناسا"],
 ["K189", "exploration", "ما صاروخ فالكون 9؟", "فالكون 9 falcon 9 سبيس اكس spacex ميرلين merlin مواصفات طول صاروخ", "صاروخ من مرحلتين تصنعه شركة SpaceX، طوله 70 مترًا وقطره 3.7 أمتار، وكتلته عند الإقلاع نحو 549 طنًا. في مرحلته الأولى تسعة محركات Merlin، وفي الثانية محرك Merlin Vacuum واحد، ويحرق الكيروسين المكرر (RP-1) مع الأكسجين السائل. ويستطيع حمل 22,800 كجم إلى مدار أرضي منخفض.", "", "SpaceX"],
 ["K190", "exploration", "متى هبط صاروخ مداري لأول مرة بعد إطلاقه؟", "هبوط الصاروخ عوده الصاروخ اعاده استخدام الصواريخ اول هبوط فالكون 2015 reusable landing", "في 21 ديسمبر 2015 أطلقت SpaceX صاروخ فالكون 9 بأحد عشر قمرًا صناعيًا لشركة ORBCOMM، ثم عادت مرحلته الأولى وهبطت واقفة في «منطقة الهبوط 1» بكيب كانافيرال. كان ذلك أول هبوط في التاريخ لمرحلة صاروخ أُطلق في رحلة مدارية، والهدف أن تخفض إعادة استخدام الصواريخ تكلفة الرحلات.", "", "Space.com"],
@@ -4847,6 +4864,42 @@ const KB_RAW = [
 ["K378", "planets", "متى عاشت الديناصورات؟", "متى عاشت الديناصورات متى ظهرت الديناصورات اول ديناصور 230 مليون سنة كم سنة عاشت الديناصورات when did dinosaurs live first dinosaurs", "أقدم ما نعرفه منها عمره نحو 230 مليون سنة، وانقرضت الديناصورات غير الطائرة قبل نحو 66 مليون سنة. فعاشت على الأرض أكثر من 160 مليون سنة. والبشر ظهروا بعدها بنحو 65 مليون سنة، فلم يلتقوا أبدًا. والطيور اليوم من نسلها.", "", "هيئة المسح الجيولوجي الأمريكية"],
 ["K379", "planets", "متى ظهر الإنسان على الأرض؟", "متى ظهر الانسان الانسان العاقل 300 الف سنة هومو سابينس جبل ايغود المغرب homo sapiens first humans", "أقدم أحافير معروفة لنوعنا، الإنسان العاقل، عمرها نحو 300 ألف سنة، ووُجدت في المغرب. وهذا قليل جدًا في عمر الأرض: لو صار عمرها كله يومًا واحدًا، لظهرنا في آخر 6 ثوانٍ منه تقريبًا.", "", "مجلة سميثسونيان"],
 ["K380", "planets", "كم يحتاج كوكب مثل المشتري حتى يتكوّن؟", "كم ياخذ تكون المشتري الكواكب الغازية متى تكونت عملاق غازي 10 ملايين سنة قرص الغاز gas giants form quickly", "عشرة ملايين سنة على الأكثر تقريبًا. رصد تلسكوب سبيتزر نجومًا شابة تشبه الشمس، ولم يجد حول ما تجاوز منها هذه المدة غازًا يكفي لصنع كوكب مثل المشتري. فالكواكب الغازية إما تتكوّن مبكرًا أو لا تتكوّن. أما الأرض فاحتاجت زمنًا أطول، عشرات الملايين من السنين.", "تقدير", "ناسا (مختبر الدفع النفاث)"],
+["K381", "phenomena", "لماذا السماء زرقاء؟ ولماذا يحمرّ الغروب؟", "زرقة السماء لون السماء الغروب الشروق تشتت الضوء تشتت رايلي sky blue sunset red scattering", "لأن الهواء يشتت الضوء الأزرق أكثر من غيره. يصطدم ضوء الشمس بجزيئات الهواء فيتشتت، والأزرق يتشتت أكثر من بقية الألوان لأن موجاته أقصر، فيصل إلينا من كل جهات السماء. وعند الغروب يقطع الضوء مسافة أطول في الهواء، فيتشتت معظم الأزرق بعيدًا ويبقى الأحمر والأصفر.", "", "ناسا"],
+["K382", "astrophysics", "كم حرارة الفضاء؟ ولماذا هو بارد؟", "حرارة الفضاء برودة الفضاء بارد الصفر المطلق 2.7 كلفن 270 تحت الصفر space temperature cold", "نحو 270 درجة مئوية تحت الصفر بعيدًا عن النجوم، أي 2.7 درجة فقط فوق الصفر المطلق. وهذا الدفء القليل أثر باقٍ من الانفجار العظيم. والفضاء شبه فارغ، فلا هواء فيه يحفظ الحرارة أو ينقلها، ولذلك يسخن الجسم من جهة الشمس ويبرد بشدة من جهة الظل.", "", "ناسا (مركز غودارد)"],
+["K383", "astronomy", "لماذا تدور الأرض حول نفسها؟", "سبب دوران الأرض من يدير الأرض لماذا تلف الأرض أصل دوران الأرض why does earth rotate spin", "لأنها وُلدت وهي تدور، ولا شيء يوقفها. تكوّنت الأرض من قرص غبار وصخور كان يدور حول الشمس، فأخذت دورانها منه ومن اصطدامات الأجسام التي كوّنتها. وفي الفضاء لا يكاد يوجد شيء يبطئها، فاستمرت تدور.", "", "Space.com"],
+["K384", "exploration", "كيف يندفع الصاروخ في الفضاء ولا هواء يدفعه؟", "اندفاع الصاروخ في الفراغ قانون نيوتن الثالث الفعل ورد الفعل غاز العادم rocket vacuum thrust newton third law", "يدفعه غازه هو، لا الهواء. يحرق الصاروخ وقوده ويقذف الغاز الساخن من الخلف، فيدفعه الغاز إلى الأمام بحسب قانون نيوتن الثالث: لكل فعل رد فعل. ويحمل معه كل ما يحتاجه للاحتراق، فلا يحتاج إلى هواء.", "", "ناسا"],
+["K385", "exploration", "لماذا لا نرمي النفايات في الشمس؟", "رمي النفايات في الشمس الزبالة القمامة النفايات النووية سرعة الأرض المدارية trash into the sun nuclear waste", "لأن الوصول إلى الشمس صعب ومكلف جدًا. الأرض تدور حول الشمس بسرعة كبيرة، وعلى الصاروخ أن يلغي معظم هذه السرعة ليسقط نحوها. والخروج من المجموعة الشمسية أسهل من رمي شيء في الشمس.", "", "مجلة Astronomy"],
+["K386", "planets", "ماذا يحدث لو توقفت الأرض عن الدوران فجأة؟", "توقف الأرض لو وقفت الأرض نهاية الدوران فجأة رياح نهار ستة أشهر what if earth stopped spinning", "يبقى الهواء والبحر وكل ما على السطح يتحرك بسرعته، وهي عند خط الاستواء نحو 1,600 كيلومتر في الساعة، فتجرف الرياح كل ما ليس مثبتًا في الصخر. وبعدها يصير النهار نحو ستة أشهر والليل نحو ستة أشهر. وهذا سيناريو تخيّلي، فلا يُعرف شيء يوقف الأرض فجأة.", "تقدير", "متحف سميثسونيان للطيران والفضاء"],
+["K387", "planets", "ماذا يحدث لو اختفى القمر؟", "اختفاء القمر لو اختفى القمر بدون قمر المد الليل ميل محور الأرض what if there were no moon", "يصير الليل أشد ظلمة، وينخفض المد إلى نحو ثلث ما هو عليه، ولا يحدث كسوف ولا خسوف. وعلى المدى الطويل قد يتأرجح ميل محور الأرض كثيرًا لأن القمر يساعد على ثباته، فتضطرب الفصول.", "تقدير", "المعهد الأمريكي للفيزياء"],
+["K388", "astrophysics", "ماذا يحدث لو اختفت الشمس؟", "اختفاء الشمس لو انطفأت الشمس بدون شمس 8 دقائق تجمد الأرض what if the sun disappeared", "لن نعرف إلا بعد نحو 8 دقائق و20 ثانية، وهي مدة وصول ضوئها. ثم تبرد الأرض بنحو 20 درجة في اليوم الأول، وينزل معظم العالم تحت التجمد خلال يومين أو ثلاثة. أما المحيطات فقد تبقى سائلة سنوات أو عقودًا. وهذه تقديرات علماء، لا تجربة.", "تقدير", "Live Science"],
+["K389", "astrophysics", "هل السفر عبر الزمن ممكن؟", "السفر عبر الزمن آلة الزمن السفر إلى الماضي المستقبل time travel machine", "بمعنى ضيق نعم: الساعة السريعة تتأخر قليلًا عن الساعة الثابتة، وثبت ذلك بساعة طارت حول الأرض. أما القفز مئات السنين إلى الماضي أو المستقبل بآلة زمن، كما في الأفلام، فلا يعرف أحد كيف يفعله. وأقرب شيء إلى رؤية الماضي هو التلسكوب، لأن الضوء البعيد قديم.", "", "ناسا"],
+["K390", "astrophysics", "ما تمدد الزمن؟ ولماذا يبطئ الوقت قرب الثقب الأسود؟", "تمدد الزمن تباطؤ الزمن الوقت يبطئ عند الثقب الأسود الجاذبية والوقت ساعات GPS انترستلر time dilation interstellar", "يعني أن الزمن لا يمر بالسرعة نفسها للجميع: يبطئ كلما زادت السرعة، ويبطئ كلما اشتدت الجاذبية. ولذلك تُصحَّح ساعات أقمار GPS. وقرب الثقب الأسود الجاذبية هائلة، فيمر الوقت هناك أبطأ مما يمر بعيدًا عنه، ومن يراقب من بعيد يرى الجسم يتباطأ حتى يبدو كأنه تجمّد عند الحافة.", "", "ناسا والمعهد الوطني الأمريكي للمعايير"],
+["K391", "astrophysics", "ما النظرية النسبية ببساطة؟", "النظرية النسبية الخاصة والعامة أينشتاين E=mc2 نسبية اينشتاين theory of relativity special general", "نظريتان لأينشتاين تغيّران فهمنا للزمن والمكان والجاذبية. الخاصة (1905): سرعة الضوء واحدة عند الجميع، فيختلف قياس الزمن والمسافة بحسب السرعة، ومنها المعادلة E=mc². والعامة: الجاذبية ليست حبلًا خفيًا، بل الكتلة تحني الزمان والمكان، والأجسام تتبع هذا الانحناء.", "", "وزارة الطاقة الأمريكية"],
+["K392", "blackholes", "هل الثقوب الدودية موجودة؟", "الثقب الدودي الثقوب الدودية جسر أينشتاين روزن wormhole einstein rosen bridge", "لا دليل رصدي عليها حتى الآن. جاءت الفكرة من حل رياضي كتبه أينشتاين وروزن عام 1935، وفي النسبية العامة ينغلق هذا «الجسر» أسرع من أن يعبره الضوء نفسه. فهي فكرة رياضية، لا طريق مختصر نعرفه.", "سؤال مفتوح", "جامعة بورتسموث"],
+["K393", "blackholes", "ما الثقب الأبيض؟", "الثقب الأبيض عكس الثقب الأسود white hole", "هو عكس الثقب الأسود على الورق: تخرج منه المادة ولا يدخله شيء. تسمح به المعادلات، لكن لم يتأكد رصد أي ثقب أبيض، ويشك علماء في وجوده أصلًا.", "سؤال مفتوح", "Space.com"],
+["K394", "astrophysics", "هل الأكوان المتعددة حقيقية؟", "الأكوان المتعددة كون آخر أكوان موازية عوالم موازية multiverse parallel universe", "لا يوجد دليل عليها. هي فكرة تنتج من بعض نظريات بداية الكون. وبحث علماء في ضوء الكون القديم عن آثار تصادم بين «فقاعات» كونية، ولم تتأكد أي علامة.", "سؤال مفتوح", "مجلة Quanta"],
+["K395", "astrophysics", "ما أكبر نجم معروف؟", "أكبر نجم أضخم نجم في الكون WOH G64 VY الكلب الأكبر ستيفنسون عملاق فائق largest star biggest", "لا يوجد فائز محسوم، لأن حواف النجوم المنتفخة غير واضحة فيصعب قياسها. من المرشحين نجم WOH G64، وحجمه نحو 2,000 ضعف حجم الشمس. وقيس نجم VY في كوكبة الكلب الأكبر بدقة أعلى: نصف قطره نحو 1,420 ضعف نصف قطر الشمس، بزيادة أو نقصان 120.", "تقدير", "المرصد الأوروبي الجنوبي"],
+["K396", "astrophysics", "كم عدد النجوم في الكون؟", "عدد النجوم في الكون كم نجم كل النجوم number of stars in the universe", "بين 10 أس 22 و10 أس 24 نجم تقريبًا، أي واحد وأمامه من 22 إلى 24 صفرًا. وهو حاصل ضرب عدد المجرات في متوسط نجومها، فالرقم تقريبي جدًا.", "تقدير", "وكالة الفضاء الأوروبية"],
+["K397", "exploration", "كم تستغرق الرحلة إلى القمر؟", "مدة الرحلة إلى القمر كم يوم نصل القمر أبولو ثلاثة أيام نيو هورايزنز SMART-1 how long to get to the moon", "نحو ثلاثة أيام، كما في رحلات أبولو. وأسرع عبور كان لمركبة نيو هورايزنز: مرت بالقمر بعد 8 ساعات و35 دقيقة في طريقها إلى بلوتو دون أن تتوقف. أما SMART-1 فاحتاجت نحو سنة لأن محركها كهربائي ضعيف الدفع.", "", "وكالة الفضاء الأوروبية"],
+["K398", "exploration", "كم قمرًا صناعيًا يعمل حول الأرض؟ وما ستارلنك؟", "عدد الأقمار الصناعية ستارلنك ستارلينك سبيس إكس إنترنت فضائي starlink satellites number active", "كان حول الأرض 17,472 قمرًا صناعيًا عاملًا في 23 ديسمبر 2026، منها 11,146 لستارلنك، وهي شبكة إنترنت فضائي لشركة سبيس إكس. والرقم يتغير كل أسبوع.", "", "إحصاء الفلكي جوناثان ماكدويل"],
+["K399", "exploration", "كم راتب رائد الفضاء؟", "راتب رائد الفضاء رواتب رواد الفضاء ناسا كم يستلم astronaut salary", "164,395 دولارًا في السنة للمرشح لرائد فضاء في ناسا، بحسب إعلان التوظيف في نوفمبر 2026. وهذا نحو 13,700 دولار في الشهر.", "", "موقع الوظائف الحكومي الأمريكي"],
+["K400", "exploration", "كم تكلف رحلة سياحية إلى الفضاء؟", "سعر رحلة الفضاء سياحة الفضاء تذكرة فيرجن غالاكتيك space tourism ticket price virgin galactic", "750 ألف دولار للمقعد مع فيرجن غالاكتيك، بحسب السعر المعلن في أبريل 2026، لرحلة مدتها نحو 90 دقيقة لا تدور حول الأرض. والسعر يتغير.", "", "Globetrender"],
+["K401", "astronomy", "ما الفرق بين النجم والكوكب؟", "الفرق بين النجم والكوكب نجم كوكب اندماج ضوء منعكس difference star planet", "الكتلة هي الفرق. النجم ثقيل بما يكفي ليدمج الهيدروجين في قلبه فيصنع ضوءه. والكوكب يتكوّن من القرص الذي حول النجم، ولا يبلغ الكتلة التي تبدأ الاندماج، فلا يصنع ضوءًا كضوء النجوم، ونراه لأن ضوء نجمه ينعكس عنه.", "", "متحف سميثسونيان للطيران والفضاء"],
+["K402", "phenomena", "ما الفرق بين الكويكب والمذنب والشهاب؟", "الفرق بين الكويكب والمذنب والشهاب صخر جليد ذيل difference asteroid comet meteor", "الكويكب صخري، والمذنب جليد وغبار ويظهر له ذيل قرب الشمس. أما الشهاب فقطعة صغيرة من أحدهما تدخل هواء الأرض فتحترق ونراها خطًا من الضوء.", "", "ناسا"],
+["K403", "phenomena", "ما الفرق بين الكسوف والخسوف؟", "الفرق بين الكسوف والخسوف كسوف خسوف شمس قمر ظل difference solar lunar eclipse", "الكسوف للشمس والخسوف للقمر. في الكسوف تعتم الشمس لأن القمر يقف بيننا وبينها، ويحدث نهارًا. وفي الخسوف يعتم القمر لأنه دخل ظل الأرض، ويحدث ليلًا.", "", "ناسا"],
+["K404", "astronomy", "من اخترع التلسكوب؟ وما دور غاليليو؟", "مخترع التلسكوب غاليليو جاليليو غاليلي هانس ليبرهي أقمار المشتري 1608 1610 who invented telescope galileo lippershey", "لم يخترعه غاليليو، بل حسّنه ووجّهه إلى السماء. أول طلب براءة معروف قدّمه صانع النظارات هانس ليبرهي في هولندا في أكتوبر 1608، ولم يُمنح البراءة لأن الجهاز سهل التقليد. وفي يناير 1610 اكتشف غاليليو بتلسكوبه أربعة أقمار تدور حول المشتري.", "", "ناسا"],
+["K405", "blackholes", "من ستيفن هوكينغ؟", "ستيفن هوكينغ هوكنج ستيفن هوكنغ عالم الكرسي المتحرك تاريخ موجز للزمن stephen hawking", "فيزيائي بريطاني (1942-2018) عمل في جامعة كامبريدج. أشهر أعماله أن الثقوب السوداء قد تطلق إشعاعًا، وكتابه «تاريخ موجز للزمن». شُخّص بمرض العصبون الحركي بعد عيد ميلاده الحادي والعشرين وتوقعوا له نحو سنتين، فعاش حتى السادسة والسبعين.", "", "الموقع الرسمي لستيفن هوكينغ"],
+["K406", "exploration", "من كارل ساغان؟", "كارل ساغان كوزموس النقطة الزرقاء الباهتة الأسطوانة الذهبية carl sagan cosmos pale blue dot", "فلكي أمريكي (1934-1996) قرّب العلم للناس ببرنامج «كوزموس». ترأس اللجنة التي اختارت محتوى الأسطوانة الذهبية في فوييجر، وبطلبه التُقطت صورة الأرض «النقطة الزرقاء الباهتة».", "", "Space.com"],
+["K407", "planets", "كيف تكوّنت الأرض؟", "تكوّن الأرض نشأة الأرض أصل الأرض قرص الغبار اصطدام اللب how earth formed", "من قرص غبار وغاز حول الشمس الوليدة: التصق الغبار حتى صار صخورًا، ثم أجسامًا كبيرة تجذب ما حولها. وفي آخر المراحل صدمها جسم بحجم المريخ تقريبًا، ومن الحطام تكوّن القمر. ثم غاصت المعادن الثقيلة إلى المركز وصارت اللب.", "", "جامعة شيكاغو"],
+["K408", "galaxies", "ما الجاذب العظيم؟", "الجاذب العظيم عنقود نورما سحب المجرات الساحب great attractor norma cluster", "منطقة في الكون القريب تشدّ المجرات حولها، ومنها مجرتنا. في مركزها عنقود نورما، أقرب عنقود مجرات ضخم إلينا، على بعد نحو 220 مليون سنة ضوئية. ويصعب رصدها بالضوء المرئي لأنها خلف نجوم درب التبانة وغبارها.", "", "ناسا"],
+["K409", "astrophysics", "ما جسيم أماتيراسو؟", "جسيم أماتيراسو أشعة كونية طاقة عالية مصفوفة التلسكوب amaterasu particle cosmic ray", "جسيم كوني شديد الطاقة جدًا رصدته «مصفوفة التلسكوب» في 27 مايو 2021 ونُشر اكتشافه في نوفمبر 2023، وسُمّي باسم إلهة الشمس في الأساطير اليابانية. طاقته نحو 244 إكسا إلكترون فولت، أي نحو 40 جولًا في جسيم واحد. ويشير اتجاهه إلى منطقة شبه فارغة من المجرات، ومصدره مجهول حتى الآن.", "", "ورقة مصفوفة التلسكوب في Science"],
+["K410", "galaxies", "ما النقاط الحمراء الصغيرة التي رآها جيمس ويب؟", "النقاط الحمراء الصغيرة جيمس ويب نجوم الثقب الأسود الكون المبكر little red dots webb black hole stars", "أجرام حمراء مضغوطة كثيرة في الكون المبكر. أقوى تفسير الآن أنها ثقوب سوداء تنمو بسرعة داخل غلاف كثيف من الغاز، ويسميها بعضهم «نجوم الثقب الأسود». لكن العلماء لم يحسموا بعد، وتوجد تفسيرات أخرى. (حتى يونيو 2026)", "سؤال مفتوح", "ناسا"],
+["K411", "blackholes", "هل يختفي نجم دون أن ينفجر؟", "نجم اختفى النجم المختفي M31-2014-DS1 انهيار مباشر ثقب أسود disappeared star failed supernova", "يبدو ذلك. نجم ضخم في أندروميدا اسمه M31-2014-DS1 خفت ضوؤه المرئي بأكثر من 10 آلاف مرة حتى اختفى. ويفسّره من درسوه بأنه انهار إلى ثقب أسود دون انفجار ناجح. لكن دراسة أخرى في 2026 تقترح أن غبارًا قذفه نجمان متفاعلان هو الذي حجبه، فالمسألة لم تُحسم.", "سؤال مفتوح", "ناسا (مختبر الدفع النفاث)"],
+["K412", "exploration", "ما رائحة الفضاء؟", "رائحة الفضاء ريحة الفضاء شم معدن لحام smell of space", "لا نشم الفضاء نفسه لأنه بلا هواء. لكن رواد فضاء عائدين من السير في الفضاء وصفوا على بدلاتهم رائحة تشبه المعدن الساخن أو دخان اللحام. ولا يوجد تفسير مؤكد لها.", "", "Live Science"],
+["K413", "exploration", "ما المنطقة 51؟ وهل فيها فضائيون؟", "المنطقة 51 فضائيون أطباق طائرة ناسا تخفي area 51 aliens ufo uap", "قاعدة أمريكية في نيفادا اختُبرت فيها طائرات سرية مثل U-2 وF-117، وهذا ما تقوله الوثائق المفرج عنها. وتقول ناسا إنها لم تجد أي دليل موثوق على حياة خارج الأرض، ولا دليل على أن الظواهر الجوية المجهولة من الفضائيين.", "", "أرشيف الأمن القومي (جامعة جورج واشنطن)"],
+["K414", "astronomy", "كيف أصوّر القمر والنجوم بالجوال؟", "تصوير القمر بالجوال تصوير النجوم بالايفون التصوير الفلكي astrophotography smartphone", "ثبّت الجوال على حامل أو حجر، واستعمل المؤقت حتى لا يهتز. ثبّت التركيز على شيء بعيد مضيء، وجرّب تعريضًا من بضع ثوانٍ للنجوم. وابدأ بالقمر لأنه كبير ولامع.", "", "ناسا"],
+["K415", "astronomy", "ما أفضل بداية للمبتدئ: تلسكوب أم منظار؟", "تلسكوب للمبتدئين منظار دربيل أول تلسكوب أشتري binoculars first telescope beginner", "المنظار الثنائي بداية ممتازة، من 7x35 إلى 10x50. ترى به فوهات القمر، والثريا، ومجرة أندروميدا من مكان مظلم. لكنه لا يُظهر حلقات زحل، فهذه تحتاج تلسكوبًا.", "", "ناسا"],
+["K416", "exploration", "هل يستطيع الإنسان العيش على المريخ؟", "العيش على المريخ استعمار المريخ مدينة على المريخ سكن أكسجين MOXIE live on mars colony", "ليس اليوم. سيحتاج إلى مسكن يحميه من الإشعاع والبرد، وإلى أكسجين وماء يصنعهما هناك، وقد يغيب الطاقم سنتين إلى ثلاث. وأثبت جهاز MOXIE في مركبة بيرسيفيرانس أن صنع الأكسجين على المريخ ممكن، لكن بكمية صغيرة جدًا حتى الآن.", "", "متاحف غرينتش الملكية"],
 ];
 const SRC = {"K1": ["https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question26.html", "ناسا"], "K2": ["https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question52.html", "ناسا"], "K3": ["https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/", "ناسا"], "K4": ["https://science.nasa.gov/asset/hubble/the-dog-star-sirius-and-its-tiny-companion/", "ناسا"], "K5": ["https://skyandtelescope.org/astronomy-blogs/how-many-stars-night-sky-09172014/", "Sky & Telescope"], "K6": ["https://www.iau.org/Iau/Science/What-we-do/The-Constellations", "الاتحاد الفلكي الدولي"], "K7": ["https://science.nasa.gov/resource/the-moons-rotation/", "ناسا"], "K8": ["https://science.nasa.gov/moon/moon-phases/", "ناسا"], "K9": ["https://spaceplace.nasa.gov/seasons/en/", "ناسا"], "K10": ["https://science.nasa.gov/universe/telescopes-101/", "ناسا"], "K11": ["https://science.nasa.gov/missions/hubble/hubble-reveals-observable-universe-contains-10-times-more-galaxies-than-previously-thought/", "ناسا"], "K12": ["https://www.scientificamerican.com/article/misconceptions-about-the-2005-03/", "ساينتفك أمريكان"], "K13": ["https://www.uwa.edu.au/news/article/2025/june/astronomers-thought-the-milky-way-was-doomed-to-crash-into-andromeda", "جامعة غرب أستراليا"], "K14": ["https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html", "ناسا"], "K15": ["https://science.nasa.gov/dark-matter/", "ناسا"], "K16": ["https://science.nasa.gov/universe/galaxies/large-scale-structures/", "ناسا"], "K17": ["https://www.sciencealert.com/jwst-detects-most-distant-galaxy-yet-280-million-years-after-big-bang", "ScienceAlert"], "K18": ["https://www.space.com/25959-how-many-stars-are-in-the-milky-way.html", "Space.com"], "K19": ["https://science.nasa.gov/mercury/facts/", "ناسا"], "K20": ["https://spaceplace.nasa.gov/all-about-mars/en/", "ناسا"], "K21": ["https://spaceplace.nasa.gov/water-on-mars/en/", "ناسا"], "K22": ["https://science.nasa.gov/missions/hubble/jupiters-great-red-spot-getting-taller-as-it-shrinks/", "ناسا"], "K23": ["https://science.nasa.gov/saturn/facts/", "ناسا"], "K24": ["https://science.nasa.gov/uranus/", "ناسا"], "K25": ["https://news.ubc.ca/2025/03/saturn-128-new-moons/", "جامعة كولومبيا البريطانية"], "K26": ["https://science.nasa.gov/mission/europa-clipper/", "ناسا"], "K27": ["https://science.nasa.gov/saturn/moons/titan/", "ناسا"], "K28": ["https://science.nasa.gov/astrobiology/learning-resources/alp/if-a-planet-can-have-life/", "ناسا"], "K29": ["https://science.nasa.gov/universe/exoplanets/planet-nine/", "ناسا"], "K30": ["https://www.iau.org/news/pressreleases/detail/iau0603", "الاتحاد الفلكي الدولي"], "K31": ["https://science.nasa.gov/mission/webb/star-lifecycle/", "ناسا"], "K32": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K33": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/", "ناسا"], "K34": ["https://asd.gsfc.nasa.gov/blueshift/index.php/2010/12/17/blueshift-ponders-black-holes-fact-or-fiction/", "ناسا"], "K35": ["https://www.britannica.com/science/Hawking-radiation", "بريتانيكا"], "K36": ["https://science.nasa.gov/resource/first-image-of-a-black-hole/", "ناسا"], "K37": ["https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question45.html", "ناسا"], "K38": ["https://www.britannica.com/science/Chandrasekhar-limit", "بريتانيكا"], "K39": ["https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/", "ناسا"], "K40": ["https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/", "ناسا"], "K41": ["https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background", "وكالة الفضاء الأوروبية"], "K42": ["https://imagine.gsfc.nasa.gov/ask_astro/relativity.html", "ناسا"], "K43": ["https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/", "ناسا"], "K44": ["https://www.britannica.com/science/helium-chemical-element", "بريتانيكا"], "K45": ["https://imagine.gsfc.nasa.gov/ask_astro/stars.html", "ناسا"], "K46": ["https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "جامعة ولاية أوهايو"], "K47": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K48": ["https://www.nobelprize.org/prizes/physics/2011/press-release/", "مؤسسة نوبل"], "K49": ["https://www.nasa.gov/international-space-station/space-station-facts-and-figures/", "ناسا"], "K50": ["https://www.nasa.gov/mission/apollo-11/", "ناسا"], "K51": ["https://www.nasa.gov/mission/artemis-ii/", "ناسا"], "K52": ["https://english.alarabiya.net/News/saudi-arabia/2023/06/14/Saudi-Space-Commission-elevated-to-Saudi-Space-Agency-expanding-Kingdom-s-ambitions", "العربية"], "K53": ["https://mediaoffice.ae/en/news/2021/july/19-07/emirates-mars-mission-marks-busy-first-year", "المكتب الإعلامي لحكومة دبي"], "K54": ["https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/", "ناسا"], "K55": ["https://science.nasa.gov/mission/webb/fact-sheet/", "ناسا"], "K56": ["https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/", "ناسا"], "K57": ["https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025", "وكالة الفضاء الأوروبية"], "K58": ["https://eclipse.aas.org/eye-safety", "الجمعية الفلكية الأمريكية"], "K59": ["https://science.nasa.gov/resource/why-dont-we-have-a-solar-eclipse-every-month/", "ناسا"], "K60": ["https://science.nasa.gov/moon/eclipses/", "ناسا"], "K61": ["https://science.nasa.gov/sun/auroras/", "ناسا"], "K62": ["https://science.nasa.gov/solar-system/meteors-meteorites/facts/", "ناسا"], "K63": ["https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/", "ناسا"], "K64": ["https://spaceplace.nasa.gov/comets/en/", "ناسا"], "K65": ["https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html", "متحف التاريخ الطبيعي في لندن"], "K66": ["https://www.nasa.gov/centers-and-facilities/marshall/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/", "ناسا"], "K67": ["https://www.nasa.gov/solar-system/the-great-conjunction-of-jupiter-and-saturn/", "ناسا"], "K68": ["https://www.rmg.co.uk/stories/space-astronomy/how-sight-new-crescent-moon", "المرصد الملكي في غرينتش"], "K69": ["https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027", "ويكيبيديا"]};
 Object.assign(SRC,{"K70": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K71": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K72": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K73": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K74": ["https://science.nasa.gov/sun/facts/", "ناسا"], "K75": ["https://science.nasa.gov/sun/sunspots/", "ناسا"], "K76": ["https://science.nasa.gov/sun/sunspots/", "ناسا"], "K77": ["https://science.nasa.gov/venus/venus-facts/", "ناسا"], "K78": ["https://science.nasa.gov/venus/venus-facts/", "ناسا"], "K79": ["https://science.nasa.gov/venus/venus-facts/", "ناسا"], "K80": ["https://science.nasa.gov/venus/venus-facts/", "ناسا"], "K81": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K82": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K83": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K84": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K85": ["https://science.nasa.gov/earth/facts/", "ناسا"], "K86": ["https://science.nasa.gov/moon/facts/", "ناسا"], "K87": ["https://science.nasa.gov/moon/facts/", "ناسا"], "K88": ["https://science.nasa.gov/moon/facts/", "ناسا"], "K89": ["https://science.nasa.gov/moon/facts/", "ناسا"], "K90": ["https://science.nasa.gov/moon/tides/", "ناسا"], "K91": ["https://science.nasa.gov/moon/tides/", "ناسا"], "K92": ["https://science.nasa.gov/mars/facts/", "ناسا"], "K93": ["https://science.nasa.gov/mars/facts/", "ناسا"], "K94": ["https://science.nasa.gov/mars/facts/", "ناسا"], "K95": ["https://science.nasa.gov/mars/facts/", "ناسا"], "K96": ["https://science.nasa.gov/mars/facts/", "ناسا"], "K97": ["https://science.nasa.gov/jupiter/jupiter-facts/", "ناسا"], "K98": ["https://science.nasa.gov/jupiter/jupiter-facts/", "ناسا"], "K99": ["https://science.nasa.gov/jupiter/jupiter-facts/", "ناسا"], "K100": ["https://science.nasa.gov/jupiter/jupiter-facts/", "ناسا"], "K101": ["https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/", "ناسا"], "K102": ["https://science.nasa.gov/jupiter/jupiter-facts/", "ناسا"], "K103": ["https://science.nasa.gov/saturn/facts/", "ناسا"], "K104": ["https://science.nasa.gov/saturn/facts/", "ناسا"], "K105": ["https://science.nasa.gov/saturn/facts/", "ناسا"], "K106": ["https://science.nasa.gov/neptune/neptune-facts/", "ناسا"], "K107": ["https://science.nasa.gov/neptune/neptune-facts/", "ناسا"], "K108": ["https://science.nasa.gov/neptune/neptune-facts/", "ناسا"], "K109": ["https://science.nasa.gov/neptune/neptune-facts/", "ناسا"], "K110": ["https://science.nasa.gov/neptune/neptune-facts/", "ناسا"], "K111": ["https://science.nasa.gov/solar-system/solar-system-facts/", "ناسا"], "K112": ["https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level1/asteroids.html", "ناسا"], "K113": ["https://science.nasa.gov/dwarf-planets/ceres/", "ناسا"], "K114": ["https://science.nasa.gov/solar-system/kuiper-belt/facts/", "ناسا"], "K115": ["https://science.nasa.gov/solar-system/kuiper-belt/facts/", "ناسا"], "K116": ["https://science.nasa.gov/solar-system/oort-cloud/facts/", "ناسا"], "K117": ["https://science.nasa.gov/solar-system/oort-cloud/facts/", "ناسا"], "K118": ["https://science.nasa.gov/solar-system/kuiper-belt/facts/", "ناسا"], "K119": ["https://science.nasa.gov/solar-system/solar-system-facts/", "ناسا"], "K120": ["https://science.nasa.gov/solar-system/solar-system-facts/", "ناسا"], "K121": ["https://science.nasa.gov/solar-system/solar-system-facts/", "ناسا"], "K122": ["https://science.nasa.gov/universe/galaxies/", "ناسا"], "K123": ["https://science.nasa.gov/universe/galaxies/", "ناسا"], "K124": ["https://science.nasa.gov/universe/galaxies/", "ناسا"], "K125": ["https://science.nasa.gov/universe/galaxies/", "ناسا"], "K126": ["https://science.nasa.gov/universe/overview/building-blocks/", "ناسا"], "K127": ["https://science.nasa.gov/universe/neutron-stars-are-weird/", "ناسا"], "K128": ["https://science.nasa.gov/universe/neutron-stars-are-weird/", "ناسا"], "K129": ["https://science.nasa.gov/universe/neutron-stars-are-weird/", "ناسا"], "K130": ["https://science.nasa.gov/universe/neutron-stars-are-weird/", "ناسا"], "K131": ["https://science.nasa.gov/universe/neutron-stars-are-weird/", "ناسا"], "K132": ["https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-quasars/", "ناسا"], "K133": ["https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-quasars/", "ناسا"], "K134": ["https://science.nasa.gov/exoplanets/how-we-find-and-characterize/", "ناسا"], "K135": ["https://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/", "ناسا"], "K136": ["https://science.nasa.gov/universe/exoplanets/nobel-winners-changed-our-understanding-with-exoplanet-discovery/", "ناسا"], "K137": ["https://science.nasa.gov/exoplanets/how-we-find-and-characterize/", "ناسا"], "K138": ["https://science.nasa.gov/exoplanets/how-we-find-and-characterize/", "ناسا"], "K139": ["https://science.nasa.gov/exoplanets/how-we-find-and-characterize/", "ناسا"], "K140": ["https://science.nasa.gov/exoplanets/trappist1/", "ناسا"], "K141": ["https://science.nasa.gov/exoplanets/search-for-life/", "ناسا"], "K142": ["https://science.nasa.gov/universe/exoplanets/life-in-the-universe-what-are-the-odds/", "ناسا"], "K143": ["https://science.nasa.gov/universe/exoplanets/life-in-the-universe-what-are-the-odds/", "ناسا"], "K144": ["https://science.nasa.gov/exoplanets/search-for-life/", "ناسا"], "K145": ["https://science.nasa.gov/mission/hubble/overview/about-hubble/", "ناسا"], "K146": ["https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/", "ناسا"], "K147": ["https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/", "ناسا"], "K148": ["https://science.nasa.gov/mission/new-horizons/", "ناسا"], "K149": ["https://science.nasa.gov/mission/new-horizons/", "ناسا"], "K150": ["https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/", "ناسا"], "K151": ["https://science.nasa.gov/mission/cassini/grand-finale/overview/", "ناسا"], "K152": ["https://science.nasa.gov/mission/chandrayaan-3/", "ناسا"], "K153": ["https://www.nasa.gov/international-space-station/space-station-facts-and-figures/", "ناسا"], "K154": ["https://www.esa.int/Science_Exploration/Space_Science/Euclid/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy", "وكالة الفضاء الأوروبية"], "K155": ["https://www.nasa.gov/mission/artemis-ii/", "ناسا"], "K156": ["https://science.nasa.gov/solar-system/meteors-meteorites/facts/", "ناسا"], "K157": ["https://science.nasa.gov/solar-system/meteors-meteorites/facts/", "ناسا"], "K158": ["https://science.nasa.gov/solar-system/meteors-meteorites/facts/", "ناسا"], "K159": ["https://science.nasa.gov/solar-system/meteors-meteorites/facts/", "ناسا"], "K160": ["https://science.nasa.gov/sun/auroras/", "ناسا"], "K161": ["https://science.nasa.gov/sun/auroras/", "ناسا"], "K162": ["https://www.metmuseum.org/essays/astronomy-and-astrology-in-the-medieval-islamic-world", "متحف المتروبوليتان"], "K163": ["https://www.britannica.com/biography/al-Battani", "بريتانيكا"], "K164": ["https://www.metmuseum.org/essays/astronomy-and-astrology-in-the-medieval-islamic-world", "متحف المتروبوليتان"], "K165": ["https://www.metmuseum.org/essays/astronomy-and-astrology-in-the-medieval-islamic-world", "متحف المتروبوليتان"], "K166": ["https://www.metmuseum.org/essays/astronomy-and-astrology-in-the-medieval-islamic-world", "متحف المتروبوليتان"], "K167": ["https://darksky.org/news/alula-manara-and-algharameel-nature-reserves-officially-named-as-saudi-arabias-and-gccs-first-ever-dark-sky-park-in-boost-to-astronomy-and-astrotourism-ambitions/", "منظمة DarkSky الدولية"], "K168": ["https://apod.nasa.gov/apod/ap160630.html", "ناسا"]});
@@ -4883,6 +4936,7 @@ Object.assign(SRC,{"K352": ["https://science.nasa.gov/svs/periodic-table-of-the-
 /* 3.1.1، 17 ديسمبر 2026 */
 Object.assign(SRC,{"K326": ["https://nasa.gov/wp-content/uploads/2023/09/smd-fact-sheet-1.pdf", "ناسا"], "K327": ["https://kau.edu.sa/faculty/en/science/page/astronomy-and-space-department", "جامعة الملك عبدالعزيز"]});
 /* النمو الأسبوعي 25 ديسمبر 2026 */
+Object.assign(SRC,{"K381": ["https://spaceplace.nasa.gov/blue-sky/", "ناسا"], "K382": ["https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_ht.html", "ناسا (مركز غودارد)"], "K383": ["https://www.space.com/41626-why-does-earth-rotate.html", "Space.com"], "K384": ["https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-rocket-grades-k-4/", "ناسا"], "K385": ["https://www.astronomy.com/science/heres-why-we-cant-just-rocket-nuclear-waste-into-the-sun/", "مجلة Astronomy"], "K386": ["https://howthingsfly.si.edu/ask-an-explainer/if-earth-stopped-rotating-its-axis-what-would-happen", "متحف سميثسونيان للطيران والفضاء"], "K387": ["https://www.aip.org/inside-science/what-would-happen-if-there-were-no-moon", "المعهد الأمريكي للفيزياء"], "K388": ["https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished", "Live Science"], "K389": ["https://spaceplace.nasa.gov/time-travel/", "ناسا"], "K390": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/", "ناسا والمعهد الوطني الأمريكي للمعايير"], "K391": ["https://www.energy.gov/science/doe-explainsrelativity", "وزارة الطاقة الأمريكية"], "K392": ["https://www.port.ac.uk/news-events-and-blogs/blogs/academic-expertise/wormholes-may-not-exist-weve-found-they-reveal-something-deeper-about-time-and-the-universe", "جامعة بورتسموث"], "K393": ["https://www.space.com/white-holes.html", "Space.com"], "K394": ["https://www.quantamagazine.org/multiverse-collisions-may-dot-the-sky-20141110/", "مجلة Quanta"], "K395": ["https://eso.org/public/news/eso2417/", "المرصد الأوروبي الجنوبي"], "K396": ["https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe", "وكالة الفضاء الأوروبية"], "K397": ["https://esa.int/ESA_Multimedia/Images/2021/09/Ten_things_you_didn_t_know_about_the_Moon_-_Travel_time", "وكالة الفضاء الأوروبية"], "K398": ["https://planet4589.org/space/stats/active.html", "إحصاء الفلكي جوناثان ماكدويل"], "K399": ["https://www.usajobs.gov/job/891970300", "موقع الوظائف الحكومي الأمريكي"], "K400": ["https://globetrender.com/2026/04/22/virgin-galactic-ticket-sales/", "Globetrender"], "K401": ["https://airandspace.si.edu/stories/editorial/why-planet-not-star", "متحف سميثسونيان للطيران والفضاء"], "K402": ["https://www.nasa.gov/science-research/planetary-science/whats-the-difference-between-asteroids-comets-and-meteors-we-asked-a-nasa-scientist-episode-16", "ناسا"], "K403": ["https://spaceplace.nasa.gov/eclipses/en/", "ناسا"], "K404": ["https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons", "ناسا"], "K405": ["https://hawking.org.uk/biography", "الموقع الرسمي لستيفن هوكينغ"], "K406": ["https://www.space.com/15994-carl-sagan.html", "Space.com"], "K407": ["https://news.uchicago.edu/explainer/formation-earth-and-moon-explained", "جامعة شيكاغو"], "K408": ["https://science.nasa.gov/missions/hubble/hubble-focuses-on-the-great-attractor/", "ناسا"], "K409": ["https://arxiv.org/abs/2311.14231", "ورقة مصفوفة التلسكوب في Science"], "K410": ["https://science.nasa.gov/missions/webb/nasa-webb-finds-strongest-evidence-yet-for-black-hole-stars/", "ناسا"], "K411": ["https://www.jpl.nasa.gov/news/archival-data-from-nasas-neowise-tracks-star-turning-into-black-hole/", "ناسا (مختبر الدفع النفاث)"], "K412": ["https://www.livescience.com/34085-space-smell.html", "Live Science"], "K413": ["https://nsarchive.gwu.edu/briefing-book/intelligence/2013-10-29/area-51-file-secret-aircraft-soviet-migs", "أرشيف الأمن القومي (جامعة جورج واشنطن)"], "K414": ["https://science.nasa.gov/citizen-science/astrophotography-with-your-smartphone/", "ناسا"], "K415": ["https://science.nasa.gov/skywatching/tips-guides/binoculars-a-great-first-telescope/", "ناسا"], "K416": ["https://www.rmg.co.uk/stories/space-astronomy/how-could-humans-live-on-mars", "متاحف غرينتش الملكية"]});
 Object.assign(SRC,{"K364": ["https://arxiv.org/abs/1110.5049", "نماذج جنيف (إكستروم وزملاؤه، 2012)"], "K365": ["https://science.nasa.gov/universe/stars/types/", "ناسا"], "K366": ["https://arxiv.org/abs/astro-ph/9704118", "شابرييه وباراف، 1997"], "K367": ["https://arxiv.org/abs/0801.4031", "شرودر وسميث، 2008"], "K368": ["https://www.nhm.ac.uk/press-office/press-releases/earth-s-oldest-stromatolites-help-in-the-search-for-ancient-life.html", "متحف التاريخ الطبيعي في لندن"], "K369": ["https://astrobiology.nasa.gov/nai/articles/2019/3/5/clues-of-earths-early-rise-of-oxygen", "ناسا (علم الأحياء الفلكي)"], "K370": ["https://seas.harvard.edu/news/2017/03/perfect-storm-fire-and-ice-may-have-led-snowball-earth", "جامعة هارفارد"], "K371": ["https://www.eurekalert.org/news-releases/1032239", "الأكاديمية الصينية للعلوم"], "K372": ["https://science.nasa.gov/universe/stars/", "ناسا"], "K373": ["https://ufuq-ai.github.io/star/", "أفق الذكاء"], "K374": ["https://www.amnh.org/exhibitions/permanent-exhibitions/rose-center-for-earth-and-space/david-s.-and-ruth-l.-gottesman-hall-of-planet-earth/how-has-the-earth-evolved/the-earth-s-crust/the-oldest-rocks-and-minerals-on-earth/the-oldest-known-rock", "المتحف الأمريكي للتاريخ الطبيعي"], "K375": ["https://astrobiology.nasa.gov/news/earths-oldest-mineral-grains-suggest-an-early-start-for-life/", "ناسا (علم الأحياء الفلكي)"], "K376": ["https://arxiv.org/abs/0801.4031", "شرودر وسميث، 2008"], "K377": ["https://www.nhm.ac.uk/discover/news/2019/february/the-cambrian-explosion-was-far-shorter-than-thought.html", "متحف التاريخ الطبيعي في لندن"], "K378": ["https://pubs.usgs.gov/gip/dinosaurs/when.html", "هيئة المسح الجيولوجي الأمريكية"], "K379": ["https://www.smithsonianmag.com/science-nature/essential-timeline-understanding-evolution-homo-sapiens-180976807/", "مجلة سميثسونيان"], "K380": ["https://www.jpl.nasa.gov/images/pia09117-gas-giants-form-quickly-artist-concept/", "ناسا (مختبر الدفع النفاث)"]});
 Object.assign(SRC,{"K361": ["https://www.nasa.gov/humans-in-space/boldly-go-nasas-new-space-toilet-offers-more-comfort-improved-efficiency-for-deep-space-missions/", "ناسا"], "K362": ["https://www.nasa.gov/wp-content/uploads/2018/05/whatisyourspaceheight.pdf", "ناسا"], "K363": ["https://howthingsfly.si.edu/ask-an-explainer/what-would-happen-if-human-went-out-space-without-space-suit", "المتحف الوطني للطيران والفضاء (سميثسونيان)"]});
 const KB = [
@@ -4958,7 +5012,9 @@ const KW_NX="(?: (?:الجاي|الجايه|جاي|القادم|القادمه|�
  [new RegExp("^"+KW_WH+"(?: (?:يكون|يصير|بيصير|راح يصير))?(?: (?:اول|اقرب|ثاني))? (?:ال)?خسوف(?: ال?قمر| ال?كلي)*"+KW_NX+"?(?: (?:في|عندنا في) (?:ال)?(?:سعوديه|رياض|جده|مكه)| عندنا)?$"),"K284"],
  [/^(?:(?:ما|وش|ايش|شنو|ماهو|ماهي)(?: هو| هي)? )?اسرع (?:شي|شيء|حاجه|جسم)(?: موجود| معروف)?(?: (?:في |ب|ف)?(?:ال)?(?:كون|فضاء|عالم|وجود))?$/,"K42"]];
 function kRoute(q){const n=chatN(q);if(n.length>60)return q;const r=KROUTE.find(([x])=>x.test(n)),e=r&&KB_BY_ID[r[1]];return e?e.t:q;}
-function searchKB(q){q=kRoute(q);const r=searchKB1(q);if(kbPick(r)||!kLong(q))return r;
+/* 4.2: «اسأل أفق» يسأل المخ أولًا (aqHits)، والبحث بالكلمات (searchKBw) لبقية الموقع، ولـ«اسأل أفق» إن لم يصل ملف المخ */
+function searchKB(q){return aqHits(q,null)||searchKBw(q);}
+function searchKBw(q){q=kRoute(q);const r=searchKB1(q);if(kbPick(r)||!kLong(q))return r;
   /* 1) السؤال نفسه بلا الحكاية */
   const s=kStory(q),r2=s?searchKB1(s):r;if(s&&kbPick(r2)){r2.focus=s;return r2;}
   /* 2) يتفق البحث بالكلمات وطبقة القرار على معلومة واحدة */
@@ -5156,21 +5212,21 @@ function kfix(w,alts){
    وكانت عن الجرم الذي سألت عنه إن ذكرت جرمًا (2.6.1، kbOff)، وإلا اعتذر */
 const KCOV=.5,KSTR=.5,KWK=.4;
 function kbWeak(h){return !!h&&h.str<KSTR&&h.wk>=KWK;}
-function kbPick(hits){const h=hits[0];if(h&&(h.pq||h.agree))return h;if(hits.pqVeto)return null;return kbPick0(hits);}
+function kbPick(hits){const h=hits[0];if(hits.aq)return aqAns(hits.aq)?h:null;if(h&&(h.pq||h.agree))return h;if(hits.pqVeto)return null;return kbPick0(hits);}
 /* قاعدة البحث القديمة كما هي */
 function kbPick0(hits){const h=hits[0];return h&&h.score>=2&&h.cov>=KCOV&&!kbWeak(h)&&!kbOff(hits)?h:kbNear(hits)?h:null;}
 /* 3.1: المعلومة الأعلى لا تغطي نصف وزن كلماتك، لكنها قوية (4 فأكثر) وتغطي أكثر من ثلثه، وتتقدم على التي تليها بفارق واضح (30%)،
    وليست عن جرم غير الذي سألت عنه ولا ضعيفة بمعنى kbWeak؛ فيعرضها أفق على أنها أقرب ما عنده، ويقول ذلك */
-function kbNear(hits){const h=hits[0],n=hits[1];return !!h&&h.score>=4&&h.cov>=.35&&h.cov<KCOV&&!kbWeak(h)&&!(hits.ents&&chatOff(h.e,hits.ents))&&h.rank>=1.3*(n?n.rank:0);}
+function kbNear(hits){if(hits.aq)return false;const h=hits[0],n=hits[1];return !!h&&h.score>=4&&h.cov>=.35&&h.cov<KCOV&&!kbWeak(h)&&!(hits.ents&&chatOff(h.e,hits.ents))&&h.rank>=1.3*(n?n.rank:0);}
 /* 2.6.1: المعلومة الأعلى قوية بالكلمات لكنها عن غير الجرم الذي في السؤال؟ */
-function kbOff(hits){const h=hits[0];return !!h&&!!hits.ents&&h.score>=2&&h.cov>=KCOV&&chatOff(h.e,hits.ents);}
+function kbOff(hits){if(hits.aq)return false;const h=hits[0];return !!h&&!!hits.ents&&h.score>=2&&h.cov>=KCOV&&chatOff(h.e,hits.ents);}
 /* معلومات عن أجرام السؤال (في عنوانها) للاقتراح، من نتائج البحث أولًا ثم من الموسوعة */
 function kbAbout(hits){const E=hits.ents||[],on=e=>e.c!=="glossary"&&E.some(x=>chatHas(e.t,x));
   const a=hits.filter(h=>on(h.e)).map(h=>h.e);for(const e of KB)if(a.length<3&&on(e)&&!a.includes(e))a.push(e);return a.slice(0,3);}
 /* حين لا يجيب: أقرب ثلاث معلومات فيها كلمات من السؤال، تُعرض اقتراحات لا جوابًا */
 /* 3.4: حين يعتذر أفق، تأتي أولًا المعلومة التي رجّحتها طبقة القرار إذا كان احتمالها 50% فأكثر (دون حدّ الجواب)، فهي الصحيحة في أغلب هذه الحالات */
 /* 3.5.1: سؤال خارج الفلك والفضاء (رجّحت طبقة القرار أنه خارج الموسوعة بوضوح، ولم يذكر جرمًا): لا اقتراحات عشوائية ولا «فكّر أعمق» */
-function kbOutside(hits){const m=hits.pm;return !!m&&m.dom<.35&&!(hits.ents&&hits.ents.length);}
+function kbOutside(hits){if(hits.aq)return !hits.aq.E.length&&hits.aq.none>.5;const m=hits.pm;return !!m&&m.dom<.35&&!(hits.ents&&hits.ents.length);}
 function kbSuggest(hits){const s=hits.filter(h=>h.score>=2&&(h.cov==null||h.cov>=.15)),m=hits.pm,e=m&&m.pa>=.5&&m.dom>=.5&&!m.blk&&KB_BY_ID[m.id];
   if(e){const i=s.findIndex(h=>h.e===e);s.unshift(i<0?{e,score:2}:s.splice(i,1)[0]);}
   return s.slice(0,3);}
@@ -5212,11 +5268,11 @@ function pqBuild(){
 }
 function pqWarm(){if(PQ)return;const go=()=>{try{pqBuild();}catch(_){}};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,60);}
-function pqLoad(){pmLoad();
+function pqLoad(){aqFetch().then(()=>{if(!AQ.ok)pmLoad();});
   if(ASKQ_RAW||!ASKQ_URL)return Promise.resolve();
   return ASKQ_P||(ASKQ_P=fetch(ASKQ_URL).then(r=>{if(!r.ok)throw new Error("askq "+r.status);return r.text();})
-    .then(t=>{ASKQ_RAW=t;PQ=null;pqWarm();}).catch(()=>{ASKQ_P=null;}));}
-const pqReady=ms=>Promise.race([Promise.all([pqLoad(),pmLoad()]),new Promise(r=>setTimeout(r,ms))]);
+    .then(t=>{ASKQ_RAW=t;PQ=null;aqReadyUp();if(!AQ_URL)pqWarm();}).catch(()=>{ASKQ_P=null;}));}
+const pqReady=ms=>Promise.race([Promise.all([pqLoad(),aqFetch().then(()=>AQ.ok?0:pmLoad())]),new Promise(r=>setTimeout(r,ms))]);
 /* 3.3: الجملة التي فيها جواب السؤال. يُقطّع نص المعلومة إلى جمل (نقطة أو علامة استفهام أو تعجب بعدها مسافة، فلا تنقسم 149.6)،
    وتُعطى كل جملة مجموع ندرة كلمات السؤال التي فيها. تُبرز الأولى إن تقدمت على الثانية بوضوح، وإلا يبقى النص بلا إبراز. النص نفسه لا يتغير حرفًا */
 function ansHit(a,q){
@@ -5238,6 +5294,235 @@ function ansPara(a,q){
   return p;}
 /* للاختبارات: tools/tests تقرأ ai/askq.txt وتمرره هنا لأن الصفحة المحلية لا تجلب الملف */
 window.pqSetRaw=t=>{ASKQ_RAW=t;PQ=null;};
+/* AQ:BEGIN */
+/* ===== «اسأل أفق» يفهم (5): المخ الصغير جدًا ===== */
+const AQ={ok:0};
+const AQ_MAP={"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ى":"ي","ة":"ه","ؤ":"و","ئ":"ي","گ":"ك","ک":"ك","ی":"ي","ڤ":"ف","پ":"ب","چ":"ج","ژ":"ز"};
+function aqN(s){
+  return String(s).replace(/\u064bا/g,"").replace(/[\u200b-\u200f\u2060-\u2064\ufeff\u064b-\u065f\u0670\u0640]/g,"").toLowerCase()
+    .replace(/[أإآٱىةؤئگکیڤپچژ]/g,c=>AQ_MAP[c]).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776)
+    .replace(/[^\u0621-\u064aa-z0-9.²=]+/g," ").replace(/(^|\D)\./g,"$1 ").replace(/\.(?!\d)/g," ")
+    .replace(/([\u0621-\u064aa-z])\1{2,}/g,"$1").replace(/\s+/g," ").trim();}
+const AQ_QT=new Map();
+[["متي امتي ايمتي موعد تاريخ","متي"],["كم بكم قد","كم"],["وين اين فين منين","وين"],["مين منو","مين"],["ليش ليه لماذا لش وشوله علاش سبب لويش لم","ليش"],["كيف شلون وشلون كيفيه ازاي طريقه","كيف"],["هل","هل"],["لو اذا","لو"],["فرق يفرق افرق الفرق اختلاف يختلف","فرق"],["اول","اول"],["اكبر اضخم","اكبر"],["اصغر","اصغر"],["ابعد","ابعد"],["اقرب","اقرب"],["احر اسخن","احر"],["ابرد","ابرد"]]
+  .forEach(([w,k])=>w.split(" ").forEach(x=>AQ_QT.set(x,"@"+k)));
+const aqTypes=W=>{const q=[];for(const w of W){const x=AQ_QT.get(w)||(w[0]==="و"&&AQ_QT.get(w.slice(1)));if(x&&!q.includes(x))q.push(x);}return q;};
+function aqGrams(s){const out=[],W=s.split(" ");
+  for(const w of W){const t="<"+w+">";out.push("#"+w);for(let n=2;n<5;n++)for(let i=0;i<=t.length-n;i++){const g=t.slice(i,i+n);if(g!==t)out.push(g);}}
+  for(let i=1;i<W.length;i++)out.push("~"+W[i-1]+" "+W[i]);
+  let q=aqTypes(W);if(!q.length)q=["@-"];out.push(...q,...q);for(const a of q)for(const b of q)if(a<b)out.push(a+b);
+  return out;}
+function aqLoad(j,buf){const T={};for(const [n,k,sh,o] of j.t){if(k==="f")T[n]=new Float32Array(buf,o,sh.reduce((a,b)=>a*b,1));else T[n]={s:new Float32Array(buf,o,sh[0]),q:new Int8Array(buf,o+4*sh[0],sh[0]*sh[1]),r:sh[0],c:sh[1]};}
+  AQ.T=T;AQ.d=j.dim;AQ.sc=j.sc;AQ.ids=j.ids;AQ.V=new Map(j.v.map((g,i)=>[g,i]));AQ.ok=1;}
+const aqGelu=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+.3275911*z),e=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z);return .5*x*(1+(x<0?-e:e));};
+function aqMul(M,x){const y=new Float32Array(M.r);for(let r=0;r<M.r;r++){let a=0;const o=r*M.c;for(let k=0;k<M.c;k++)a+=M.q[o+k]*x[k];y[r]=a*M.s[r];}return y;}
+/* احتمال كل معلومة (وآخرها «ما عندي») */
+function aqRun(s){const T=AQ.T,d=AQ.d,v=new Float32Array(d);let hit=0;
+  for(const g of aqGrams(s)){const i=AQ.V.get(g);if(i===undefined)continue;hit++;const w=T.E.s[i],o=i*d;for(let k=0;k<d;k++)v[k]+=T.E.q[o+k]*w;}
+  let mu=0;for(const x of v)mu+=x;mu/=d;let va=0;for(const x of v)va+=(x-mu)**2;const iv=1/Math.sqrt(va/d+1e-5);
+  for(let k=0;k<d;k++)v[k]=(v[k]-mu)*iv*T.n1w[k]+T.n1b[k];
+  const h=aqMul(T.hw,v);for(let k=0;k<h.length;k++)h[k]=aqGelu(h[k]+T.hb[k]);
+  const o=aqMul(T.ow,h);let n=0;for(let k=0;k<d;k++){o[k]+=T.ob[k]+v[k];n+=o[k]*o[k];}n=Math.sqrt(n)||1;for(let k=0;k<d;k++)o[k]/=n;
+  const z=aqMul(T.C,o);let mx=-1e9;for(let k=0;k<z.length;k++){z[k]=z[k]*AQ.sc+T.b[k];if(z[k]>mx)mx=z[k];}
+  let se=0;for(let k=0;k<z.length;k++){z[k]=Math.exp(z[k]-mx);se+=z[k];}for(let k=0;k<z.length;k++)z[k]/=se;return z;}
+/* ===== القرار: يجيب، أو يسأل «تقصد وحدة من هذي؟»، أو يعتذر ===== */
+const AQ_LOW=new Set(("وش ايش شنو وشو اش شو ايه ما ماذا هو هي هم هل من مين منو عن على علي الى الي في فيه فيها به بها كم كيف شلون وشلون ليش ليه لماذا لش علاش متى متي امتى وين اين فين لو اذا ان انه انها انو كان كانت يكون تكون يعني معنى معني يا افق طيب طب ممكن تقول لي لنا ابي ابغى ابغي اعرف نعرف يعرفون ودي بسالك سوال عندي عندنا عندك عنده عندها لهم له لها لك تعرف علمني قول قولي اشرح شرح وضح ببساطه بالتفصيل باختصار ضروري تكفى تكفي بليز شكرا لو سمحت الله يسعدك والله بالله اخوي ياخي يا رجال ساعدني جاوبني جاوب بسرعه بالضبط صدق صح صحيح حقيقه حقيقي فعلا اللي الي الذي التي هذا هذي هذه ذا ذي ذلك تلك كذا مو مب ما ولا او ثم مع كل بس مره جدا حيل كثير شي شيء شيئ الشي حق حقت حقنا احنا حنا نحن انا انت هناك هنا الحين الان لين بين عند قد يصير يحدث صار بيصير راح يوجد توجد موجود موجوده فين اي ايهم اكثر سالفه السالفه قصه سمعت قريت شفت يقولون يقول قالوا نقدر اقدر يقدر تقدر ينفع محتار غبي سريع استفسار هلا السلام عليكم معليش عطني اعطني قل احكي معلومات معلومه عنه عنها زي مثل عشان علشان بعد قبل كذلك ايضا و لا نعم اسمع اقول عندكم بالعامي للبحث المدرسه عشان ادري تدري فاهم مفهوم ليس لم لن هذول وحده واحد يعتبر تعتبر علميا").split(/\s+/).map(aqN));
+const AQ_PRE=["وال","بال","فال","كال","لل","ال"],AQ_SUF=["ها","هم","ات","ين","ون","يه","ه","ي"];
+let AQ_VOC=null;
+function aqStem(w){let c=0;for(const p of AQ_PRE)if(w.startsWith(p)&&w.length-p.length>=2){w=w.slice(p.length);c=1;break;}
+  if(!c&&w.length>=5&&/^[وبلف]/.test(w)&&AQ_VOC&&AQ_VOC.has(w.slice(1)))w=w.slice(1);
+  if(w.length>=4&&w.endsWith("اء"))w=w.slice(0,-1);
+  if(w.length>=4)for(const s of AQ_SUF)if(w.endsWith(s)&&w.length-s.length>=3){w=w.slice(0,-s.length);break;}
+  return w;}
+const AQ_CONF=[..."سصضظذزتطقكجغ"].reduce((m,c,i,a)=>(m[c]=a[i-i%2],m),{});const aqCls=s=>[...s].map(c=>AQ_CONF[c]||c).join("");
+function aqD1(a,b){a=aqCls(a);b=aqCls(b);if(a===b)return true;const m=a.length,n=b.length;if(Math.abs(m-n)>1)return false;let i=0;while(i<m&&i<n&&a[i]===b[i])i++;
+  if(m===n)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));return m>n?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);}
+const aqWords=s=>aqN(s).split(" ").filter(w=>w&&!AQ_LOW.has(w));
+/* الشاهد: كلمات كل معلومة من صيغ أسئلتها وعنوانها ونصها */
+function aqEvidence(kb,raw){
+  const by=new Map();raw.split("\n").forEach(l=>{const p=l.split("|");if(p.length>1)by.set(p[0],p.slice(1));});
+  AQ_VOC=new Set();const W=new Map();
+  for(const e of kb){const L=[e.t,...(by.get(e.id)||[])];for(const s of [...L,e.k,e.a])for(const w of aqN(s).split(" "))if(w){AQ_VOC.add(w);for(const p of AQ_PRE)if(w.startsWith(p)&&w.length-p.length>=2){AQ_VOC.add(w.slice(p.length));break;}}W.set(e.id,L);}
+  const df=new Map();AQ.EV=new Map();
+  for(const e of kb){const q=new Set(),all=new Set(),qt={},ph=[];
+    for(const s of W.get(e.id)){const n=aqN(s),ws=n.split(" ");for(const w of ws)if(!AQ_LOW.has(w))q.add(aqStem(w));const t=aqTypes(ws);t.forEach(x=>qt[x]=(qt[x]||0)+1);ph.push(n);}
+    q.forEach(x=>all.add(x));for(const s of [e.k,e.a,e.t])for(const w of aqWords(s))all.add(aqStem(w));
+    all.forEach(x=>df.set(x,(df.get(x)||0)+1));AQ.EV.set(e.id,{q,all,qt,n:ph.length,ph,txt:" "+aqN(e.t+" "+e.k)+" ",tt:" "+aqN(e.t)+" ",a:" "+aqN(e.a)+" ",e});}
+  const N=kb.length;AQ.df=df;AQ.N=N;AQ.unk=Math.log((N+1)/.5);AQ.idf=x=>Math.log((N+1)/((df.get(x)||0)+.5));AQ.keys=[...df.keys()];AQ.fz=new Map();}
+/* كلمة ما تعرفها الموسوعة: أقرب كلمة لها بحرف واحد */
+function aqFuzzy(x){let r=AQ.fz.get(x);if(r)return r;r=[];if(!AQ.df.has(x)&&x.length>=4&&!/^[a-z0-9.]+$/.test(x))for(const k of AQ.keys)if(k.length>=3&&aqD1(x,k))r.push(k);AQ.fz.set(x,r);return r;}
+function aqTok(n){return n.split(" ").filter(w=>w&&!AQ_LOW.has(w)).map(w=>{const s=aqStem(w),f=aqFuzzy(s),known=AQ.df.has(s)||f.length>0;return {w,s,f,wt:known?Math.min(AQ.idf(s),...(f.map(AQ.idf))):AQ.unk,known};});}
+function aqHas(set,t){if(set.has(t.s))return 1;for(const x of t.f)if(set.has(x))return .85;if(t.s.length>=3)for(const x of set)if(x.length>=3&&Math.abs(x.length-t.s.length)<=2&&(x.startsWith(t.s)||t.s.startsWith(x)))return .6;return 0;}
+/* الأجرام والأشياء اللي يتكلم عنها السؤال */
+let AQ_ENT=[];
+function aqEntInit(E){AQ_ENT=E.flatMap(([n,...a])=>a.map(x=>[x,n])).sort((a,b)=>b[0].length-a[0].length);}
+function aqEnts(n){let s=" "+n+" ";const out=[];
+  for(const [a,e] of AQ_ENT)for(const p of ["","و","ب","ل","ف"]){let x=p+a;if(p==="ل"&&a.startsWith("ال"))x="لل"+a.slice(2);const i=s.indexOf(" "+x+" ");if(i>=0){s=s.slice(0,i)+" "+"_".repeat(3)+" "+s.slice(i+x.length+2);if(!out.includes(e))out.push(e);break;}}
+  return out;}
+const aqAl=new Map();function aqAliases(e){let r=aqAl.get(e);if(!r){r=AQ_ENT.filter(x=>x[1]===e).map(x=>x[0]);aqAl.set(e,r);}return r;}
+const aqIn=(txt,e)=>aqAliases(e).some(a=>["","و","ب","ل","ف"].some(p=>txt.includes(" "+(p==="ل"&&a.startsWith("ال")?"لل"+a.slice(2):p+a)+" ")));
+const AQ_GEN=new Set(["النجم","الكوكب","المجرة","الفضاء","الكون","الصاروخ","الجاذبية","التلسكوب","رائد الفضاء","القمر الصناعي"]);
+function aqTri(s){const m=new Set();for(const w of s.split(" ")){const t="_"+w+"_";for(let i=0;i<t.length-1;i++){m.add(t.slice(i,i+2));if(i<t.length-2)m.add(t.slice(i,i+3));}}return m;}
+function aqSim(A,ph){let b=0;for(const p of ph){const B=p.g||(p.g=aqTri(p.n));let c=0;for(const x of A)if(B.has(x))c++;const d=2*c/(A.size+B.size);if(d>b)b=d;}return b;}
+/* خصائص كل مرشح */
+function aqCands(n,K=6){
+  const p=aqRun(n),none=p[p.length-1],idx=[];for(let i=0;i<p.length-1;i++)idx.push(i);
+  idx.sort((a,b)=>p[b]-p[a]);const T=aqTok(n),tot=T.reduce((a,t)=>a+t.wt,0)||1,ty=aqTypes(n.split(" ")).filter(x=>["@متي","@كم","@وين","@مين","@ليش","@كيف","@فرق","@لو"].includes(x)),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),A=aqTri(n);
+  const unk=T.reduce((a,t)=>a+(t.known?0:t.wt),0)/tot,nw=T.length;
+  const r={none,T,E,ty,nw,unk,c:idx.slice(0,K).map((i,r)=>{const id=AQ.ids[i],v=AQ.EV.get(id);if(!v.pg)v.pg=v.ph.map(n=>({n}));
+    let mq=0,ma=0,mx=0;for(const t of T){const h=aqHas(v.q,t),g=Math.max(h,aqHas(v.all,t));mq+=t.wt*h;ma+=t.wt*g;if(g<.5&&t.wt>mx)mx=t.wt;}
+    const p1=p[i],po=p[idx[r?0:1]],off=Es.filter(e=>!aqIn(v.txt,e)&&!v.ph.some(x=>aqIn(" "+x+" ",e))).length,offa=Es.filter(e=>!aqIn(v.txt+v.a,e)).length;
+    const tm=ty.length?ty.some(t=>(v.qt[t]||0)/v.n>.04)?0:1:0,tf=ty.length?Math.max(...ty.map(t=>(v.qt[t]||0)/v.n)):.3;
+    return {id,p:p1,f:[Math.log(p1+1e-4),Math.log(po+1e-4),Math.log(none+1e-4),p1,p1-po,none,1-mq/tot,1-ma/tot,mx/10,unk,Math.min(nw,8)/8,nw===0?1:0,nw===1?1:0,off?1:0,offa?1:0,tm,Math.min(tf,.6),aqSim(A,v.pg),id[0]==="G"?1:0,r?1:0]};})};
+  /* معلومة أضيفت بعد آخر تدريب: تُقارن بصيغ أسئلتها المكتوبة في البنك حتى يتعلمها المخ في التدريب القادم */
+  for(const id of AQ.NEW||[]){const v=AQ.EV.get(id);if(!v)continue;if(!v.pg)v.pg=v.ph.map(n=>({n}));const s=aqSim(A,v.pg);if(s>=.55)r.c.push({id,p:s,f:null,nw:Math.min(.97,(s-.55)*2.4)});}
+  return r;}
+/* ===== المحادثة: عن مين نتكلم؟ ===== */
+let AQ_DEC=null;const AQ_T={ans:.5,ask:.2,via:.45};
+function aqScore(f){const D=AQ_DEC;let s=D.bb;for(let h=0;h<D.b.length;h++){let a=D.ab[h];const w=D.a[h];for(let i=0;i<f.length;i++)a+=w[i]*(f[i]-D.mu[i])/D.sd[i];s+=D.b[h]*Math.tanh(a);}return 1/(1+Math.exp(-s));}
+function aqRank(n){const r=aqCands(n);r.c.forEach(c=>c.s=c.nw||aqScore(c.f));const tt=AQ.TT&&AQ.TT.get(n);if(tt){const i=r.c.findIndex(c=>c.id===tt);const x=i<0?{id:tt,p:1,f:null}:r.c[i];x.s=1;if(i<0)r.c.push(x);}
+  r.c.sort((a,b)=>b.s-a.s);r.n=n;r.top=r.c[0];
+  /* معلومتان تجيبان السؤال نفسه («النيزك» و«أنواع النيازك»): انقسام الاحتمال بينهما ليس شكًا */
+  const w=AQ.TW&&AQ.TW[r.top.id];if(w)for(const c of r.c.slice(1,3))if(w.includes(c.id)){r.top.s=Math.min(.97,r.top.s+.7*c.s);break;}return r;}
+/* ضمير يرجع لشي قبله: «حجمه»، «عليها»، «فيه»، «منه» */
+const AQ_REF=new Set("فيه فيها عنه عنها له لها منه منها عليه عليها عنده عندها حوله حولها هو هي هذا هذي هذه هناك داخله جواه جواها داخلها وراه فوقه واحد واحده وحده هم فيهم عليهم عندهم الجاي الجايه القادم القادمه اكثرهم منهم".split(" "));
+function aqPron(w){if(AQ_REF.has(w)||w[0]==="و"&&AQ_REF.has(w.slice(1)))return true;const m=w.match(/^(?:و|ب|ل)?(.{3,}?)(?:ها|هم|ه)$/);if(!m||/^(?:ال|وال|بال|لل)/.test(w))return false;
+  const b=m[1];return AQ_VOC.has(b)&&!AQ_VOC.has("ال"+w.replace(/^و/,""))||/(?:وه|وها|ونه|ونها|نه|نها)$/.test(w)&&w.length>=5||b.endsWith("ت")&&AQ_VOC.has(b.slice(0,-1)+"ه")||AQ_VOC.has(b)&&/ها$/.test(w);}
+const AQ_LEAD=/^(?:طيب|طب|اوك|اوكي|زين|حلو|تمام|يا افق|افق|و|بالنسبه|ل|عن|وعن|ماذا عن|وماذا عن|وش عن|وايش عن|كيف عن) +/;
+/* موضوع الجواب: عن مين كان الكلام */
+function aqTopic(id,n){const v=AQ.EV.get(id),q=n?aqEnts(n):[],t=v?aqEnts(v.tt.trim()):[],sp=x=>x.filter(e=>!AQ_GEN.has(e));
+  if(v&&id[0]==="G")return v.e.t;
+  const both=sp(q).filter(e=>v&&(aqIn(v.txt,e)||aqIn(v.a,e))),gen=n&&!/(?:اكبر|اصغر|اقرب|ابعد|احر|ابرد|اسرع|اول|اضخم|اطول|اقصر|المع)/.test(n)?q.find(e=>v&&aqIn(v.tt,e)):"";
+  return both[0]||gen||sp(t)[0]||sp(q)[0]||t[0]||q[0]||"";}
+/* سؤال طويل فيه حكاية: يُجرَّب كل جزء منه وحده، ويفوز الجزء الواضح إن كان الكل غير واضح */
+function aqParts(q){const P=String(q).split(/[؟?!.،؛,\n]+|\s(?=و(?:كم|متى|ليش|ليه|كيف|وش|ايش|وين|هل|لماذا|ما)\s)/).map(aqN).filter(x=>x.split(" ").length>=2);return P.length>1?P.slice(0,6):[];}
+/* ctx: {n: السؤال السابق كما فُهم، topic} */
+function aqUnderstand(q,ctx){
+  let n=aqN(q);const n0=n;let m;while((m=n.match(AQ_LEAD))&&n.length>m[0].length)n=n.slice(m[0].length);
+  if(!n)return null;
+  const W=n.split(" "),E=aqEnts(n),Es=E.filter(e=>!AQ_GEN.has(e)),T=aqTok(n);let A=aqRank(n);if(W.length>=8&&A.top.s<.25)for(const p of aqParts(q)){const x=aqRank(p);if((aqTypes(p.split(" ")).length||aqEnts(p).length)&&x.top.s>=.8&&x.top.s>A.top.s+.3)A=x;}
+  let R=A,via="";
+  if(ctx&&ctx.topic&&W.length<=8){
+    const bare=T.filter(t=>!aqEnts(t.w).length);
+    /* «والمريخ؟»: السؤال السابق نفسه عن شي ثاني */
+    const X=Es.length===1?Es[0]:!Es.length&&E.length===1&&/^وال/.test(n0)?E[0]:"";
+    if(X&&!bare.length&&!aqTypes(W).length&&W.length<=3&&ctx.n&&X!==ctx.topic){let ap=0;
+      let s=" "+ctx.n+" ",ok=0;for(const a of aqAliases(ctx.topic))for(const p of ["","و","ب","ل"]){let x=p+a;if(p==="ل"&&a.startsWith("ال"))x="لل"+a.slice(2);if(!ok&&s.includes(" "+x+" ")){const b=aqN(X);s=s.replace(" "+x+" "," "+(p==="ل"&&b.startsWith("ال")?"لل"+b.slice(2):p+b)+" ");ok=1;}}
+      if(!ok&&ctx.n.split(" ").length<=6){s=" "+ctx.n+" "+aqN(X);ok=ap=1;}
+      if(ok){const B=aqRank(s.replace(/\s+/g," ").trim());const v=B.top&&AQ.EV.get(B.top.id);if(v&&(B.top.id!==ctx.id||aqIn(v.a,ctx.topic)&&aqIn(v.a,X))&&aqIn(ap?v.tt:v.txt+v.a,X)&&B.top.s>=.3){R=B;via="swap";}}}
+    /* «كم حجمه؟»: نكمل السؤال بالموضوع */
+    else if(!Es.length&&(T.length<=4)&&!(E.length&&!W.some(aqPron)&&A.top.s>=.2)){
+      const pr=W.some(aqPron),wa=/^و(?:كم|متي|ليش|ليه|كيف|وش|ايش|وين|اين|هل|مين|من|ماذا|لماذا|اي)/.test(n0),B=aqRank(n+" "+aqN(ctx.topic));
+      let v=B.top&&AQ.EV.get(B.top.id);const on=v&&(aqIn(v.txt+v.a,ctx.topic)||v.tt.includes(" "+aqN(ctx.topic)+" "));
+      /* الجواب وحده عن شي ما ذكره السؤال؟ يعني إنه تخمين */
+      const av=A.top&&AQ.EV.get(A.top.id),guess=!av||aqEnts(av.tt.trim()).some(e=>!E.includes(e))||av.e.id[0]==="G";
+      if(B.top&&B.top.id===ctx.id){B.top.s*=.55;B.c.sort((a,b)=>b.s-a.s);B.top=B.c[0];}
+      if(on&&(!A.top||A.top.s<.3||B.top.s>=A.top.s+(pr?-.6:guess?-.35:wa?0:.1))){R=B;via="topic";}}}
+  return Object.assign(R,{via,alone:A});}
+/* ===== في الموقع ===== الملفان ai/aq.json وai/aq.bin (يكتبهما tools/ai/aq/build.sh) يُجلبان مع بنك الصيغ عند فتح «اسأل أفق».
+   إن لم يصلا (شبكة ضعيفة، أو نسخة بلا AQ_URL) يبقى البحث القديم بالكلمات مكانه. ولا يُرسل السؤال إلى أي مكان */
+const AQ_URL="",AQ_BIN="";let AQ_OK=0,AQ_P=null;
+function aqReadyUp(){if(!AQ.ok||!ASKQ_RAW||AQ_OK===ASKQ_RAW)return;aqEvidence(KB,ASKQ_RAW);
+  AQ.TT=new Map(KB.map(e=>[aqN(e.t),e.id]));const k=new Set(AQ.ids);AQ.NEW=KB.filter(e=>!k.has(e.id)).map(e=>e.id);AQ_OK=ASKQ_RAW;}
+function aqSetModel(m,b){aqLoad(m,b);AQ_DEC=m.dec;aqEntInit(m.ents);AQ.TW=m.tw;AQ_OK=0;aqReadyUp();}
+function aqFetch(){if(AQ.ok||!AQ_URL)return Promise.resolve();
+  return AQ_P||(AQ_P=Promise.all([fetch(AQ_URL),fetch(AQ_BIN)]).then(([a,b])=>{if(!a.ok||!b.ok)throw new Error("aq "+a.status);return Promise.all([a.json(),b.arrayBuffer()]);})
+    .then(([m,b])=>new Promise(r=>setTimeout(()=>{aqSetModel(m,b);r();},0))).catch(()=>{AQ_P=null;}));}
+window.aqSetModel=aqSetModel;
+const aqAns=R=>!!R&&!!R.top&&R.top.s>=(R.via?AQ_T.via:AQ_T.ans);
+/* نتيجة بالشكل نفسه الذي كان يرجعه البحث القديم */
+function aqHits(q,ctx){aqReadyUp();if(!AQ_OK)return null;q=kRoute(q);const R=aqUnderstand(q,ctx);if(!R||!R.top)return null;
+  const h=R.c.map(c=>({e:KB_BY_ID[c.id],score:c.s>=AQ_T.ans?5:c.s>=AQ_T.ask?2.5:1,rank:c.s*10,cov:c.s,str:1,wk:0,aq:c.s})).filter(x=>x.e);h.aq=R;return h.length?h:null;}
+/* الجملة التي فيها الجواب: أكثرها من كلمات السؤال النادرة، ومع «كم» رقم، ومع «متى» تاريخ، ومع «ليش» سبب */
+function aqSents(a){const p=[],re=/[.!؟?]+\s+/g;let s=0,m;while((m=re.exec(a))){p.push(a.slice(s,m.index+m[0].length));s=m.index+m[0].length;}if(s<a.length)p.push(a.slice(s));return p;}
+function aqBest(e,R){const P=aqSents(e.a);if(P.length<2)return 0;const T=R.T.filter(t=>t.known&&!aqEnts(t.w).length),ty=R.ty||[],mx=Math.max(3,...R.T.map(t=>t.wt));
+  const sc=P.map((s,i)=>{const S=new Set(aqN(s).split(" ").map(aqStem));let v=0;for(const t of T)v+=t.wt*aqHas(S,t);const x=aqN(s);
+    if(ty.includes("@كم")&&/\d/.test(s)||ty.includes("@متي")&&/\d{4}|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر|بعد نحو|مليار|مليون/.test(x)||ty.includes("@ليش")&&/(?:^| )(?:لان\S*|بسبب|سبب\S*|يعود|ولهذا|لذلك)/.test(x))v+=1.2*mx;
+    return v-(i?.35*mx:0);});
+  let b=0;sc.forEach((v,i)=>{if(v>sc[b])b=i;});return sc[b]>0?b:0;}
+/* جملة تبدأ بما يربطها بما قبلها («وهي…»، «لذلك…») لا تصلح أول الجواب، ولا تُسحب جملة تعتمد عليها التي بعدها */
+const AQ_LINK=/^[\s«"(]*(?:و(?!قود|حدة|كالة|ادي|زن|صل|يليام|يب)|ف(?!وي|الكون|وق|ي |كل|لكي|ير)|ثم|لكن|أما|بل |هذ|تلك|ذلك|لذلك|لهذا|وهكذا|هكذا|كما|أي |بعدها|حينها|هو |هي |هناك|منها|مثل|حتى|إلا|بهذ|بإ)/;
+/* «كم حجم زحل؟» جوابها رقم واحد من جدول الكواكب، فيظهر أول الجواب. وكل رقم هنا مأخوذ من نص المعلومة نفسها (يتأكد منه tools/tests/aq.js) */
+const AQ_PLT={K340:[x=>"قطر "+x+": ","عطارد 4,879 كيلومترًا|الزهرة 12,104 كيلومترات|الأرض 12,756 كيلومترًا|المريخ 6,792 كيلومترًا|المشتري 142,984 كيلومترًا|زحل 120,536 كيلومترًا|أورانوس 51,118 كيلومترًا|نبتون 49,528 كيلومترًا|القمر 3,475 كيلومترًا|بلوتو 2,376 كيلومترًا"],
+ K341:[x=>"بُعد "+x+" عن الشمس: ","عطارد 57.9 مليون كيلومتر|الزهرة 108.2 مليون كيلومتر|الأرض 149.6 مليون كيلومتر|المريخ 228 مليون كيلومتر|المشتري 778.5 مليون كيلومتر|زحل 1,432 مليون كيلومتر|أورانوس 2,867 مليون كيلومتر|نبتون 4,515 مليون كيلومتر|بلوتو نحو 5,906 ملايين كيلومتر"],
+ K342:[x=>"السنة على "+x+": ","عطارد 88 يومًا من أيامنا|الزهرة 224.7 يومًا من أيامنا|الأرض 365.2 يومًا|المريخ 687 يومًا من أيامنا|المشتري نحو 11.9 سنة من سنواتنا|زحل نحو 29.4 سنة من سنواتنا|أورانوس نحو 84 سنة من سنواتنا|نبتون نحو 164 سنة من سنواتنا|بلوتو نحو 248 سنة من سنواتنا"],
+ K343:[x=>"اليوم على "+x+": ","عطارد نحو 176 يومًا من أيامنا|الزهرة نحو 117 يومًا من أيامنا|الأرض 24 ساعة|المريخ 24.7 ساعة|المشتري 9.9 ساعات|زحل 10.7 ساعة|أورانوس 17.2 ساعة|نبتون 16.1 ساعة|القمر نحو 29.5 يومًا من أيامنا"],
+ K344:[x=>"متوسط الحرارة على "+x+": ","عطارد 167 درجة مئوية|الزهرة 464 درجة مئوية|الأرض 15 درجة مئوية|المريخ 65 درجة تحت الصفر|المشتري 110 درجات تحت الصفر|زحل 140 درجة تحت الصفر|أورانوس 195 درجة تحت الصفر|نبتون 200 درجة تحت الصفر|بلوتو نحو 225 درجة تحت الصفر"],
+ K345:[x=>"الجاذبية على "+x+": ","عطارد 3.7 متر في الثانية المربعة|الزهرة 8.9 متر في الثانية المربعة|الأرض 9.8 متر في الثانية المربعة|المريخ 3.7 متر في الثانية المربعة|المشتري 23.1 متر في الثانية المربعة|زحل 9 أمتار في الثانية المربعة|أورانوس 8.7 متر في الثانية المربعة|نبتون 11 مترًا في الثانية المربعة|القمر 1.6 متر في الثانية المربعة|بلوتو 0.6 متر في الثانية المربعة"]};
+function aqPlanet(id,R){const P=AQ_PLT[id];if(!P)return "";const E=aqEnts(R.n).filter(x=>x!=="الشمس"&&P[1].split("|").some(r=>r.startsWith(x+" ")));
+  return E.slice(0,2).map(x=>P[0](x)+P[1].split("|").find(r=>r.startsWith(x+" ")).slice(x.length+1)).join("\n");}
+/* معلومات عن موضوع الجواب للأسئلة التالية: ما في عنوانها اسمه، والأقرب مكانًا في الموسوعة أولًا */
+function aqMore(topic,e,n,skip){const L=[],i0=e?KB.indexOf(e):0,ok=x=>x!==e&&x.t.length<=70&&!CHAT.seen.has(x.id)&&!(skip&&skip.includes(x))&&x.c!=="glossary";
+  if(topic)KB.forEach((x,i)=>{const v=AQ.EV.get(x.id);if(v&&ok(x)&&aqAliases(topic).length&&aqIn(v.tt,topic))L.push([Math.abs(i-i0),x]);});
+  L.sort((a,b)=>a[0]-b[0]);const out=L.slice(0,n).map(x=>x[1]);
+  if(out.length<n&&e){const s=KB.filter(x=>x.c===e.c),i=s.indexOf(e);for(let d=1;out.length<n&&d<10;d++)[s[i+d],s[i-d]].forEach(x=>{if(x&&out.length<n&&ok(x)&&!out.includes(x))out.push(x);});}
+  return out;}
+const AQ_BARE={"الشمس":"K70 K71 K337 K32","القمر":"K86 K87 K7 K89","الأرض":"K81 K84 K28 K383","عطارد":"K19 K119 K266","الزهرة":"K77 K78 K79 K80","المريخ":"K20 K21 K94 K321","المشتري":"K97 K22 K99 K98","زحل":"K23 K103 K104 K27","أورانوس":"K24 K231","نبتون":"K106 K107 K108 K109","بلوتو":"K30 K148 K114","الفضاء":"K382 K322 K56 K412","النجم":"K245 K1 K401 K396","الكوكب":"K302 K401 K110 K144","المجرة":"K11 K18 K224 K218","الكون":"K307 K12 K243 K317"};
+function aqOpts(bubble,L,no){const b=el("div","aq-opts");L.forEach(e=>{const c=el("button","aq-opt",e.t);c.type="button";c.onclick=()=>ask(e.t);b.append(c);});
+  if(no){const c=el("button","aq-opt no","لا، أقصد شيئًا آخر");c.type="button";c.onclick=()=>ask("لا، أقصد شيئًا آخر");b.append(c);}bubble.append(b);CHAT.pick=L;CHAT.pickTurn=CHAT.turn;}
+const aqP=(c,t)=>el("p",c,t);
+/* أسئلة لا يجيبها نص ثابت: ما في السماء الليلة، والدين، وخصوصية السؤال */
+function aqSpecial(n){const T=p=>new RegExp("(?:^| )(?:"+p+")(?= |$)").test(n),W=n.split(" ").length,pl="عطارد|الزهره|المريخ|المشتري|زحل|اورانوس|نبتون",now="الليله|هالليله|الحين|الان|الان|اليوم|هالايام|دحين|هاليومين|هالوقت";
+  if(W<=9&&(T("(?:وين|اين|كيف (?:اشوف|القي|الاقي|نشوف)) (?:كوكب )?(?:"+pl+")")&&(T(now)||W<=3)||T("الكواكب|كواكب|كوكب|نجوم|النجوم")&&T("الليله|هالليله|هالايام|هاليومين")||T("(?:وش|ايش|شنو|ما|ماذا)")&&T("ينشاف|يبان|يظهر|نشوف|اشوف|في السما|بالسما|بالسماء|في السماء")&&T("الليله|هالليله")))
+    return {t:"مكان الكواكب يتغيّر كل ليلة، فلا أحفظه جوابًا ثابتًا. «سماء الليلة» تحسبه الآن لمدينتك: ما الذي يظهر، ومتى، وفي أي جهة.",go:["#sky","افتح سماء الليلة ←"],id:"K110"};
+  if(W<=8&&T("(?:ال)?قمر")&&T("الليله|هالليله|اليوم")&&!T("يوم|يومه|طول|كم يبعد|يبعد|بعد")){const m=moonNow(moonTonight());return {t:"قمر الليلة: "+m.name+"، والمضاء منه نحو "+Math.round(m.illum*100)+"٪.\nيحسبها جهازك الآن.",id:"K8"};}
+  if(T("(?:مين|من|منهو|منو) (?:اللي |الي |الذي )?خلق\\S*")||T("يوم القيامه|السماء السابعه|السما السابعه|السموات السبع|السماوات السبع|القران|الجنه")||T("(?:هل |كيف |وين |اين )?(?:الله|ربنا) (?:موجود|خلق\\S*)"))
+    return {t:"هذا سؤال ديني، وجوابه عند أهل العلم الشرعي لا عند موسوعة فلك. أستطيع أن أخبرك بما رصده العلماء في السماء:",id:"K307 K165"};
+  if(W<=8&&T("(?:ت|ي|ب)?(?:تسجل|تحفظ|ترسل|تخزن|تشوف|تبيع)\\S*")&&T("كلامي|اسالتي|اسئلتي|سوالي|محادثتي|بياناتي|معلوماتي|سوالفي"))return {t:"لا أرسل سؤالك إلى أي مكان. أبحث عن جوابه داخل متصفحك، وينتهي الكلام حين تغلق الصفحة."};
+  return null;}
+function aqPickNo(n,L){const m=n.replace(/^(?:اقصد|ابي|ابغي|رقم|السوال|الخيار|تقصد|ايه|اي|نعم) +/,""),i={"1":0,"الاول":0,"الاولي":0,"اول":0,"اول وحده":0,"واحد":0,"2":1,"الثاني":1,"الثانيه":1,"ثاني":1,"ثاني وحده":1,"اثنين":1,"3":2,"الثالث":2,"الثالثه":2,"ثالث":2,"ثلاثه":2,"الاخير":L.length-1,"الاخيره":L.length-1}[m];
+  if(i!=null)return L[i]||null;return /^(?:ايه|اي|نعم|ايوه|صح|هذا|هذي|هو|هي)$/.test(n)&&L.length===1?L[0]:undefined;}
+function aqTurn(bubble,q,lead){
+  const raw=q.replace(GLOSS_TAIL,""),n=aqN(raw),L=CHAT.last,W=n.split(" "),reply=(t,chips,go)=>{bubble.classList.remove("thinking");bubble.replaceChildren();bubble.classList.add("aqa");if(lead)bubble.append(aqP("lead",lead));
+    t.split("\n").forEach((x,i)=>bubble.append(aqP(i?"aq-small":null,x)));if(go){const a=el("a","aq-go",go[1]);a.href=go[0];a.onclick=()=>{if(fullMQ.matches)closeDrawer();};bubble.append(a);}if(chips&&chips.length)chatChips(bubble,chips);askCount("chat");};
+  if(CHAT.pick&&CHAT.pickTurn===CHAT.turn-1){const p=aqPickNo(n,CHAT.pick);if(p){q=p.t;return aqAnswer(bubble,aqHits(p.t,null),p.t,lead);}
+    if(/^(?:لا )?(?:اقصد|ابي) شي\S* (?:اخر|ثاني)$|^(?:ولا وحده|ولا واحد|لا شي منها|مو هذي|مو منها|غيرها)(?: منها| منهم)?$/.test(n)){CHAT.pick=null;CHAT.aq=null;return reply("تمام. اكتبه بكلمات أخرى، واذكر اسم الشيء الذي تسأل عنه، مثل: «كم يبعد زحل».");}}
+  const sp=aqSpecial(n);if(sp)return reply(sp.t,(sp.id||"").split(" ").map(i=>KB_BY_ID[i]&&KB_BY_ID[i].t).filter(Boolean),sp.go);
+  const hits=aqHits(raw,CHAT.aq);
+  if(!hits){return reply("اكتب لي سؤالك عن الفضاء، مثل:",chatPicks(3));}
+  const R=hits.aq,Tw=R.T.filter(t=>!aqEnts(t.w).length),E=aqEnts(n),two=/^(?:و|طيب|طب)/.test(n)&&CHAT.aq;
+  /* «المريخ» وحدها: نسأله ماذا يريد أن يعرف */
+  if(!R.via&&!two&&E.length===1&&AQ_BARE[E[0]]&&!Tw.length&&!aqTypes(W).length&&W.length<=4&&!/(?:^| )(?:هو|هي|يعني|معني|تعريف|ما|ماهو|ماهي)(?: |$)/.test(n)){
+    bubble.classList.remove("thinking");bubble.replaceChildren();bubble.classList.add("aqa");if(lead)bubble.append(aqP("lead",lead));bubble.append(aqP("aq-q","ماذا تريد أن تعرف عن "+E[0]+"؟"));
+    CHAT.aq={n,id:"",topic:E[0]};CHAT.subj={ent:"",s:E[0]};CHAT.last={e:null,q:raw,rel:[],subj:CHAT.subj,ask:1};aqOpts(bubble,AQ_BARE[E[0]].split(" ").map(i=>KB_BY_ID[i]).filter(Boolean));askCount("ask");return;}
+  if(two&&!R.via&&E.length===1&&AQ_BARE[E[0]]&&!Tw.length&&!aqTypes(W).length&&R.top.s<.7){const e=KB_BY_ID[AQ_BARE[E[0]].split(" ")[0]];CHAT.subj=chatSubj(raw);return aqAnswer(bubble,aqHits(e.t,null),e.t,lead);}
+  let ld=lead;if(R.via==="topic"&&CHAT.aq)ld=(lead?lead+" ":"")+"نكمل عن "+CHAT.aq.topic+":";else if(R.via==="swap")ld=(lead?lead+" ":"")+"السؤال نفسه عن "+(E.find(x=>x!==CHAT.aq.topic)||"")+":";
+  if(R.via&&aqAns(R)&&L&&L.e&&L.e.id===R.top.id&&!aqPlanet(R.top.id,R)){const m=aqMore(CHAT.aq.topic,L.e,3).map(e=>e.t);return reply("كل ما عندي الآن عن هذا في جوابي السابق."+(m.length?" وهذه أسئلة قريبة:":""),m);}
+  CHAT.subj=chatSubj(R.via==="topic"&&CHAT.aq?CHAT.aq.topic:raw);
+  aqAnswer(bubble,hits,raw,ld);}
+/* الجواب: السؤال الذي فهمه، ثم الجواب في جملة، ثم بقية النص، ثم المصدر، ثم أسئلة تكمله */
+function aqAnswer(bubble,hits,q,lead){
+  bubble.classList.remove("thinking");bubble.replaceChildren();bubble.classList.add("aqa");if(lead)bubble.append(aqP("lead",lead));
+  const R=hits.aq,ok=aqAns(R);CHAT.pick=null;
+  if(!ok){const E=R.E.filter(e=>!AQ_GEN.has(e)),top=R.top.s,sg=hits.filter((h,i)=>h.aq>=(i?.07:AQ_T.ask)).slice(0,3).map(h=>h.e),t=E[0]||R.via&&CHAT.aq&&CHAT.aq.topic||"";
+    CHAT.last={e:null,q,rel:[],subj:CHAT.subj,no:1};if(t)CHAT.aq={n:R.n,id:"",topic:t};
+    if(top>=AQ_T.ask&&sg.length){askCount("ask");bubble.append(aqP("aq-q",sg.length>1?"هل تقصد واحدًا من هذه؟":"هل تقصد هذا؟"));aqOpts(bubble,sg,1);}
+    else{askCount("decline");const more=t?aqMore(t,null,3):[],far=!t&&R.none>.5&&1-(R.top.f?R.top.f[7]:0)<.5;
+      bubble.append(aqP("aq-q",far?"هذا خارج الفلك والفضاء.":"لا أعرف جواب هذا بعد."));
+      bubble.append(aqP(null,far?"أجيب عن النجوم والكواكب والرحلات الفضائية فقط، ومن معلومات لها مصادر. جرّب مثلًا:":more.length?"ليس في الموسوعة جواب عنه، ولا أحب أن أخمّن. لكن عندي عن "+t+":":"ليس في الموسوعة جواب عنه، ولا أحب أن أخمّن. جرّب كلمات أخرى، أو سؤالًا مثل:"));
+      chatChips(bubble,more.length?more.map(e=>e.t):chatPicks(3));}
+    bubble.append(el("p","fun-x fun-say",funPick(FUN_NO)));aqThink(bubble,hits,ok);return;}
+  askCount("answer");const e=hits[0].e,P=aqSents(e.a),v=aqPlanet(e.id,R),b=v?-1:aqBest(e,R);
+  const h=aqP("aq-t");h.append(el("strong",null,e.t));bubble.append(h);
+  if(v){v.split("\n").forEach(x=>{const p=aqP("aq-lead aq-val");const i=x.indexOf(": ");p.append(el("span",null,x.slice(0,i+1)+" "),el("b",null,x.slice(i+2)));bubble.append(p);});bubble.append(aqP("aq-rest",e.a));}
+  else{const mv=b>0&&!AQ_LINK.test(P[b])&&!(P[b+1]&&AQ_LINK.test(P[b+1])),l=mv?b:0,rest=P.filter((_,i)=>i!==l);
+    bubble.append(aqP("aq-lead",P[l].trim()));
+    if(rest.length){const p=aqP("aq-rest"),hit=!mv&&b>0?P[b]:null;rest.forEach(s=>{if(s!==hit){p.append(s);return;}const t=s.replace(/\s+$/,""),m=document.createElement("mark");m.className="ans-hit";m.textContent=t;p.append(m,s.slice(t.length));});bubble.append(p);}}
+  bubble.append(metaFor(e));{const fx=funFor(e);if(fx)bubble.append(fx);}{const sx=slFor(e);if(sx)bubble.append(sx);}xpSlot(bubble,e);
+  const tp=aqTopic(e.id,R.n);CHAT.aq={n:R.n,id:e.id,topic:tp};const rel=aqMore(tp,e,3);
+  if(rel.length){bubble.append(aqP("aq-next","اسأل بعدها:"));chatChips(bubble,rel.map(x=>x.t));}
+  if(e.c!=="glossary"){const a=el("a",null,"افتح قسم «"+(CAT_NAMES[e.c]||"")+"» ←");a.href="#topic-"+e.c;a.onclick=ev=>{ev.preventDefault();if(fullMQ.matches)closeDrawer();goTo(e);};const p=aqP("aq-small");p.append(a);bubble.append(p);}
+  CHAT.last={e,q,rel,subj:CHAT.subj};CHAT.seen.add(e.id);CHAT.offer=null;
+  aqThink(bubble,hits,ok);}
+/* «كيف فكّر أفق؟» */
+function aqThink(bubble,hits,ok){const R=hits.aq,d=el("details","think");d.append(el("summary",null,"كيف فكّر أفق؟"));const ol=el("ol"),l1=el("li"),l2=el("li"),l3=el("li"),T=el("div","tk");
+  l1.append(el("b",null,"فهم سؤالك. "),R.via==="topic"?"كمّله من كلامنا قبل قليل، فصار:":R.via==="swap"?"بدّل الموضوع في سؤالك السابق، فصار:":"وحّد كتابة الحروف، وانتبه للكلمات المهمة:");
+  R.n.split(" ").forEach(w=>T.append(el(AQ_LOW.has(w)?"s":"span",null,w)));l1.append(T);
+  l2.append(el("b",null,"رشّح الأقرب. "),"في جهازك مخ صغير تدرّب على آلاف الأسئلة بالفصحى والعامية وبأخطاء الكتابة، يعطي كل معلومة من "+arN(KB.length,W_INFO)+" احتمالًا:");
+  hits.slice(0,3).forEach(h=>{const r=el("div","hit"+(h.aq<AQ_T.ask?" weak":""));r.append(el("span",null,h.e.t),el("b",null,Math.round(h.aq*100)+"%"));const b=el("span","bar2"),i=el("i");i.style.width=Math.max(3,h.aq*100)+"%";b.append(i);r.append(b);l2.append(r);});
+  l3.append(el("b",null,"قرّر. "),ok?"احتمال الأولى كافٍ، فعرض نصها كما هو، ولم يؤلف شيئًا من عنده.":R.top.s>=AQ_T.ask?"لم يتأكد من قصدك، فسألك بدل أن يخمّن.":"لم يجد جوابًا يثق به، فقال لا أعرف.");
+  ol.append(l1,l2,l3);d.append(ol,el("p","think-foot","كل هذا يحدث داخل جهازك، وسؤالك لا يُرسل إلى أي مكان."));bubble.append(d);}
+/* AQ:END */
 /* كل كلمة في السؤال: كلمات البنك التي تطابقها وقوة كل تطابق: هي نفسها 1، أختها في المعنى 0.85، خطأ إملائي بحرف واحد 0.85،
    وبداية كلمة (فرق حرفين على الأكثر) 0.6. ووزنها ندرتها في الموسوعة والبنك، والكلمة المجهولة كلها أثقل شيء */
 /* أوصاف بدل الأسماء وكلمات إنجليزية: «الكوكب الرابع» و«بلاك هول» و«mars» تُضاف لها الكلمة التي تكتبها الموسوعة */
@@ -5971,7 +6256,7 @@ function askOne(){const box=$("#ask1");if(!box)return;const L=ASK1.map(k=>KB_BY_
 function showResults(raw){
   const box=$("#results");const q=raw.trim();box.replaceChildren();
   if(q.length<2) return;
-  const hits=searchKB(q).filter(h=>h.score>=1.5).slice(0,6);
+  const hits=searchKBw(q).filter(h=>h.score>=1.5).slice(0,6);
   const wrap=el("div","results");
   hits.forEach(({e})=>{
     const d=el("details","res");
@@ -6158,7 +6443,7 @@ function renderGlossary(){
   const relCache=new Map();
   function related(t){if(relCache.has(t.ar))return relCache.get(t.ar);
     const need=ktoks(t.ar),has=e=>{const f=new Set([...ktoks(e.t),...ktoks(e.a),...ktoks(e.k||"")]);return need.every(w=>f.has(w));};
-    const r=searchKB(t.ar+" "+t.en).filter(x=>x.e.c!=="glossary"&&x.score>=3&&has(x.e)).slice(0,2).map(x=>x.e);relCache.set(t.ar,r);return r;}
+    const r=searchKBw(t.ar+" "+t.en).filter(x=>x.e.c!=="glossary"&&x.score>=3&&has(x.e)).slice(0,2).map(x=>x.e);relCache.set(t.ar,r);return r;}
   function linked(t){
     const frag=document.createDocumentFragment(),used=new Set([t.ar]);let last=0,m;nameRe.lastIndex=0;
     while((m=nameRe.exec(t.d))){const name=variant.get(m[2]);if(!name||used.has(name))continue;used.add(name);
@@ -6444,7 +6729,7 @@ function renderStudents(){
   const res=el("div","st-res");res.setAttribute("aria-live","polite");
   const show=()=>{const q=f.value.trim();res.replaceChildren();
     if(!q){res.append(el("p","st-empty","اكتب موضوع بحثك، مثل: المريخ، أو الكسوف، أو الذكاء الاصطناعي."));return;}
-    const hits=searchKB(q).filter(h=>h.score>=2&&h.e.c!=="glossary").slice(0,8);
+    const hits=searchKBw(q).filter(h=>h.score>=2&&h.e.c!=="glossary").slice(0,8);
     if(!hits.length){res.append(el("p","st-empty","لم نجد معلومات بهذه الكلمات. جرّب كلمة أبسط، أو اسأل «أفق»."));return;}
     hits.forEach(h=>res.append(stCard(h.e)));};
   let tm=0;f.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(show,150);});show();
@@ -6937,6 +7222,7 @@ function renderQuiz(){
    الثاني، الأحدث أولًا: {v:"1.7.1",date:"YYYY-MM-DD",text:"سطر واحد بالفصحى البسيطة يقول ما تغيّر للزائر"}.
    أحدث رقم هنا يجب أن يطابق رقم الإصدار في أسفل الموقع، ويتحقق من ذلك اختبار tools/tests/data.js. */
 const CHANGELOG=[
+ {v:"4.2",date:"2026-12-28",title:"«اسأل أفق» يفهمك",items:["صار «اسأل أفق» يفهم كلامك كما تكتبه: بالفصحى أو العامية، وبأخطاء الكتابة، وبسؤال قصير يكمل ما قبله مثل «وكم حجمه؟». دربناه من جديد على آلاف الأسئلة، ويعمل كله داخل جهازك.","وإن لم يتأكد من قصدك سألك: «هل تقصد واحدًا من هذه؟»، وإن لم يعرف الجواب قال لا أعرف، ولم يخمّن.","والجواب صار أوضح على الجوال: الخلاصة أولًا بخط كبير، ثم بقية الشرح، ثم المصدر، ثم أسئلة تكمل بها.","وفي الموسوعة 36 معلومة جديدة سألتم عنها كثيرًا: لماذا السماء زرقاء، وماذا يحدث لو اختفى القمر أو الشمس، والسفر عبر الزمن، والثقوب الدودية، وأكبر نجم معروف، وراتب رائد الفضاء، وغيرها."]},
  {v:"4.1",date:"2026-12-28",title:"نجمتك تعيش",items:["صفحة جديدة: اختر نجمة تولد الآن، وتعيش وتكبر وأنت غائب. كل يوم عندك 100 مليون سنة من عمرها. الزرقاء الضخمة تنفجر بعد ساعة و40 دقيقة، والتي مثل الشمس تعيش 123 يومًا، والحمراء الصغيرة أطول من عمرنا كلنا.","ترجع فترى ما فاتك محطة محطة، ومع كل محطة معلومة بمصدرها. وتحت النجمة أرض تتغير مع عمرها: من الحمم والبحار الأولى إلى الديناصورات ويومنا هذا وما بعده.","بابها في «ابدأ من هنا»، وبعد ولادتها تظهر نجمتك فوق أفق الصفحة الرئيسية بعمرها الآن. وتبقى في جهازك وحده، ومعها كود يرجعها إن ضاعت.","17 معلومة جديدة عن أعمار النجوم وتاريخ الأرض، مثل: متى تصير الشمس عملاقًا أحمر، وما أقدم صخرة، وهل تجمّدت الأرض كلها يومًا. و«اسأل أفق» يجيب عنها كلها."]},
  {v:"4.0",date:"2026-12-26",title:"أفق بعد الثقب الأسود",fixes:[{v:"4.0.3",date:"2026-12-28",text:"صار أفق أوضح من أول شاشة: ما هو، وسؤال كبير تفتح جوابه بضغطة، وخانة تكتب فيها سؤالك، وتحتهما «ابدأ من هنا» بأربعة أبواب. ومواضيع الموسوعة الثمانية قريبة من أول الصفحة وفي أول «كل أقسام أفق»، والألعاب في أول «جرّب». وفي بقية الأقسام صار أول ما تراه هو ما جئت من أجله: الأسئلة تحت شرح كل موضوع، والصاروخ قبل مهمته، والصيد أول المختبر، وبطاقات الاحتفال في آخر كل قسم، وتحت كثير من الأجوبة سؤال واحد يكملها."},{v:"4.0.2",date:"2026-12-27",text:"جرّبنا كل ما يُلمس في أفق كما يفعل الزائر، وأصلحنا ما وجدناه: السحبة في «مقلاع الجاذبية» تبلغ القوة كاملة، والسحب بين النجوم في «ارسم الكوكبة» يعمل لكل خط، وزر «التالي» في «ميزان الكون» يظهر وحده، و«تحدي اليوم» يكمل من حيث توقفت. وصار «اسأل أفق» يعطيك موعد الكسوف والبدر القادمين."},{v:"4.0.1",date:"2026-12-27",text:"تحديث أسبوعي: البدر العملاق في 22 يناير في «أحداث قادمة»، وذروة شهب الربعيات حدثًا للأسبوع، وثلاث معلومات جديدة عن حمّام رواد الفضاء وزيادة طولهم في الفضاء وما يحدث للإنسان في الفضاء بلا بدلة، وثلاثة تعليقات جديدة في «وضع المزح»."}],items:["وصل العدّ إلى الصفر، فابتلع ثقب أسود الموقع كله، ثم أشرق أفق برسومات جديدة. ومن فاته المشهد يعيده من زر «شوف وش صار» أعلى الصفحة الرئيسية.","أعدنا رسم رسومات أفق كلها بالهوية نفسها: بطاقات الصفحة الرئيسية، والأيقونات، والمهمات، والألعاب، والتجارب، والأدوات. والضوء فيها يأتي من خط الأفق الذي في الشعار.","صار لكل سر مخفي مشهد ظهور خاص به. طريقة اكتشافه كما هي، وما وجدته قبل التحديث محفوظ في جهازك.","من كان في أفق لحظة الصفر يجد ختمًا في الصفحة الرئيسية: «كنت هنا يوم انبلع أفق»."]},
  {v:"3.21",date:"2026-12-24",title:"ليلة الألف",fixes:[{v:"3.21.6",date:"2026-12-26",text:"تأخر موعد العدّ ساعتين: صار السبت 26 ديسمبر 2026، الساعة 11 مساءً بتوقيت السعودية. ونعتذر لكل من انتظر الساعة 9."},{v:"3.21.5",date:"2026-12-25",text:"صارت الصفحة المفتوحة عندك وقت العدّ تأخذ آخر نسخة من الموقع وحدها، ولا تتحدث وأنت تكتب أو تلعب."},{v:"3.21.4",date:"2026-12-25",text:"قدّمنا موعد العدّ في الصفحة الرئيسية: صار السبت 26 ديسمبر 2026، الساعة 9 مساءً بتوقيت السعودية. واحتفال الألف باقٍ حتى 31 ديسمبر."},{v:"3.21.3",date:"2026-12-25",text:"أعدنا رسم مشاهد احتفال الألف كلها بأسلوب رسومات أفق البسيط، وبقي اللعب والعدّ كما كانا. وصارت الألعاب النارية تنفجر بعد كل فوز."},{v:"3.21.2",date:"2026-12-24",text:"صارت «سماء أفق» 1,024 نجمة، ولكل دولة في كوكبتها عدد زياراتها كما سجّله العدّاد."},{v:"3.21.1",date:"2026-12-24",text:"بطاقات الاحتفال تأخذ مكانها من أول لحظة، فلا تقفز الصفحة وأنت تفتحها."}],items:["تجاوز أفق 1,000 زيارة، فاحتفلت السماء: 999 نجمة تنتظر، ثم تأتي النجمة الألف، وشخصيتك تحتفل تحت الألعاب النارية.","في كل قسم فعالية تلعبها بإصبعك: فوانيس تشعلها، وتلسكوب تضبطه، واسمك تكتبه بالضوء، وغيرها. حتى 31 ديسمبر.","أطلق صاروخ الألف من الرئيسية ينفتح عرض من 1,001 ضوء، واحد لكل زيارة.","صيد الألف: عشر قطع مخفية في أقسام أفق، ولكل قطعة لغز. ومن يجمعها ينفتح له احتفال خاص في السماء.","وعدّ تنازلي إلى شيء لا نقول ما هو."]},
@@ -16780,7 +17066,7 @@ function thinkBlock(bubble,q,hits,mode,deep){
   d.append(ol,el("p","think-foot","اسم هذه الطريقة «البحث المعزز بالاسترجاع» (RAG). تستخدمها مساعدات ذكية كثيرة ليستند جوابها إلى معلومات موثقة بدل التخمين."));
   bubble.append(d);
 }
-function answerLocal(bubble,hits,q,deep,lead){
+function answerLocal(bubble,hits,q,deep,lead){if(hits.aq)return aqAnswer(bubble,hits,q,lead);
   bubble.classList.remove("thinking");bubble.replaceChildren();
   if(lead)bubble.append(el("p","lead",lead));
   const good=hits.filter(h=>h.score>=2),pick=deep&&deep.ok?hits[0]:kbPick(hits);
@@ -17115,7 +17401,7 @@ function chatSmall(q){
   if(/^(?:(?:انت|انتا|انتي) (?:مين|من|وش|ايش|منو|شنو)|(?:مين|من|وش|ايش|شنو|منو|ما) (?:انت|انتا|انتي|اسمك|هو اسمك)|عرف(?:نا|ني)? (?:بنفسك|عن نفسك)|(?:وش|ايش|شنو|ماذا) (?:تقدر|تستطيع|تعرف) (?:تسوي|ان تفعل|تفعل)|(?:هل )?(?:انت|انتا|انتي) (?:ذكاء اصطناعي|روبوت|بوت|انسان|حقيقي)|كيف (?:تشتغل|تعمل)(?: يا افق)?)(?: يا افق)?$/.test(n)){
     const k=KB_BY_ID.K187;
     return {reply:"أنا «أفق»، مساعد هذه الموسوعة. أجيب من "+arN(KN,W_INFO)+" موثقة و"+arN(KB.length-KN,["مصطلح واحد","مصطلحين","مصطلحات","مصطلحًا"])+"، ولكل معلومة مصدر تفتحه بنفسك، ولا أؤلف جوابًا من عندي."
-      +(MINI_URL?" وإذا لم أفهم سؤالك من كلماته، يفكّر «مخي الصغير» في معناه.":"")+" وأحب السوالف أيضًا، فقل لي «زهقان» وأعطيك معلومة 😄",chips:k?[k.t]:[]};}
+      +(AQ_OK?" وأفهم العامية وأخطاء الكتابة، وإن لم أتأكد من قصدك سألتك.":MINI_URL?" وإذا لم أفهم سؤالك من كلماته، يفكّر «مخي الصغير» في معناه.":"")+" وأحب السوالف أيضًا، فقل لي «زهقان» وأعطيك معلومة 😄",chips:k?[k.t]:[]};}
   const P=chatParse(raw),got=P.got.filter(k=>!CH_SOFT.has(k)).map(k=>k==="hi2"?"hi":k==="praise2"?"praise":k),has=k=>got.includes(k);
   if(!got.length)return null;
   /* سوالف ثم سؤال: كلمة قصيرة ثم الجواب */
@@ -17268,10 +17554,11 @@ function localTurn(bubble,q){
   /* «معلومة ثانية» و«زيدني» بعد معلومة «زهقان»: معلومة أخرى */
   if(sm&&sm.act==="fact"||CHAT.factTurn===CHAT.turn-1&&CH_MORE.test(chatN(q))){const e=chatFact();CHAT.factTurn=CHAT.turn;CHAT.offer=null;CHAT.subj=chatSubj(e.t);
     answerLocal(bubble,searchKB(e.t),e.t,null,chV("fact",["عندي لك معلومة 🎲","خذ هذه، وقل لي رأيك 👇","هل كنت تعرف هذه؟ 🤔"]));return;}
-  const lead=sm&&sm.lead||"",qq=sm&&sm.rest||q,f=chatFollow(qq),L=CHAT.last;
+  const lead=sm&&sm.lead||"",qq=sm&&sm.rest||q,f0=chatFollow(qq),f=AQ_OK&&f0&&f0.q?null:f0,L=CHAT.last;
   const prev=()=>{const has=L.rel.length>0;return {lt:"«"+L.e.t.replace(/[؟?]+$/,"")+"»",has,chips:has?L.rel.map(e=>e.t):chatNext(3).map(e=>e.t)};};
   const all=({lt,has})=>"جوابي السابق فيه كل ما في الموسوعة الآن عن "+lt+(L.e.url?"، وتجد تفاصيل أكثر في مصدره":"")+". "+(has?"وهذه معلومات قريبة قد تفيدك:":"وجرّب سؤالًا آخر، مثل:");
   if(f&&f.first){const o=chatOffer("first");say(lead,"اسألني أولًا عن شيء في الفضاء، وبعدها أشرح لك وأزيدك 😄 "+(o.text||""),o.chips,null,o.offer);return;}
+  if(AQ_OK&&f&&!f.q&&!f.first&&!f.sure&&L&&L.ask){aqTurn(bubble,L.subj?L.subj.s:qq,lead);return;}
   if(f&&!f.q){
     if(!L.e){say(lead,f.sure?"بحثت في كل معلومات الموسوعة، ولم أجد فيها جواب سؤالك السابق بعد. وأفضّل أن أقول «لا أعرف» على أن أخمّن.":"لم أجد جواب سؤالك السابق في الموسوعة بعد. اسألني عن شيء آخر، مثل:",f.sure?[]:chatPicks(3));return;}
     const P=prev();
@@ -17280,6 +17567,7 @@ function localTurn(bubble,q){
     else if(f.why)chatExplain(bubble,L,lead,"الموسوعة لا تذكر عن "+P.lt+" سببًا أبعد مما في جوابي. لكن خلّني أبسّطه لك:");
     else say(lead,"هذا نص "+(L.e.c==="glossary"?"القاموس":"الموسوعة")+" كما هو"+(L.e.src?"، ومصدره («"+L.e.src+"») مذكور تحت الجواب، فافتحه وتأكد بنفسك.":"."),[]);
     return;}
+  if(AQ_OK){aqTurn(bubble,qq,lead);return;}
   if(f){const h2=searchKB(f.q),pk=kbPick(h2),ld=(lead?lead+" ":"")+f.lead;
     /* «والنجوم؟»: إن لم يكن الجواب عن الشيء الجديد، يُسأل عنه وحده كأنه سؤال جديد */
     if(f.loose&&!(pk&&pk.e!==(L&&L.e)&&chatAbout(pk.e,f.subj)&&!kbOff(h2))){CHAT.subj=chatSubj(f.loose);answerLocal(bubble,searchKB(f.loose),f.loose,null,lead);return;}
@@ -17385,7 +17673,7 @@ async function ask(q){
   if(secretAsk(q)){refocus();log.scrollTop=log.scrollHeight;return;}
   const bubble=addMsg("bot thinking");bubble.textContent="يبحث في الموسوعة";
   setBusy(true);
-  await pqReady(3000);
+  await pqReady(AQ_URL?7000:3000);
   const sample=aiOff?null:await samplePromise;
   if(!sample){setAIOff();await askReveal(bubble,()=>localTurn(bubble,q),q);setBusy(false);refocus();return;}
   const hits=searchKB(q.replace(GLOSS_TAIL,""));
@@ -18360,7 +18648,7 @@ async function askReveal(bubble,fill,q){
     bubble.classList.remove("thinking");bubble.classList.add("ai-wait");bubble.replaceChildren();
     const th=el("div","ai-think"),orb=el("span","ai-orb"),lbl=el("span","ai-lbl");orb.setAttribute("aria-hidden","true");th.append(orb,lbl);bubble.append(th);
     askFollow(bubble,st);
-    const small=typeof chatIsSmall==="function"&&chatIsSmall(q),steps=small?["يكتب"]:["يقرأ سؤالك","يبحث في "+arN(KB.length,W_INFO),"يرتّب أقرب ما وجد"],per=small?420:(650+Math.min(650,q.length*9))/steps.length;
+    const small=typeof chatIsSmall==="function"&&chatIsSmall(q),steps=small?["يكتب"]:AQ_OK?["يفهم سؤالك","يبحث في "+arN(KB.length,W_INFO)]:["يقرأ سؤالك","يبحث في "+arN(KB.length,W_INFO),"يرتّب أقرب ما وجد"],per=small?420:(650+Math.min(650,q.length*9))/steps.length;
     for(const s of steps){if(sig.aborted)break;lbl.textContent=s;lbl.classList.remove("swap");void lbl.offsetWidth;lbl.classList.add("swap");await askSleep(per,sig);}
     bubble.classList.remove("ai-wait");fill();bubble.classList.remove("thinking");
     const kids=[...bubble.children],flat=k=>k.tagName==="P"&&!k.querySelector("button,details,input,select,textarea,svg,img,canvas,progress")&&!(k.children.length===1&&k.firstElementChild.tagName==="A"&&k.textContent.trim()===k.firstElementChild.textContent.trim());

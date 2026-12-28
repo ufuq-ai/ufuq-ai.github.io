@@ -2988,10 +2988,10 @@
   {
    "id": "K187",
    "t": "How does Ufuq, this encyclopedia's assistant, work?",
-   "a": "Ufuq works with a method called “retrieval-augmented generation” (RAG): it first searches the encyclopedia's sourced facts, then answers from them. When you ask it something, it turns your question into keywords, gives each fact a match score, and shows you the top-scoring fact as it is if it covers enough of the important words in your question. If it does not find the answer by keywords, the Arabic edition offers “Think deeper”: Ufuq's small brain turns your question into numbers that represent its meaning, on your own device, and picks the fact closest to it in meaning; otherwise, it tells you it did not find the answer. In the edition of Ufuq inside Claude, it sends the best facts to a language model, which writes an answer from them and cites their numbers. In the Arabic edition, the “How did Ufuq think?” button under each answer shows these steps.",
+   "a": "Ufuq works with a method called “retrieval-augmented generation” (RAG): it first searches the encyclopedia's sourced facts, then answers from them. In the Arabic edition, a small brain trained on thousands of questions, in formal and everyday Arabic and with spelling mistakes, reads your question and gives each fact a probability. If the probability is high enough, it shows the fact as it is, with its source; if it is not sure, it asks you what you mean; and if it does not find the answer, it tells you so. All of this happens on your own device, so your question is not sent anywhere. This English edition matches the keywords in your question. In the edition of Ufuq inside Claude, it sends the best facts to a language model, which writes an answer from them and cites their numbers. The “How did Ufuq think?” button under each answer shows the steps.",
    "ar": {
     "t": "كيف يعمل أفق، مساعد هذه الموسوعة؟",
-    "a": "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع»: يبحث أولًا في معلومات الموسوعة الموثقة، ثم يجيب منها. حين تسأله يحوّل سؤالك إلى كلمات مفتاحية، ويعطي كل معلومة درجة تطابق، ويعرض لك المعلومة الأعلى درجة كما هي إذا غطّت كلمات سؤالك المهمة بما يكفي. وإذا لم يجد الجواب بالكلمات، يعرض عليك «فكّر أعمق»، فيحوّل «مخ أفق الصغير» سؤالك إلى أرقام تمثل معناه داخل جهازك، ويختار المعلومة الأقرب إليه في المعنى، وإلا أخبرك أنه لم يجد الجواب. وفي نسخة أفق داخل Claude يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى هذه الخطوات.",
+    "a": "أفق يعمل بطريقة اسمها «البحث المعزز بالاسترجاع»: يبحث أولًا في معلومات الموسوعة الموثقة، ثم يجيب منها. حين تسأله، يقرأ سؤالك مخ صغير تدرّب على آلاف الأسئلة بالفصحى والعامية وبأخطاء الكتابة، ويعطي كل معلومة احتمالًا. فإن كان الاحتمال كافيًا عرض نص المعلومة كما هو مع مصدرها، وإن لم يتأكد سألك ماذا تقصد، وإن لم يجد الجواب قال لك ذلك. وكل هذا يحدث داخل جهازك، فلا يُرسل سؤالك إلى أي مكان. وفي نسخة أفق داخل Claude يرسل أفضل المعلومات إلى نموذج لغوي ليكتب منها جوابًا ويذكر أرقامها. اضغط «كيف فكّر أفق؟» تحت أي جواب لترى الخطوات.",
     "tag": ""
    }
   },
@@ -4947,6 +4947,366 @@
     "a": "عشرة ملايين سنة على الأكثر تقريبًا. رصد تلسكوب سبيتزر نجومًا شابة تشبه الشمس، ولم يجد حول ما تجاوز منها هذه المدة غازًا يكفي لصنع كوكب مثل المشتري. فالكواكب الغازية إما تتكوّن مبكرًا أو لا تتكوّن. أما الأرض فاحتاجت زمنًا أطول، عشرات الملايين من السنين.",
     "tag": "تقدير"
    }
+  },
+  {
+   "id": "K381",
+   "t": "Why is the sky blue, and why does the sunset turn red?",
+   "a": "Because air scatters blue light more than the other colors. Sunlight hits air molecules and scatters, and blue scatters most because its waves are shorter, so it reaches us from every part of the sky. At sunset the light crosses more air, so most of the blue is scattered away and the red and yellow remain.",
+   "ar": {
+    "t": "لماذا السماء زرقاء؟ ولماذا يحمرّ الغروب؟",
+    "a": "لأن الهواء يشتت الضوء الأزرق أكثر من غيره. يصطدم ضوء الشمس بجزيئات الهواء فيتشتت، والأزرق يتشتت أكثر من بقية الألوان لأن موجاته أقصر، فيصل إلينا من كل جهات السماء. وعند الغروب يقطع الضوء مسافة أطول في الهواء، فيتشتت معظم الأزرق بعيدًا ويبقى الأحمر والأصفر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K382",
+   "t": "How cold is space, and why is it cold?",
+   "a": "About 270 degrees Celsius below zero far from any star, only 2.7 degrees above absolute zero. That little warmth is what is left of the Big Bang. Space is almost empty, with no air to keep heat or carry it, so an object gets hot on its sunny side and very cold on its shaded side.",
+   "ar": {
+    "t": "كم حرارة الفضاء؟ ولماذا هو بارد؟",
+    "a": "نحو 270 درجة مئوية تحت الصفر بعيدًا عن النجوم، أي 2.7 درجة فقط فوق الصفر المطلق. وهذا الدفء القليل أثر باقٍ من الانفجار العظيم. والفضاء شبه فارغ، فلا هواء فيه يحفظ الحرارة أو ينقلها، ولذلك يسخن الجسم من جهة الشمس ويبرد بشدة من جهة الظل.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K383",
+   "t": "Why does the Earth spin?",
+   "a": "Because it was born spinning and nothing stops it. Earth formed from a disk of dust and rock that circled the Sun, and it took its spin from that disk and from the collisions that built it. There is almost nothing in space to slow it down, so it keeps spinning.",
+   "ar": {
+    "t": "لماذا تدور الأرض حول نفسها؟",
+    "a": "لأنها وُلدت وهي تدور، ولا شيء يوقفها. تكوّنت الأرض من قرص غبار وصخور كان يدور حول الشمس، فأخذت دورانها منه ومن اصطدامات الأجسام التي كوّنتها. وفي الفضاء لا يكاد يوجد شيء يبطئها، فاستمرت تدور.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K384",
+   "t": "How does a rocket push itself in space with no air to push against?",
+   "a": "Its own gas pushes it, not the air. A rocket burns its fuel and throws the hot gas out of the back, and the gas pushes the rocket forward, as Newton's third law says: every action has an equal and opposite reaction. It carries everything it needs to burn, so it does not need air.",
+   "ar": {
+    "t": "كيف يندفع الصاروخ في الفضاء ولا هواء يدفعه؟",
+    "a": "يدفعه غازه هو، لا الهواء. يحرق الصاروخ وقوده ويقذف الغاز الساخن من الخلف، فيدفعه الغاز إلى الأمام بحسب قانون نيوتن الثالث: لكل فعل رد فعل. ويحمل معه كل ما يحتاجه للاحتراق، فلا يحتاج إلى هواء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K385",
+   "t": "Why don't we throw our garbage into the Sun?",
+   "a": "Because reaching the Sun is very hard and very expensive. Earth moves around the Sun at high speed, and a rocket has to cancel most of that speed to fall toward it. Leaving the solar system is easier than dropping something into the Sun.",
+   "ar": {
+    "t": "لماذا لا نرمي النفايات في الشمس؟",
+    "a": "لأن الوصول إلى الشمس صعب ومكلف جدًا. الأرض تدور حول الشمس بسرعة كبيرة، وعلى الصاروخ أن يلغي معظم هذه السرعة ليسقط نحوها. والخروج من المجموعة الشمسية أسهل من رمي شيء في الشمس.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K386",
+   "t": "What would happen if the Earth suddenly stopped spinning?",
+   "a": "The air, the sea and everything on the surface would keep moving at their own speed, about 1,600 kilometers per hour at the equator, so the wind would sweep away everything not fixed to rock. After that, day would last about six months and night about six months. This is an imaginary case: nothing is known that could suddenly stop the Earth.",
+   "ar": {
+    "t": "ماذا يحدث لو توقفت الأرض عن الدوران فجأة؟",
+    "a": "يبقى الهواء والبحر وكل ما على السطح يتحرك بسرعته، وهي عند خط الاستواء نحو 1,600 كيلومتر في الساعة، فتجرف الرياح كل ما ليس مثبتًا في الصخر. وبعدها يصير النهار نحو ستة أشهر والليل نحو ستة أشهر. وهذا سيناريو تخيّلي، فلا يُعرف شيء يوقف الأرض فجأة.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K387",
+   "t": "What would happen if the Moon disappeared?",
+   "a": "Nights would be darker, the tides would drop to about a third of what they are, and there would be no solar or lunar eclipses. In the very long run the tilt of Earth's axis could swing widely, because the Moon helps keep it steady, and the seasons would be disturbed.",
+   "ar": {
+    "t": "ماذا يحدث لو اختفى القمر؟",
+    "a": "يصير الليل أشد ظلمة، وينخفض المد إلى نحو ثلث ما هو عليه، ولا يحدث كسوف ولا خسوف. وعلى المدى الطويل قد يتأرجح ميل محور الأرض كثيرًا لأن القمر يساعد على ثباته، فتضطرب الفصول.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K388",
+   "t": "What would happen if the Sun disappeared?",
+   "a": "We would not know for about 8 minutes and 20 seconds, the time its light takes to reach us. Then Earth would cool by about 20 degrees on the first day, and most of the world would drop below freezing within two or three days. The oceans could stay liquid for years or decades. These are scientists' estimates, not an experiment.",
+   "ar": {
+    "t": "ماذا يحدث لو اختفت الشمس؟",
+    "a": "لن نعرف إلا بعد نحو 8 دقائق و20 ثانية، وهي مدة وصول ضوئها. ثم تبرد الأرض بنحو 20 درجة في اليوم الأول، وينزل معظم العالم تحت التجمد خلال يومين أو ثلاثة. أما المحيطات فقد تبقى سائلة سنوات أو عقودًا. وهذه تقديرات علماء، لا تجربة.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K389",
+   "t": "Is time travel possible?",
+   "a": "In a narrow sense, yes: a fast clock falls slightly behind a clock at rest, and a clock flown around the Earth proved it. Jumping hundreds of years into the past or the future with a time machine, as in films, is something nobody knows how to do. The closest thing to seeing the past is a telescope, because distant light is old.",
+   "ar": {
+    "t": "هل السفر عبر الزمن ممكن؟",
+    "a": "بمعنى ضيق نعم: الساعة السريعة تتأخر قليلًا عن الساعة الثابتة، وثبت ذلك بساعة طارت حول الأرض. أما القفز مئات السنين إلى الماضي أو المستقبل بآلة زمن، كما في الأفلام، فلا يعرف أحد كيف يفعله. وأقرب شيء إلى رؤية الماضي هو التلسكوب، لأن الضوء البعيد قديم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K390",
+   "t": "What is time dilation, and why does time slow down near a black hole?",
+   "a": "It means time does not pass at the same rate for everyone: it slows down as speed grows, and it slows down as gravity grows. That is why the clocks of GPS satellites are corrected. Near a black hole gravity is enormous, so time passes more slowly there than far away, and someone watching from a distance sees an object slow down until it seems frozen at the edge.",
+   "ar": {
+    "t": "ما تمدد الزمن؟ ولماذا يبطئ الوقت قرب الثقب الأسود؟",
+    "a": "يعني أن الزمن لا يمر بالسرعة نفسها للجميع: يبطئ كلما زادت السرعة، ويبطئ كلما اشتدت الجاذبية. ولذلك تُصحَّح ساعات أقمار GPS. وقرب الثقب الأسود الجاذبية هائلة، فيمر الوقت هناك أبطأ مما يمر بعيدًا عنه، ومن يراقب من بعيد يرى الجسم يتباطأ حتى يبدو كأنه تجمّد عند الحافة.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K391",
+   "t": "What is the theory of relativity, in simple words?",
+   "a": "Two theories by Einstein that changed how we understand time, space and gravity. Special relativity (1905): the speed of light is the same for everyone, so measurements of time and distance depend on speed, and from it comes the equation E=mc². General relativity: gravity is not an invisible rope; mass bends space and time, and objects follow that bend.",
+   "ar": {
+    "t": "ما النظرية النسبية ببساطة؟",
+    "a": "نظريتان لأينشتاين تغيّران فهمنا للزمن والمكان والجاذبية. الخاصة (1905): سرعة الضوء واحدة عند الجميع، فيختلف قياس الزمن والمسافة بحسب السرعة، ومنها المعادلة E=mc². والعامة: الجاذبية ليست حبلًا خفيًا، بل الكتلة تحني الزمان والمكان، والأجسام تتبع هذا الانحناء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K392",
+   "t": "Do wormholes exist?",
+   "a": "There is no observational evidence for them so far. The idea came from a mathematical solution written by Einstein and Rosen in 1935, and in general relativity this “bridge” closes too fast for even light to cross it. So it is a mathematical idea, not a shortcut we know of.",
+   "ar": {
+    "t": "هل الثقوب الدودية موجودة؟",
+    "a": "لا دليل رصدي عليها حتى الآن. جاءت الفكرة من حل رياضي كتبه أينشتاين وروزن عام 1935، وفي النسبية العامة ينغلق هذا «الجسر» أسرع من أن يعبره الضوء نفسه. فهي فكرة رياضية، لا طريق مختصر نعرفه.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K393",
+   "t": "What is a white hole?",
+   "a": "It is the opposite of a black hole on paper: matter comes out of it and nothing can go in. The equations allow it, but no white hole has ever been confirmed, and some scientists doubt that they exist at all.",
+   "ar": {
+    "t": "ما الثقب الأبيض؟",
+    "a": "هو عكس الثقب الأسود على الورق: تخرج منه المادة ولا يدخله شيء. تسمح به المعادلات، لكن لم يتأكد رصد أي ثقب أبيض، ويشك علماء في وجوده أصلًا.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K394",
+   "t": "Are parallel universes real?",
+   "a": "There is no evidence for them. The idea comes out of some theories about the beginning of the universe. Scientists have searched the oldest light in the universe for traces of collisions between cosmic “bubbles”, and no sign was confirmed.",
+   "ar": {
+    "t": "هل الأكوان المتعددة حقيقية؟",
+    "a": "لا يوجد دليل عليها. هي فكرة تنتج من بعض نظريات بداية الكون. وبحث علماء في ضوء الكون القديم عن آثار تصادم بين «فقاعات» كونية، ولم تتأكد أي علامة.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K395",
+   "t": "What is the largest known star?",
+   "a": "There is no settled winner, because the edges of puffed-up stars are blurry and hard to measure. One candidate is WOH G64, about 2,000 times the size of the Sun. VY Canis Majoris has been measured more precisely: its radius is about 1,420 times the Sun's, give or take 120.",
+   "ar": {
+    "t": "ما أكبر نجم معروف؟",
+    "a": "لا يوجد فائز محسوم، لأن حواف النجوم المنتفخة غير واضحة فيصعب قياسها. من المرشحين نجم WOH G64، وحجمه نحو 2,000 ضعف حجم الشمس. وقيس نجم VY في كوكبة الكلب الأكبر بدقة أعلى: نصف قطره نحو 1,420 ضعف نصف قطر الشمس، بزيادة أو نقصان 120.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K396",
+   "t": "How many stars are there in the universe?",
+   "a": "Roughly between 10 to the power of 22 and 10 to the power of 24, that is a one followed by 22 to 24 zeros. It comes from multiplying the number of galaxies by the average number of stars in each, so it is a very rough figure.",
+   "ar": {
+    "t": "كم عدد النجوم في الكون؟",
+    "a": "بين 10 أس 22 و10 أس 24 نجم تقريبًا، أي واحد وأمامه من 22 إلى 24 صفرًا. وهو حاصل ضرب عدد المجرات في متوسط نجومها، فالرقم تقريبي جدًا.",
+    "tag": "تقدير"
+   }
+  },
+  {
+   "id": "K397",
+   "t": "How long does it take to get to the Moon?",
+   "a": "About three days, as in the Apollo flights. The fastest pass was made by New Horizons: it went past the Moon 8 hours and 35 minutes after launch, on its way to Pluto and without stopping. SMART-1 needed about a year because its electric engine pushes very gently.",
+   "ar": {
+    "t": "كم تستغرق الرحلة إلى القمر؟",
+    "a": "نحو ثلاثة أيام، كما في رحلات أبولو. وأسرع عبور كان لمركبة نيو هورايزنز: مرت بالقمر بعد 8 ساعات و35 دقيقة في طريقها إلى بلوتو دون أن تتوقف. أما SMART-1 فاحتاجت نحو سنة لأن محركها كهربائي ضعيف الدفع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K398",
+   "t": "How many working satellites are around the Earth, and what is Starlink?",
+   "a": "There were 17,472 working satellites around the Earth on December 23, 2026, and 11,146 of them belonged to Starlink, SpaceX's satellite internet network. The number changes every week.",
+   "ar": {
+    "t": "كم قمرًا صناعيًا يعمل حول الأرض؟ وما ستارلنك؟",
+    "a": "كان حول الأرض 17,472 قمرًا صناعيًا عاملًا في 23 ديسمبر 2026، منها 11,146 لستارلنك، وهي شبكة إنترنت فضائي لشركة سبيس إكس. والرقم يتغير كل أسبوع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K399",
+   "t": "How much does an astronaut earn?",
+   "a": "$164,395 a year for a NASA astronaut candidate, according to the job announcement of November 2026. That is about $13,700 a month.",
+   "ar": {
+    "t": "كم راتب رائد الفضاء؟",
+    "a": "164,395 دولارًا في السنة للمرشح لرائد فضاء في ناسا، بحسب إعلان التوظيف في نوفمبر 2026. وهذا نحو 13,700 دولار في الشهر.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K400",
+   "t": "How much does a tourist trip to space cost?",
+   "a": "$750 thousand for a seat with Virgin Galactic, at the price announced in April 2026, for a trip of about 90 minutes that does not orbit the Earth. The price changes.",
+   "ar": {
+    "t": "كم تكلف رحلة سياحية إلى الفضاء؟",
+    "a": "750 ألف دولار للمقعد مع فيرجن غالاكتيك، بحسب السعر المعلن في أبريل 2026، لرحلة مدتها نحو 90 دقيقة لا تدور حول الأرض. والسعر يتغير.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K401",
+   "t": "What is the difference between a star and a planet?",
+   "a": "Mass is the difference. A star is heavy enough to fuse hydrogen in its core, so it makes its own light. A planet forms from the disk around a star and never reaches the mass where fusion starts, so it does not shine like a star, and we see it because it reflects its star's light.",
+   "ar": {
+    "t": "ما الفرق بين النجم والكوكب؟",
+    "a": "الكتلة هي الفرق. النجم ثقيل بما يكفي ليدمج الهيدروجين في قلبه فيصنع ضوءه. والكوكب يتكوّن من القرص الذي حول النجم، ولا يبلغ الكتلة التي تبدأ الاندماج، فلا يصنع ضوءًا كضوء النجوم، ونراه لأن ضوء نجمه ينعكس عنه.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K402",
+   "t": "What is the difference between an asteroid, a comet and a meteor?",
+   "a": "An asteroid is rocky, and a comet is ice and dust that grows a tail near the Sun. A meteor is a small piece of either one that enters Earth's air and burns up, and we see it as a streak of light.",
+   "ar": {
+    "t": "ما الفرق بين الكويكب والمذنب والشهاب؟",
+    "a": "الكويكب صخري، والمذنب جليد وغبار ويظهر له ذيل قرب الشمس. أما الشهاب فقطعة صغيرة من أحدهما تدخل هواء الأرض فتحترق ونراها خطًا من الضوء.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K403",
+   "t": "What is the difference between a solar and a lunar eclipse?",
+   "a": "One darkens the Sun and the other darkens the Moon. In a solar eclipse the Moon stands between us and the Sun, and it happens by day. In a lunar eclipse the Moon enters Earth's shadow, and it happens at night.",
+   "ar": {
+    "t": "ما الفرق بين الكسوف والخسوف؟",
+    "a": "الكسوف للشمس والخسوف للقمر. في الكسوف تعتم الشمس لأن القمر يقف بيننا وبينها، ويحدث نهارًا. وفي الخسوف يعتم القمر لأنه دخل ظل الأرض، ويحدث ليلًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K404",
+   "t": "Who invented the telescope, and what did Galileo do?",
+   "a": "Galileo did not invent it; he improved it and pointed it at the sky. The first known patent application was made by the spectacle maker Hans Lipperhey in the Netherlands in October 1608, and he was refused because the device was easy to copy. In January 1610 Galileo discovered four moons circling Jupiter with his telescope.",
+   "ar": {
+    "t": "من اخترع التلسكوب؟ وما دور غاليليو؟",
+    "a": "لم يخترعه غاليليو، بل حسّنه ووجّهه إلى السماء. أول طلب براءة معروف قدّمه صانع النظارات هانس ليبرهي في هولندا في أكتوبر 1608، ولم يُمنح البراءة لأن الجهاز سهل التقليد. وفي يناير 1610 اكتشف غاليليو بتلسكوبه أربعة أقمار تدور حول المشتري.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K405",
+   "t": "Who was Stephen Hawking?",
+   "a": "A British physicist (1942-2018) who worked at the University of Cambridge. He is best known for showing that black holes may give off radiation, and for his book “A Brief History of Time”. He was diagnosed with motor neurone disease just after his twenty-first birthday and was expected to live about two years, but he lived to seventy-six.",
+   "ar": {
+    "t": "من ستيفن هوكينغ؟",
+    "a": "فيزيائي بريطاني (1942-2018) عمل في جامعة كامبريدج. أشهر أعماله أن الثقوب السوداء قد تطلق إشعاعًا، وكتابه «تاريخ موجز للزمن». شُخّص بمرض العصبون الحركي بعد عيد ميلاده الحادي والعشرين وتوقعوا له نحو سنتين، فعاش حتى السادسة والسبعين.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K406",
+   "t": "Who was Carl Sagan?",
+   "a": "An American astronomer (1934-1996) who brought science to the public with the series “Cosmos”. He led the committee that chose the contents of Voyager's Golden Record, and it was at his request that the picture of Earth known as the “Pale Blue Dot” was taken.",
+   "ar": {
+    "t": "من كارل ساغان؟",
+    "a": "فلكي أمريكي (1934-1996) قرّب العلم للناس ببرنامج «كوزموس». ترأس اللجنة التي اختارت محتوى الأسطوانة الذهبية في فوييجر، وبطلبه التُقطت صورة الأرض «النقطة الزرقاء الباهتة».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K407",
+   "t": "How did the Earth form?",
+   "a": "From a disk of dust and gas around the newborn Sun: the dust stuck together into rocks, then into large bodies that pulled in what was around them. In the last stages a body about the size of Mars hit it, and the Moon formed from the debris. Then the heavy metals sank to the center and became the core.",
+   "ar": {
+    "t": "كيف تكوّنت الأرض؟",
+    "a": "من قرص غبار وغاز حول الشمس الوليدة: التصق الغبار حتى صار صخورًا، ثم أجسامًا كبيرة تجذب ما حولها. وفي آخر المراحل صدمها جسم بحجم المريخ تقريبًا، ومن الحطام تكوّن القمر. ثم غاصت المعادن الثقيلة إلى المركز وصارت اللب.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K408",
+   "t": "What is the Great Attractor?",
+   "a": "A region of the nearby universe that pulls the galaxies around it, ours included. At its center is the Norma Cluster, the closest massive galaxy cluster to us, about 220 million light-years away. It is hard to observe in visible light because it lies behind the stars and dust of the Milky Way.",
+   "ar": {
+    "t": "ما الجاذب العظيم؟",
+    "a": "منطقة في الكون القريب تشدّ المجرات حولها، ومنها مجرتنا. في مركزها عنقود نورما، أقرب عنقود مجرات ضخم إلينا، على بعد نحو 220 مليون سنة ضوئية. ويصعب رصدها بالضوء المرئي لأنها خلف نجوم درب التبانة وغبارها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K409",
+   "t": "What is the Amaterasu particle?",
+   "a": "A cosmic-ray particle of extreme energy, recorded by the Telescope Array on May 27, 2021 and announced in November 2023. It is named after the sun goddess of Japanese mythology. Its energy was about 244 exa-electronvolts, about 40 joules in a single particle. It came from the direction of a region almost empty of galaxies, and its source is still unknown.",
+   "ar": {
+    "t": "ما جسيم أماتيراسو؟",
+    "a": "جسيم كوني شديد الطاقة جدًا رصدته «مصفوفة التلسكوب» في 27 مايو 2021 ونُشر اكتشافه في نوفمبر 2023، وسُمّي باسم إلهة الشمس في الأساطير اليابانية. طاقته نحو 244 إكسا إلكترون فولت، أي نحو 40 جولًا في جسيم واحد. ويشير اتجاهه إلى منطقة شبه فارغة من المجرات، ومصدره مجهول حتى الآن.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K410",
+   "t": "What are the little red dots that James Webb found?",
+   "a": "Small, dense red objects that were common in the early universe. The strongest explanation now is that they are black holes growing fast inside a thick cocoon of gas, and some call them “black hole stars”. Scientists have not settled it, and other explanations exist. (As of June 2026)",
+   "ar": {
+    "t": "ما النقاط الحمراء الصغيرة التي رآها جيمس ويب؟",
+    "a": "أجرام حمراء مضغوطة كثيرة في الكون المبكر. أقوى تفسير الآن أنها ثقوب سوداء تنمو بسرعة داخل غلاف كثيف من الغاز، ويسميها بعضهم «نجوم الثقب الأسود». لكن العلماء لم يحسموا بعد، وتوجد تفسيرات أخرى. (حتى يونيو 2026)",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K411",
+   "t": "Can a star vanish without exploding?",
+   "a": "It seems so. A massive star in Andromeda called M31-2014-DS1 faded in visible light by more than 10 thousand times until it disappeared. The team that studied it says it collapsed into a black hole without a successful explosion. Another study in 2026 suggests that dust thrown out by two interacting stars is hiding it, so the question is not settled.",
+   "ar": {
+    "t": "هل يختفي نجم دون أن ينفجر؟",
+    "a": "يبدو ذلك. نجم ضخم في أندروميدا اسمه M31-2014-DS1 خفت ضوؤه المرئي بأكثر من 10 آلاف مرة حتى اختفى. ويفسّره من درسوه بأنه انهار إلى ثقب أسود دون انفجار ناجح. لكن دراسة أخرى في 2026 تقترح أن غبارًا قذفه نجمان متفاعلان هو الذي حجبه، فالمسألة لم تُحسم.",
+    "tag": "سؤال مفتوح"
+   }
+  },
+  {
+   "id": "K412",
+   "t": "What does space smell like?",
+   "a": "We cannot smell space itself, because it has no air. But astronauts coming back from spacewalks described a smell on their suits like hot metal or welding smoke. There is no confirmed explanation for it.",
+   "ar": {
+    "t": "ما رائحة الفضاء؟",
+    "a": "لا نشم الفضاء نفسه لأنه بلا هواء. لكن رواد فضاء عائدين من السير في الفضاء وصفوا على بدلاتهم رائحة تشبه المعدن الساخن أو دخان اللحام. ولا يوجد تفسير مؤكد لها.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K413",
+   "t": "What is Area 51, and are there aliens in it?",
+   "a": "An American base in Nevada where secret aircraft such as the U-2 and the F-117 were tested, and that is what the declassified documents say. NASA says it has found no credible evidence of life beyond Earth, and no evidence that unidentified phenomena in the sky come from aliens.",
+   "ar": {
+    "t": "ما المنطقة 51؟ وهل فيها فضائيون؟",
+    "a": "قاعدة أمريكية في نيفادا اختُبرت فيها طائرات سرية مثل U-2 وF-117، وهذا ما تقوله الوثائق المفرج عنها. وتقول ناسا إنها لم تجد أي دليل موثوق على حياة خارج الأرض، ولا دليل على أن الظواهر الجوية المجهولة من الفضائيين.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K414",
+   "t": "How do I photograph the Moon and stars with my phone?",
+   "a": "Rest the phone on a tripod or a rock, and use the timer so it does not shake. Lock the focus on something far away and bright, and try an exposure of a few seconds for the stars. Start with the Moon, because it is big and bright.",
+   "ar": {
+    "t": "كيف أصوّر القمر والنجوم بالجوال؟",
+    "a": "ثبّت الجوال على حامل أو حجر، واستعمل المؤقت حتى لا يهتز. ثبّت التركيز على شيء بعيد مضيء، وجرّب تعريضًا من بضع ثوانٍ للنجوم. وابدأ بالقمر لأنه كبير ولامع.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K415",
+   "t": "What is the best start for a beginner, a telescope or binoculars?",
+   "a": "Binoculars are an excellent start, from 7x35 to 10x50. They show you the Moon's craters, the Pleiades, and the Andromeda galaxy from a dark place. They will not show Saturn's rings, though; those need a telescope.",
+   "ar": {
+    "t": "ما أفضل بداية للمبتدئ: تلسكوب أم منظار؟",
+    "a": "المنظار الثنائي بداية ممتازة، من 7x35 إلى 10x50. ترى به فوهات القمر، والثريا، ومجرة أندروميدا من مكان مظلم. لكنه لا يُظهر حلقات زحل، فهذه تحتاج تلسكوبًا.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K416",
+   "t": "Can people live on Mars?",
+   "a": "Not today. They would need a home that protects them from radiation and cold, and oxygen and water made there, and a crew might be away for two to three years. The MOXIE device on the Perseverance rover proved that making oxygen on Mars is possible, but only in very small amounts so far.",
+   "ar": {
+    "t": "هل يستطيع الإنسان العيش على المريخ؟",
+    "a": "ليس اليوم. سيحتاج إلى مسكن يحميه من الإشعاع والبرد، وإلى أكسجين وماء يصنعهما هناك، وقد يغيب الطاقم سنتين إلى ثلاث. وأثبت جهاز MOXIE في مركبة بيرسيفيرانس أن صنع الأكسجين على المريخ ممكن، لكن بكمية صغيرة جدًا حتى الآن.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
@@ -5038,6 +5398,20 @@
   "أفق الذكاء": "AI Horizon",
   "المتحف الأمريكي للتاريخ الطبيعي": "American Museum of Natural History",
   "هيئة المسح الجيولوجي الأمريكية": "U.S. Geological Survey",
-  "ناسا (مختبر الدفع النفاث)": "NASA Jet Propulsion Laboratory"
+  "ناسا (مختبر الدفع النفاث)": "NASA Jet Propulsion Laboratory",
+  "ناسا (مركز غودارد)": "NASA Goddard",
+  "متحف سميثسونيان للطيران والفضاء": "Smithsonian National Air and Space Museum",
+  "المعهد الأمريكي للفيزياء": "American Institute of Physics",
+  "ناسا والمعهد الوطني الأمريكي للمعايير": "NASA and NIST",
+  "وزارة الطاقة الأمريكية": "U.S. Department of Energy",
+  "جامعة بورتسموث": "University of Portsmouth",
+  "مجلة Quanta": "Quanta Magazine",
+  "إحصاء الفلكي جوناثان ماكدويل": "Jonathan McDowell's satellite statistics",
+  "موقع الوظائف الحكومي الأمريكي": "USAJOBS",
+  "الموقع الرسمي لستيفن هوكينغ": "Stephen Hawking's official website",
+  "جامعة شيكاغو": "University of Chicago",
+  "ورقة مصفوفة التلسكوب في Science": "Telescope Array paper in Science",
+  "أرشيف الأمن القومي (جامعة جورج واشنطن)": "National Security Archive (George Washington University)",
+  "متاحف غرينتش الملكية": "Royal Museums Greenwich"
  }
 }

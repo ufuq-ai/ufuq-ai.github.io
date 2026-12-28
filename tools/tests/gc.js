@@ -8,6 +8,7 @@ await p.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.abort());
 await p.goto('file://'+path.resolve(file));await p.waitForTimeout(500);
 await p.evaluate(t=>window.pqSetRaw&&pqSetRaw(t),fs.readFileSync(path.join(__dirname,'..','..','ai','askq.txt'),'utf8'));
 {const f=path.join(__dirname,'..','..','ai','askm.json');if(fs.existsSync(f))await p.evaluate(t=>window.pmSetModel&&pmSetModel(JSON.parse(t)),fs.readFileSync(f,'utf8'));}
+await require('./aqload.js')(p); // 4.2: المخ الجديد
 await p.evaluate(()=>{window.__gc=[];window.goatcounter={count:o=>window.__gc.push(o)};});
 const Q1='متى نشوف الشهب؟',Q2='وش عاصمة اليابان؟';
 await p.evaluate(()=>openDrawer());
