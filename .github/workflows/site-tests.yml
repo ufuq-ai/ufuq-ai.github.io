@@ -109,6 +109,8 @@ jobs:
       matrix:
         b: [chromium, webkit]
         part: [pace]
+        pg: [star, star-old]
+        k: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -119,7 +121,7 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps ${{ matrix.b }}
-      - run: cd tools/tests && PROFILE=1 timeout 1200 node star.js --only=${{ matrix.b }} --part=${{ matrix.part }}
+      - run: cd tools/tests && PG=${{ matrix.pg }} timeout 1200 node star.js --only=${{ matrix.b }} --part=${{ matrix.part }}
       - if: ${{ always() }}
         run: |
           cd tools/tests/shots
