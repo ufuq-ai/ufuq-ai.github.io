@@ -320,11 +320,11 @@ function aqCellAct(R){const m=aqCellMap(),N=m.N,v=new Float32Array(N),g=new Floa
   return {m,N,v,g,W,ti};}
 function aqCells(R){const box=el("div","aq-cells"),cv=el("canvas");let Z;try{Z=aqCellAct(R);}catch(e){return null;}const {m,N,v,g,W,ti}=Z;
   const best=W.indexOf(Math.max(...W)),S=280,q=Math.min(3,window.devicePixelRatio||1);cv.width=cv.height=S*q;cv.setAttribute("role","img");
-  const cap=N.toLocaleString("en-US")+" خلية في مخ أفق، وكل نقطة خلية. البنفسجي: اشتغلت على سؤالك. الذهبي: دفعت نحو الجواب"+(ti>=0&&CAT_NAMES[m.cats[best]]?"، وأكثرها في منطقة «"+CAT_NAMES[m.cats[best]]+"»":"")+".";
-  cv.setAttribute("aria-label",cap);box.append(cv,el("small",null,cap));const x=cv.getContext("2d"),ro=S*q*.485/Math.sqrt(N)*.92;
-  const dot=(u,s,f)=>{x.fillStyle=f;x.beginPath();x.arc(S*q/2+m.pos[u*3]*S*q*.48,S*q/2+m.pos[u*3+1]*S*q*.48,s,0,7);x.fill();};
-  const draw=t=>{x.clearRect(0,0,S*q,S*q);for(let p=0;p<3;p++)for(let u=0;u<N;u++){const k=Math.max(0,Math.min(1,(t*1.5-m.pos[u*3+2])*4)),a=v[u]*k,b=g[u]*k,o=b>.3?2:a>.12?1:0;if(o!==p)continue;
-      if(o===2){if(b>.5)dot(u,ro*(2.4+b*2),"rgba(255,190,110,"+.22*b+")");dot(u,ro*(1.1+b*.8),"rgba(255,"+(196+40*b|0)+","+(120+70*b|0)+","+(.45+.55*b)+")");}
+  const cap=N.toLocaleString("en-US")+" خلية في مخ أفق، وكل نقطة خلية. البنفسجي: اشتغلت على سؤالك. الذهبي: دفعت نحو الجواب"+(ti>=0&&(KB_BY_ID[R.top.id]||{}).c===m.cats[best]?"، وأكثرها في منطقة «"+CAT_NAMES[m.cats[best]]+"»":"")+".";
+  cv.setAttribute("aria-label",cap);box.append(cv,el("small",null,cap));const x=cv.getContext("2d"),E=N<2000,ro=S*q*(E?.4:.446)/Math.sqrt(N),K=S*q*(E?.43:.48),G=E?.5:.3; /* شبكة صغيرة: نقاط أكبر، فهامش أوسع وذهبي أقل */
+  const dot=(u,s,f)=>{x.fillStyle=f;x.beginPath();x.arc(S*q/2+m.pos[u*3]*K,S*q/2+m.pos[u*3+1]*K,s,0,7);x.fill();};
+  const draw=t=>{x.clearRect(0,0,S*q,S*q);for(let p=0;p<3;p++)for(let u=0;u<N;u++){const k=Math.max(0,Math.min(1,(t*1.5-m.pos[u*3+2])*4)),a=v[u]*k,b=g[u]*k,o=b>G?2:a>.12?1:0;if(o!==p)continue;
+      if(o===2){if(b>.5)dot(u,ro*(E?1.6+b*.9:2.4+b*2),"rgba(255,190,110,"+.22*b+")");dot(u,ro*(E?.8+b*.35:1.1+b*.8),"rgba(255,"+(196+40*b|0)+","+(120+70*b|0)+","+(.45+.55*b)+")");}
       else dot(u,o?ro*(.85+a*.5):ro*.72,o?"rgba(177,140,255,"+(.2+.8*a)+")":"rgba(140,124,200,.2)");}};
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)draw(1);else{draw(0);let t0=0;const f=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1100);draw(k);if(k<1&&cv.isConnected)requestAnimationFrame(f);};requestAnimationFrame(f);}
   return box;}
