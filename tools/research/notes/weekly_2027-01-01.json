@@ -1,0 +1,44 @@
+{
+ "date": "2027-01-01",
+ "changed": [
+  {
+   "id": "sky",
+   "old": "—",
+   "new": "أُضيف «القمر قرب المشتري والمريخ» (23 يناير 2027، مساءً: 18:00 بتوقيت غرينتش، 21:00 بتوقيت السعودية)",
+   "url": "https://www.nationalgeographic.com/science/article/january-2027-night-sky-events",
+   "evidence": [
+    "(ناشيونال جيوغرافيك) January 23: the moon will glow within about four degrees of Jupiter … Look for Regulus, the brightest star in Leo, nearby, too.",
+    "(ناشيونال جيوغرافيك) January 24: the waning gibbous moon forms … a narrow, pizza-slice-shaped triangle (مع المريخ والمشتري)",
+    "(المرصد الملكي في غرينتش، rmg.co.uk) 23-24 January (all night) – Jupiter and the Moon meet in the sky … at around 12.24am"
+   ],
+   "note": "لم نصل إلى صفحة «What's Up» لشهر يناير 2027 من ناسا (الأداة رفضت فتحها) ولا إلى timeanddate، فالوقت «مساءً» بالقاعدة لا دقيقة مخترعة."
+  },
+  {
+   "id": "WEEK_EVENT",
+   "old": "ذروة شهب الربعيات (2027-01-04، until 2027-01-06، K279)",
+   "new": "اختبار وقود صاروخ أرتميس 3 (2027-01-06، until 2027-01-08، K265)",
+   "url": "https://nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained",
+   "evidence": [
+    "no earlier than Wednesday, Jan. 6",
+    "comprised of the core stage and twin solid rocket boosters without the spacer and Orion spacecraft",
+    "evaluate the new quick disconnect interfaces",
+    "demonstrate updated propellant loading procedures",
+    "(ناسا، مدونة 28 ديسمبر) Artemis III SLS Short Stack Arrives at Pad for Tanking Test"
+   ],
+   "note": "حدث الربعيات ينتهي 6 يناير قبل الجمعة القادمة، فاستُبدل بحسب المهمة. الربعيات نفسها باقية في «أحداث قادمة» (nextAnnual). الموعد «لا يسبق»، فقد يتأخر."
+  }
+ ],
+ "checked_no_change": {
+  "K265/K51/K155": "ناسا 28–30 ديسمبر 2026: الصاروخ على المنصة 39B لاختبار الوقود، وخطة أرتميس 3 (رحلة نحو 14 يومًا في مدار أرضي منخفض) والطاقم كما في النص. موعد «صيف 2027» جاء من صحيفة (Spokesman-Review) لا من ناسا، فلم يُضف",
+  "K266": "لا جديد رسمي بعد الانفصال؛ العمل العلمي أبريل 2027",
+  "K271": "ظهر خبر ياباني عن مهمة ممتدة لهيرا تمر بكويكب آخر، ولم نجد بيانًا رسميًا من ESA يؤكده؛ النص لا يتأثر",
+  "K273": "لا جديد بعد جمع العينة في 5 ديسمبر",
+  "K25/K99": "أحدث ما وجدناه عن أقمار زحل والمشتري من مارس 2026 (أقدم من أرقام النص)",
+  "K17": "MoM-z14 ما زالت أبعد مجرة مؤكدة",
+  "K258": "لا جديد من وكالة الفضاء السعودية عن «شمس»",
+  "others": "K54/K264, K76, K144, K230, K232, K254, K263, K267, K269, K270, K275, K296, K314, K316, K69, K284: لا جديد من المصادر الرسمية"
+ },
+ "sky_events": "نافذة 35 يومًا (حتى 5 فبراير 2027): الربعيات السنوية (موجودة، 4 يناير)، والبدر العملاق 22 يناير (موجود)، والقمر قرب المشتري والمريخ 23 يناير (أُضيف). أبعد استطالة للزهرة صباح 3 يناير لم تُضف: حدث صباحي بلا وقت من ناسا أو timeanddate. ولا عنصر once انتهى قبل أكثر من 30 يومًا.",
+ "growth": "K447 وK448 وK449 (growth_2027-01-01.json)، وصيغها في tools/ai/aq/newkb.py، وقاعدتا rel2 في data.py لسؤالين كانا «بلا جواب» في neg3.txt، ثم أُعيد تدريب المخ (build.sh).",
+ "flagged": []
+}

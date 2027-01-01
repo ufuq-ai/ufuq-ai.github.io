@@ -5607,6 +5607,36 @@
     "a": "تلسكوب فضائي جديد لناسا، انطلق يوم 30 أغسطس 2026 على صاروخ فالكون هيفي نحو نقطة تبعد 1.5 مليون كيلومتر عن الأرض. مجال رؤيته أوسع من هابل بنحو 100 مرة، ومهمته الطاقة المظلمة والمادة المظلمة والكواكب الخارجية. وهو الآن في مرحلة التجهيز قبل بدء الرصد (ديسمبر 2026).",
     "tag": ""
    }
+  },
+  {
+   "id": "K447",
+   "t": "Can plants be grown in space?",
+   "a": "Yes. The International Space Station has a plant growth unit called Veggie, which runs on about 70 watts for its lights, fans and electronics. Seeds are planted in small “pillows,” with two or three seeds in each in case one does not sprout. On 10 August 2015 the crew ate red romaine lettuce they had grown in it, the first crop grown and eaten in NASA hardware. Since then they have grown eight different types of leafy greens in it to eat, and NASA says fresh vegetables give astronauts nutrients they need and add variety to their meals.",
+   "ar": {
+    "t": "هل يمكن زراعة النباتات في الفضاء؟",
+    "a": "نعم. في محطة الفضاء الدولية وحدة لزراعة النباتات اسمها «فيجي» (Veggie)، تعمل بنحو 70 واط للإضاءة والمراوح والأجهزة الإلكترونية. تُزرع البذور في «وسائد» صغيرة، في كل وسادة بذرتان أو ثلاث احتياطًا إن لم تنبت إحداها. وفي 10 أغسطس 2015 أكل الرواد خسًّا أحمر زرعوه فيها، وهو أول محصول يُزرع ويؤكل في أجهزة ناسا. ومنذ ذلك الحين زرعوا فيها ثمانية أنواع من الخضروات الورقية ليأكلوها، وتقول ناسا إن الخضروات الطازجة تمدّ الرواد بعناصر غذائية يحتاجونها وتنوّع طعامهم.",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K448",
+   "t": "How do astronauts talk to Earth?",
+   "a": "Through NASA satellites called Tracking and Data Relay Satellites (TDRS). They orbit in geosynchronous orbit more than 22,000 miles (more than 35,000 kilometers) above Earth, so the International Space Station can reach one from anywhere in its orbit. The station sends its signal to one of these satellites, which passes it on to NASA's White Sands Complex in New Mexico in the United States. The satellites carry voice, video and science data in real time, and NASA says the network gives near continuous coverage every day, which is why it calls them “cell towers for astronauts.”",
+   "ar": {
+    "t": "كيف يتواصل رواد الفضاء مع الأرض؟",
+    "a": "عبر أقمار صناعية لناسا اسمها «أقمار تتبع وترحيل البيانات» (TDRS)، تدور في مدار متزامن مع الأرض على ارتفاع يزيد على 22,000 ميل (أكثر من 35,000 كيلومتر)، فتصل إليها محطة الفضاء الدولية من أي مكان في مدارها. ترسل المحطة الإشارة إلى أحد هذه الأقمار، فيرسلها إلى مجمّع ناسا في وايت ساندز بولاية نيو مكسيكو الأمريكية. وتنقل هذه الأقمار الصوت والفيديو والبيانات العلمية لحظة بلحظة، وتقول ناسا إن الشبكة توفر اتصالًا شبه متواصل كل يوم، ولهذا تسميها «أبراج الجوال لرواد الفضاء».",
+    "tag": ""
+   }
+  },
+  {
+   "id": "K449",
+   "t": "Are there earthquakes on Mars?",
+   "a": "Yes. The seismometer on NASA's InSight lander recorded more than 1,300 quakes on Mars, and more than 50 of them had signals clear enough for scientists to find where they happened. One of the biggest, in May 2022, had an estimated magnitude of about 5, and its shaking lasted at least six hours. NASA says most marsquakes are caused by heat and pressure inside the planet, which make rock crack, and some come from meteoroids hitting the surface. These quakes showed that the crust under the lander is thinner than expected, between 25 and 40 kilometers, and that Mars's core is molten and bigger than expected, with a radius of about 1,800 kilometers.",
+   "ar": {
+    "t": "هل تحدث زلازل على المريخ؟",
+    "a": "نعم. رصد مقياس الزلازل في مركبة «إنسايت» التابعة لناسا أكثر من 1,300 هزة على المريخ، منها أكثر من 50 كانت إشاراتها واضحة بما يكفي ليحدد العلماء مكانها. ومن أكبرها هزة في مايو 2022 قُدّرت قوتها بنحو 5 درجات، واستمرت اهتزازاتها ست ساعات على الأقل. وتقول ناسا إن معظم زلازل المريخ سببها الحرارة والضغط داخل الكوكب، فتتشقق الصخور، وبعضها من اصطدام النيازك بسطحه. ومن هذه الهزات عرف العلماء أن القشرة تحت المركبة أرق مما توقعوا، بين 25 و40 كيلومترًا، وأن لبّ المريخ منصهر وأكبر مما توقعوا، ونصف قطره نحو 1,800 كيلومتر.",
+    "tag": ""
+   }
   }
  ],
  "sources": {
