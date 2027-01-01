@@ -1,0 +1,116 @@
+{
+ "date": "2027-01-01",
+ "task": "النمو الأسبوعي: معلومات تجيب أسئلة حقيقية لا يجيبها «اسأل أفق» بعد",
+ "why_these": "اختُبرت نحو 75 صيغة لأسئلة شائعة على «اسأل أفق»، فاعتذر عن 12، واخترنا منها ثلاثة لها مصادر ناسا الرسمية.",
+ "entries": [
+  {
+   "id": "K447",
+   "section": "exploration",
+   "q": "هل يمكن زراعة النباتات في الفضاء؟",
+   "keywords": "زراعة النباتات في الفضاء الزراعة في الفضاء زراعة في محطة الفضاء فيجي veggie plants in space",
+   "a": "نعم. في محطة الفضاء الدولية وحدة لزراعة النباتات اسمها «فيجي» (Veggie)، تعمل بنحو 70 واط للإضاءة والمراوح والأجهزة الإلكترونية. تُزرع البذور في «وسائد» صغيرة، في كل وسادة بذرتان أو ثلاث احتياطًا إن لم تنبت إحداها. وفي 10 أغسطس 2015 أكل الرواد خسًّا أحمر زرعوه فيها، وهو أول محصول يُزرع ويؤكل في أجهزة ناسا. ومنذ ذلك الحين زرعوا فيها ثمانية أنواع من الخضروات الورقية ليأكلوها، وتقول ناسا إن الخضروات الطازجة تمدّ الرواد بعناصر غذائية يحتاجونها وتنوّع طعامهم.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/wp-content/uploads/2019/04/veggie_fact_sheet_508.pdf",
+   "evidence": [
+    "The Vegetable Production System (Veggie) is a plant growth unit on the International Space Station.",
+    "Veggie runs on about 70 watts for the lights, fans and control electronics.",
+    "Each plant pillow receives two or three seeds as a hedge against germination failure.",
+    "VEG-01 B included one set of six plant pillows planted with red romaine lettuce seeds.",
+    "On Aug. 10, 2015, the crew enjoyed the fruits of their labor … This was the first crop grown and consumed in NASA hardware.",
+    "Astronauts have grown eight different types of leafy greens in Veggie for the astronauts to eat.",
+    "Supplementation with fresh, edible crops will provide necessary nutrients while also enhancing dietary variety."
+   ],
+   "why": "سؤال متكرر بالعربية (مقالات الجزيرة وعربي بوست عن الزراعة في الفضاء، وصيغ مثل «هل يمكن الزراعة في الفضاء»)، و«اسأل أفق» كان يعتذر عنه.",
+   "phrasings": [
+    "هل يمكن زراعة النباتات في الفضاء",
+    "هل يقدرون يزرعون في الفضاء",
+    "الزراعة في الفضاء ممكنة",
+    "هل تنبت النباتات في الفضاء",
+    "رواد الفضاء يزرعون اكل",
+    "هل زرعوا خس في محطة الفضاء",
+    "كيف يزرعون في المحطة الفضائية",
+    "تنفع الزراعه بالفضا",
+    "هل فيه زرع في محطة الفضاء",
+    "النبات ينمو في الفضاء ولا لا",
+    "وش هو جهاز فيجي في المحطة",
+    "اول خضار انزرع في الفضاء",
+    "هل اكلوا رواد الفضاء شي زرعوه",
+    "زراعة بدون جاذبية"
+   ],
+   "check": "🟢"
+  },
+  {
+   "id": "K448",
+   "section": "exploration",
+   "q": "كيف يتواصل رواد الفضاء مع الأرض؟",
+   "keywords": "يتواصل رواد الفضاء مع الأرض اتصال رواد الفضاء بالأرض يكلمون الأرض أقمار تتبع وترحيل البيانات TDRS space network",
+   "a": "عبر أقمار صناعية لناسا اسمها «أقمار تتبع وترحيل البيانات» (TDRS)، تدور في مدار متزامن مع الأرض على ارتفاع يزيد على 22,000 ميل (أكثر من 35,000 كيلومتر)، فتصل إليها محطة الفضاء الدولية من أي مكان في مدارها. ترسل المحطة الإشارة إلى أحد هذه الأقمار، فيرسلها إلى مجمّع ناسا في وايت ساندز بولاية نيو مكسيكو الأمريكية. وتنقل هذه الأقمار الصوت والفيديو والبيانات العلمية لحظة بلحظة، وتقول ناسا إن الشبكة توفر اتصالًا شبه متواصل كل يوم، ولهذا تسميها «أبراج الجوال لرواد الفضاء».",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://www.nasa.gov/missions/station/the-space-network-cell-towers-for-astronauts/",
+   "evidence": [
+    "A constellation of Tracking and Data Relay Satellites (TDRS) form the space-based portion of the network.",
+    "TDRS are located in geosynchronous orbit more than 22,000 miles above Earth",
+    "The TDRS then routes the signal to NASA's White Sands Complex in White Sands, New Mexico.",
+    "TDRS handles voice, video and science data in real time.",
+    "The Space Network provides near continuous communications coverage every single day.",
+    "(عنوان الصفحة) The Space Network: Cell Towers for Astronauts",
+    "(حسبة) 22,000 ميل × 1.609 = 35,400 كيلومتر تقريبًا، فكتبنا «أكثر من 35,000 كيلومتر»"
+   ],
+   "why": "سؤال شائع («كيف يتصل رواد الفضاء بأهلهم؟»)، وكان في قائمة الأسئلة التي بلا جواب عند المخ (neg3.txt).",
+   "phrasings": [
+    "كيف يتواصل رواد الفضاء مع الأرض",
+    "كيف يكلمون رواد الفضاء الارض",
+    "كيف يتصلون باهلهم من المحطة",
+    "رواد الفضاء يقدرون يتصلون",
+    "كيف توصل مكالمة من محطة الفضاء",
+    "فيه نت في محطة الفضاء",
+    "كيف يتكلمون مع ناسا من الفضاء",
+    "كيف ترسل المحطة الفضائية الفيديو للارض",
+    "اتصال رواد الفضاء بالارض",
+    "كيف يكلم رائد الفضا الارض",
+    "وش هي اقمار TDRS",
+    "هل يقدر رائد الفضاء يكلم اهله",
+    "كيف تتواصل محطة الفضاء الدولية مع الارض"
+   ],
+   "check": "🟢"
+  },
+  {
+   "id": "K449",
+   "section": "planets",
+   "q": "هل تحدث زلازل على المريخ؟",
+   "keywords": "زلازل المريخ زلزال على المريخ هزات المريخ إنسايت insight marsquake",
+   "a": "نعم. رصد مقياس الزلازل في مركبة «إنسايت» التابعة لناسا أكثر من 1,300 هزة على المريخ، منها أكثر من 50 كانت إشاراتها واضحة بما يكفي ليحدد العلماء مكانها. ومن أكبرها هزة في مايو 2022 قُدّرت قوتها بنحو 5 درجات، واستمرت اهتزازاتها ست ساعات على الأقل. وتقول ناسا إن معظم زلازل المريخ سببها الحرارة والضغط داخل الكوكب، فتتشقق الصخور، وبعضها من اصطدام النيازك بسطحه. ومن هذه الهزات عرف العلماء أن القشرة تحت المركبة أرق مما توقعوا، بين 25 و40 كيلومترًا، وأن لبّ المريخ منصهر وأكبر مما توقعوا، ونصف قطره نحو 1,800 كيلومتر.",
+   "tag": "",
+   "source_name": "ناسا",
+   "url": "https://science.nasa.gov/mission/insight/science-highlights",
+   "evidence": [
+    "Its onboard seismometer measured over 1,300 seismic events",
+    "over 50 of them had signals that were clear enough for the team to derive information about their location on Mars",
+    "an estimated magnitude of 5 … vibrations reverberating through the planet for at least six hours (هزة مايو 2022)",
+    "Most quakes are created by heat and pressure inside the planet, which cause rock to fracture",
+    "(هزة 2021 بقوة 4) caused by a meteoroid strike",
+    "the crust beneath InSight is somewhat thinner than expected – about 15 to 25 miles (25 to 40 kilometers) thick",
+    "Mars' core is molten and considerably larger than expected, about 1,120 miles (about 1,800 kilometers) in radius."
+   ],
+   "why": "سؤال شائع عن المريخ، وكان في قائمة الأسئلة التي بلا جواب (neg3.txt)، والبحث القديم أجابه خطأ بمعلومة الشفق على المريخ (K261).",
+   "phrasings": [
+    "هل تحدث زلازل على المريخ",
+    "هل فيه زلازل على المريخ",
+    "المريخ يصير فيه زلزال",
+    "زلازل المريخ",
+    "هل يهتز المريخ",
+    "كم زلزال صار في المريخ",
+    "وش سبب زلازل المريخ",
+    "اكبر زلزال على المريخ كم قوته",
+    "مين اكتشف زلازل المريخ",
+    "مركبة انسايت وش سوت",
+    "هزات المريخ وش سببها",
+    "المريخ فيه زلازل زي الارض",
+    "هل سجلت ناسا زلزال على المريخ"
+   ],
+   "check": "🟢"
+  }
+ ]
+}

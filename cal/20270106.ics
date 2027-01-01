@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ufuq AI//Arabic//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bc217f50499e-20270106@ufuq-ai.github.io
+DTSTAMP:20270106T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:اختبار وقود صاروخ أرتميس 3
+DESCRIPTION:تملأ ناسا صاروخ أرتميس 3 بالوقود عل
+ ى منصة الإطلاق، دون مركبة أوريون، لتجرّب
+  وصلات جديدة وطريقة محدّثة لتعبئة الوقود
+ ، وموعد الاختبار لا يسبق الأربعاء 6 يناير
+ .\n\nمن «أفق الذكاء»: https://ufuq-ai.github.io/#k-K265
+URL:https://ufuq-ai.github.io/#k-K265
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:اختبار وقود صاروخ أرتميس 3
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
